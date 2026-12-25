@@ -1,0 +1,550 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_multi_color_box.c against stock display-server 1.1.8.0, 0x19c310-0x1be838.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_multi_color_box/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_multi_color_box.c
+func	0x19c310	0x19c354	lv_pct
+func	0x19c354	0x19c384	lv_color_hex
+func	0x19c384	0x19c3e8	lv_obj_set_style_pad_all
+func	0x19c3e8	0x19c42c	lv_obj_set_style_pad_gap
+func	0x19c42c	0x19c450	lv_scr_act
+func	0x19c450	0x19c474	lv_layer_top
+func	0x19c474	0x19c804	ui_event_slotMaterial
+func	0x19c804	0x19c874	ColorBoxStopTagRead
+func	0x19c874	0x19c8ac	IsTagReading
+func	0x19c8ac	0x19c8cc	EndTagRead
+func	0x19c8cc	0x19cbd8	StartTagRead
+func	0x19cbd8	0x19ceac	ui_event_slotNumber
+func	0x19ceac	0x19cf54	ui_event_guideButton
+func	0x19cf54	0x19cfc4	SendRackLoad
+func	0x19cfc4	0x19d034	SendRackUnload
+func	0x19d034	0x19d650	ui_event_loadButton
+func	0x19d650	0x19d8b8	SetChosenMaterial
+func	0x19d8b8	0x19d8cc	CloseQuestion
+func	0x19d8cc	0x19de14	ui_event_unloadButton
+func	0x19de14	0x19de78	ui_event_rack
+func	0x19de78	0x19e21c	ColorBoxMarkSlot
+func	0x19e21c	0x19e3fc	ColorBoxMarkRack
+func	0x19e3fc	0x19e420	ColorBoxGetBox
+func	0x19e420	0x19e444	ColorBoxGetSlot
+func	0x19e444	0x19e5ac	ui_event_slot
+func	0x19e5ac	0x19e618	ui_event_humidity
+func	0x19e618	0x19e720	ui_event_chamber
+func	0x19e720	0x19e7a8	ui_event_hubButton
+func	0x19e7a8	0x19f244	ShowHumidityDialog
+func	0x19f244	0x19f94c	ShowHubDialog
+func	0x19f94c	0x19f994	ui_event_refillButton
+func	0x19f994	0x1a0200	ColorBoxDrawSlot
+func	0x1a0200	0x1a0848	ColorBoxDrawBox
+func	0x1a0848	0x1a1554	CreateSlot
+func	0x1a1554	0x1a2170	CreateRack
+func	0x1a2170	0x1a2228	SetRackClickable
+func	0x1a2228	0x1a2284	ColorBoxSetEnabled
+func	0x1a2284	0x1a2530	ui_event_boxTab
+func	0x1a2530	0x1a27c4	CreateTabSlot
+func	0x1a27c4	0x1a2bb8	CreateBoxTabs
+func	0x1a2bb8	0x1a2db8	ShowHumidity
+func	0x1a2db8	0x1a4da4	CreateSlots
+func	0x1a4da4	0x1a532c	ColorBoxRefresh
+func	0x1a532c	0x1a584c	CreateSlotArea
+func	0x1a584c	0x1a58f0	ColorBoxOpen
+func	0x1a58f0	0x1a621c	ColorBoxCreate
+func	0x1a621c	0x1a6384	AlignButtons
+func	0x1a6384	0x1a67d8	ColorBoxShowLanguage
+func	0x1a67d8	0x1a69ac	ColorBoxBlockButtons
+func	0x1a69ac	0x1a6a40	ShowHintPanel
+func	0x1a6a40	0x1a6aa8	ColorBoxSetStep
+func	0x1a6aa8	0x1a6b08	ShowHint
+func	0x1a6b08	0x1a6f54	ShowLoadStep
+func	0x1a6f54	0x1a7230	ShowUnloadStep
+func	0x1a7230	0x1a7270	ColorBoxShowStep
+func	0x1a7270	0x1a72a4	IsFilamentMoving
+func	0x1a72a4	0x1a72ec	ui_event_settingsBack
+func	0x1a72ec	0x1a742c	ui_event_settingSwitch
+func	0x1a742c	0x1a7490	ui_event_autoDry
+func	0x1a7490	0x1a7914	CreateWideSwitch
+func	0x1a7914	0x1a7d4c	CreateSwitch
+func	0x1a7d4c	0x1a80d0	ShowSettingsLanguage
+func	0x1a80d0	0x1a8118	ui_event_closeBoxSettings
+func	0x1a8118	0x1a8180	ui_event_openSettings
+func	0x1a8180	0x1a8a14	CreateSettings
+func	0x1a8a14	0x1a8ab4	ui_event_guideToLoad
+func	0x1a8ab4	0x1a8b54	ui_event_guideToLights
+func	0x1a8b54	0x1a8bf4	ui_event_guideToControl
+func	0x1a8bf4	0x1a9288	CreateGuideLoad
+func	0x1a9288	0x1a955c	ShowGuideLoadLanguage
+func	0x1a955c	0x1a9ccc	CreateGuideLights
+func	0x1a9ccc	0x1a9f00	ShowGuideLightsLanguage
+func	0x1a9f00	0x1aa7ec	CreateGuideControl
+func	0x1aa7ec	0x1aa968	ShowGuideControlLanguage
+func	0x1aa968	0x1aa99c	ColorBoxShowGuideLanguage
+func	0x1aa99c	0x1aaa78	CloseGuide
+func	0x1aaa78	0x1aaac0	ui_event_closeGuide
+func	0x1aaac0	0x1ab118	ShowGuide
+func	0x1ab118	0x1ab16c	ui_event_homeBoxes
+func	0x1ab16c	0x1ab400	CreateHomeSlot
+func	0x1ab400	0x1ab7f4	CreateSmallBoxes
+func	0x1ab7f4	0x1abc50	CreateHomeBoxes
+func	0x1abc50	0x1abca8	DrawSmallBoxes
+func	0x1abca8	0x1abd00	ColorBoxDrawHomeBoxes
+func	0x1abd00	0x1abdcc	ColorBoxDrawHomeRack
+func	0x1abdcc	0x1abe24	DrawOtherBoxes
+func	0x1abe24	0x1abe54	ColorBoxDeleteHomeBoxes
+func	0x1abe54	0x1abe84	DeleteHomeRack
+func	0x1abe84	0x1abeb4	DeleteSmallBoxes
+func	0x1abeb4	0x1abef0	ColorBoxHideSettings
+func	0x1abef0	0x1abf2c	ColorBoxShowSettings
+func	0x1abf2c	0x1abfa0	ColorBoxShowFilamentDetect
+func	0x1abfa0	0x1ac014	ColorBoxShowCheckOnStart
+func	0x1ac014	0x1ac088	ColorBoxShowCapacityUpdate
+func	0x1ac088	0x1ac1b4	ColorBoxShowAutoRefill
+func	0x1ac1b4	0x1ac1fc	ColorBoxForgetHumidity
+func	0x1ac1fc	0x1ac3f8	ShowDialogHumidity
+func	0x1ac3f8	0x1ac48c	ShowChamberTemps
+func	0x1ac48c	0x1ac520	ShowChamberHumidity
+func	0x1ac520	0x1ac6ac	ShowDryingPictures
+func	0x1ac6ac	0x1ac83c	ShowChambersDrying
+func	0x1ac83c	0x1ac974	ShowProRow
+func	0x1ac974	0x1acb00	ShowChambers
+func	0x1acb00	0x1acb6c	ColorBoxForgetHubs
+func	0x1acb6c	0x1acc58	ColorBoxShowHubs
+func	0x1acc58	0x1acc7c	IsAutoRefillOn
+func	0x1acc7c	0x1acca4	ForgetMovePosition
+func	0x1acca4	0x1accbc	ColorBoxIsBusy
+func	0x1accbc	0x1acdcc	ColorBoxSetNozzleTemp
+func	0x1acdcc	0x1ace30	HideRefillDialog
+func	0x1ace30	0x1ace74	ui_event_closeRefill
+func	0x1ace74	0x1acee0	GetTextSize
+func	0x1acee0	0x1ad320	DrawRing2
+func	0x1ad320	0x1ad8e0	DrawRing3
+func	0x1ad8e0	0x1ae01c	DrawRing4
+func	0x1ae01c	0x1aea20	DrawRing5
+func	0x1aea20	0x1af590	DrawRing6
+func	0x1af590	0x1b0358	DrawRing7
+func	0x1b0358	0x1b1220	DrawRing8
+func	0x1b1220	0x1b22e0	DrawRing9
+func	0x1b22e0	0x1b34f8	DrawRing10
+func	0x1b34f8	0x1b4998	DrawRing11
+func	0x1b4998	0x1b605c	DrawRing12
+func	0x1b605c	0x1b77bc	DrawRing13
+func	0x1b77bc	0x1b9198	DrawRing14
+func	0x1b9198	0x1bac88	DrawRing15
+func	0x1bac88	0x1bca00	DrawRing16
+func	0x1bca00	0x1bcf14	CreateRing
+func	0x1bcf14	0x1bcfc0	CreateRefillRing
+func	0x1bcfc0	0x1bd03c	ui_event_refillPrevious
+func	0x1bd03c	0x1bd0d8	ui_event_refillNext
+func	0x1bd0d8	0x1bd764	OpenRefillDialog
+func	0x1bd764	0x1bd798	ShowRefillDialog
+func	0x1bd798	0x1bd814	ColorBoxShowRefillLanguage
+func	0x1bd814	0x1bd868	ClearRefillItem
+func	0x1bd868	0x1bd8dc	FreeRefillItem
+func	0x1bd8dc	0x1bda28	FreeRefillItems
+func	0x1bda28	0x1bdb0c	SetAutoRefillItems
+func	0x1bdb0c	0x1bdb30	GetAutoRefillCount
+func	0x1bdb30	0x1bdb54	GetAutoRefillItems
+func	0x1bdb54	0x1be16c	DrawRefillPage
+func	0x1be16c	0x1be520	AlignSettings
+func	0x1be520	0x1be548	EndMove
+func	0x1be548	0x1be618	ColorBoxShowNozzleFilament
+func	0x1be618	0x1be6d0	IsBoxEmpty
+func	0x1be6d0	0x1be750	IsPositionEmpty
+func	0x1be750	0x1be798	ForgetTabPictures
+func	0x1be798	0x1be838	HumidityColor
+extern	0x13b70	GetSystemConfig
+extern	0x17988	IsFilamentMissing
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x45e20	CmdSetCfsFilamentDetect
+extern	0x45e88	CmdSetCfsCheckOnStart
+extern	0x45ef0	CmdSetCfsCapacityUpdate
+extern	0x45f58	CmdSetCfsAutoRefill
+extern	0x47324	CmdGetCfsFilamentDetect
+extern	0x47358	CmdGetCfsCheckOnStart
+extern	0x473c0	CmdGetCfsAutoRefill
+extern	0x47428	CmdGetCfsSensors
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x5d198	AutoDrySettingRefresh
+extern	0xae248	MachineRFID_TestShowBox
+extern	0xc6c74	ManualDrySettingOpen
+extern	0xc8a1c	ManualDrySettingRefresh
+extern	0x109220	ShowMsgbox
+extern	0x109508	BlockSideBarByDialog
+extern	0x109e50	FitLabel
+extern	0x109ecc	FitButton
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x12d6a4	AxisMoveSelectTab
+extern	0x154688	CreateLabel
+extern	0x154864	CreateButton
+extern	0x156c48	CreateLabel
+extern	0x156e24	CreateButton
+extern	0x18076c	IsNotPrinting
+extern	0x180808	IsPrintRunning
+extern	0x18083c	IsPrintInPause
+extern	0x1808a4	IsPrintOver
+extern	0x180918	IsPrintResuming
+extern	0x181a10	IsPrintHomeShown
+extern	0x182060	PrintHomeShowCfs
+extern	0x19a064	CloseMaterialEdit
+extern	0x19aa0c	ShowMaterialEdit
+extern	0x19bc34	CloseMaterialInfo
+extern	0x19bd08	ShowMaterialInfo
+extern	0x1be9d8	IsCfsEnabled
+extern	0x1bea88	GetRackSlot
+extern	0x1bebd4	GetCfsBox
+extern	0x1bec24	GetFirstCfsBox
+extern	0x1becb8	GetCfsSlot
+extern	0x1bed40	CountCfsBoxes
+extern	0x1bee4c	GetFirstCfsBoxIndex
+extern	0x1beed0	HasCfsBox
+extern	0x1befa4	SetSlotMark
+extern	0x1bf02c	SetSlotTypeLabel
+extern	0x1bf0b4	SetSlotColorBar
+extern	0x1bf1f4	SetSlotColorBorder
+extern	0x1bf27c	SetSlotTicks
+extern	0x1bf338	SetSlotRing
+extern	0x1bf3c0	SetSlotDisc
+extern	0x1bf448	SetSlotButton
+extern	0x1bf4d0	SetSlotStateIcon
+extern	0x1bf558	SetSlotNumberLabel
+extern	0x1bf5e0	SetSlotNumberBox
+extern	0x1bf784	ContrastColor
+extern	0x1bf7c0	ContrastRgb
+extern	0x1bf830	IsColorDark
+extern	0x1c061c	CfsSlotName
+extern	0x1c0c0c	FitLabelFont
+extern	0x1c0cb0	SetObjRect
+extern	0x1c0d18	SetObjBackground
+extern	0x1c0d84	CreateBox
+extern	0x1c0fec	CreateLabel
+extern	0x1c10dc	CreateImage
+extern	0x1c11a0	CreatePanel
+extern	0x1c1244	CreateButton
+extern	0x1c1508	CreateRoundButton
+extern	0x1c1c20	ui_event_CloseCfsDialog
+extern	0x1c1fb0	DeleteObj
+extern	0x1c3338	SendRefreshRfidCmd
+extern	0x1c3a54	WriteMaterialOptions
+extern	0x1c4890	ShowCfsDrying
+extern	0x1c4994	ShowCfsVersions
+extern	0x1c50a4	IsDryingOrAuto
+extern	0x1c5414	ForgetColorSlots
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1d8dd8	lv_obj_remove_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1efa14	lv_obj_set_style_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0960	lv_obj_set_style_text_letter_space
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0f9c	lv_obj_clean
+extern	0x1f1120	lv_obj_set_parent
+extern	0x1f17cc	lv_obj_get_parent
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f18cc	lv_obj_get_child_cnt
+extern	0x1f610c	lv_draw_img_dsc_init
+extern	0x1f6d08	lv_draw_label_dsc_init
+extern	0x1f7e84	lv_draw_line_dsc_init
+extern	0x1fce04	lv_draw_rect_dsc_init
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x20f5f8	lv_obj_set_style_flex_main_place
+extern	0x216888	lv_gif_create
+extern	0x2168c4	lv_gif_set_src
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x269578	lv_txt_get_size
+extern	0x26d868	lv_bar_create
+extern	0x26d8a4	lv_bar_set_value
+extern	0x272550	lv_canvas_create
+extern	0x27258c	lv_canvas_set_buffer
+extern	0x273a28	lv_canvas_fill_bg
+extern	0x273bf8	lv_canvas_draw_rect
+extern	0x273d64	lv_canvas_draw_text
+extern	0x273e90	lv_canvas_draw_img
+extern	0x274018	lv_canvas_draw_line
+extern	0x278650	lv_img_set_src
+extern	0x278b34	lv_img_set_angle
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x2817bc	lv_switch_create
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x28bcb0	FileManagerGetDefaultUIResourceK1MaxPath
+extern	0x381eb0	ui_img_multi_color_box_60x35
+extern	0x3e9b98	ui_img_multi_color_box_60x36_1
+extern	0x3ebd64	ui_img_multi_color_box_60x36_2
+extern	0x421570	ui_img_multi_color_box_214x256_1
+extern	0x456d7c	ui_img_multi_color_box_214x256_2
+extern	0x48eaa4	ui_img_multi_color_box_219x261
+extern	0x531664	ui_img_multi_color_box_412x272
+extern	0x5aab5c	ui_img_multi_color_box_214x255_1
+extern	0x5b9b08	ui_img_multi_color_box_214x255_2
+extern	0x5c8a2c	ui_img_multi_color_box_214x257
+extern	0x61bd18	ui_img_multi_color_box_364x234_1
+extern	0x620914	ui_img_multi_color_box_135x36_1
+extern	0x676f18	ui_img_multi_color_box_364x234_2
+extern	0x686aa4	ui_img_multi_color_box_135x36_2
+extern	0xa3b808	ui_img_multi_color_box_47x47_1
+extern	0xa3bc50	ui_img_multi_color_box_47x47_2
+extern	0xc441b8	ui_img_shared_23x23
+extern	0xd475d0	ui_img_shared_26x26
+extern	0xd50e28	ui_img_multi_color_box_33x23
+extern	0xd60920	ui_img_multi_color_box_47x47_3
+extern	0xd64cc0	ui_img_multi_color_box_47x47_4
+extern	0x1089308	ui_img_multi_color_box_12x7
+extern	0x1089450	ui_img_multi_color_box_24x12
+extern	0x111738c	ui_img_multi_color_box_38x34
+extern	0x1186f40	ui_img_shared_14x28
+extern	0x12e3030	deviceModel
+extern	0x12e3ac4	textBack
+extern	0x12e3b74	textCancel_3
+extern	0x12e3ba0	textTips
+extern	0x12e5014	textMotorInitializationFailed
+extern	0x12e5358	textLoad
+extern	0x12e5384	textExtruding
+extern	0x12e53b0	textFinish_1
+extern	0x12e5408	textPleaseInsertFilament
+extern	0x12e5460	textFinish_2
+extern	0x12e553c	textUnload
+extern	0x12e74b0	textNozzleHeating_2
+extern	0x12e9c90	textAutoDehumidifying
+extern	0x12e9d98	textWhenAutoDehumidifyingIsEnabledThe
+extern	0x12ea134	textRFIDFilamentInformationCannotBeModified
+extern	0x12ea160	textCantSetFilamentInformationDuringPrinting
+extern	0x12ea18c	textSettingFilamentInformationDuringOperationIs
+extern	0x12ea2ec	textCFSSetting
+extern	0x12ea318	textInsertionDetection
+extern	0x12ea344	textUponInsertionTheSystemAutoReads
+extern	0x12ea370	textStartupDetection
+extern	0x12ea39c	textUponStartupTheSystemAutoReads
+extern	0x12ea3c8	textUpdateRemainingFilament
+extern	0x12ea3f4	textSystemEstimatesAndUpdatesRemainingFilament
+extern	0x12ea420	textAutoRefill_1
+extern	0x12ea44c	textAutoSwitchToIdenticalFilamentWhen
+extern	0x12ea478	textSpoolHolder
+extern	0x12ea4a4	textGuide
+extern	0x12ea4d0	textAutoRefill_2
+extern	0x12ea4fc	textWhenFilamentRunsOutTheSystem
+extern	0x12ea528	textNoMatchingFilamentForAutoRefill
+extern	0x12ea554	textCFSHumidity
+extern	0x12ea580	textRange
+extern	0x12ea5ac	textSymbols
+extern	0x12ea5d8	textCurrent
+extern	0x12ea604	textNormal_2
+extern	0x12ea630	textMediumHigh
+extern	0x12ea65c	textHigh
+extern	0x12ea6b4	textCutOffTheFilament
+extern	0x12ea6e0	textRetractTheFilament
+extern	0x12ea70c	textPleaseManuallyRemoveTheSpoolHolder
+extern	0x12ea738	textFeedNewFilamentToTheExtruder
+extern	0x12ea790	textFlushOldFilament
+extern	0x12ea840	textSetNow
+extern	0x12ea9cc	textTheCrealityFilamentSystemCFSIs
+extern	0x12ea9f8	textSelectASlotThenTapLoad
+extern	0x12eaa24	textExtrusionOfRetractionInProgressUnable
+extern	0x12eaa50	textPrintingInProgressUnableToPerform
+extern	0x12eaa7c	textPreloadingOfRetractionInProgressUnable
+extern	0x12eaaa8	textCFSHubInUsePleaseUnload
+extern	0x12eaad4	textExtruderOccupiedPreLoadingCannotProceed
+extern	0x12eab2c	textUnknownFilamentDetectedPleaseSetFilament
+extern	0x12eabb0	textLoadFilament
+extern	0x12eabdc	textIndicator
+extern	0x12eac08	textBlackButton
+extern	0x12eac34	textFilament_2
+extern	0x12eac60	text1SelectTheTargetSpool
+extern	0x12eac8c	text2WhiteLightsFlashInSequence
+extern	0x12eacb8	textFilamentStatusIndicator
+extern	0x12eace4	textWhiteLightOn
+extern	0x12ead10	textWhiteLightFlashing
+extern	0x12ead3c	textFilamentInUseCannotBePulled
+extern	0x12ead68	textFilamentNotInUseCanBe
+extern	0x12ead94	textRedLightOn
+extern	0x12eadc0	textFilamentIssuePleaseFollowThePrompts
+extern	0x12eadec	textCFSControl
+extern	0x12eae18	textRFIDRefresh
+extern	0x12eae44	textFilamentColorTypeIndicator
+extern	0x12eae70	textSlotCurrentlyConnectedToTheNozzle
+extern	0x12eae9c	textEditOrViewFilamentInformation
+extern	0x12eaec8	textChamberTemperatureHumidityDrying
+extern	0x12eb41c	textCFSHubFilamentIndicator
+extern	0x12eb448	text1EachLightCorrespondsToOne
+extern	0x12eb474	text2LightONIndicatesFilamentDetected
+extern	0x12eb4a0	text3LightOFFIndicatesNoFilament
+extern	0x12ec230	moveStep
+extern	0x12ec234	readPosition
+extern	0x12ec235	movePosition
+extern	0x12ec236	isCfsOn
+extern	0x12ec237	needsRefillText
+extern	0x12ec238	filamentWidth
+extern	0x12ec23c	coreWidth
+extern	0x12ec240	slotNumbers
+extern	0x137a613	filamentSensorState
+extern	0x137a629	hasCfs
+extern	0x137a644	systemState
+extern	0x1abb420	tagReadLabel
+extern	0x1abb424	tagReadGif
+extern	0x1abb428	tagReadTimer
+extern	0x1abb430	refillDialog
+extern	0x1abb434	refillTitle
+extern	0x1abb438	refillArea
+extern	0x1abb43c	refillText
+extern	0x1abb440	refillPrevious
+extern	0x1abb444	refillNext
+extern	0x1abb448	boxWindow
+extern	0x1abb44c	boxPanel
+extern	0x1abb450	humidityImage
+extern	0x1abb454	humidityLabel
+extern	0x1abb458	humidityBar
+extern	0x1abb45c	introPanel
+extern	0x1abb460	introLabel
+extern	0x1abb464	slotArea
+extern	0x1abb468	slotRow
+extern	0x1abb470	boxTabs
+extern	0x1abb474	rackPanel
+extern	0x1abb478	rackTitle
+extern	0x1abb47c	nozzleImage
+extern	0x1abb480	unloadButton
+extern	0x1abb484	unloadLabel
+extern	0x1abb488	loadButton
+extern	0x1abb48c	loadLabel
+extern	0x1abb490	hintPanel
+extern	0x1abb494	hintDot
+extern	0x1abb498	hintLabel
+extern	0x1abb49c	settingsImage
+extern	0x1abb4a0	plainRow
+extern	0x1abb4a4	refillButton
+extern	0x1abb4a8	humidityButton
+extern	0x1abb4ac	proLine
+extern	0x1abb4b0	proRow
+extern	0x1abb4b4	proRefillButton
+extern	0x1abb4b8	leftChamber
+extern	0x1abb4bc	leftHumidityImage
+extern	0x1abb4c0	leftHumidity
+extern	0x1abb4c4	leftLine
+extern	0x1abb4c8	leftDryImage
+extern	0x1abb4cc	leftTemp
+extern	0x1abb4d0	rightChamber
+extern	0x1abb4d4	rightHumidityImage
+extern	0x1abb4d8	rightHumidity
+extern	0x1abb4dc	rightLine
+extern	0x1abb4e0	rightDryImage
+extern	0x1abb4e4	rightTemp
+extern	0x1abb4e8	hubButton
+extern	0x1abb4ec	guideButton
+extern	0x1abb4f0	guideLabel
+extern	0x1abb4f4	settingsPanel
+extern	0x1abb4f8	settingsTitle
+extern	0x1abb4fc	settingSwitches
+extern	0x1abb510	settingTitles
+extern	0x1abb524	settingTexts
+extern	0x1abb538	settingsBackButton
+extern	0x1abb53c	settingsBackLabel
+extern	0x1abb540	homeBoxes
+extern	0x1abb544	homeRack
+extern	0x1abb548	smallBoxes
+extern	0x1abb54c	dialogHumidityImage
+extern	0x1abb550	dialogHumidity
+extern	0x1abb554	dialogCurrent
+extern	0x1abb558	hubLights
+extern	0x1abb56c	isRackChosen
+extern	0x1abb56d	isHeating
+extern	0x1abb56e	nozzleTemp
+extern	0x1abb570	nozzleTarget
+extern	0x1abb572	shownBox
+extern	0x1abb573	chosenPosition
+extern	0x1abb575	isRefillOn
+extern	0x1abb576	refillPage
+extern	0x1abb577	refillCount
+extern	0x1abb578	refillItems
+extern	0x1abb57c	guideDialog
+extern	0x1abb580	guideLoad
+extern	0x1abb584	guideLoadTitle
+extern	0x1abb588	guideLoadImage
+extern	0x1abb58c	guideBoxImage
+extern	0x1abb590	guideFilament
+extern	0x1abb594	guideIndicator
+extern	0x1abb598	guideBlackButton
+extern	0x1abb59c	guideStep1
+extern	0x1abb5a0	guideStep2
+extern	0x1abb5a4	guideLights
+extern	0x1abb5a8	guideLightsTitle
+extern	0x1abb5ac	guideLightsImage
+extern	0x1abb5b0	guideWhiteOn
+extern	0x1abb5b4	guideWhiteFlashing
+extern	0x1abb5b8	guideRedOn
+extern	0x1abb5bc	guideWhiteOnText
+extern	0x1abb5c0	guideWhiteFlashingText
+extern	0x1abb5c4	guideRedOnText
+extern	0x1abb5c8	guideControl
+extern	0x1abb5cc	guideControlTitle
+extern	0x1abb5d0	guideControlImage
+extern	0x1abb5d4	guideRefresh
+extern	0x1abb5d8	guideColorType
+extern	0x1abb5dc	guideConnected
+extern	0x1abb5e0	guideEdit
+extern	0x1abb5e4	guideClimate
+extern	0x1abb5e8	guideClimateDot
+extern	0x1abb5ec	guideClimateDown
+extern	0x1abb5f0	guideClimateLine
+extern	0x1abb5f4	guideShown
+extern	0x1abb5fc	firstRing
+extern	0x1b4863c	secondRing
+extern	0x1bd567c	thirdRing
+extern	0x1d7c744	isDryingNext
+extern	0x1d7c74c	wasMoving
+extern	0x2079504	lv_font14
+extern	0x20795ec	lv_font18
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x2079690	lv_font20
+extern	0x207a2f8	ui_screen_AxisMove

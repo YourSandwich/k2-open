@@ -1,0 +1,228 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_multi_color_printer.c against stock display-server 1.1.8.0, 0x1c5128-0x1ccff0.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_multi_color_printer/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_multi_color_printer.c
+func	0x1c5128	0x1c5158	lv_color_hex
+func	0x1c5158	0x1c5188	lv_obj_center
+func	0x1c5188	0x1c51ec	lv_obj_set_style_pad_all
+func	0x1c51ec	0x1c5230	lv_obj_set_style_pad_gap
+func	0x1c5230	0x1c5254	lv_layer_top
+func	0x1c5254	0x1c5308	ResetUnknownColor
+func	0x1c5308	0x1c5328	GetGcodeColors
+func	0x1c5328	0x1c5348	GetUnknownColor
+func	0x1c5348	0x1c5414	ResetGcodeColors
+func	0x1c5414	0x1c5438	ForgetColorSlots
+func	0x1c5438	0x1c54cc	CountPrintSlots
+func	0x1c54cc	0x1c54e8	GetPrintSlotsSize
+func	0x1c54e8	0x1c5508	GetPrintSlots
+func	0x1c5508	0x1c5718	CheckRackMaterial
+func	0x1c5718	0x1c58c8	ParseColorValue
+func	0x1c58c8	0x1c5a24	ParseColorType
+func	0x1c5a24	0x1c5bcc	ParseColorWeight
+func	0x1c5bcc	0x1c5e54	ParseColorMatch
+func	0x1c5e54	0x1c5f00	SetGcodeColors
+func	0x1c5f00	0x1c6194	SendColorMatch
+func	0x1c6194	0x1c63c0	StorePrintSlots
+func	0x1c63c0	0x1c657c	IsPrintWithPla
+func	0x1c657c	0x1c668c	HasGcodePla
+func	0x1c668c	0x1c66e4	IsRackPla
+func	0x1c66e4	0x1c676c	CountGcodeColors
+func	0x1c676c	0x1c6800	CreateGreenDot
+func	0x1c6800	0x1c6dd8	ui_event_buttonSlot
+func	0x1c6dd8	0x1c73d4	AddSlotButton
+func	0x1c73d4	0x1c7418	ui_event_dialogSlots
+func	0x1c7418	0x1c77b0	CreateSlotDialog
+func	0x1c77b0	0x1c7850	ui_event_buttonColor
+func	0x1c7850	0x1c7880	CloseSlotDialog
+func	0x1c7880	0x1c7cc4	ShowSlotGuide
+func	0x1c7cc4	0x1c84bc	ShowPrintModeGuide
+func	0x1c84bc	0x1c84f8	ui_event_buttonMatchHelp
+func	0x1c84f8	0x1c85a4	CreateMatchHelp
+func	0x1c85a4	0x1c8608	AlignMatchHelp
+func	0x1c8608	0x1c86cc	HideMatchHelp
+func	0x1c86cc	0x1c89e8	CheckSlotsChosen
+func	0x1c89e8	0x1c8a24	CloseSlotHint
+func	0x1c8a24	0x1c8c3c	CheckSlots
+func	0x1c8c3c	0x1c8c78	ui_event_panelHeader
+func	0x1c8c78	0x1c8d98	ui_event_panelPages
+func	0x1c8d98	0x1c901c	PreviousPage
+func	0x1c901c	0x1c92cc	NextPage
+func	0x1c92cc	0x1c9304	ui_event_buttonPrevious
+func	0x1c9304	0x1c933c	ui_event_buttonNext
+func	0x1c933c	0x1c9bac	CreateMatchItem
+func	0x1c9bac	0x1c9c20	AddMatchItem
+func	0x1c9c20	0x1c9e58	AddColorItem
+func	0x1c9e58	0x1ca444	CreatePagePanel
+func	0x1ca444	0x1ca658	ShowPagePanel
+func	0x1ca658	0x1cadb0	CreateShownPagePanel
+func	0x1cadb0	0x1cafb4	CreateMatchList
+func	0x1cafb4	0x1cb370	CreateList
+func	0x1cb370	0x1cb604	CreateLists
+func	0x1cb604	0x1cb9f4	DrawColorList
+func	0x1cb9f4	0x1cbc1c	DrawMatchList
+func	0x1cbc1c	0x1cbc9c	DrawLists
+func	0x1cbc9c	0x1cc0b8	CreateShownMatchPanel
+func	0x1cc0b8	0x1cc424	CreateMatchPanel
+func	0x1cc424	0x1cc708	DrawMatchPanel
+func	0x1cc708	0x1cc768	ClearMatchPanel
+func	0x1cc768	0x1cc7d0	HideMatchHint
+func	0x1cc7d0	0x1cc82c	ShowMatchPanel
+func	0x1cc82c	0x1ccc58	AddWeightItem
+func	0x1ccc58	0x1ccd88	DrawGcodeColors
+func	0x1ccd88	0x1ccf1c	GetGcodeWeight
+func	0x1ccf1c	0x1ccff0	CountWeightedColors
+extern	0x13b70	GetSystemConfig
+extern	0x44d00	CmdMatchColors
+extern	0x4f3ac	GetLanguage
+extern	0x15459c	CreateLine
+extern	0x154688	CreateLabel
+extern	0x156b5c	CreateLine
+extern	0x156c48	CreateLabel
+extern	0x1592f0	CreateLine
+extern	0x15a744	CreateLine
+extern	0x169b68	PreviewIsCfsOn
+extern	0x1712e4	PreviewShowWeight
+extern	0x171a0c	PreviewGetMatchPanel
+extern	0x1bea88	GetRackSlot
+extern	0x1bebd4	GetCfsBox
+extern	0x1becb8	GetCfsSlot
+extern	0x1bed40	CountCfsBoxes
+extern	0x1bef3c	IsCfsPosition
+extern	0x1bf784	ContrastColor
+extern	0x1bf7c0	ContrastRgb
+extern	0x1c0170	ClearCfsMatched
+extern	0x1c0448	GetCfsSlotType
+extern	0x1c054c	CfsSlotShortName
+extern	0x1c061c	CfsSlotName
+extern	0x1c06ec	CfsPositionName
+extern	0x1c083c	FindCfsPosition
+extern	0x1c0d18	SetObjBackground
+extern	0x1c0fec	CreateLabel
+extern	0x1c10dc	CreateImage
+extern	0x1c11a0	CreatePanel
+extern	0x1c1508	CreateRoundButton
+extern	0x1c176c	CreateLine
+extern	0x1c1c20	ui_event_CloseCfsDialog
+extern	0x1c1fb0	DeleteObj
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1db724	lv_indev_get_act
+extern	0x1dbb30	lv_indev_get_point
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e1670	lv_obj_is_valid
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e703c	lv_obj_get_coords
+extern	0x1e7120	lv_obj_get_x2
+extern	0x1e7208	lv_obj_get_y2
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1efa14	lv_obj_set_style_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f06d0	lv_obj_set_style_line_color
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0960	lv_obj_set_style_text_letter_space
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0f9c	lv_obj_clean
+extern	0x1f17cc	lv_obj_get_parent
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f18cc	lv_obj_get_child_cnt
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x25a038	lv_disp_get_default
+extern	0x25d34c	_lv_area_is_point_on
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x278b34	lv_img_set_angle
+extern	0x278f34	lv_img_set_zoom
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27adc4	lv_label_set_recolor
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xa70abc	ui_img_multi_color_printer_83x44
+extern	0xc441b8	ui_img_shared_23x23
+extern	0xd50c3c	ui_img_shared_21x18
+extern	0xfb5c10	ui_img_multi_color_printer_100x42
+extern	0xfc7da4	ui_img_multi_color_printer_218x85
+extern	0xfc80cc	ui_img_multi_color_printer_122x42
+extern	0xff0070	ui_img_multi_color_printer_422x97
+extern	0x101b170	ui_img_multi_color_printer_230x220
+extern	0x11182cc	ui_img_multi_color_printer_10x14
+extern	0x12e3030	deviceModel
+extern	0x12e9e1c	textPleaseManuallySelectCFSSlotsFor
+extern	0x12e9e48	textFilamentSelection
+extern	0x12e9ea0	textPrintWithCFS
+extern	0x12e9ecc	textNoCFSDetectedPrintingWithFilaments
+extern	0x12e9ef8	textFilamentSelectionInstruction
+extern	0x12e9f24	textFilamentUsedInThisPrintTask
+extern	0x12e9f50	textCFSSlotForThisFilament
+extern	0x12e9f7c	textPleaseManuallySelectCFSSlots
+extern	0x12e9fa8	textFilament_1
+extern	0x12ea7bc	textPrintWithCFSFilament
+extern	0x12ea7e8	textPrintWithoutCFS
+extern	0x12ea814	textPrintWithSpoolHolderFilament
+extern	0x12ea974	textCFSNotEnabledPrintingWithFilaments
+extern	0x12ec264	lineSlot
+extern	0x12ec274	lineGuide
+extern	0x12ec284	lineColor
+extern	0x1d7e0a8	dialogSlots
+extern	0x1d7e0ac	panelMatch
+extern	0x1d7e0b0	panelHeader
+extern	0x1d7e0b4	labelHeader
+extern	0x1d7e0b8	buttonHeaderHelp
+extern	0x1d7e0bc	listMatch
+extern	0x1d7e0c0	listColors
+extern	0x1d7e0c4	panelPages
+extern	0x1d7e0c8	buttonPrevious
+extern	0x1d7e0cc	labelPage
+extern	0x1d7e0d0	imagePrevious
+extern	0x1d7e0d4	labelSlash
+extern	0x1d7e0d8	buttonNext
+extern	0x1d7e0dc	labelPageCount
+extern	0x1d7e0e0	imageNext
+extern	0x1d7e0e4	matchParent
+extern	0x1d7e0e8	panelSlotHint
+extern	0x1d7e0ec	buttonMatchHelp
+extern	0x1d7e0f0	page
+extern	0x1d7e0f4	pageCount
+extern	0x1d7e0f8	gcodeColors
+extern	0x1d7e6f8	unknownColor
+extern	0x1d7e75c	pressedPoint
+extern	0x2079504	lv_font14
+extern	0x2079520	lv_font32
+extern	0x20795ec	lv_font18
+extern	0x207962c	lv_font22
+extern	0x20796ac	lv_font28
+extern	0x207a338	printSlots

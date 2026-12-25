@@ -1,0 +1,201 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_material_info.c against stock display-server 1.1.8.0, 0x197c28-0x19c310.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_material_info/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_material_info.c
+func	0x197c28	0x197c84	lv_color_make
+func	0x197c84	0x197cb4	lv_color_hex
+func	0x197cb4	0x197d18	lv_obj_set_style_pad_all
+func	0x197d18	0x197d5c	lv_obj_set_style_pad_gap
+func	0x197d5c	0x197d80	lv_scr_act
+func	0x197d80	0x197da4	lv_layer_top
+func	0x197da4	0x197f7c	ui_event_paletteColor
+func	0x197f7c	0x197fdc	ui_event_closePalette
+func	0x197fdc	0x1983f8	ShowPalette
+func	0x1983f8	0x198480	ui_event_slotColor
+func	0x198480	0x1987f0	StyleDropdownList
+func	0x1987f0	0x19888c	FillTypes
+func	0x19888c	0x1989b4	FillNames
+func	0x1989b4	0x198d24	ui_event_brandChanged
+func	0x198d24	0x198fe0	ui_event_typeChanged
+func	0x198fe0	0x199284	ui_event_nameChanged
+func	0x199284	0x1994ac	CreateDropdown
+func	0x1994ac	0x1997ec	CreateColorRow
+func	0x1997ec	0x19985c	SetMaxTemp
+func	0x19985c	0x1998cc	SetMinTemp
+func	0x1998cc	0x1999a8	ui_event_minTemp
+func	0x1999a8	0x199a84	ui_event_maxTemp
+func	0x199a84	0x199acc	SetPressure
+func	0x199acc	0x199ba8	ui_event_pressure
+func	0x199ba8	0x199d20	CreateValueBox
+func	0x199d20	0x199f20	CreateTempRow
+func	0x199f20	0x19a064	CreatePressureRow
+func	0x19a064	0x19a14c	CloseMaterialEdit
+func	0x19a14c	0x19a70c	ui_event_clicked_exit_edit_menu
+func	0x19a70c	0x19a784	ui_event_editBack
+func	0x19a784	0x19a7e0	ui_event_editReset
+func	0x19a7e0	0x19aa0c	ShowSlotValues
+func	0x19aa0c	0x19b668	ShowMaterialEdit
+func	0x19b668	0x19b7dc	CreateTextRow
+func	0x19b7dc	0x19b9b4	CreateInfoColorRow
+func	0x19b9b4	0x19bc34	CreateInfoTempRow
+func	0x19bc34	0x19bc7c	CloseMaterialInfo
+func	0x19bc7c	0x19bd08	ui_event_infoBack
+func	0x19bd08	0x19c22c	ShowMaterialInfo
+func	0x19c22c	0x19c30c	SplitLines
+extern	0x4f3ac	GetLanguage
+extern	0x109220	ShowMsgbox
+extern	0x1214cc	DropdownSetText
+extern	0x121558	DropdownSetPos
+extern	0x121650	DropdownSetBorder
+extern	0x1216e0	DropdownSetListWidth
+extern	0x1217d8	DropdownSetListHeight
+extern	0x121858	DropdownGetText
+extern	0x12195c	DropdownSelect
+extern	0x121d2c	DropdownSetOptions
+extern	0x121fb8	DropdownSelectText
+extern	0x1220f0	DropdownCreate
+extern	0x1224e8	DropdownDelete
+extern	0x122978	DropdownSetListColor
+extern	0x1229f4	DropdownSetChanged
+extern	0x124dac	ShowNumberKeys
+extern	0x154688	CreateLabel
+extern	0x156c48	CreateLabel
+extern	0x18244c	PrintHomeTouchTone
+extern	0x19de78	ColorBoxMarkSlot
+extern	0x19e21c	ColorBoxMarkRack
+extern	0x19e3fc	ColorBoxGetBox
+extern	0x19e420	ColorBoxGetSlot
+extern	0x1bf690	GetPaletteColor
+extern	0x1bf6e8	FindPaletteColor
+extern	0x1bf768	GetPaletteSize
+extern	0x1c0354	InitCfsSlot
+extern	0x1c0b5c	TextToUshort
+extern	0x1c0bc8	TextToFloat
+extern	0x1c0cb0	SetObjRect
+extern	0x1c0d18	SetObjBackground
+extern	0x1c0d84	CreateBox
+extern	0x1c0fec	CreateLabel
+extern	0x1c10dc	CreateImage
+extern	0x1c11a0	CreatePanel
+extern	0x1c1338	CreateTextButton
+extern	0x1c1fb0	DeleteObj
+extern	0x1c2004	ReadMaterialDatabase
+extern	0x1c2480	SendCfsSlot
+extern	0x1c344c	GetMaterNameOptionsFromFile
+extern	0x1c35ec	GetMaterTypeOptionsFromFile
+extern	0x1c384c	GetBrandOptionsFromFile
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e7298	lv_obj_get_width
+extern	0x1ec90c	lv_obj_add_style
+extern	0x1efa14	lv_obj_set_style_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f027c	lv_obj_set_style_outline_width
+extern	0x1f02bc	lv_obj_set_style_outline_color
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x1f17cc	lv_obj_get_parent
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f18cc	lv_obj_get_child_cnt
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x25a038	lv_disp_get_default
+extern	0x266968	lv_style_init
+extern	0x266990	lv_style_reset
+extern	0x267a44	lv_style_set_max_height
+extern	0x267e38	lv_style_set_bg_color
+extern	0x267e70	lv_style_set_bg_opa
+extern	0x267eac	lv_style_set_bg_grad_color
+extern	0x267ee4	lv_style_set_bg_grad_dir
+extern	0x268128	lv_style_set_border_color
+extern	0x26819c	lv_style_set_border_width
+extern	0x2687ac	lv_style_set_text_color
+extern	0x268820	lv_style_set_text_font
+extern	0x268940	lv_style_set_radius
+extern	0x26ee5c	lv_btn_create
+extern	0x27545c	lv_dropdown_create
+extern	0x275498	lv_dropdown_set_text
+extern	0x2754ec	lv_dropdown_set_options
+extern	0x275e0c	lv_dropdown_set_selected
+extern	0x275f10	lv_dropdown_set_symbol
+extern	0x275fac	lv_dropdown_get_list
+extern	0x275fdc	lv_dropdown_get_text
+extern	0x2760b8	lv_dropdown_get_selected_str
+extern	0x276258	lv_dropdown_get_option_index
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27aec0	lv_label_get_text
+extern	0xd475d0	ui_img_shared_26x26
+extern	0xd50c3c	ui_img_shared_21x18
+extern	0x12e3494	textInputRange_1
+extern	0x12e34ec	textOK_2
+extern	0x12e3ac4	textBack
+extern	0x12e9fd4	textBrand
+extern	0x12ea000	textType
+extern	0x12ea058	textName_2
+extern	0x12ea084	textColor
+extern	0x12ea0b0	textNozzleTemp_2
+extern	0x12ea0dc	textPressureAdvance
+extern	0x12ea108	textReset_2
+extern	0x12ea134	textRFIDFilamentInformationCannotBeModified
+extern	0x12ea1b8	textPleaseIdentifyTheBrand
+extern	0x12ea1e4	textPleaseIdentifyTheType
+extern	0x12ea210	textPleaseIdentifyTheName
+extern	0x12ea23c	textPleaseIdentifyTheColor
+extern	0x12ea268	textThisTypeOfFilamentCannotBe
+extern	0x12ea294	textIncorrectFilamentTemperature
+extern	0x12ea2c0	textNoChangesInFilamentInformationNo
+extern	0x1abb0e4	editPanel
+extern	0x1abb0e8	palettePanel
+extern	0x1abb0ec	colorButton
+extern	0x1abb0f0	colorUnknown
+extern	0x1abb0f8	brandDropdown
+extern	0x1abb0fc	typeDropdown
+extern	0x1abb104	nameDropdown
+extern	0x1abb108	minTempLabel
+extern	0x1abb10c	maxTempLabel
+extern	0x1abb110	pressureLabel
+extern	0x1abb114	infoPanel
+extern	0x1abb118	infoBrand
+extern	0x1abb11c	infoType
+extern	0x1abb120	infoName
+extern	0x1abb124	infoColor
+extern	0x1abb128	infoMinTemp
+extern	0x1abb12c	infoMaxTemp
+extern	0x1abb130	infoPressure
+extern	0x1abb134	editedSlot
+extern	0x1abb298	shownSlot
+extern	0x1abb3fc	styledBrands
+extern	0x1abb400	styledTypes
+extern	0x1abb404	styledNames
+extern	0x1abb408	listSelectedStyle
+extern	0x1abb410	listStyle
+extern	0x1abb418	listScrollbarStyle
+extern	0x20795ec	lv_font18
+extern	0x2079600	lv_font25

@@ -1,0 +1,105 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_AutoDrySetting.c against stock display-server 1.1.8.0, 0x5a0f8-0x5d65c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_AutoDrySetting/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_AutoDrySetting.c
+func	0x5a0f8	0x5a13c	lv_pct
+func	0x5a13c	0x5a16c	lv_color_hex
+func	0x5a16c	0x5a1d0	lv_obj_set_style_pad_all
+func	0x5a1d0	0x5a1f4	lv_scr_act
+func	0x5a1f4	0x5a368	AutoDrySettingSwitchEvent
+func	0x5a368	0x5a470	AutoDrySettingBothEvent
+func	0x5a470	0x5a578	AutoDrySettingLeftEvent
+func	0x5a578	0x5a680	AutoDrySettingRightEvent
+func	0x5a680	0x5b8f0	AutoDrySettingRowCreate
+func	0x5b8f0	0x5b9c4	AutoDrySettingRowOpen
+func	0x5b9c4	0x5ba8c	AutoDrySettingRowEnable
+func	0x5ba8c	0x5bb2c	AutoDrySettingRowSwitch
+func	0x5bb2c	0x5bc3c	AutoDrySettingRowMark
+func	0x5bc3c	0x5bd1c	AutoDrySettingRowSetBox
+func	0x5bd1c	0x5bd7c	AutoDrySettingRowSetText
+func	0x5bd7c	0x5bdfc	AutoDrySettingRowShow
+func	0x5bdfc	0x5d108	ui_Screen_AutoDrySetting_screen_init
+func	0x5d108	0x5d148	ui_event_AutoDrySetting_buttonBack
+func	0x5d148	0x5d198	ui_event_Screen_AutoDrySetting
+func	0x5d198	0x5d478	AutoDrySettingRefresh
+func	0x5d478	0x5d558	AutoDrySettingShowLanguage
+func	0x5d558	0x5d610	AutoDrySettingAlignRows
+func	0x5d610	0x5d65c	AutoDrySettingIsShown
+extern	0x466dc	CmdSetAutoDry
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x1abef0	ColorBoxShowSettings
+extern	0x1bebd4	GetCfsBox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1ef914	lv_obj_set_style_min_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x2817bc	lv_switch_create
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10589dc	ui_img_shared_80x96_6
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x12e3ac4	textBack
+extern	0x12e9c90	textAutoDehumidifying
+extern	0x12e9d40	textDehumidifyingChamber
+extern	0x137b0dc	panelNavigation
+extern	0x137b0e0	imageHome
+extern	0x137b0e4	imageAxisMove
+extern	0x137b0e8	imageFiles
+extern	0x137b0ec	imageSettings
+extern	0x137b0f0	imageService
+extern	0x137b0f4	panelBody
+extern	0x137b0f8	panelContent
+extern	0x137b0fc	panelTitle
+extern	0x137b100	labelTitle
+extern	0x137b104	rowList
+extern	0x137b108	rows
+extern	0x137b118	buttonBack
+extern	0x137b11c	labelBack
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x20797dc	ui_Screen_AutoDrySetting
