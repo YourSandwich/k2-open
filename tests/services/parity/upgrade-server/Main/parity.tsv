@@ -1,0 +1,11 @@
+# programs/services/upgrade-server/UserMain/Main.c against stock upgrade-server 1.1.8.0, 0x125b8-0x126f0 and 0x13fcc-0x14070.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/upgrade-server/Main/parity.tsv
+stock	usr/bin/upgrade-server	2ce038cd2a21a74f2cfb4e601d84ec94d1f995882f249663e060fe9c9a4a3f18
+source	programs/services/upgrade-server/UserMain/Main.c
+func	0x125b8	0x126f0	main
+func	0x13fcc	0x14070	blackbox_handler
+extern	0x12c64	ServerMessageInit
+extern	0x13fb4	ServerMessageRelease
+extern	0x14070	FileManagerInit
+extern	0x15b64	FileManagerMakeWorkDirs
+extern	0x16074	FileManagerGetLogPath

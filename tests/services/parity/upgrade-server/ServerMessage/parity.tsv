@@ -1,0 +1,48 @@
+# programs/services/upgrade-server/Message/ServerMessage.c against stock upgrade-server 1.1.8.0, 0x128f0-0x13fcc.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/upgrade-server/ServerMessage/parity.tsv
+# UpgradeThread 0x139a8 is compared by same_steps.py: gcc puts the blocks of its loops in another order for
+# every form tried, and the two sides of one comparison are swapped.
+stock	usr/bin/upgrade-server	2ce038cd2a21a74f2cfb4e601d84ec94d1f995882f249663e060fe9c9a4a3f18
+source	programs/services/upgrade-server/Message/ServerMessage.c
+func	0x128f0	0x1294c	EmptyQueue
+func	0x1294c	0x12a88	CountCrc16
+func	0x12a88	0x12c64	CheckCfsImage
+func	0x12c64	0x12cd0	ServerMessageInit
+func	0x12cd0	0x12d54	ServerMessageSend
+func	0x12d54	0x12dd8	SendToManager
+func	0x12dd8	0x12e20	AskVersion
+func	0x12e20	0x131b8	HandleMessage
+func	0x131b8	0x13290	MessageThread
+func	0x13290	0x13354	SendProgress
+func	0x13354	0x13704	UpgradeMcu
+func	0x13704	0x139a8	UpgradeSystem
+extern	0x139a8	UpgradeThread
+steps	0x139a8	0x13fb4
+func	0x13fb4	0x13fcc	ServerMessageRelease
+extern	0x128a0	manager_test__unpack
+extern	0x128b8	manager_test__free_unpacked
+extern	0x1638c	FileManagerGetMcuBinPath
+extern	0x16614	FileManagerGetOtaLocalUpdateScript
+extern	0x16740	FileManagerGetSwdUpdateCmd
+extern	0x1674c	FileManagerGetSwdUpdateProgressCmd
+extern	0x17adc	SystemCmdGetOutput
+extern	0x17e38	SystemCmdJsonGet
+extern	0x17fb4	SystemCmdShmOpen
+extern	0x18284	SystemCmdShmRead
+extern	0x182f8	SystemCmdShmRelease
+extern	0x1915c	upgrade_info__init
+extern	0x1953c	server_test__pack
+extern	0x195b4	server_test__unpack
+extern	0x195cc	server_test__free_unpacked
+extern	0x1b3b0	upgrade_info_list__pack
+extern	0x1b420	upgrade_info_list__unpack
+extern	0x1b438	upgrade_info_list__free_unpacked
+extern	0x1d03c	lstat
+extern	0x21188	server_test__descriptor
+extern	0x22734	upgrade_info_list__descriptor
+extern	0x3d008	queueIn
+extern	0x3d00c	queueOut
+extern	0x3d014	messageThread
+extern	0x3d018	upgradeList
+extern	0x3d01c	stateShm
+extern	0x3d034	systemConfig

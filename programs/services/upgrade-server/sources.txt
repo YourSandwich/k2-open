@@ -1,0 +1,23 @@
+# What stock linked upgrade-server from, in its order; programs/services/build.sh reads this list. A name with .so is a library of the stock image.
+programs/services/upgrade-server/Base/Proto/UpgradeServer.proto
+programs/services/upgrade-server/Message/ServerMessage.c
+programs/services/upgrade-server/UserMain/Main.c
+programs/master_server/ConfigFile/FileManager.c
+programs/master_server/SystemCmd/SystemCmd.c
+programs/master_server/SystemProto/SystemServer.proto
+programs/master_server/utils/base64.c
+lib/librt.so.1
+usr/lib/libjson-c.so.5
+usr/lib/libprotobuf-c.so
+usr/lib/libssl.so.1.1
+usr/lib/libcrypto.so.1.1
+usr/lib/libjpeg.so.62
+usr/lib/libpng16.so.16
+lib/libpthread.so.0
+usr/lib/libfmtlog-wrapper.so
+usr/lib/libfmtlog.so
+usr/lib/libfmt.so.11
+lib/libstdc++.so.6
+lib/libm.so.6
+lib/libgcc_s.so.1
+lib/libc.so.6

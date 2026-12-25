@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock upgrade-server 1.1.8.0, 0x1cd48-0x1cfbc.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/upgrade-server/base64/parity.tsv
+stock	usr/bin/upgrade-server	2ce038cd2a21a74f2cfb4e601d84ec94d1f995882f249663e060fe9c9a4a3f18
+source	programs/master_server/utils/base64.c
+func	0x1cd48	0x1ce44	Base64_decode
+func	0x1ce44	0x1cf3c	Base64_encode
+func	0x1cf3c	0x1cfa4	Base64_decodeLength
+func	0x1cfa4	0x1cfbc	Base64_encodeLength

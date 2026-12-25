@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock upgrade-server 1.1.8.0, 0x167e8-0x18d48.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/upgrade-server/SystemCmd/parity.tsv
+stock	usr/bin/upgrade-server	2ce038cd2a21a74f2cfb4e601d84ec94d1f995882f249663e060fe9c9a4a3f18
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x167e8	0x168bc	SystemCmdAesEncrypt
+func	0x168bc	0x16990	SystemCmdAesDecrypt
+func	0x16990	0x169c8	CompareFileTime
+func	0x169c8	0x169dc	SystemCmdJpegErrorExit
+func	0x169dc	0x16be8	LoadJPG
+func	0x16be8	0x16ef4	PutPNG
+func	0x16ef4	0x1724c	CountProtobufMessageFieldsRecursive
+func	0x1724c	0x173ec	SystemCmdGetOutputTimeout.part.1
+func	0x173ec	0x17418	SystemCmdGetClock
+func	0x17418	0x174b4	SystemCmdEncryptEncode
+func	0x174b4	0x17540	SystemCmdDecodeDecrypt
+func	0x17540	0x17588	SystemCmdWriteEncryptedFile
+func	0x17588	0x17620	SystemCmdReadEncryptedFile
+func	0x17620	0x17744	SystemCmdRegexMatch
+func	0x17744	0x177c0	SystemCmdCopyMatch
+func	0x177c0	0x17824	SystemCmdEndsWith
+func	0x17824	0x178f0	SystemCmdLogMatches
+func	0x178f0	0x17a58	SystemCmdGetLastFileNumber
+func	0x17a58	0x17a8c	SystemCmdReverseText
+func	0x17a8c	0x17adc	SystemCmdGetOutputTimeout
+func	0x17adc	0x17ae4	SystemCmdGetOutput
+func	0x17ae4	0x17b88	SystemCmdGetFileMd5
+func	0x17b88	0x17e38	SystemCmdGetNetInfo
+func	0x17e38	0x17e68	SystemCmdJsonGet
+func	0x17e68	0x17f7c	SystemCmdJsonRead
+func	0x17f7c	0x17fb4	SystemCmdFormatTime
+func	0x17fb4	0x18154	SystemCmdShmOpen
+func	0x18154	0x181f4	SystemCmdShmClose
+func	0x181f4	0x18284	SystemCmdShmWrite
+func	0x18284	0x182f8	SystemCmdShmRead
+func	0x182f8	0x18350	SystemCmdShmRelease
+func	0x18350	0x1866c	SystemCmdWriteDeviceInfo
+func	0x1866c	0x18708	SystemCmdRemoveLogArchives
+func	0x18708	0x187d8	SystemCmdJpgToPng
+func	0x187d8	0x18914	SystemCmdVersionToNumber
+func	0x18914	0x18948	SystemCmdVersionNewer
+func	0x18948	0x189c0	SystemCmdFileContains
+func	0x189c0	0x18ae8	SystemCmdKeepNewestJpg
+func	0x18ae8	0x18bfc	ActiveRestartAppServer
+func	0x18bfc	0x18c74	ActiveRestartDisplayServer
+func	0x18c74	0x18cec	ActiveRestartMasterServer
+func	0x18cec	0x18d24	SystemCmdCountText
+func	0x18d24	0x18d48	CountProtobufMessageFields
+extern	0x1cd48	Base64_decode
+extern	0x1ce44	Base64_encode
+extern	0x15d2c	FileManagerWriteFile
+extern	0x15dfc	FileManagerReadFile
+extern	0x15eec	FileManagerGetFileSize
+extern	0x15fa8	FileManagerGetSystemConfigPath
+extern	0x15fb4	FileManagerGetSystemVersionPath
+extern	0x15fd8	FileManagerGetTbInfoPath
+extern	0x15ff0	FileManagerGetUserInfoPath
+extern	0x16074	FileManagerGetLogPath
+extern	0x161e8	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x16434	FileManagerGetMachineProductionInfoPath
+extern	0x1d01c	stat
+extern	0x1d02c	fstat
