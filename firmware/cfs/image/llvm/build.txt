@@ -1,0 +1,11 @@
+arm/aeabi_cdcmp.S
+arm/aeabi_cdcmpeq_check_nan.c
+arm/aeabi_dcmp.S
+arm/aeabi_uldivmod.S
+comparedf2.c
+divdf3.c
+floatundidf.c
+fp_mode.c
+lshrdi3.c
+muldf3.c
+udivmoddi4.c

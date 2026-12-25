@@ -1,0 +1,190 @@
+diff --git a/bsp/gd32/arm/libraries/gd32_drivers/drv_hwtimer.c b/bsp/gd32/arm/libraries/gd32_drivers/drv_hwtimer.c
+index 1c22b10..c99f5fd 100644
+--- a/bsp/gd32/arm/libraries/gd32_drivers/drv_hwtimer.c
++++ b/bsp/gd32/arm/libraries/gd32_drivers/drv_hwtimer.c
+@@ -533,7 +533,7 @@ static int rt_hwtimer_init(void)
+         g_gd32_hwtimer[i].hwtimer_dev.info = &g_gd32_hwtimer[i].hwtimer_info;
+ 
+         rcu_periph_clock_enable(g_gd32_hwtimer[i].hw_data.rcu);
+-        NVIC_SetPriority(g_gd32_hwtimer[i].hw_data.irqn, 0);
++        NVIC_SetPriority(g_gd32_hwtimer[i].hw_data.irqn, 1);
+         NVIC_EnableIRQ(g_gd32_hwtimer[i].hw_data.irqn);
+         timer_interrupt_enable(g_gd32_hwtimer[i].hw_data.reg_base, TIMER_INT_UP);
+         ret = rt_device_hwtimer_register(&g_gd32_hwtimer[i].hwtimer_dev, \
+diff --git a/bsp/gd32/arm/libraries/gd32_drivers/drv_pwm.c b/bsp/gd32/arm/libraries/gd32_drivers/drv_pwm.c
+index 56d4f0f..ebe9676 100644
+--- a/bsp/gd32/arm/libraries/gd32_drivers/drv_pwm.c
++++ b/bsp/gd32/arm/libraries/gd32_drivers/drv_pwm.c
+@@ -30,6 +30,8 @@ typedef struct
+     rt_uint32_t pin;      // gpio pin:GPIO_PIN_0~GPIO_PIN_15
+     rt_uint16_t channel;  // timer channel
+     char *name;
++    rt_bool_t complementary; // drive CHxN instead of CHx
++    rt_uint8_t remap;     // 0 none, 1 TIMER3, 2 TIMER0 fully
+ } TIMER_PORT_CHANNEL_MAP_S;
+ 
+ struct gd32_pwm
+@@ -39,61 +41,11 @@ struct gd32_pwm
+ };
+ 
+ static struct gd32_pwm gd32_pwm_obj[] = {
+-#ifdef RT_USING_PWM1
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm1"}},
+-#endif
+-
+-#ifdef RT_USING_PWM2
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm2"}},
+-#endif
+-
+-#ifdef RT_USING_PWM3
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm3"}},
+-#endif
+-
+-#ifdef RT_USING_PWM4
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm4"}},
+-#endif
+-
+-#ifdef RT_USING_PWM5
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm5"}},
+-#endif
+-
+-#ifdef RT_USING_PWM6
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm6"}},
+-#endif
+-
+-#ifdef RT_USING_PWM7
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm7"}},
+-#endif
+-
+-#ifdef RT_USING_PWM8
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm8"}},
+-#endif
+-
+-#ifdef RT_USING_PWM9
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm9"}},
+-#endif
+-
+-#ifdef RT_USING_PWM10
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm10"}},
+-#endif
+-
+-#ifdef RT_USING_PWM11
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm11"}},
+-#endif
+-
+-#ifdef RT_USING_PWM12
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm12"}},
+-#endif
+-
+-#ifdef RT_USING_PWM13
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm13"}},
+-#endif
+-
+-#ifdef RT_USING_PWM14
+-    {.tim_handle = {3, GPIOB, GPIO_PIN_8, 2, "pwm14"}},
+-#endif
++    {.tim_handle = {0, GPIOE, GPIO_PIN_13, 2, "pwm1", 0, 2}},
++    {.tim_handle = {3, GPIOD, GPIO_PIN_12, 0, "pwm3", 0, 1}},
++    {.tim_handle = {3, GPIOD, GPIO_PIN_13, 1, "pwm4", 0, 1}},
++    {.tim_handle = {3, GPIOD, GPIO_PIN_15, 3, "pwm5", 0, 1}},
++    {.tim_handle = {3, GPIOD, GPIO_PIN_14, 2, "pwm8", 0, 1}},
+ };
+ 
+ typedef struct
+@@ -420,15 +372,16 @@ static void timer_config(void)
+ static rt_err_t drv_pwm_enable(TIMER_PORT_CHANNEL_MAP_S *pstTimerMap, struct rt_pwm_configuration *configuration,
+                                rt_bool_t enable)
+ {
+-    if (!enable)
+-    {
+-        timer_channel_output_state_config(index_to_timer(pstTimerMap->TimerIndex), configuration->channel,
+-                                          TIMER_CCX_DISABLE);
+-    }
+-    else
++    rt_uint32_t timer = index_to_timer(pstTimerMap->TimerIndex);
++    rt_bool_t main_on = enable && !pstTimerMap->complementary;
++    rt_bool_t complementary_on = enable && pstTimerMap->complementary;
++
++    timer_channel_output_state_config(timer, configuration->channel, main_on ? TIMER_CCX_ENABLE : TIMER_CCX_DISABLE);
++    timer_channel_complementary_output_state_config(timer, configuration->channel,
++                                                    complementary_on ? TIMER_CCXN_ENABLE : TIMER_CCXN_DISABLE);
++    if (enable)
+     {
+-        timer_channel_output_state_config(index_to_timer(pstTimerMap->TimerIndex), configuration->channel,
+-                                          TIMER_CCX_ENABLE);
++        timer_primary_output_config(timer, ENABLE);
+     }
+ 
+     return RT_EOK;
+@@ -466,6 +419,16 @@ static rt_err_t drv_pwm_set(TIMER_PORT_CHANNEL_MAP_S *pstTimerMap, struct rt_pwm
+     rt_uint32_t period, pulse;
+     rt_uint64_t tim_clock, psc;
+ 
++    gpio_init(pstTimerMap->Port, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, pstTimerMap->pin);
++    if (pstTimerMap->remap == 1)
++    {
++        gpio_pin_remap_config(GPIO_TIMER3_REMAP, ENABLE);
++    }
++    else if (pstTimerMap->remap == 2)
++    {
++        gpio_pin_remap_config(GPIO_TIMER0_FULL_REMAP, ENABLE);
++    }
++
+     tim_clock = rcu_clock_freq_get(CK_SYS);
+ 
+     /* Convert nanosecond to frequency and duty cycle. 1s = 1 * 1000 * 1000 * 1000 ns */
+diff --git a/bsp/gd32/arm/libraries/gd32_drivers/drv_soft_i2c.c b/bsp/gd32/arm/libraries/gd32_drivers/drv_soft_i2c.c
+index 18c9795..b06642c 100644
+--- a/bsp/gd32/arm/libraries/gd32_drivers/drv_soft_i2c.c
++++ b/bsp/gd32/arm/libraries/gd32_drivers/drv_soft_i2c.c
+@@ -122,6 +122,7 @@ static void gd32_udelay(rt_uint32_t us)
+     int i = ( rcu_clock_freq_get(CK_SYS) / 4000000 * us);
+     while(i)
+     {
++        __asm volatile("" : "+r"(i)); // keeps the loop: stock's compiler did, ours drops an empty one
+         i--;
+     }
+ }
+diff --git a/bsp/gd32/arm/libraries/gd32_drivers/drv_usart.c b/bsp/gd32/arm/libraries/gd32_drivers/drv_usart.c
+index c74c346..7912bde 100644
+--- a/bsp/gd32/arm/libraries/gd32_drivers/drv_usart.c
++++ b/bsp/gd32/arm/libraries/gd32_drivers/drv_usart.c
+@@ -161,8 +161,8 @@ static const struct gd32_uart uart_obj[] = {
+         GPIOA, GPIO_AF_7, GPIO_PIN_9,           // tx port, tx alternate, tx pin
+         GPIOA, GPIO_AF_7, GPIO_PIN_10,          // rx port, rx alternate, rx pin
+ #else
+-        GPIOA, GPIO_PIN_9,           // tx port, tx pin
+-        GPIOA, GPIO_PIN_10,          // rx port, rx pin
++        GPIOD, GPIO_PIN_5,           // tx port, tx pin
++        GPIOD, GPIO_PIN_6,           // rx port, rx pin
+ #endif
+         &serial0,
+         "uart0",
+@@ -499,19 +499,25 @@ static const struct rt_uart_ops gd32_uart_ops =
+ int rt_hw_usart_init(void)
+ {
+     struct serial_configure config = RT_SERIAL_CONFIG_DEFAULT;
++    struct serial_configure bus_config = RT_SERIAL_CONFIG_DEFAULT;
+     int i;
+ 
+     int result;
+ 
++    bus_config.baud_rate = BAUD_RATE_230400;
++
+     for (i = 0; i < sizeof(uart_obj) / sizeof(uart_obj[0]); i++)
+     {
++        rt_bool_t is_bus = rt_strcmp(uart_obj[i].device_name, "uart1") == 0;
++
+         uart_obj[i].serial->ops    = &gd32_uart_ops;
+-        uart_obj[i].serial->config = config;
++        uart_obj[i].serial->config = is_bus ? bus_config : config;
+ 
+         /* register UART1 device */
+         result = rt_hw_serial_register(uart_obj[i].serial,
+                               uart_obj[i].device_name,
+-                              RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_INT_RX,
++                              RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_INT_TX |
++                              (is_bus ? RT_DEVICE_FLAG_DMA_RX : RT_DEVICE_FLAG_INT_RX),
+                               (void *)&uart_obj[i]);
+         RT_ASSERT(result == RT_EOK);
+     }

@@ -1,0 +1,84 @@
+/* The app's start-up functions and shell commands, in the order of stock's own tables (0x0802d758 and 0x0802d7a0);
+ * upstream's files bring the kernel's and the drivers'. Linked first, so equal levels keep this order. GPLv3. */
+#include <rtthread.h>
+#include <finsh.h>
+
+int flash_init(void);
+int rfid_readers_init(void);
+int lcd_start(void);
+int input_pins_init(void);
+int rs485_init(void);
+int led_init(void);
+int hub_init(void);
+int buffer_init(void);
+
+INIT_BOARD_EXPORT(flash_init);
+INIT_DEVICE_EXPORT(rfid_readers_init);
+INIT_APP_EXPORT(lcd_start);
+INIT_APP_EXPORT(input_pins_init);
+INIT_APP_EXPORT(rs485_init);
+INIT_APP_EXPORT(led_init);
+INIT_APP_EXPORT(hub_init);
+INIT_APP_EXPORT(buffer_init);
+
+void reverse_detooth_set(void);
+void read_motor_info(void);
+void hardware_init_info(void);
+void preloading_shell(void);
+void switch_mode_test(void);
+void print_buffer_aging(void);
+void print_top_PE_aging(void);
+void lcd_shell(void);
+void reset_command(void);
+void bl24cxx(void);
+void odo_mag(void);
+void aht10_sample(void);
+void temp_humi(void);
+void detooth_test(void);
+void rfid_shell(void);
+void mbd_test(void);
+void task_test(void);
+void device_uid(void);
+void check_state(void);
+void at8236_test(void);
+void at8236_adc_test(void);
+void at8236_adc_timer(void);
+void at8236_pid_set(void);
+void led_test(void);
+void ms3791_test(void);
+void ms3791_time_test(void);
+void ms3791_read_fg(void);
+void ms3791_pid_set(void);
+void buffer_status_print(void);
+void box_aging_mode_test(void);
+
+MSH_CMD_EXPORT_ALIAS(reverse_detooth_set, reverse_detooth_set, reverse_detooth_set[en]);
+MSH_CMD_EXPORT_ALIAS(read_motor_info, read_motor_info, read_motor_info);
+MSH_CMD_EXPORT_ALIAS(hardware_init_info, hardware_init_info, hardware_init_info);
+MSH_CMD_EXPORT_ALIAS(preloading_shell, preloading, preloading);
+MSH_CMD_EXPORT_ALIAS(switch_mode_test, switch_mode_test, switch_mode_test[mode]);
+MSH_CMD_EXPORT_ALIAS(print_buffer_aging, print_buffer_aging, print_buffer_aging);
+MSH_CMD_EXPORT_ALIAS(print_top_PE_aging, print_top_PE_aging, print_top_PE_aging);
+MSH_CMD_EXPORT_ALIAS(lcd_shell, lcd, lcd[option]);
+MSH_CMD_EXPORT_ALIAS(reset_command, reset, reset immediate);
+MSH_CMD_EXPORT_ALIAS(bl24cxx, bl24cxx, bl24cxx);
+MSH_CMD_EXPORT_ALIAS(odo_mag, odo_mag, odo_mag[option]);
+MSH_CMD_EXPORT_ALIAS(aht10_sample, ahtxx_read, ahtxx_read);
+MSH_CMD_EXPORT_ALIAS(temp_humi, temp_humi, temp_humi [temp] [humi]);
+MSH_CMD_EXPORT_ALIAS(detooth_test, detooth_test, detooth_test[id][dir]);
+MSH_CMD_EXPORT_ALIAS(rfid_shell, rfid, rfid[option]);
+MSH_CMD_EXPORT_ALIAS(mbd_test, mbd_test, mbd_test[motor_id]);
+MSH_CMD_EXPORT_ALIAS(task_test, task_test, task_test[out / back / out + back][motor_id][times]);
+MSH_CMD_EXPORT_ALIAS(device_uid, device_uid, get device uid);
+MSH_CMD_EXPORT_ALIAS(check_state, check_state, check_state);
+MSH_CMD_EXPORT_ALIAS(at8236_test, at8236_test, at8236_test[id][speed][dir]);
+MSH_CMD_EXPORT_ALIAS(at8236_adc_test, at8236_adc_test, at8236_adc_test[id]);
+MSH_CMD_EXPORT_ALIAS(at8236_adc_timer, at8236_adc_timer, at8236_adc_timer);
+MSH_CMD_EXPORT_ALIAS(at8236_pid_set, at8236_pid_set, at8236_pid_set outkp outki outkd bkp bki bkd);
+MSH_CMD_EXPORT_ALIAS(led_test, led_test, led_test[white / red][id][close / open / breath / double_shan]);
+MSH_CMD_EXPORT_ALIAS(ms3791_test, MS3791_test, MS3791_test[dir][speed]);
+MSH_CMD_EXPORT_ALIAS(ms3791_time_test, MS3791_time_test, MS3791_time_test[dir][speed][time_ms]);
+MSH_CMD_EXPORT_ALIAS(ms3791_read_fg, MS3791_read_fg, MS3791_read_fg);
+MSH_CMD_EXPORT_ALIAS(ms3791_pid_set, ms3791_pid_set, ms3791_pid_set kp ki kd);
+MSH_CMD_EXPORT_ALIAS(buffer_status_print, buffer_test, buffer_test);
+MSH_CMD_EXPORT_ALIAS(box_aging_mode_test, box_aging_mode_test, box_aging_mode_test[first_channel][end_channel][times]);
