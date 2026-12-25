@@ -1,0 +1,17 @@
+// nozzle_mcu's extruder heater (HeaterThermal.cs): heater PB8, thermistor PA0 on ADC0 channel 0 (printer.cfg
+// [extruder]; the channel index from nozzle_mcu_25c.resc). The thermistor is printer.cfg's [thermistor my_thermistor]
+// (25 C 260000, 220 C 738, 350 C 98) with the default pullup 4700, its Steinhart-Hart coefficients as stock
+// thermistor.py's setup_coefficients computes them; at 25 C it reads 4022, as nozzle_mcu_25c.resc writes. Gain and
+// Loss are the fit of the measured unit (thermal_fit.py, tests/emulator/models.md); Ambient is the scenario's 25 C.
+extruder_heater: Sensors.HeaterThermal @ gpioPortB
+    Gain: 5.9694
+    Loss: 0.006296
+    Ambient: 25
+    C1: 0.0006742643753663458
+    C2: 0.00020106940500631417
+    C3: 0.00000008911153408733681
+    Pullup: 4700
+    Input: 0x40012500
+
+gpioPortB:
+    8 -> extruder_heater@0

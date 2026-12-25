@@ -1,0 +1,18 @@
+// mcu's bed heater (HeaterThermal.cs): heater PC8, thermistor PC4 on ADC0 channel 14 (printer.cfg [heater_bed]; the
+// channel index from mcu_25c.resc). The thermistor is stock's EPCOS 100K B57560G104F (temperature_sensors.cfg: 25 C
+// 100000, 150 C 1641.9, 250 C 226.15) with the default pullup 4700, its Steinhart-Hart coefficients as stock
+// thermistor.py's setup_coefficients computes them; at 25 C it reads 3911, as mcu_25c.resc writes. Gain and Loss are
+// the fit of the measured unit (thermal_fit.py, tests/emulator/models.md); Ambient is the scenario's 25 C. The chamber
+// heater (PC12, PC5) is not modelled: it was never driven in the logs the fit read.
+heater_bed: Sensors.HeaterThermal @ gpioPortC
+    Gain: 0.2484
+    Loss: 0.004244
+    Ambient: 25
+    C1: 0.0007221363089680565
+    C2: 0.000216766566488498
+    C3: 0.00000008929358045310955
+    Pullup: 4700
+    Input: 0x40012538
+
+gpioPortC:
+    8 -> heater_bed@0

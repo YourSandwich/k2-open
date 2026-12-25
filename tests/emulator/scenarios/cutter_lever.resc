@@ -1,0 +1,15 @@
+:description: harness input, not stock behaviour: the toolhead's cutter lever for cutter_lever.resc, carriage X in mm,
+:  none of it measured on a printer. The switch and the blade sit between the strokes' return
+:  (cut_pos_x + 5.5) and the fresh unit's cut_pos_x -6.5, and the switch below -3, where cut_hall_find_zero starts.
+:the hard stop is derived from the plant's own X wall, so that the calibration saves the unit's cut_pos_x in klippy's
+:  frame wherever the walls sit: the target -7.6 (inside the unit's results -7.40 to -7.90) less cut_pos_offset 0.4
+:  (motor_control.cfg:11) is the hit pass, -8.0, which lands 0.1375 mm past the stop (11 steps, over mode 3's 8.34;
+:  the pass before, 3); the plant's X is klippy's plus the wall's distance past stepper_x's position_endstop 352.5
+:  (printer.cfg:66, the wall in sensorless_walls.resc), less 1.5 from homing_override's FORCE_MOVE STEPPER=stepper_y
+:  DISTANCE=-3 after G28 X Y (sensorless.cfg:186-188, half a CoreXY stepper's travel), plus 0.1625, the X homing
+:  trigger's overshoot (13 steps, measured in the emulator)
+mach set "mcu"
+python "p = monitor.Machine['sysbus.gpioPortB.plant']; p.WallXMin = (-7.6 - 0.4 + 0.1375) + (p.WallXMax - 352.5) - 1.5 + 0.1625"
+mach set "nozzle_mcu"
+sysbus.gpioPortB.cutter SwitchX -4.5
+sysbus.gpioPortB.cutter BladeX -5.5

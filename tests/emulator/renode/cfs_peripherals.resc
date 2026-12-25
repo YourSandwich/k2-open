@@ -1,0 +1,29 @@
+:description: the CFS board's self-check peripherals (cfs_peripherals.py) on the GPIO ports the stock image bit-bangs:
+:  B (RFID readers on PB8/PB9 and PB10/PB11, MT6826S on PB12-PB15), C (AHT30 on PC11/PC12), E (BL24C16 on PE5/PE6)
+:usage: include after cfs.resc's platform, before start, then python "cfs_peripherals.healthy(...)" with the scenario's
+:  values (scenarios/cfs_healthy.resc)
+include @cfs_peripherals.py
+sysbus SetHookBeforePeripheralWrite sysbus.gpioPortB """
+import cfs_peripherals
+cfs_peripherals.write('B', offset, value)
+"""
+sysbus SetHookAfterPeripheralRead sysbus.gpioPortB """
+import cfs_peripherals
+value = cfs_peripherals.read('B', offset, value)
+"""
+sysbus SetHookBeforePeripheralWrite sysbus.gpioPortC """
+import cfs_peripherals
+cfs_peripherals.write('C', offset, value)
+"""
+sysbus SetHookAfterPeripheralRead sysbus.gpioPortC """
+import cfs_peripherals
+value = cfs_peripherals.read('C', offset, value)
+"""
+sysbus SetHookBeforePeripheralWrite sysbus.gpioPortE """
+import cfs_peripherals
+cfs_peripherals.write('E', offset, value)
+"""
+sysbus SetHookAfterPeripheralRead sysbus.gpioPortE """
+import cfs_peripherals
+value = cfs_peripherals.read('E', offset, value)
+"""

@@ -1,0 +1,7 @@
+:description: harness input, not stock behaviour: nozzle_mcu at 25 C (nozzle_mcu_25c.resc) powered on with no filament
+:  at the toolhead (K2_BOOT_TOOLHEAD=empty); the cutter switch PB9 stays low, as by default
+path add $ORIGIN
+include @nozzle_mcu_25c.resc
+:filament sensor: printer.cfg [filament_switch_sensor filament_sensor] ^!nozzle_mcu:PA11 reads high without filament,
+:  the level of the pull-up Renode does not model
+sysbus.gpioPortA OnGPIO 11 true

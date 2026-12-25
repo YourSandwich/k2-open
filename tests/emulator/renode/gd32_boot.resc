@@ -1,0 +1,11 @@
+:description: one GD32F303 bootloader (a dump, outside the repo) with an app region at 0x08003000, halted at reset
+:usage: path add @tests/emulator/renode; $name="b"; $boot=@<12 KB bootloader>; $app=@<app region>; $log=@<log>; include @gd32_boot.resc
+logFile $log
+mach create $name
+machine LoadPlatformDescription @gd32f303.repl
+cpu PerformanceInMips 10
+# the bootloaders clock SysTick at HCLK/8 (CTRL bit 2 clear), which Renode 1.17's NVIC ignores; its Divider does it
+nvic Divider 8
+sysbus LoadBinary $boot 0x08000000
+sysbus LoadBinary $app 0x08003000
+cpu VectorTableOffset 0x08000000

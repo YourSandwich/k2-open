@@ -1,0 +1,21 @@
+:description: harness input, not stock behaviour: where the bed, the nozzle and the Z switches are, and the nozzle's
+:  strain gauge against the bed (renode/CS1237.cs, renode/StepSwitch.cs); the real geometry, the gauge's offset and
+:  noise were not measured; the stiffness is a printer's own, measured below
+:geometry, in stepper_z steps from the bed's height at boot (400 steps/mm, printer.cfg [stepper_z]: 200 full steps x
+:  16 microsteps / rotation_distance 8; up, towards the nozzle, is negative): the bed meets the nozzle 335 mm up, and
+:  both Z switches trigger 5 mm down. After its alignment stock raises the bed 306 mm without probing
+:  (position_max 360 x [z_align] distance_ratio 0.85, notes/z_align_mcu_firmware.md), so the switches
+:  must sit more than that below the contact; tests start with SET_KINEMATIC_POSITION Z=335 to match
+mach set "mcu"
+sysbus.gpioPortA.zswitch TriggerSteps 2000
+sysbus.gpioPortA.z1switch TriggerSteps 2000
+mach set "nozzle_mcu"
+sysbus.gpioPortB.cs1237 ContactSteps -134000
+:stiffness: 885 counts per step (354 per um), the median of 478 probes of one printer (quartiles 612 and 1245), read by
+:  tests/emulator/probe_stiffness.py. The printer's varies from probe to probe, this one does not. The board's trigger then
+:  lies about 8 steps (19 um) into the contact.
+sysbus.gpioPortB.cs1237 CountsPerStep 885
+:offset and noise: illustrative
+sysbus.gpioPortB.cs1237 Baseline 120000
+sysbus.gpioPortB.cs1237 Noise 30
+sysbus.gpioPortB.cs1237 Seed 1

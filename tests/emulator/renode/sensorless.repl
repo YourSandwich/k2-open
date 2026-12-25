@@ -1,0 +1,18 @@
+// mcu's side of sensorless.resc: the CoreXY plant (CoreXYPlant.cs) on the x/y boards' step and dir pins and the enable line,
+// mcu's PB10/PB9 (motor x), PB8/PB7 (motor y) and PA9, and the stall lines PB11/PB12 as mcu reads them (motor_control.cfg:12-25,
+// notes/sensorless_homing.md, The wire); it adds the nozzle wiper's load to nozzle_mcu's strain gauge
+plant: Sensors.CoreXYPlant @ gpioPortB
+    motorX: "motor_x"
+    motorY: "motor_y"
+    gauge: "nozzle_mcu"
+
+gpioPortB:
+    10 -> plant@0
+    9 -> plant@1
+    8 -> plant@2
+    7 -> plant@3
+    11 -> plant@5
+    12 -> plant@6
+
+gpioPortA:
+    9 -> plant@4

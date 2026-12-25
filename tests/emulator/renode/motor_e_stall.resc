@@ -1,0 +1,24 @@
+:description: K2_BOOT_E_STALL: the extruder motor board (motor e) inside nozzle_mcu's emulation, built as motor.resc
+:  builds it, its stall/protection output PB3 joined to nozzle_mcu's PB12, the motor_e_stall button
+:  (motor_control.cfg:25), by a GPIO connector as sensorless.resc joins x and y to mcu; its USART3, the transparent
+:  link's far end, at $mote_pty as in a process of its own
+:usage: $mote_image=@<mot0_022 bin>; $mote_pty=@<pty>; $mote_scenario=@<scenarios/motor_e.resc>, set while no machine
+:  is selected, then, once nozzle_mcu exists and with BlockPtyTerminal.cs compiled in this process,
+:  include @tests/emulator/renode/motor_e_stall.resc
+path add $ORIGIN
+mach create "motor_e"
+machine LoadPlatformDescription @ch32v30x.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $mote_image 0x08003000
+$entry=0x3000
+include @qingke.resc
+include $mote_scenario
+emulation CreateBlockPtyTerminal "motor_e_term" $mote_pty
+connector Connect sysbus.usart3 motor_e_term
+emulation CreateGPIOConnector "e_stall"
+connector Connect sysbus.gpioPortB e_stall
+e_stall SelectSourcePin sysbus.gpioPortB 3
+mach set "nozzle_mcu"
+connector Connect sysbus.gpioPortB e_stall
+e_stall SelectDestinationPin sysbus.gpioPortB 12

@@ -1,0 +1,14 @@
+// The belt tension board around its CH32V003 (ch32v003.repl; notes/belt_mdl_firmware.md, Wiring): the
+// strain gauge's CS1237 (CS1237.cs) on PC5 (SCLK) and PC6 (DRDY/DOUT), PC6 going back to the model as the line it
+// reads, and the slider motor's STEP (PD2) and DIR (PC7) feeding the model's step count, a step per rising edge,
+// DIR high counted up (the direction run_tension raises the tension with, belt_mdl.py:223-225).
+cs1237: Sensors.CS1237 @ gpioPortC
+    DOUT -> gpioPortC@6
+
+gpioPortC:
+    5 -> cs1237@0
+    6 -> cs1237@1
+    7 -> cs1237@3
+
+gpioPortD:
+    2 -> cs1237@2

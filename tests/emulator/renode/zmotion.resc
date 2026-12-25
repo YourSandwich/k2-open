@@ -1,0 +1,94 @@
+:description: the z and z1 motor boards (0x83, 0x84) inside mcu's emulation, built as sensorless.resc builds x and y:
+:  their PB4/PB8 from mcu's z and z1 step and dir pins, their PB5 from PA9, their PB3 back to mcu's PB13 and PA10,
+:  and the Z plant on mcu (zplant.repl) turning both encoders; it needs sensorless.resc's models and quantum
+:usage: $motor_z_pty=@<pty>; $motor_z1_pty=@<pty>; $motor_z_scenario=@<scenarios/motor_83.resc>;
+:  $motor_z1_scenario=@<scenarios/motor_84.resc>, set beside sensorless.resc's variables, then after it
+:  include @tests/emulator/renode/zmotion.resc
+include @ZPlant.cs
+mach create "motor_z"
+machine LoadPlatformDescription @ch32v30x.repl
+sysbus Unregister sysbus.timer3
+include $motor_z_scenario
+: the connectors carry changes only, so the straps start at mcu's reset level and follow its pins from there
+gpioPortB OnGPIO 4 false
+gpioPortB OnGPIO 8 false
+machine LoadPlatformDescription @motor_xy.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $motor_image 0x08003000
+$entry=0x3000
+include @qingke.resc
+emulation CreateBlockPtyTerminal "motor_z_term" $motor_z_pty
+connector Connect sysbus.usart3 motor_z_term
+mach create "motor_z1"
+machine LoadPlatformDescription @ch32v30x.repl
+sysbus Unregister sysbus.timer3
+include $motor_z1_scenario
+gpioPortB OnGPIO 4 false
+gpioPortB OnGPIO 8 false
+machine LoadPlatformDescription @motor_xy.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $motor_image 0x08003000
+$entry=0x3000
+include @qingke.resc
+emulation CreateBlockPtyTerminal "motor_z1_term" $motor_z1_pty
+connector Connect sysbus.usart3 motor_z1_term
+mach set "mcu"
+machine LoadPlatformDescription @zplant.repl
+emulation CreateGPIOConnector "z_step"
+mach set "motor_z"
+connector Connect sysbus.gpioPortB z_step
+z_step SelectDestinationPin sysbus.gpioPortB 4
+mach set "mcu"
+connector Connect sysbus.gpioPortB z_step
+z_step SelectSourcePin sysbus.gpioPortB 6
+emulation CreateGPIOConnector "z_dir"
+mach set "motor_z"
+connector Connect sysbus.gpioPortB z_dir
+z_dir SelectDestinationPin sysbus.gpioPortB 8
+mach set "mcu"
+connector Connect sysbus.gpioPortB z_dir
+z_dir SelectSourcePin sysbus.gpioPortB 5
+emulation CreateGPIOConnector "z1_step"
+mach set "motor_z1"
+connector Connect sysbus.gpioPortB z1_step
+z1_step SelectDestinationPin sysbus.gpioPortB 4
+mach set "mcu"
+connector Connect sysbus.gpioPortB z1_step
+z1_step SelectSourcePin sysbus.gpioPortB 15
+emulation CreateGPIOConnector "z1_dir"
+mach set "motor_z1"
+connector Connect sysbus.gpioPortB z1_dir
+z1_dir SelectDestinationPin sysbus.gpioPortB 8
+mach set "mcu"
+connector Connect sysbus.gpioPortA z1_dir
+z1_dir SelectSourcePin sysbus.gpioPortA 1
+emulation CreateGPIOConnector "z_enable"
+mach set "motor_z"
+connector Connect sysbus.gpioPortB z_enable
+z_enable SelectDestinationPin sysbus.gpioPortB 5
+mach set "mcu"
+connector Connect sysbus.gpioPortA z_enable
+z_enable SelectSourcePin sysbus.gpioPortA 9
+emulation CreateGPIOConnector "z1_enable"
+mach set "motor_z1"
+connector Connect sysbus.gpioPortB z1_enable
+z1_enable SelectDestinationPin sysbus.gpioPortB 5
+mach set "mcu"
+connector Connect sysbus.gpioPortA z1_enable
+z1_enable SelectSourcePin sysbus.gpioPortA 9
+emulation CreateGPIOConnector "z_stall"
+mach set "motor_z"
+connector Connect sysbus.gpioPortB z_stall
+z_stall SelectSourcePin sysbus.gpioPortB 3
+mach set "mcu"
+connector Connect sysbus.gpioPortB z_stall
+z_stall SelectDestinationPin sysbus.gpioPortB 13
+emulation CreateGPIOConnector "z1_stall"
+mach set "motor_z1"
+connector Connect sysbus.gpioPortB z1_stall
+z1_stall SelectSourcePin sysbus.gpioPortB 3
+mach set "mcu"
+connector Connect sysbus.gpioPortA z1_stall
+z1_stall SelectDestinationPin sysbus.gpioPortA 10

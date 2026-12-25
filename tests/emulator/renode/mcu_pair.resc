@@ -1,0 +1,54 @@
+:description: both stock GD32F303 klipper images in one emulation (K2_BOOT_PROBE), so a GPIO can join them: mcu.resc's
+:  machine twice, written out because a monitor variable cannot be copied from another ($b=$a stores the name);
+:  nozzle_mcu also gets its CS1237 (CS1237.cs, cs1237.repl), its analog input set by the $probe scenario and fed
+:  mcu's stepper_z step and dir (PB6, PB5) through one GPIO connector each; a third is the probe's trigger line, the
+:  nozzle board's swap pin PA15 to mcu's endstop input PC7 (printer.cfg [prtouch_v3] pres_swap_pin, step_swap_pin);
+:  mcu gets its two Z photoelectric switches (StepSwitch.cs, zswitch.repl), placed by the $probe scenario;
+:  $platform, gd32f303.repl unless given, is both machines' platform (run.sh's K2_BOOT_CYCCNT)
+:usage: renode --disable-gui --console -e '$log=@<log>; $name="mcu"; $image=@<bin>; $pty=@<pty>; $scenario=@<resc>;
+:  $noz_image=@<bin>; $noz_pty=@<pty>; $noz_scenario=@<resc>; $probe=@<resc>; [$platform=@<repl>;]
+:  include @tests/emulator/renode/mcu_pair.resc; start'
+logFile $log
+path add $ORIGIN
+$platform?=@gd32f303.repl
+mach create $name
+machine LoadPlatformDescription $platform
+include @gd32_exti_resync.resc
+include @StepSwitch.cs
+machine LoadPlatformDescription @zswitch.repl
+cpu PerformanceInMips 60
+sysbus LoadBinary $image 0x08003000
+cpu VectorTableOffset 0x08003000
+include $scenario
+emulation CreateUartPtyTerminal "term" $pty true
+connector Connect sysbus.usart2 term
+mach create "nozzle_mcu"
+machine LoadPlatformDescription $platform
+include @gd32_exti_resync.resc
+include @CS1237.cs
+machine LoadPlatformDescription @cs1237.repl
+cpu PerformanceInMips 60
+sysbus LoadBinary $noz_image 0x08003000
+cpu VectorTableOffset 0x08003000
+include $noz_scenario
+emulation CreateUartPtyTerminal "noz_term" $noz_pty true
+connector Connect sysbus.usart2 noz_term
+include $probe
+emulation CreateGPIOConnector "zstep"
+emulation CreateGPIOConnector "zdir"
+emulation CreateGPIOConnector "swap"
+connector Connect sysbus.gpioPortB.cs1237 zstep
+connector Connect sysbus.gpioPortB.cs1237 zdir
+connector Connect sysbus.gpioPortA swap
+zstep SelectDestinationPin sysbus.gpioPortB.cs1237 2
+zdir SelectDestinationPin sysbus.gpioPortB.cs1237 3
+swap SelectSourcePin sysbus.gpioPortA 15
+mach set $name
+connector Connect sysbus.gpioPortB zstep
+connector Connect sysbus.gpioPortB zdir
+connector Connect sysbus.gpioPortC swap
+zstep SelectSourcePin sysbus.gpioPortB 6
+zdir SelectSourcePin sysbus.gpioPortB 5
+swap SelectDestinationPin sysbus.gpioPortC 7
+: run.sh's extra commands follow and are nozzle_mcu's
+mach set "nozzle_mcu"

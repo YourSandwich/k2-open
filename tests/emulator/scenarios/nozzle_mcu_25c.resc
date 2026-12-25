@@ -1,0 +1,4 @@
+:description: harness input, not stock behaviour: nozzle_mcu ADC0 readings for a printer at 25 C
+:channel: index of the pin in the image's ADC pin table (noz0_130 offset 0x66bc): PA0 0
+:value: stock calc_adc(25.0) x 4095 (ADC_MAX): extruder PA0 (my_thermistor, pullup 4700) 0.982244 -> 4022
+sysbus WriteDoubleWord 0x40012500 4022

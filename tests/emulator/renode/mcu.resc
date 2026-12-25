@@ -1,0 +1,13 @@
+:description: one stock GD32F303 klipper image; USART2 (PA2/PA3, RESERVE_PINS_serial) becomes a host PTY
+:usage: renode --disable-gui --console -e '$name="mcu"; $image=@<bin>; $pty=@<pty>; $log=@<log>; $scenario=@<resc>; include @tests/emulator/renode/mcu.resc; start'
+logFile $log
+path add $ORIGIN
+mach create $name
+machine LoadPlatformDescription @gd32f303.repl
+include @gd32_exti_resync.resc
+cpu PerformanceInMips 60
+sysbus LoadBinary $image 0x08003000
+cpu VectorTableOffset 0x08003000
+include $scenario
+emulation CreateUartPtyTerminal "term" $pty true
+connector Connect sysbus.usart2 term

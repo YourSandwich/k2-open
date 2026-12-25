@@ -1,0 +1,16 @@
+:description: the carriage at power-on, its walls and the nozzle wiper for sensorless.resc's CoreXY plant
+:  (CoreXYPlant.cs), in mm. None of it was measured: where the toolhead sits at power-on (here mid-travel), and how far
+:  the physical stops lie past position_max X 352.5 and position_min Y -6.2 (printer.cfg:66-68, 79-81), here 2 mm
+mach set "mcu"
+sysbus.gpioPortB.plant StartX 175
+sysbus.gpioPortB.plant StartY 200
+sysbus.gpioPortB.plant WallXMax 354.5
+sysbus.gpioPortB.plant WallYMin -8.2
+:the wiper, none of it measured. Where: box.cfg's wipe limits (X 160 to 170, Y 374 +- 4), each edge 1 mm inside, so that no
+:  commanded line rides an edge. Held by the frame at nozzle height, so X and Y alone decide contact (inferred). Its load
+:  is 2 x pres_chk_hold counts (15000, the default).
+sysbus.gpioPortB.plant WiperXMin 161
+sysbus.gpioPortB.plant WiperXMax 169
+sysbus.gpioPortB.plant WiperYMin 371
+sysbus.gpioPortB.plant WiperYMax 377
+sysbus.gpioPortB.plant WiperCounts 30000

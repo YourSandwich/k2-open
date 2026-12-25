@@ -1,0 +1,10 @@
+:description: harness input, not stock behaviour: nozzle_mcu's accelerometer at rest (renode/LIS2DW.cs); a real
+:  unit's mounting, offsets and noise were not measured, and nothing here follows the toolhead's motion
+:1 g on the chip's Y axis, the one axes_map x,z,y reports as printer Z (lis2dw.py:47-52, :132-140): 2048 raw is 512
+:  14-bit counts at +-16 g, 999.4 mg at 1.952 mg/digit (datasheet table 4; lis2dw.py SCALE); the sign is illustrative
+sysbus.gpioPortA.lis2dw X 0
+sysbus.gpioPortA.lis2dw Y 2048
+sysbus.gpioPortA.lis2dw Z 0
+:no noise by default, so ACCELEROMETER_QUERY's output does not depend on which conversions stock reads
+sysbus.gpioPortA.lis2dw Noise 0
+sysbus.gpioPortA.lis2dw Seed 1

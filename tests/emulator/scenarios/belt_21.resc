@@ -1,0 +1,17 @@
+:description: harness input, not stock behaviour: the mdlx belt tension board, its address strap, a calibrated flash
+:  page and its strain gauge (renode/belt.repl, renode/CS1237.cs; notes/belt_mdl_firmware.md); a real
+:  unit's page, gauge and slider mechanics were not measured
+:strap: PC3 low reads address 0x21, mdlx (belt_mdl.py:541-542)
+sysbus.gpioPortC OnGPIO 3 false
+:flash page 0x08003C00 (codes 2 and 4): current_place 1000, idl_adc 1000000, full_adc 1100000, stored big-endian as
+:  belt_mdl.py's write_flash sends them (words below little-endian); the host fits 140 N to idl_adc, 160 N to full_adc
+sysbus WriteDoubleWord 0x08003C00 0xE8030000
+sysbus WriteDoubleWord 0x08003C04 0x40420F00
+sysbus WriteDoubleWord 0x08003C08 0xE0C81000
+:strain: the gauge reads idl_adc (140 N) at the slider's start and 1 count (0.0002 N) more per DIR-high step. CS1237.cs
+:  adds max(0, ContactSteps - steps) x CountsPerStep to Baseline, so ContactSteps lies beyond any travel and
+:  CountsPerStep is -1; no noise, so a reading does not depend on which 10 Hz conversion the host catches
+sysbus.gpioPortC.cs1237 Noise 0
+sysbus.gpioPortC.cs1237 ContactSteps 100000000
+sysbus.gpioPortC.cs1237 CountsPerStep -1
+sysbus.gpioPortC.cs1237 Baseline 101000000

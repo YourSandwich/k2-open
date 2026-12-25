@@ -1,0 +1,10 @@
+{
+ "harness_input": "cfs_filament_acd: T1A and T1C as the unit saved them (udisk 1.1.7.0 tn_data.json); T1D a same-type default, not unit data (the unit has D empty)",
+ "enable": 1,
+ "base_data": {
+  "T1": {"vender": ["unknown", "none", "unknown", "unknown"], "remain_len": ["100", "0", "100", "100"], "color_value": ["0ff1e1e", "-1", "0000000", "0ffffff"], "material_type": ["000003", "-1", "006002", "000003"], "change_color_num": ["1", "0", "1", "1"]},
+  "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]},
+  "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]},
+  "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}
+ }
+}

@@ -1,0 +1,8 @@
+// nozzle_mcu's CS1237 (CS1237.cs) on PB13 (SCLK) and PB14 (DRDY/DOUT), the pins config_prtouch_pres sets up
+// (notes/prtouch_mcu_firmware.md, Configuration); PB14 goes back to the model as the line it reads
+cs1237: Sensors.CS1237 @ gpioPortB
+    DOUT -> gpioPortB@14
+
+gpioPortB:
+    13 -> cs1237@0
+    14 -> cs1237@1

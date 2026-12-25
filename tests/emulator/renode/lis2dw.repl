@@ -1,0 +1,9 @@
+// nozzle_mcu's LIS2DW12 (LIS2DW.cs) on the software SPI printer.cfg [lis2dw] names: CS PA4, SCLK PA5 and SDI
+// PA7 in, the model's SDO back to MISO PA6 (notes/lis2dw_mcu_firmware.md)
+lis2dw: Sensors.LIS2DW @ gpioPortA
+    SDO -> gpioPortA@6
+
+gpioPortA:
+    4 -> lis2dw@0
+    5 -> lis2dw@1
+    7 -> lis2dw@2

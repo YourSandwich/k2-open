@@ -1,0 +1,21 @@
+:description: harness input, not stock behaviour: the mdlx belt tension board off target, below the band
+:  (tests/emulator_runs/gcode/belt_tension_off.gcode): belt_21.resc with its gauge reading low at the slider's start, so
+:  run_tension raises the slider (belt_mdl.py:193-229); a real unit's page, gauge and slider mechanics were not
+:  measured
+:strap: PC3 low reads address 0x21, mdlx (belt_mdl.py:541-542)
+sysbus.gpioPortC OnGPIO 3 false
+:flash page 0x08003C00 (codes 2 and 4): current_place 1000, idl_adc 1000000, full_adc 1100000, stored big-endian as
+:  belt_mdl.py's write_flash sends them (words below little-endian); the host fits 140 N to idl_adc, 160 N to full_adc
+sysbus WriteDoubleWord 0x08003C00 0xE8030000
+sysbus WriteDoubleWord 0x08003C04 0x40420F00
+sysbus WriteDoubleWord 0x08003C08 0xE0C81000
+:strain: the gauge reads 980000 at the slider's start, 136.0 N by the host's fit, below the band of 137.2 to 142.8 N, and
+:  1 count (0.0002 N) more per DIR-high step. ContactSteps lies beyond any travel and CountsPerStep is -1, because CS1237.cs
+:  adds max(0, ContactSteps - steps) x CountsPerStep. No noise.
+sysbus.gpioPortC.cs1237 Noise 0
+sysbus.gpioPortC.cs1237 ContactSteps 100000000
+sysbus.gpioPortC.cs1237 CountsPerStep -1
+sysbus.gpioPortC.cs1237 Baseline 100980000
+:log: each conversion and each transaction (CS1237.cs LogConversions), for belt_check.py to match each code-6 word to
+:  the sample the board had stored
+sysbus.gpioPortC.cs1237 LogConversions true

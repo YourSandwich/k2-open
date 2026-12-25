@@ -1,0 +1,13 @@
+:description: harness input, not stock behaviour: mcu ADC0 readings for a printer at 25 C, and its rack button
+:  released (mcu_scenario_selftest.py)
+:channel: index of the pin in the image's ADC pin table (mcu0_140 offset 0x66cc): PC4 14, PC5 15, ADC_TEMPERATURE 16
+:value: stock calc_adc(25.0) x 4095 (ADC_MAX), taken from the configured sensor objects:
+:  heater_bed PC4 (EPCOS 100K B57560G104F, pullup 4700) and chamber PC5 (NTC 100K MGB18-104F39050L32) 0.955110 -> 3911
+:  temperature_sensor mcu_temp, temperature_mcu config_gd32f303xe: 1.45 / 3.3 -> 1799
+sysbus WriteDoubleWord 0x40012538 3911
+sysbus WriteDoubleWord 0x4001253C 3911
+sysbus WriteDoubleWord 0x40012540 1799
+:rack button: box.cfg [filament_rack] not_pin: !PA5 reads high when released: neither real 1.1.7.0 boot logs its
+:  not_pin trigger (compared with a real boot of 1.1.7.0). The firmware gives PA5 a pull-down, so the
+:  high comes from outside the MCU; Renode's undriven low would read pressed and start the rack's 0x11 query
+sysbus.gpioPortA OnGPIO 5 true

@@ -1,0 +1,23 @@
+:description: one stock CH32V003 belt tension board image (fw/F008/belt); USART1, the RS485 port, becomes a host PTY
+:usage: renode --disable-gui --console -e '$name="belt21"; $image=@<bin>; $pty=@<pty>; $log=@<log>; $scenario=@<resc>; include @tests/emulator/renode/belt.resc'
+:USART1 is the RS485 port at 230400 Bd (BRR 0xD0 at HCLK 48 MHz), receive-interrupt driven (notes/belt_mdl_firmware.md)
+logFile $log
+path add $ORIGIN
+mach create $name
+machine LoadPlatformDescription @ch32v003.repl
+include @CS1237.cs
+machine LoadPlatformDescription @belt.repl
+: 48 MIPS is HCLK (48 MHz) at one instruction per cycle, an inference and an upper bound: the image runs from flash
+: with one wait state (SystemInit writes FLASH_ACTLR LATENCY 01, RM V1.9 16.3.1, "24-48 MHz")
+cpu PerformanceInMips 48
+: the flash starts erased, 0xFF (WCH's EVT FLASH_Program example checks erased halfwords read 0xFFFF); the image is
+: linked at 0x2000 behind a bootloader that is not emulated (its 8 KB stay erased), vector table first, reset 0x301a
+flash FillWithRepeatingData [0xFF]
+sysbus LoadBinary $image 0x08002000
+$entry=0x2000
+include @qingke.resc
+include $scenario
+: rs485_bus.py frames what it sends a board; BlockPtyTerminal keeps each chunk whole and spaces frames as a wire would
+include @BlockPtyTerminal.cs
+emulation CreateBlockPtyTerminal "term" $pty
+connector Connect sysbus.usart1 term

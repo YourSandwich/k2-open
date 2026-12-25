@@ -1,0 +1,17 @@
+:description: the filament model on the CFS machine (tests/emulator/filament_path.md): adc1
+:  (filament_path.repl), write hooks on port D and TIMER0 (Renode timer1), and through filament_path.attach the
+:  observer on port E, the wheel source and the 1 ms step
+:usage: include after cfs_peripherals.resc's healthy(), then python "filament_path.attach(monitor.Machine, [...])" with
+:  the scenario's strands (scenarios/cfs_filament_a.resc)
+include @filament_path.py
+machine LoadPlatformDescription @filament_path.repl
+sysbus SetHookBeforePeripheralWrite sysbus.gpioPortD """
+import filament_path
+if filament_path.cfs:
+    filament_path.cfs.write_d(offset, value)
+"""
+sysbus SetHookBeforePeripheralWrite sysbus.timer1 """
+import filament_path
+if filament_path.cfs:
+    filament_path.cfs.write_timer(offset, value)
+"""

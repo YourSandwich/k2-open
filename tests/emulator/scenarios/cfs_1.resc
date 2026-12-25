@@ -1,0 +1,5 @@
+:description: harness input, not stock behaviour: the identity of the CFS on the bus
+:UID: UNIQUE_ID[95:0] (GD32F30x UM 1.5.2), 96 bits unique per chip. A real unit's UID is not in this repository, so this one spells harness-cfs1
+sysbus WriteDoubleWord 0x1FFFF7E8 0x6E726168
+sysbus WriteDoubleWord 0x1FFFF7EC 0x2D737365
+sysbus WriteDoubleWord 0x1FFFF7F0 0x31736663

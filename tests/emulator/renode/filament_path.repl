@@ -1,0 +1,27 @@
+// ADC1 for the filament model (tests/emulator/filament_path.md): the feeder current sense the stock CFS image reads
+// (cfs_feed.decode.md, 1) on a block the platform does not have. It converts as gd32f303.repl's adc0 does
+// (GD32F30x User Manual Rev 3.0, 12.7: SWRCST with ETSRC 111, or ADCON written 1 again; done at once, STRC/EOC set,
+// reading ADC_RDATA clears EOC), and its result is the model's current for channel RSQ0 (renode/filament_path.py,
+// Cfs.conversion); 0 before the model is attached.
+adc1: Python.PythonPeripheral @ sysbus 0x40012800
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {}
+elif request.IsWrite:
+    value = request.Value
+    if request.Offset == 0x08:
+        ctl1 = regs.get(0x08, 0)
+        if (value & 0x400000 and value & 0xE0000 == 0xE0000) or (ctl1 & 1 and value == ctl1):
+            import filament_path
+            regs[0x00] = regs.get(0x00, 0) | 0x12
+            cfs = filament_path.cfs
+            regs[0x4C] = cfs.conversion(regs.get(0x34, 0) & 0x1F) if cfs else 0
+        value &= ~0x40000C
+    regs[request.Offset] = value
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+    if request.Offset == 0x4C:
+        regs[0x00] = regs.get(0x00, 0) & ~0x2
+'''

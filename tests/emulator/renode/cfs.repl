@@ -1,0 +1,89 @@
+// One CFS board: the GD32F303 platform plus what the stock CFS image needs beyond the klipper MCUs, each
+// cited to the GD32F30x User Manual Rev 3.0. Kept apart so gd32f303.repl stays as the MCUs were validated.
+using "gd32f303.repl"
+
+// GD32F30x_HD main flash, pages 0-255 of 2 KB at 0x08000000-0x0807FFFF (2.3.1, table 2-1). The F103
+// platform's flash is 512 MB at 0x0 reading 0, so an erased page (0xFF, 2.3.4) could not be shown.
+flash: @ sysbus 0x08000000
+    size: 0x80000
+
+// the RS485 port (GD32 USART1): APB1 is 60 MHz, the image setting RCU_CFG0 0x08370402 (5.3.2: PLL from an
+// 8 MHz HXTAL / 2 x 30, APB1 = AHB / 2) and asking 230400 Bd (image offset 0x2850c) with BRR 0x104
+usart2:
+    frequency: 60000000
+
+// the timers (the F103 platform's timer1-timer8 are GD32 TIMER0-TIMER7) count at 120 MHz, where the F103 platform
+// clocks them at 10 MHz: a timer's clock is CK_APBx when its APB prescaler is 1, else twice CK_APBx (5.2.1), and
+// RCU_CFG0 0x08370402 gives TIMER0 and TIMER7 APB2 = AHB = 120 MHz and TIMER1-TIMER6 APB1 = AHB / 2 (5.3.2)
+timer1:
+    frequency: 120000000
+
+// TIMER0 CH2 (timer1's output 2) is the hub PWM, 20 kHz. The F103 platform wires it to dma1@6 too, which Renode raises each
+// period although the image never uses DMA0: 99.7 % of a run's log. A repeated source adds connections, so they are cleared
+// first and the pins connected again.
+timer1:
+    2 -> none
+
+timer1:
+    2 -> gpioPortA#10@01 | gpioPortE#13@01 | gpioPortB#15@01 | gpioPortB#01@01 | gpioPortE#12@01
+
+timer2:
+    frequency: 120000000
+
+timer3:
+    frequency: 120000000
+
+timer4:
+    frequency: 120000000
+
+timer5:
+    frequency: 120000000
+
+timer6:
+    frequency: 120000000
+
+timer7:
+    frequency: 120000000
+
+timer8:
+    frequency: 120000000
+
+// information block: memory density (0x1FFFF7E0, 1.5.1) and the unique ID (0x1FFFF7E8, 1.5.2)
+info: Memory.MappedMemory @ sysbus 0x1FFFF000
+    size: 0x1000
+
+fmc: Python.PythonPeripheral @ sysbus 0x40022000
+    size: 0x400
+    initable: true
+    script: '''
+# FMC bank0 (2.3, 2.4): the two keys clear LK, START with PER erases the 2 KB page of FMC_ADDR0 at once, ENDF, WPERR and
+# PGERR clear by writing 1, programming goes straight to the flash. PGERR for a page that is not erased is not modelled.
+if request.IsInit:
+    bus = self.GetMachine().SystemBus
+    ctl, stat, addr, keys = 0x80, 0, 0, []
+elif request.IsWrite:
+    value = request.Value
+    if request.Offset == 0x04:
+        keys = (keys + [value])[-2:]
+        if keys == [0x45670123, 0xCDEF89AB]:
+            ctl &= ~0x80
+    elif request.Offset == 0x0C:
+        stat &= ~(value & 0x34)
+    elif request.Offset == 0x14:
+        addr = value
+    elif request.Offset == 0x10 and not ctl & 0x80:
+        ctl = value & ~0x40
+        page = addr & ~0x7FF
+        if value & 0x42 == 0x42 and 0x08000000 <= page < 0x08080000:
+            for address in range(page, page + 0x800, 4):
+                bus.WriteDoubleWord(address, 0xFFFFFFFF)
+            stat |= 0x20
+        elif value & 0x40 or value & 0x1434:
+            self.Log(LogLevel.Warning, 'FMC operation not modelled (FMC_CTL0 0x%x, FMC_ADDR0 0x%x)' % (value, addr))
+    elif request.Offset != 0x10:
+        self.Log(LogLevel.Warning, 'FMC register 0x%x not modelled (write 0x%x)' % (request.Offset, value))
+elif request.IsRead:
+    if request.Offset not in (0x0C, 0x10, 0x14):
+        self.Log(LogLevel.Warning, 'FMC register 0x%x not modelled (read)' % request.Offset)
+    request.Value = {0x0C: stat, 0x10: ctl, 0x14: addr}.get(request.Offset, 0)
+'''

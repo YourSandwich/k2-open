@@ -1,0 +1,5 @@
+// nozzle_mcu's side of cutter_lever.resc: the cutter's hall switch on PB9 (CutterLever.cs, tests/emulator/models.md),
+// following the CoreXY plant on mcu (sensorless.repl)
+cutter: Sensors.CutterLever @ gpioPortB
+    plantMachine: "mcu"
+    Switch -> gpioPortB@9

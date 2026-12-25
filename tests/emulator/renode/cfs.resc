@@ -1,0 +1,22 @@
+:description: one stock CFS image (fw/cfs) on cfs.repl; its RS485 port, GD32 USART1 (Renode usart2), becomes a host PTY
+:usage: renode --disable-gui --console -e '$name="cfs1"; $image=@<bin>; $pty=@<pty>; $log=@<log>; $scenario=@<resc>; include @tests/emulator/renode/cfs.resc; start'
+logFile $log
+path add $ORIGIN
+mach create $name
+machine LoadPlatformDescription @cfs.repl
+include @gd32_exti_resync.resc
+cpu PerformanceInMips 60
+: a fresh unit: the main flash starts erased (GD32F30x UM 2.3.4), the parameter page included; the image is
+: linked at 0x08003000 behind a bootloader that is not emulated
+flash FillWithRepeatingData [0xFF]
+sysbus LoadBinary $image 0x08003000
+cpu VectorTableOffset 0x08003000
+include $scenario
+: the image arms its receiver with USART_CTL0 0x202C (UEN, RBNEIE, TEN, REN; GD32F30x UM 17.4.4) at image offset 0x20590,
+: 0.1 s after reset, and answered a discovery broadcast sent 0.6 s after reset: logged as "receiver armed", the marker the
+: harness waits on
+sysbus AddWatchpointHook 0x4000440C DoubleWord Write "if (value & 0x2024) == 0x2024: cpu.Log(LogLevel.Info, 'usart2: receiver armed')"
+: rs485_bus.py frames what it sends a board; BlockPtyTerminal keeps each chunk whole and spaces frames as a wire would
+include @BlockPtyTerminal.cs
+emulation CreateBlockPtyTerminal "term" $pty
+connector Connect sysbus.usart2 term

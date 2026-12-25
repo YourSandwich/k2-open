@@ -1,0 +1,18 @@
+:description: harness input, not stock behaviour: the identity of the motor board at RS485 address 0x83
+:step/dir levels: PB4 is the STEP input (TIM3 CH1) and PB8 the DIR input (EXTI8), read here as levels for the address 0x81 + (PB4 << 1 | PB8) (image offsets 0xd7d6-0xd7fc); the main MCU assigns it by the levels it holds on the step/dir lines during discovery (set_motor_pin_dir; notes/sensorless_homing.md, Pins); without K2_BOOT_ZMOTION fixed here; with it renode/zmotion.resc sets both pins low after this script, as mcu's reset level, and mcu's step/dir pins drive them from there
+gpioPortB OnGPIO 4 true
+gpioPortB OnGPIO 8 false
+:UID: ESIG_UNIID1-3 (RM 31.2), 96 bits unique per chip. A real board's UID is not in this repository, so this one spells harness-m083
+sysbus WriteDoubleWord 0x1FFFF7E8 0x6E726168
+sysbus WriteDoubleWord 0x1FFFF7EC 0x2D737365
+sysbus WriteDoubleWord 0x1FFFF7F0 0x3338306D
+:ADC inputs: a healthy idle motor by the image's own limits, read at run time in its fault check (image offset 0xb08a): under-voltage below 20.0 V, over-temperature above 115.0 C
+:  bus voltage, ADC2 ch1 (injected rank 2, scaled at 0x2f6a as raw x 3.3 V x 11.234 / 4096): 2652 is 24.0 V, the supply that limit implies; a printer's own supply was not measured
+sysbus WriteDoubleWord 0x40012904 2652
+:  temperature, ADC1 ch16 (internal sensor; 0x2f9c computes (V25 - V) / 4.3 + T25, V25 in mV and T25 from the factory word at 0x1FFFF720, low and high halfword):
+:  word 0x00190578 (T25 25, V25 1400 mV) is illustrative, not a chip's own word; input 1738 then reads 24.9 C
+sysbus WriteDoubleWord 0x1FFFF720 0x00190578
+sysbus WriteDoubleWord 0x40012540 1738
+:  ADC1 ch3 and ADC2 ch2 (injected rank 1 of each, inference: phase currents): 2048, mid-scale; how the image uses them is not decoded
+sysbus WriteDoubleWord 0x4001250C 2048
+sysbus WriteDoubleWord 0x40012908 2048

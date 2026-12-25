@@ -1,0 +1,16 @@
+:description: one RS485 board of K2_BOOT_485C's shared emulation (run.sh): built as motor.resc builds a
+:  board, with the watchdog model (iwdg.repl) and each received frame's end logged (usart3 at Debug)
+:usage: $board, $image, $pty, $term, $scenario set while no machine is selected, BlockPtyTerminal.cs compiled, then
+:  include @tests/emulator/renode/bus_board.resc
+mach create $board
+machine LoadPlatformDescription @ch32v30x.repl
+machine LoadPlatformDescription @iwdg.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $image 0x08003000
+$entry=0x3000
+include @qingke.resc
+include $scenario
+emulation CreateBlockPtyTerminal $term $pty
+connector Connect sysbus.usart3 $term
+logLevel 0 sysbus.usart3

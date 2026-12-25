@@ -1,0 +1,13 @@
+:description: harness input, not stock behaviour: cfs_1 (the bus identity) with its self-check peripherals present
+:  and at rest (renode/cfs_peripherals.resc). A real unit's serial, sensor readings and MT6826S USER_ID are not in
+:  this repository
+path add $ORIGIN
+include @cfs_1.resc
+include @cfs_peripherals.resc
+:serial: EEPROM 0x000-0x012, sent with GET_VERSION_SN, spelled like the UID; the rest of the EEPROM is fresh (0xFF)
+:AHT30: 25 C, as the MCU scenarios take the printer, and 40 %RH
+:MT6826S: USER_ID 0x00, so the firmware writes its 0x7E; angle 0
+python "cfs_peripherals.healthy('harness-cfs1-000000', 25.0, 40.0, 0x00, 0)"
+:buffer: at rest in the middle, both limit switches open: PD8 and PD9 high (decode, Buffer)
+sysbus.gpioPortD OnGPIO 8 true
+sysbus.gpioPortD OnGPIO 9 true

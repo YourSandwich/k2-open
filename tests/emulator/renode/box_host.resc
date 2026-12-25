@@ -1,0 +1,9 @@
+:description: the CFS machine with the in-Renode host (box_host.py) on its RS485 port in place of the host PTY
+:usage: include after cfs.resc; needs $out, $objects (the kernel's object table), $seconds and $flow
+connector Disconnect sysbus.usart2 term
+include @box_host.py
+sysbus SetHookBeforePeripheralWrite sysbus.usart2 """
+import box_host
+if offset == 0x04:
+    box_host.host.transmitted(value)
+"""

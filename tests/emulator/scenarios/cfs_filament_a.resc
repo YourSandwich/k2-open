@@ -1,0 +1,7 @@
+:description: harness input, not stock behaviour: cfs_healthy with the filament model (renode/filament_path.resc), slot
+:  A loaded with its front 10 mm behind its hub sensor, where a pull-back leaves it, slots B-D empty, the buffer at
+:  rest; the geometry is filament_path.py's GEOMETRY (tests/emulator/filament_path.md, "Lengths")
+path add $ORIGIN
+include @cfs_healthy.resc
+include @filament_path.resc
+python "filament_path.attach(monitor.Machine, [140.0, None, None, None])"

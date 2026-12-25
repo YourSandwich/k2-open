@@ -1,0 +1,9 @@
+// The x and y motor boards for sensorless homing (notes/motor_sensorless_model.md, The model), over
+// ch32v30x.repl, whose encoder the CoreXY plant turns: TIM3 counts PB4's rising edges (external clock mode 1 on TI1,
+// PB4 through the partial remap). An overlay cannot change a peripheral's type, so load it after
+// `sysbus Unregister sysbus.timer3`.
+tim3: Timers.CH32Timer @ sysbus <0x40000400, +0x400>
+    frequency: 72000000
+
+gpioPortB:
+    4 -> tim3@0

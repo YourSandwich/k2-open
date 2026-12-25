@@ -1,0 +1,12 @@
+:description: the toolhead's end of the filament bridge on nozzle_mcu (filament_path.md, "Two halves"): a write hook on
+:  gpioPortB for the extruder's PB5 step and PB4 dir, and through filament_path.toolhead the link's 1 ms poll, which
+:  sends the running step count and sets PA11 from the CFS process's model
+:usage: include with nozzle_mcu current, which stays current, then
+:  python "filament_path.toolhead(monitor.Machine, '<port file>', '<log>')"; the CFS side calls filament_path.bridge
+:  with the same port file
+include @filament_path.py
+sysbus SetHookBeforePeripheralWrite sysbus.gpioPortB """
+import filament_path
+if filament_path.head:
+    filament_path.head.write(offset, value)
+"""

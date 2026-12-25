@@ -1,0 +1,20 @@
+:description: one stock CH32V30x motor-board image (fw/F008/motor); USART3, the RS485 port, becomes a host PTY
+:usage: renode --disable-gui --console -e '$name="mot0"; $image=@<bin>; $pty=@<pty>; $log=@<log>; $scenario=@<resc>; include @tests/emulator/renode/motor.resc; start'
+:USART3 is the RS485 port: the image runs it at 230400 Bd (BRR 0x138 at PCLK1 72 MHz), klippy's bus speed, on DMA1 channels 2/3
+logFile $log
+path add $ORIGIN
+mach create $name
+machine LoadPlatformDescription @ch32v30x.repl
+: 144 MIPS is HCLK (144 MHz) at an assumed one instruction per cycle, a harness approximation, not a measured IPC; at 60 the TIM1 ISR (28.57 kHz, about 2000 instructions) starves the main loop
+cpu PerformanceInMips 144
+: The default quantum of 100 us: a host frame reaches the USART up to one quantum late, but whole, so none splits it.
+: The flash starts erased (RM 32.5.4 note). The image is linked at 0x3000, its vector table at 0x38.
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $image 0x08003000
+$entry=0x3000
+include @qingke.resc
+include $scenario
+: rs485_bus.py frames what it sends a board; BlockPtyTerminal keeps each chunk whole and spaces frames as a wire would
+include @BlockPtyTerminal.cs
+emulation CreateBlockPtyTerminal "term" $pty
+connector Connect sysbus.usart3 term

@@ -1,0 +1,109 @@
+:description: the x and y motor boards inside mcu's emulation for sensorless homing (notes/
+:  motor_sensorless_model.md, The bridge to mcu): each board as motor.resc builds it with motor_xy.repl (TIM3;
+:  the encoder is ch32v30x.repl's), its PB4/PB8 from mcu's step and dir pins, its PB5 from mcu's PA9, its PB3
+:  back to mcu's endstop pin, all through GPIO connectors (every edge, in order, at the next quantum), and the
+:  CoreXY plant on mcu (sensorless.repl) driving both encoders from the $walls scenario
+:usage: $motor_image=@<mot0 bin>; $motor_x_pty=@<pty>; $motor_y_pty=@<pty>;
+:  $motor_x_scenario=@<scenarios/motor_81.resc>; $motor_y_scenario=@<scenarios/motor_82.resc>;
+:  $walls=@<scenarios/sensorless_walls.resc>, all set before mcu_pair.resc while no machine is selected (Renode
+:  keeps a variable with the machine selected when it is set), then after it
+:  include @tests/emulator/renode/sensorless.resc
+path add $ORIGIN
+include @MT6826S.cs
+include @CH32Timer.cs
+include @PlantMotor.cs
+include @CoreXYPlant.cs
+: rs485_bus.py frames what it sends a board; BlockPtyTerminal keeps each chunk whole and spaces frames as a wire would
+include @BlockPtyTerminal.cs
+mach create "motor_x"
+machine LoadPlatformDescription @ch32v30x.repl
+sysbus Unregister sysbus.timer3
+machine LoadPlatformDescription @motor_xy.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $motor_image 0x08003000
+$entry=0x3000
+include @qingke.resc
+include $motor_x_scenario
+: the connectors carry changes only, so the straps start at mcu's reset level and follow its pins from there
+gpioPortB OnGPIO 4 false
+gpioPortB OnGPIO 8 false
+emulation CreateBlockPtyTerminal "motor_x_term" $motor_x_pty
+connector Connect sysbus.usart3 motor_x_term
+mach create "motor_y"
+machine LoadPlatformDescription @ch32v30x.repl
+sysbus Unregister sysbus.timer3
+machine LoadPlatformDescription @motor_xy.repl
+cpu PerformanceInMips 144
+flash FillWithRepeatingData [0x39, 0xE3]
+sysbus LoadBinary $motor_image 0x08003000
+$entry=0x3000
+include @qingke.resc
+include $motor_y_scenario
+: the connectors carry changes only, so the straps start at mcu's reset level and follow its pins from there
+gpioPortB OnGPIO 4 false
+gpioPortB OnGPIO 8 false
+emulation CreateBlockPtyTerminal "motor_y_term" $motor_y_pty
+connector Connect sysbus.usart3 motor_y_term
+: at Renode's default 100 us the boards raise false stalls mid-move and G28 X Y completes on them
+:  (notes/motor_sensorless_model.md, The bridge to mcu); the whole emulation shares one quantum
+emulation SetGlobalQuantum "0.00001"
+mach set "mcu"
+machine LoadPlatformDescription @sensorless.repl
+include $walls
+emulation CreateGPIOConnector "x_step"
+mach set "motor_x"
+connector Connect sysbus.gpioPortB x_step
+x_step SelectDestinationPin sysbus.gpioPortB 4
+mach set "mcu"
+connector Connect sysbus.gpioPortB x_step
+x_step SelectSourcePin sysbus.gpioPortB 10
+emulation CreateGPIOConnector "x_dir"
+mach set "motor_x"
+connector Connect sysbus.gpioPortB x_dir
+x_dir SelectDestinationPin sysbus.gpioPortB 8
+mach set "mcu"
+connector Connect sysbus.gpioPortB x_dir
+x_dir SelectSourcePin sysbus.gpioPortB 9
+emulation CreateGPIOConnector "y_step"
+mach set "motor_y"
+connector Connect sysbus.gpioPortB y_step
+y_step SelectDestinationPin sysbus.gpioPortB 4
+mach set "mcu"
+connector Connect sysbus.gpioPortB y_step
+y_step SelectSourcePin sysbus.gpioPortB 8
+emulation CreateGPIOConnector "y_dir"
+mach set "motor_y"
+connector Connect sysbus.gpioPortB y_dir
+y_dir SelectDestinationPin sysbus.gpioPortB 8
+mach set "mcu"
+connector Connect sysbus.gpioPortB y_dir
+y_dir SelectSourcePin sysbus.gpioPortB 7
+emulation CreateGPIOConnector "x_enable"
+mach set "motor_x"
+connector Connect sysbus.gpioPortB x_enable
+x_enable SelectDestinationPin sysbus.gpioPortB 5
+mach set "mcu"
+connector Connect sysbus.gpioPortA x_enable
+x_enable SelectSourcePin sysbus.gpioPortA 9
+emulation CreateGPIOConnector "y_enable"
+mach set "motor_y"
+connector Connect sysbus.gpioPortB y_enable
+y_enable SelectDestinationPin sysbus.gpioPortB 5
+mach set "mcu"
+connector Connect sysbus.gpioPortA y_enable
+y_enable SelectSourcePin sysbus.gpioPortA 9
+emulation CreateGPIOConnector "x_stall"
+mach set "motor_x"
+connector Connect sysbus.gpioPortB x_stall
+x_stall SelectSourcePin sysbus.gpioPortB 3
+mach set "mcu"
+connector Connect sysbus.gpioPortB x_stall
+x_stall SelectDestinationPin sysbus.gpioPortB 11
+emulation CreateGPIOConnector "y_stall"
+mach set "motor_y"
+connector Connect sysbus.gpioPortB y_stall
+y_stall SelectSourcePin sysbus.gpioPortB 3
+mach set "mcu"
+connector Connect sysbus.gpioPortB y_stall
+y_stall SelectDestinationPin sysbus.gpioPortB 12

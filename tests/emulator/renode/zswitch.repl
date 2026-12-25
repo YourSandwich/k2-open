@@ -1,0 +1,15 @@
+// mcu's two Z photoelectric switches (StepSwitch.cs), as config_z_align_add sets them up: stepper_z (step PB6, dir
+// PB5) on PA15, stepper_z1 (step PB15, dir PA1) on PA8 (notes/z_align_mcu_firmware.md, The object)
+zswitch: Sensors.StepSwitch @ gpioPortA
+    Switch -> gpioPortA@15
+
+z1switch: Sensors.StepSwitch @ gpioPortA
+    Switch -> gpioPortA@8
+
+gpioPortB:
+    6 -> zswitch@0
+    5 -> zswitch@1
+    15 -> z1switch@0
+
+gpioPortA:
+    1 -> z1switch@1

@@ -1,0 +1,8 @@
+:description: harness input, not stock behaviour: cfs_healthy with the filament model (renode/filament_path.resc) for
+:  a print in several colours, slots A, C and D loaded with each front 10 mm behind its hub sensor, where a pull-back
+:  leaves it, slot B empty, the buffer at rest. The print's cuts come from the cutter's lever (K2_BOOT_CUTTER).
+:  The slots' materials are a userdata input, cfs_filament_acd.tn_data.json
+path add $ORIGIN
+include @cfs_healthy.resc
+include @filament_path.resc
+python "filament_path.attach(monitor.Machine, [140.0, None, 140.0, 140.0])"

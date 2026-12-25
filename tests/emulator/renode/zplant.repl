@@ -1,0 +1,17 @@
+// mcu's side of zmotion.resc: the Z plant (ZPlant.cs) on the z and z1 boards' step and dir pins, mcu's PB6/PB5 (z)
+// and PB15/PA1 (z1), the enable line PA9, and the stall lines PB13/PA10 as mcu reads them (printer.cfg:86-88 and
+// :99-101, motor_control.cfg's motor_z_* and motor_z1_* keys); each pin keeps its other endpoints
+zplant: Sensors.ZPlant @ gpioPortB
+    motorZ: "motor_z"
+    motorZ1: "motor_z1"
+
+gpioPortB:
+    6 -> zplant@0
+    5 -> zplant@1
+    15 -> zplant@2
+    13 -> zplant@5
+
+gpioPortA:
+    1 -> zplant@3
+    9 -> zplant@4
+    10 -> zplant@6

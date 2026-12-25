@@ -1,0 +1,10 @@
+:description: the toolhead's cutter lever (tests/emulator/models.md): CutterLever.cs on nozzle_mcu's PB9, following
+:  the carriage X of sensorless.resc's CoreXY plant on mcu, whose WallXMin the scenario sets to the lever's hard stop
+:usage: $cutter=@<scenarios/cutter_lever.resc>, set while no machine is selected, then after sensorless.resc
+:  include @tests/emulator/renode/cutter_lever.resc (it leaves nozzle_mcu current)
+path add $ORIGIN
+include @CutterLever.cs
+mach set "nozzle_mcu"
+machine LoadPlatformDescription @cutter_lever.repl
+include $cutter
+mach set "nozzle_mcu"
