@@ -1,0 +1,35 @@
+# Static parity table of the colour match against stock master-server 1.1.8.0. Run: python3 -I
+# tests/master_server/static_parity.py tests/master_server/parity/MultiColor/colormatch_parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MultiColor/colourDistance.c
+func	0x103f40	0x103fd0	srgbToLinear
+func	0x103fd0	0x104048	labF
+func	0x104048	0x104210	rgbToXyz
+func	0x104210	0x1042e0	xyzToLab
+func	0x1042e0	0x104390	deltaE76
+func	0x104390	0x104aa8	deltaE2000
+func	0x104aa8	0x104c40	rgbDeltaE
+func	0x104c40	0x104d24	redmeanDistance
+func	0x104d24	0x104d80	hexToRgb
+func	0x104d80	0x104e98	colourDistance
+source	programs/master_server/Control/MultiColor/colorMatch.cpp
+func	0x18cc2c	0x18cd6c	colorMatch::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x18cd6c	0x18cf50	colorMatch::snapshot()
+func	0x18cf50	0x18cff4	colorMatch::update(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x18cff4	0x18d0b8	colorMatch::remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x18d0b8	0x18d264	colorMatch::removeBox(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x18d264	0x18d2b8	colorMatch::match(std::vector<matchRequest, std::allocator<matchRequest> >&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, matchMaterial, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, matchMaterial> > >&)::matchPair::matchPair(matchRequest*, matchMaterial*, double)
+func	0x18d304	0x18d828	colorMatch::match(std::vector<matchRequest, std::allocator<matchRequest> >&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, matchMaterial, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, matchMaterial> > >&)
+func	0x18d828	0x18ddfc	colorMatch::getMatchResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x18ddfc	0x18de28	colorMatch::setDirty()
+func	0x18de28	0x18e55c	colorMatch::matchFiles(json_object*, int*)
+func	0x18e55c	0x18e60c	colorMatch::matchGcodeFile(char const*, int*)
+func	0x18e60c	0x18e6d4	colorMatch::request(char const*, int*)
+func	0x18e6d4	0x18e7cc	colorMatch::dump()
+extern	0x12db84	get_int(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+extern	0x12dc28	get_string(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x12de1c	get_array(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a5134	FileManagerGetLocalGcodeFileInfoPath
+extern	0x1a5164	FileManagerGetUdiskGcodeFileInfoPath
+extern	0x3ec2c	ShareStateGetDeviceState

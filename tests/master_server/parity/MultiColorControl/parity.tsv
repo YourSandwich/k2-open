@@ -1,0 +1,72 @@
+# programs/master_server/Control/MultiColorControl.c against stock master-server 1.1.8.0, 0x9f6b8-0xa33c8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/MultiColorControl/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MultiColorControl.c
+func	0x9f6b8	0x9f780	AiModeName
+func	0x9f780	0x9f8e4	AiModeFromName
+func	0x9f8e4	0x9f904	GetMatchInfo
+func	0x9f904	0x9f998	ToLinear
+func	0x9f998	0x9fa10	LabCurve
+func	0x9fa10	0x9fae0	XyzToLabValues
+func	0x9fae0	0x9fca8	RgbToXyz
+func	0x9fca8	0x9fd78	XyzToLab
+func	0x9fd78	0x9fe28	LabDistance
+func	0x9fe28	0xa0540	Ciede2000
+func	0xa0540	0xa06d8	RgbDistance
+func	0xa06d8	0xa07bc	RedMeanDistance
+func	0xa07bc	0xa0818	ColorToRgb
+func	0xa0818	0xa0870	ColorDistance
+func	0xa0870	0xa08b8	SlotName
+func	0xa08b8	0xa090c	CountColors
+func	0xa090c	0xa0b0c	FindUsed
+func	0xa0b0c	0xa0bc4	NameUsed
+func	0xa0bc4	0xa0cd0	ParseUseColorByIndex
+func	0xa0cd0	0xa0f50	ParseUseTypeByIndex
+func	0xa0f50	0xa1000	CompareSlots
+func	0xa1000	0xa10c0	CompareDistances
+func	0xa10c0	0xa11c8	InitColorDistanceMap
+func	0xa11c8	0xa12b8	FreeColorDistanceMap
+func	0xa12b8	0xa14e4	AddDistance
+func	0xa14e4	0xa1670	AssignSlots
+func	0xa1670	0xa16ac	CountAssigned
+func	0xa16ac	0xa1824	GetAssigned
+func	0xa1824	0xa1ce8	MatchSlots
+func	0xa1ce8	0xa1d94	ClearMatchInfo
+func	0xa1d94	0xa1e40	SetSlotMatched
+func	0xa1e40	0xa1eec	ClearSlotsMatched
+func	0xa1eec	0xa2318	buildMatchInfo
+func	0xa2318	0xa2768	MatchFiles
+func	0xa2768	0xa285c	MatchFileList
+func	0xa285c	0xa2968	MultiColorControlSelectRack
+func	0xa2968	0xa32f4	MultiColorControlModifyMaterial
+func	0xa32f4	0xa331c	MultiColorControlRequestMatch
+func	0xa331c	0xa33c4	MultiColorControlRun
+extern	0x197a8	pthread_mutex_lock
+extern	0x1a654	pthread_mutex_unlock
+extern	0x3bdec	SaveFileParseBoxMaterial
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x76dd8	GcodeCmdResAnlParseMaterial
+extern	0x772ec	GcodeCmdResAnlParseRackMaterial
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0x1a5128	FileManagerGetLocalGcodePath
+extern	0x1a5134	FileManagerGetLocalGcodeFileInfoPath
+extern	0x1a5164	FileManagerGetUdiskGcodeFileInfoPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a91bc	SystemCmdCountText
+extern	0x1ad85c	OrderedMapInsert
+extern	0x1ad954	OrderedMapErase
+extern	0x1ad9fc	OrderedMapBegin
+extern	0x1ada10	OrderedMapEntryOf
+extern	0x1ada20	OrderedMapFind
+extern	0x1ada6c	OrderedMapNext
+extern	0x1ada90	OrderedMapCreate
+extern	0x1adacc	OrderedMapDestroy
+extern	0x23f220	slotNames
+extern	0x250350	matchFile
+extern	0x250354	listLock
+extern	0x250370	matchInfo
+extern	0x2505f0	isRequested
+extern	0x2505f4	matchText

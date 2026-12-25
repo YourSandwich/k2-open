@@ -1,0 +1,26 @@
+# Static parity table of programs/master_server/Control/MultiColor/multiColor.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/MultiColor/multicolor_parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MultiColor/multiColor.cpp
+func	0x19fec4	0x19fee0	multicolor_init
+func	0x19fee0	0x19ffdc	multicolor_add_task
+func	0x19ffdc	0x1a0120	multicolor_add_all_task
+func	0x1a0120	0x1a022c	multicolor_add_point_task
+func	0x1a022c	0x1a0264	multicolor_match_file
+func	0x1a0264	0x1a02a8	multicolor_get_slot_info
+func	0x1a02a8	0x1a0424	multicolor_set_box_info
+func	0x1a0424	0x1a0488	__static_initialization_and_destruction_0(int, int)
+extern	0x181f18	materialManager::materialManager()
+extern	0x1824f4	materialManager::addTask(materialTask const&)
+extern	0x182568	materialManager::getSlotInfo(unsigned char, int, BoxSlotInfo*)
+extern	0x188aa0	binMaterialMap::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, binMaterial const&)
+extern	0x18e60c	colorMatch::request(char const*, int*)
+extern	0x19b434	boxList::~boxList()
+extern	0x1ff408	vtable for materialManager
+extern	0x1ff594	vtable for condTask
+extern	0x20077c	vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >
+extern	0x23e530	vtable for std::thread::_State
+extern	0x23f004	__dso_handle
+extern	0x4586a0	binMaterialMap::instance
+extern	0x4586a4	colorMatch::instance
+extern	0x4586a8	multicolorManager
