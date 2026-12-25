@@ -1,0 +1,114 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_SelftestPrivacyPolicy.c against stock display-server 1.1.8.0, 0xe0068-0xe2130.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_SelftestPrivacyPolicy/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_SelftestPrivacyPolicy.c
+func	0xe0068	0xe0098	lv_color_hex
+func	0xe0098	0xe00fc	lv_obj_set_style_pad_all
+func	0xe00fc	0xe0120	lv_layer_top
+func	0xe0120	0xe119c	ui_Screen_SelftestPrivacyPolicy_screen_init
+func	0xe119c	0xe12f4	ui_event_buttonNext
+func	0xe12f4	0xe13a4	ui_event_buttonPrev
+func	0xe13a4	0xe1410	ui_event_checkboxAgree
+func	0xe1410	0xe1560	ClearText
+func	0xe1560	0xe15c0	FillText
+func	0xe15c0	0xe18b8	ui_event_Screen_SelftestPrivacyPolicy
+func	0xe18b8	0xe18e0	ui_event_imageCorner
+func	0xe18e0	0xe19ac	SelftestPrivacyPolicyShowLanguage
+func	0xe19ac	0xe19f4	CloseAsk
+func	0xe19f4	0xe1a90	AskAnswered
+func	0xe1a90	0xe2130	AskToAgree
+extern	0x13b70	GetSystemConfig
+extern	0x345c8	PlayTouchTone
+extern	0x3dd08	SetPrinterItem
+extern	0x46484	CmdSetAgreePrivacy
+extern	0x464ec	CmdSetDataCollect
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0xcddec	CloseScreenOff
+extern	0xcdef8	IsScreenOff
+extern	0x109508	BlockSideBarByDialog
+extern	0x10f71c	HasNewPrivacyPolicy
+extern	0x10f8d8	ShowPrivacyUpdate
+extern	0x111d40	HideSideBar
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1ea5f8	lv_obj_scroll_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0xc441b8	ui_img_shared_23x23
+extern	0xf8d118	ui_img_shared_800x126
+extern	0x12e3150	textShenzhenCreality3DTechnologyCoLtd
+extern	0x12e34ec	textOK_2
+extern	0x12e3a40	textProceed
+extern	0x12e3ac4	textBack
+extern	0x12e3b74	textCancel_3
+extern	0x12e3ba0	textTips
+extern	0x12e4b44	textPrev
+extern	0x12e4b70	textNext
+extern	0x12e7248	textPrivacyPolicy
+extern	0x12e7274	textPreface
+extern	0x12e72a0	textIHaveReadAndAgreeTo
+extern	0x12e73d4	textIfYouDontAgreeToThe
+extern	0x137a618	isFirstStart
+extern	0x1ab8b18	panelAsk
+extern	0x2079520	lv_font32
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x2079f3c	labelPolicy
+extern	0x2079f40	ui_Screen_SelftestPrivacyPolicy
+extern	0x2079f44	selftestPrivacyPolicyPanelBody
+extern	0x2079f48	selftestPrivacyPolicyLabelPrev
+extern	0x2079f4c	selftestPrivacyPolicyButtonPrev
+extern	0x2079f50	checkboxAgree
+extern	0x2079f54	selftestPrivacyPolicyLabelNext
+extern	0x2079f58	imageFoot
+extern	0x2079f5c	selftestPrivacyPolicyButtonNext
+extern	0x2079f60	labelPrivacyPolicy
+extern	0x2079f64	selftestPrivacyPolicyPanelContent
+extern	0x2079f68	imageCorner
+extern	0x2079f6c	labelPreface

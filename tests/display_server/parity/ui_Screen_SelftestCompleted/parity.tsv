@@ -1,0 +1,64 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_SelftestCompleted.c against stock display-server 1.1.8.0, 0xd830c-0xd912c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_SelftestCompleted/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_SelftestCompleted.c
+func	0xd830c	0xd833c	lv_color_hex
+func	0xd833c	0xd8a44	ui_Screen_SelftestCompleted_screen_init
+func	0xd8a44	0xd8a94	ui_event_buttonBack
+func	0xd8a94	0xd8bb4	ui_event_buttonOK
+func	0xd8bb4	0xd8df4	ui_event_Screen_SelftestCompleted
+func	0xd8df4	0xd912c	SelftestCompletedNextMove
+extern	0x13be8	GetDeviceState
+extern	0x345c8	PlayTouchTone
+extern	0x3dd08	SetPrinterItem
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x621a4	GetFirstStartMark
+extern	0x1021fc	EnterUpdatePage
+extern	0x1bed40	CountCfsBoxes
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x9d72b0	ui_img_SelftestCompleted_46x46
+extern	0x12e3030	deviceModel
+extern	0x12e33e4	textSelfCheckCompleted
+extern	0x12e34ec	textOK_2
+extern	0x137a618	isFirstStart
+extern	0x137a62c	checkUpdateFlag
+extern	0x137a644	systemState
+extern	0x137ad94	checkVersionFlag
+extern	0x137ad98	checkCfsVersionFlag
+extern	0x1ab8188	lastMovesAsked
+extern	0x2079328	positionZText
+extern	0x2079520	lv_font32
+extern	0x2079600	lv_font25
+extern	0x2079e6c	selftestCompletedButtonBack
+extern	0x2079e70	buttonOK
+extern	0x2079e74	ui_Screen_SelftestCompleted
+extern	0x2079e78	labelSelfCheckCompleted
+extern	0x2079e7c	labelOK
+extern	0x2079e80	selftestCompletedLabelBack
+extern	0x2079e84	imageDone

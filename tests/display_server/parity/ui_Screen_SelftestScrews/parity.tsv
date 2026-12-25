@@ -1,0 +1,54 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_SelftestScrews.c against stock display-server 1.1.8.0, 0x605e4-0x61194.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_SelftestScrews/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_SelftestScrews.c
+func	0x605e4	0x60614	lv_color_hex
+func	0x60614	0x6065c	ui_event_buttonPrev
+func	0x6065c	0x606a4	ui_event_buttonNext
+func	0x606a4	0x610c8	ui_Screen_SelftestScrews_screen_init
+func	0x610c8	0x61194	SelftestScrewsShowLanguage
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x12e3030	deviceModel
+extern	0x12e30a0	textPleaseRemoveTheFourScrewsA
+extern	0x12e4b44	textPrev
+extern	0x12e4b70	textNext
+extern	0x2079600	lv_font25
+extern	0x20796ac	lv_font28
+extern	0x20799c0	selftestScrewsButtonPrev
+extern	0x20799c4	selftestScrewsLabelPrev
+extern	0x20799c8	selftestScrewsLabelNext
+extern	0x20799cc	selftestScrewsButtonNext
+extern	0x20799d0	ui_Screen_SelftestScrews
+extern	0x20799d4	labelPleaseRemoveTheFour
+extern	0x20799dc	selftestScrewsImagePrinter
+extern	0x20799e0	selftestScrewsLabelPicture
