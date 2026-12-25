@@ -1,0 +1,4 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+alarm_print	0x7e80	0x10	stock	-	i	i	-	0x16592:p(15)v:i>0:4=(0,0x000a0d31) 0x1643c:v:i
+alarm_print	0x7e80	0x10	stock	-	i	i	-	0x165f6:p(15)s:i=0x20002ee0>0:6=h302e350d0a00>1:4=(1-3,0xffffffff)
+alarm_print	0x7e80	0x10	stock	-	i	i	-	0x165f6:p(15)s:->0:2=(1,2)

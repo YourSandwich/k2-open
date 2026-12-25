@@ -1,0 +1,36 @@
+// The motor boards' per-function differential (qk_diff.py): ch32v30x.repl's core, flash and SRAM, with every
+// peripheral window as plain memory each case zeroes and compares, and no model that could act between two cases.
+cpu: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imafc_zicsr_zifencei"
+    privilegedArchitecture: PrivilegedArchitecture.PrivUnratified
+    timeProvider: empty
+
+clic: IRQControllers.CoreLocalInterruptController @ {
+        sysbus <0xF0000000, +0x10000>;
+        cpu <0x1000, +0x4A1>
+    }
+    cpu: cpu
+    numberOfInterrupts: 128
+
+qingke: CPU.QingKeCore @ sysbus 0xF0010000
+    cpu: cpu
+    clicAddress: 0xF0000000
+    preinit:
+        include @QingKeCore.cs
+
+// The sentinels: every case returns to wfi at 0xF0020000, a trap lands on wfi at 0xF0020010 (qk_diff.py writes both).
+done: Memory.MappedMemory @ sysbus 0xF0020000
+    size: 0x1000
+
+flash: Memory.MappedMemory @ { sysbus 0x0; sysbus 0x08000000 }
+    size: 0x78000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+// APB1, APB2 and AHB up to the flash interface and CRC (CH32 RM V2.5 Figure 1-13), and the PFIC and SysTick.
+periph: Memory.MappedMemory @ sysbus 0x40000000
+    size: 0x30000
+
+core: Memory.MappedMemory @ sysbus 0xE000E000
+    size: 0x2000

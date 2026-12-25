@@ -1,0 +1,14 @@
+--target=thumbv7em-none-eabihf
+-mcpu=cortex-m4
+-mfpu=fpv4-sp-d16
+-mfloat-abi=hard
+-fno-builtin
+-fno-inline
+-std=c99
+-fshort-enums
+-fshort-wchar
+-ffunction-sections
+-fdata-sections
+-Wall
+-Wextra
+-Werror

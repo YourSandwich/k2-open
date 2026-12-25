@@ -1,0 +1,21 @@
+    7e80: 1141         	addi	sp, sp, -0x10
+    7e82: 00000000     	jal	0x16592 <.text+0x13592>
+    7e86: 00000000     	jal	0x1643c <.text+0x1343c>
+    7e8a: 0141         	addi	sp, sp, 0x10
+    7e8c: 00000000     	j	0x165f6 <.text+0x135f6>
+    7e90: 00016737     	lui	a4, 0x16
+    7e94: 93a70713     	addi	a4, a4, -0x6c6
+    7e98: a4e4aa23     	sw	a4, -0x5ac(s1)
+    7e9c: 4501     	li	a0, 0x0
+    7e9e: a544a783     	lw	a5, -0x5ac(s1)
+    7ea2: 8522     	mv	a0, s0
+    7ea4: 9782     	jalr	a5
+    7ea6: 000167b7     	lui	a5, 0x16
+    7eaa: 70078793     	addi	a5, a5, 0x700
+    7eae: a6f4a823     	sw	a5, -0x590(s1)
+    7eb2: 00017737     	lui	a4, 0x17
+    7eb6: 80070713     	addi	a4, a4, -0x800
+    7eba: a6e4aa23     	sw	a4, -0x58c(s1)
+    7ebe: a744a703     	lw	a4, -0x58c(s1)
+    7ec2: 4701     	li	a4, 0x0
+    7ec4: 9702     	jalr	a4
