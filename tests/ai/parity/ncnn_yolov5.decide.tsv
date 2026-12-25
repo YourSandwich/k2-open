@@ -1,0 +1,13 @@
+# ncnn_yolov5/decide.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.decide.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/decide.cpp
+bss	0x2f51b9
+func	0x1c8d0	0x1cc40	_GLOBAL__sub_I_decide.cpp
+func	0x28124	0x281b0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.28]
+func	0x281b0	0x2829c	ai_inference_result_decide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2829c	0x2843c	ai_inference_result_decide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char const*, std::vector<Object, std::allocator<Object> > const&, char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2843c	0x28504	ai_inference_result_decide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<Object, std::allocator<Object> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, FirmwareConfig const&)
+extern	0x297e8	DataTracker::DataTracker(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x2a43c	DataTracker::uploadDataDecide(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x2b0d8	DataTracker::uploadDataDecideK610(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<Object, std::allocator<Object> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, FirmwareConfig const&)
+extern	0x2f5000	__dso_handle

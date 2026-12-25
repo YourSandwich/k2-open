@@ -1,0 +1,50 @@
+# ncnn_yolov5/yolov5.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.yolov5.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/yolov5.cpp
+bss	0x2f5038
+func	0x1c1f0	0x1c560	_GLOBAL__sub_I_yolov5.cpp
+func	0x1db50	0x1db6c	sigmoid(float)
+func	0x1db6c	0x1db78	std::_Vector_base<Object, std::allocator<Object> >::_M_deallocate(Object*, unsigned int) [clone .isra.86]
+func	0x1db78	0x1db90	__gnu_cxx::new_allocator<Object>::allocate(unsigned int, void const*) [clone .isra.128]
+func	0x1db90	0x1dc1c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.142]
+func	0x1dc1c	0x1dc34	__gnu_cxx::new_allocator<char const*>::allocate(unsigned int, void const*) [clone .isra.160]
+func	0x1dcb0	0x1dde0	qsort_descent_inplace(std::vector<Object, std::allocator<Object> >&, int, int)
+func	0x1dde0	0x1de4c	qsort_descent_inplace(std::vector<Object, std::allocator<Object> >&, int, int) [clone ._omp_fn.0]
+func	0x1de4c	0x1de70	qsort_descent_inplace(std::vector<Object, std::allocator<Object> >&)
+func	0x1de70	0x1e0ac	nms_sorted_bboxes(std::vector<Object, std::allocator<Object> > const&, std::vector<int, std::allocator<int> >&, float, bool) [clone .constprop.200]
+func	0x1e0ac	0x1e1c8	detect_traditional_alg(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<Object, std::allocator<Object> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1e1c8	0x1e50c	generate_proposals_waste(ncnn::Mat const&, int, ncnn::Mat const&, ncnn::Mat const&, float, std::vector<Object, std::allocator<Object> >&) [clone .isra.182] [clone .constprop.198]
+func	0x1e50c	0x1e760	generate_proposals(ncnn::Mat const&, int, ncnn::Mat const&, ncnn::Mat const&, float, std::vector<Object, std::allocator<Object> >&) [clone .constprop.199]
+func	0x1e760	0x1e790	is_blob(std::vector<Object, std::allocator<Object> > const&, std::vector<char const*, std::allocator<char const*> >)::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [clone .isra.121]
+func	0x1e790	0x1f9e0	draw_objects(cv::Mat const&, std::vector<Object, std::allocator<Object> > const&, char const*, char const*)
+func	0x1f9e0	0x1ff3c	get_results(cv::Mat const&, std::vector<Object, std::allocator<Object> > const&, Results*, int*, char const*)
+func	0x1ff3c	0x21034	detect_yolov5(char const*, cv::Mat&, std::vector<Object, std::allocator<Object> >&, char const*)
+func	0x21034	0x220f8	detect_yolov5(cv::Mat const&, cv::Point3_<double>, std::vector<Object, std::allocator<Object> >&, char const*)
+func	0x220f8	0x22e1c	AIspaghettiDet(cv::Mat const&, std::vector<Object, std::allocator<Object> >&, char const*)
+func	0x22e1c	0x259dc	detect_yolov5(cv::Mat const&, std::vector<Object, std::allocator<Object> >&, char const*)
+extern	0x2ff74	cv2d::MSSIM(char const*, cv::Mat&, char const*)
+extern	0x30bf8	PlatformDet(DetectionInput&, DetectionOutput&)
+extern	0x38484	PlatformSeg::PlatformSeg()
+extern	0x3856c	PlatformSeg::~PlatformSeg()
+extern	0x390e8	PlatformSeg::platform_board_seg(cv::Mat const&, cv::Point3_<double>)
+extern	0x3934c	PlatformSeg::read_config_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0x3a8ac	ncnn::PoolAllocator::~PoolAllocator()
+extern	0x3aaa8	ncnn::PoolAllocator::PoolAllocator()
+extern	0x3ab50	ncnn::PoolAllocator::clear()
+extern	0x3ac78	ncnn::PoolAllocator::set_size_drop_threshold(unsigned int)
+extern	0x3ae2c	ncnn::Mat::create(int, unsigned int, ncnn::Allocator*)
+extern	0x3d378	ncnn::Mat::substract_mean_normalize(float const*, float const*)
+extern	0x3e3c0	ncnn::copy_make_border(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int, float, ncnn::Option const&)
+extern	0x3e620	ncnn::copy_cut_border(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, ncnn::Option const&)
+extern	0x44368	ncnn::Mat::from_pixels_resize(unsigned char const*, int, int, int, int, int, ncnn::Allocator*)
+extern	0x4cd98	ncnn::Net::Net()
+extern	0x4ce7c	ncnn::Net::clear()
+extern	0x4d100	ncnn::Net::~Net()
+extern	0x4d4dc	ncnn::Extractor::~Extractor()
+extern	0x4d840	ncnn::Extractor::input(char const*, ncnn::Mat const&)
+extern	0x4fd30	ncnn::Extractor::extract(char const*, ncnn::Mat&, int)
+extern	0x5047c	ncnn::Net::create_extractor() const
+extern	0x53a1c	ncnn::Net::load_param(char const*)
+extern	0x53ad4	ncnn::Net::load_model(char const*)
+extern	0x55318	ncnn::Option::Option()
+extern	0x2f5000	__dso_handle

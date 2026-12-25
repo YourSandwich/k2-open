@@ -1,0 +1,28 @@
+# ncnn_yolov5/file_utils.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.file_utils.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/file_utils.cpp
+bss	0x2f5208
+func	0x1d1f4	0x1d248	_GLOBAL__sub_I_file_utils.cpp
+func	0x2be30	0x2bebc	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.46]
+func	0x2bebc	0x2bf70	cv2d::getRelativePath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2bf70	0x2bfc8	cv2d::getFileName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2bfc8	0x2c028	cv2d::getFilePath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c028	0x2c174	cv2d::createDirectories(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c174	0x2c1a8	cv2d::getBaseName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c1a8	0x2c24c	cv2d::getPIDbyName(char const*)
+func	0x2c24c	0x2c3b8	cv2d::mergePath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c3b8	0x2c47c	cv2d::mergePath(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)
+func	0x2c47c	0x2c5b4	cv2d::deleteFilesbyDirs(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .localalias.47]
+func	0x2c5b4	0x2c654	cv2d::get_memory_usage()
+func	0x2c654	0x2c6f4	cv2d::get_peak_memory_usage()
+func	0x2c6f4	0x2c78c	cv2d::copyFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c78c	0x2c9d8	cv2d::copyFolder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2c9d8	0x2cb58	cv2d::zipDirectory(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2cb58	0x2cbd4	cv2d::getFirstNLevels(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x2cbd4	0x2cc78	cv2d::clearFileContent(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2cc78	0x2cd40	cv2d::printMem(char const*)
+func	0x2cd40	0x2cd8c	cv2d::getFileSize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2cd8c	0x2cdfc	cv2d::getCurrentTime[abi:cxx11]()
+func	0x2cdfc	0x2cea4	cv2d::getCurrentDate[abi:cxx11]()
+extern	0x2cfec4	stat
+extern	0x2f5000	__dso_handle

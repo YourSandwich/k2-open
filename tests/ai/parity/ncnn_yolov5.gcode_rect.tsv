@@ -1,0 +1,12 @@
+# ncnn_yolov5/gcode_rect.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.gcode_rect.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/gcode_rect.cpp
+bss	0x2f51b8
+func	0x1c560	0x1c8d0	_GLOBAL__sub_I_gcode_rect.cpp
+func	0x26fcc	0x27028	cv::Point3_<float>* std::__uninitialized_move_if_noexcept_a<cv::Point3_<float>*, cv::Point3_<float>*, std::allocator<cv::Point3_<float> > >(cv::Point3_<float>*, cv::Point3_<float>*, cv::Point3_<float>*, std::allocator<cv::Point3_<float> >&) [clone .isra.92]
+func	0x27028	0x27070	void cv::operator>><cv::Mat>(cv::FileNode const&, cv::Mat&)
+func	0x27070	0x27374	parse_gcode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x27374	0x2747c	project_points(std::vector<cv::Point3_<float>, std::allocator<cv::Point3_<float> > > const&, cv::Mat const&, cv::Mat const&, cv::Mat const&, cv::Mat const&)
+func	0x2747c	0x2790c	coefficients_read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, cv::Mat&, cv::Mat&, cv::Mat&, cv::Mat&)
+func	0x2790c	0x27dac	getRect_by_gcode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, cv::Mat&, cv::Point_<int>&, cv::Point_<int>&)
+extern	0x2f5000	__dso_handle

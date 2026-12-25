@@ -1,0 +1,26 @@
+# detection/detection.cpp against stock detection 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/detection.detection.tsv
+stock	usr/bin/detection	2075e909c879a48fa92ab2eb912c6cc1b528d58b4368cd8f668f69f5690e4028
+source	programs/ai/detection/detection.cpp
+bss	0x27035
+func	0x15104	0x154d4	main
+func	0x154d4	0x156d4	_GLOBAL__sub_I_main
+func	0x157c4	0x1584c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.30]
+extern	0x27004	__dso_handle
+extern	0x27008	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x2700c	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x27010	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x27014	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x27018	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x2701c	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x27020	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x27024	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x27028	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x27038	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x2703c	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x27040	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x27044	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x27048	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x2704c	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x27050	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x27054	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x27058	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy

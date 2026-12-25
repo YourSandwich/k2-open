@@ -1,0 +1,98 @@
+# yolo_attention/yolo_attention.cpp against stock yolo_attention 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/yolo_attention.yolo_attention.tsv
+stock	usr/bin/yolo_attention	44c49e477c4ccebacc06371fc23b3b3b7f09a6a1876acc69f6cd9ff891417ba3
+source	programs/ai/yolo_attention/yolo_attention.cpp
+bss	0x2e1355
+func	0x199c0	0x19bc0	_GLOBAL__sub_I__Z6detectRKN2cv3MatERSt6vectorI6ObjectSaIS4_EERKN4ncnn3NetE
+func	0x19bc0	0x1a490	main
+func	0x1a608	0x1a624	from_left(Object const&, Object const&)
+func	0x1a624	0x1a640	from_right(Object const&, Object const&)
+func	0x1a640	0x1a65c	sigmoid(float)
+func	0x1a65c	0x1a668	std::_Vector_base<double, std::allocator<double> >::_M_deallocate(double*, unsigned int) [clone .isra.148]
+func	0x1a668	0x1a674	std::_Vector_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_deallocate(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, unsigned int) [clone .isra.165]
+func	0x1a674	0x1a680	std::_Vector_base<Object, std::allocator<Object> >::_M_deallocate(Object*, unsigned int) [clone .isra.186]
+func	0x1a680	0x1a698	__gnu_cxx::new_allocator<double>::allocate(unsigned int, void const*) [clone .isra.233]
+func	0x1a698	0x1a6bc	__gnu_cxx::new_allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::allocate(unsigned int, void const*) [clone .isra.265]
+func	0x1a6bc	0x1a6e0	__gnu_cxx::new_allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::allocate(unsigned int, void const*) [clone .isra.328]
+func	0x1a6e0	0x1a73c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >* std::__uninitialized_copy_a<std::move_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::move_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*>, std::move_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) [clone .isra.359]
+func	0x1a73c	0x1a7b8	std::__cxx11::regex_traits<char>::isctype(char, std::__cxx11::regex_traits<char>::_RegexMask) const [clone .isra.385]
+func	0x1a7b8	0x1a7e4	std::__cxx11::regex_traits<char>::_RegexMask::operator|=(std::__cxx11::regex_traits<char>::_RegexMask) [clone .isra.404]
+func	0x1a7e4	0x1a7f0	std::_Vector_base<std::pair<char, char>, std::allocator<std::pair<char, char> > >::_M_deallocate(std::pair<char, char>*, unsigned int) [clone .isra.566]
+func	0x1a7f0	0x1a7fc	std::_Vector_base<std::__cxx11::regex_traits<char>::_RegexMask, std::allocator<std::__cxx11::regex_traits<char>::_RegexMask> >::_M_deallocate(std::__cxx11::regex_traits<char>::_RegexMask*, unsigned int) [clone .isra.569]
+func	0x1a7fc	0x1a884	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.210]
+func	0x1a884	0x1a8dc	file_folder(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1a9fc	0x1aad4	qsort_descent_inplace(std::vector<Object, std::allocator<Object> >&, int, int)
+func	0x1aad4	0x1ab40	qsort_descent_inplace(std::vector<Object, std::allocator<Object> >&, int, int) [clone ._omp_fn.0]
+func	0x1ab40	0x1af40	generate_proposals(ncnn::Mat const&, int, ncnn::Mat const&, ncnn::Mat const&, float, std::vector<Object, std::allocator<Object> >&) [clone .isra.315] [clone .constprop.766]
+func	0x1af40	0x1b820	save_marks(cv::Mat const&, std::vector<Object, std::allocator<Object> >&, char const*, char const*)
+func	0x1b820	0x1bb9c	fit_peak(std::vector<double, std::allocator<double> >&, std::vector<double, std::allocator<double> > const&, double&, bool) [clone .isra.364]
+func	0x1bb9c	0x1bbd0	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_main_dispatch(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_Match_mode, std::integral_constant<bool, true>) [clone .isra.482] [clone .constprop.762]
+func	0x1bbd0	0x1bd24	void std::__introsort_loop<__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, int, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, int, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.694]
+func	0x1bd24	0x1bdac	void std::__sort<__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__normal_iterator<char*, std::vector<char, std::allocator<char> > >, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.695]
+func	0x1bdac	0x1c7b0	load_scores(char const*, std::map<int, std::vector<double, std::allocator<double> >, std::less<int>, std::allocator<std::pair<int const, std::vector<double, std::allocator<double> > > > >&)
+func	0x1c7b0	0x1cb28	find_position(char const*, char const*)
+func	0x1cb28	0x1da70	detect(cv::Mat const&, std::vector<Object, std::allocator<Object> >&, ncnn::Net const&)
+func	0x1e414	0x1e484	std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >* std::__uninitialized_move_if_noexcept_a<std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >*, std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >*, std::allocator<std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > > > >(std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >*, std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >*, std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >*, std::allocator<std::pair<long, std::vector<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > > >&) [clone .isra.663]
+func	0x20070	0x200d8	void std::__pop_heap<__gnu_cxx::__normal_iterator<Object*, std::vector<Object, std::allocator<Object> > >, __gnu_cxx::__ops::_Iter_comp_iter<bool (*)(Object const&, Object const&)> >(__gnu_cxx::__normal_iterator<Object*, std::vector<Object, std::allocator<Object> > >, __gnu_cxx::__normal_iterator<Object*, std::vector<Object, std::allocator<Object> > >, __gnu_cxx::__normal_iterator<Object*, std::vector<Object, std::allocator<Object> > >, __gnu_cxx::__ops::_Iter_comp_iter<bool (*)(Object const&, Object const&)>&) [clone .isra.319]
+func	0x21850	0x21894	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const [clone .isra.418]
+func	0x21fdc	0x22020	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_is_word(char) const [clone .isra.419]
+extern	0x28874	ncnn::Mat::create(int, unsigned int, ncnn::Allocator*)
+extern	0x2adc0	ncnn::Mat::substract_mean_normalize(float const*, float const*)
+extern	0x2be08	ncnn::copy_make_border(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int, float, ncnn::Option const&)
+extern	0x31db0	ncnn::Mat::from_pixels_resize(unsigned char const*, int, int, int, int, int, ncnn::Allocator*)
+extern	0x3a7e0	ncnn::Net::Net()
+extern	0x3ab48	ncnn::Net::~Net()
+extern	0x3af24	ncnn::Extractor::~Extractor()
+extern	0x3b288	ncnn::Extractor::input(char const*, ncnn::Mat const&)
+extern	0x3d778	ncnn::Extractor::extract(char const*, ncnn::Mat&, int)
+extern	0x3dec4	ncnn::Net::create_extractor() const
+extern	0x41464	ncnn::Net::load_param(char const*)
+extern	0x4151c	ncnn::Net::load_model(char const*)
+extern	0x42d60	ncnn::Option::Option()
+extern	0x2becd8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>
+extern	0x2bed28	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>
+extern	0x2bed78	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>
+extern	0x2bedc8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>
+extern	0x2bee18	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, false>
+extern	0x2bee68	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, true>
+extern	0x2beeb8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, false>
+extern	0x2bef08	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, true>
+extern	0x2bef54	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0x2befa0	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0x2befec	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0x2bf038	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0x2bf088	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0x2bf0d8	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0x2bf128	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0x2bf178	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0x2bf354	vtable for std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::__cxx11::regex_traits<char> >, std::allocator<std::__detail::_NFA<std::__cxx11::regex_traits<char> > >, (__gnu_cxx::_Lock_policy)2>
+extern	0x2bf370	std::__cxx11::regex_traits<char>::lookup_classname<char const*>(char const*, char const*, bool) const::__classnames
+extern	0x2bf3e8	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_is_word(char) const::__s
+extern	0x2bf3ea	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const::__s
+extern	0x2e1004	__dso_handle
+extern	0x2e1008	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x2e100c	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x2e1010	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x2e1014	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x2e1018	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x2e101c	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x2e1020	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x2e1024	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x2e1028	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x2e102c	std::__cxx11::regex_traits<char>::lookup_collatename<char const*>(char const*, char const*) const::__collatenames
+extern	0x2e1358	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x2e135c	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x2e1360	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x2e1364	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x2e1368	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x2e136c	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x2e1370	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x2e1374	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x2e1378	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x2e137c	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul
+extern	0x2e1380	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul
+extern	0x2e1384	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0x2e1388	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0x2e138c	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0x2e1390	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0x2e1394	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul
+extern	0x2e1398	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul

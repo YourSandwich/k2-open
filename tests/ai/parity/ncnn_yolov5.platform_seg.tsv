@@ -1,0 +1,21 @@
+# ncnn_yolov5/platform_seg.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.platform_seg.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/platform_seg.cpp
+bss	0x2f520b
+func	0x1d928	0x1d97c	_GLOBAL__sub_I_platform_seg.cpp
+func	0x38328	0x38358	PlatformSeg::connect_across_boundary(cv::Point_<int> const&, cv::Point_<int> const&, int, int, int)::{lambda(int)#2}::operator()(int) const
+func	0x38358	0x3837c	__gnu_cxx::new_allocator<cv::Point3_<double> >::allocate(unsigned int, void const*) [clone .isra.110]
+func	0x3837c	0x38394	__gnu_cxx::new_allocator<cv::Point_<int> >::allocate(unsigned int, void const*) [clone .isra.126]
+func	0x383e0	0x3843c	cv::Point3_<double>* std::__uninitialized_move_if_noexcept_a<cv::Point3_<double>*, cv::Point3_<double>*, std::allocator<cv::Point3_<double> > >(cv::Point3_<double>*, cv::Point3_<double>*, cv::Point3_<double>*, std::allocator<cv::Point3_<double> >&) [clone .isra.138]
+func	0x3843c	0x38484	void cv::operator>><cv::Mat>(cv::FileNode const&, cv::Mat&)
+func	0x38484	0x3856c	PlatformSeg::PlatformSeg()
+func	0x3856c	0x385ac	PlatformSeg::~PlatformSeg()
+func	0x385ac	0x387bc	PlatformSeg::connect_across_boundary(cv::Point_<int> const&, cv::Point_<int> const&, int, int, int)
+func	0x387bc	0x390e8	PlatformSeg::square_projection(cv::Size_<int>, std::vector<cv::Point3_<double>, std::allocator<cv::Point3_<double> > >, cv::Mat&, cv::Mat&, cv::Mat&, cv::Mat&, int, double, double, double)
+func	0x390e8	0x3934c	PlatformSeg::platform_board_seg(cv::Mat const&, cv::Point3_<double>)
+func	0x3934c	0x39594	PlatformSeg::read_config_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x39594	0x39618	std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >* std::__uninitialized_move_if_noexcept_a<std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >*, std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >*, std::allocator<std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > > > >(std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >*, std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >*, std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >*, std::allocator<std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > > >&) [clone .isra.141]
+extern	0x2f5000	__dso_handle
+# The copy that stock has of these comes from another object, whose table compares it.
+extern	0x261a4	cv::Mat::empty() const
+extern	0x3038c	std::vector<std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > >, std::allocator<std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > > > >::~vector()

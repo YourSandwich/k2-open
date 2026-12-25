@@ -1,0 +1,7 @@
+# The cross compiler of klipper/toolchain/chelper/cross with cmake, which ncnn's own build needs. ncnn.sh builds it. The base image has
+# Debian's security updates in it, so cmake's libraries come from there, too.
+FROM localhost/k2-buster-cross
+RUN echo 'deb http://snapshot.debian.org/archive/debian-security/20240612T000000Z buster/updates main' >> /etc/apt/sources.list \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && apt-get install -y --no-install-recommends cmake=3.13.4-1 make \
+ && rm -rf /var/lib/apt/lists/*

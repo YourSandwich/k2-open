@@ -1,0 +1,34 @@
+# ncnn_yolov5/image_utils.cpp against stock libncnn_yolov5.so 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ncnn_yolov5.image_utils.tsv
+stock	usr/lib/libncnn_yolov5.so	c5257991cd75e83ed829b7312a712cd70ae20e1ac4b3f85415317089fd8223f1
+source	programs/ai/ncnn_yolov5/image_utils.cpp
+bss	0x2f5209
+func	0x1d248	0x1d5b8	_GLOBAL__sub_I_image_utils.cpp
+func	0x2cea8	0x2ced8	cv2d::compare(void const*, void const*)
+func	0x2ced8	0x2cf54	cv::operator-=(cv::Mat&, cv::Mat const&)
+func	0x2cf54	0x2cfe0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.63]
+func	0x2cfe0	0x2d058	cv2d::SpecularHighlightRemoval::~SpecularHighlightRemoval()
+func	0x2d058	0x2d21c	cv2d::SpecularHighlightRemoval::initialize(int, int)
+func	0x2d21c	0x2d230	cv2d::SpecularHighlightRemoval::estimateDistance(float, float, float, float)
+func	0x2d230	0x2d258	cv2d::SpecularHighlightRemoval::round(int)
+func	0x2d258	0x2dbbc	cv2d::SpecularHighlightRemoval::run(cv::Mat)
+func	0x2dbbc	0x2dbe0	cv2d::similarity::similarity(char const*)
+func	0x2dbe0	0x2dc14	cv2d::similarity::create(char const*)
+func	0x2dc14	0x2dc18	cv2d::similarity::~similarity()
+func	0x2dc18	0x2dc20	cv2d::similarity::parserConfig(char const*, cv2d::SSIMConfig&)
+func	0x2dc20	0x2dee8	cv2d::multiImgStitching(std::vector<cv::Mat, std::allocator<cv::Mat> > const&, cv::Mat&, int, int)
+func	0x2dee8	0x2df50	cv2d::getFileExtension(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2df50	0x2e060	cv2d::copyFilebyPath(char const*, char const*)
+func	0x2e060	0x2e134	cv2d::writerStr(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+func	0x2e134	0x2e340	cv2d::checkImgPath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2e340	0x2e4f0	cv2d::saveImg(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, cv::Mat const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2e4f0	0x2e5a8	cv2d::SpecularHighlightRemoval::SpecularHighlightRemoval()
+func	0x2e5a8	0x2e688	cv2d::imgPutText(cv::Mat&, char const*)
+func	0x2e688	0x2eac4	cv2d::identify_colored_objects(cv::Mat const&)
+func	0x2eac4	0x2ec68	cv2d::wasteTraditionaldetect(cv::Mat)
+func	0x2ec68	0x2f560	cv2d::similarity::MeanSSIM(cv::Mat const&, cv::Mat const&)
+func	0x2f560	0x2f6e8	cv2d::similarity::run(cv::Mat, cv::Mat, cv::Scalar_<double>&)
+func	0x2f6e8	0x2ff74	cv2d::MSSIM(char const*, cv::Mat&, cv2d::similarity*)
+func	0x2ff74	0x2ff9c	cv2d::MSSIM(char const*, cv::Mat&, char const*)
+extern	0x2f5000	__dso_handle
+# The copy that stock has of these comes from another object, whose table compares it.
+extern	0x2611c	cv::Mat::clone() const
