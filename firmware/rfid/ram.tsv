@@ -1,0 +1,23 @@
+name	address	evidence
+__stdout	0x20000000	the ldr at 0x08007424 in printf loads it from its pool
+SystemCoreClock	0x20000004	the ldr at 0x080067f4 in systick_config loads it from its pool
+last_auth_sector	0x20000008	the ldr at 0x080052f6 in rfid_block_read loads it from its pool
+crypto_on	0x2000000c	the ldr at 0x08005360 in rfid_card_auth loads it from its pool
+picc_a	0x20000010	the ldr at 0x080039ec in ReaderA_AntiColl1 loads it from its pool
+rx_idle_ticks	0x2000001c	the ldr at 0x080040ae in TIMER5_IRQHandler loads it from its pool
+round_keys	0x20000020	the ldr at 0x08004cac in key_expansion loads it from its pool
+fac_ms	0x200000d0	the ldr at 0x08004730 in delay_ms loads it from its pool
+fac_us	0x200000d4	the ldr at 0x080047a4 in delay_us loads it from its pool
+delay_count	0x200000d8	the ldr at 0x08004818 in delay_tick loads it from its pool
+rx_ring_tail	0x200000dc	the ldr at 0x08005dbc in rx_ring_push loads it from its pool
+rx_frame	0x200000e0	the ldr at 0x08004096 in TIMER5_IRQHandler loads it from its pool
+rx_ring_head	0x20000150	the ldr at 0x08005d96 in rx_ring_push loads it from its pool
+rfid_store	0x20000152	the ldr at 0x080045ee in cmd_get_rfid loads it from its pool
+rfid_info_valid	0x2000017b	the ldr at 0x080045e4 in cmd_get_rfid loads it from its pool
+rx_ring	0x2000017c	the ldr at 0x08005d9a in rx_ring_push loads it from its pool
+rx_ring_full	0x2000057c	the ldr at 0x08005d8a in rx_ring_push loads it from its pool
+rx_head	0x2000057d	the ldr at 0x080061ec in rx_head_filter loads it from its pool
+rfid_poll_state	0x2000057f	the ldr at 0x080064ac in rfid_poll loads it from its pool
+chip_id	0x20000580	the ldr at 0x080066ac in chip_id_read loads it from its pool
+rx_head_state	0x2000058c	the ldr at 0x080061d0 in rx_head_filter loads it from its pool
+__initial_sp	0x20000990	vector 0, and the ldr at 0x080030cc in __main

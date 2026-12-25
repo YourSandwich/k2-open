@@ -1,0 +1,177 @@
+# function	address	stock_size	name_source	known	args	ret	fills	stubs
+__Vectors	0x08003000	0xcc	-	-	data	-	-	-
+__main	0x080030cc	0x8	-	-	fn	-	-	-
+call_main	0x080030d4	0x8	-	-	fn	-	-	-
+Reset_Handler	0x080030e0	0x12	-	-	fn	-	-	-
+Default_Handler	0x080030f2	0x2	-	-	fn	-	-	-
+__aeabi_memcpy	0x080030fc	0x24	-	Arm's code, ours at -Oz: the same steps (words by ldmia/stmia while both pointers are word-aligned and 4 or more bytes are left, then bytes); clang tests the length before the alignment, counts the byte loop by cmp/bne, not subs/bcs, and saves r4 for the mask	fn	-	-	-
+__aeabi_memset	0x08003120	0xe	-	Arm's code, ours at -Oz: the same byte loop; stock narrows the value by uxtb first, ours lets strb store its low byte; the count by cbz/subs, not subs/bcs	fn	-	-	-
+__aeabi_memclr	0x0800312e	0x4	-	the same tail call into __aeabi_memset with the value 0: ours by b.w, stock's by b.n (one section with __aeabi_memset there)	fn	-	-	-
+memset	0x08003132	0x12	-	the same argument swap into __aeabi_memset and return of s; the register moves in another order	fn	-	-	-
+__aeabi_fmul	0x08003144	0x7a	-	Arm's code, ours at -Oz: the same partial products of the 23-bit mantissas, sticky bit, rounding to even and +0 for a zero operand or underflow, each step as one C operation; fn_diff equal on 20000 cases with stock's bytes (record); const 0xffff0000: ours keeps the high half of ~r4 by bics with it (+0x2e), stock shifts that half down by lsrs r0, r4, #16 and complements it by mvns r5, r0 (0x08003178, 0x0800317a), no shift pair; const 0x40010000: ours adds it to the high product (+0x32, +0x3a), stock builds 0x4001 by movs r5, #1 and lsls r5, r5, #14, adds it and 1, then lsls r2, r2, #16 (0x08003180 to 0x08003188)	fn	-	-	-
+__aeabi_ui2f	0x080031be	0xe	-	Arm's code: float_pack(u, 0, 0, 150); ours the same call; fn_diff equal on 20000 cases with stock's bytes (record)	fn	-	-	-
+__aeabi_f2uiz	0x080031cc	0x28	-	Arm's code: |a| truncated, sign dropped, below 1 gives 0, shifts left past 31 give 0 (register shift); ours the same with lsl_register; fn_diff equal on 20000 cases with stock's bytes (record)	fn	-	-	-
+HardFault_Handler	0x080031f4	0x4	-	-	fn	-	-	-
+NMI_Handler	0x080031f8	0x4	-	-	fn	-	-	-
+PendSV_Handler	0x080031fc	0x4	-	-	fn	-	-	-
+__aeabi_fdiv	0x08003220	0x7c	-	Arm's code: restoring division one bit per step, x / 0 and 0 / x give +0, the remainder as a rounding code for float_round; ours the same; fn_diff equal on 20000 cases with stock's bytes (record)	fn	-	-	-
+float_round	0x080032fc	0x10	-	Arm's code: round to nearest, ties to even, from the remainder code; ours the same; fn_diff, 20000 cases against stock's bytes	fn	-	-	-
+float_pack	0x0800330c	0x74	-	Arm's code: normalise high:low by 16/8/4/2/1 shifts, fold low in with a sticky bit, pack, round; ours the same; fn_diff, 20000 cases against stock's bytes, low != 0 included	fn	-	-	-
+__scatterload	0x0800370c	0x24	-	Arm's code, ours at -Oz: the same loop over 16-byte entries {load, run, size, handler | 1} in r4-r6 (ldmia, then subs #12, as stock), tested at the top, not the bottom, then call_main; no stack use, as the zero handler clears the stack	fn	-	-	-
+GetReg	0x08003894	0xa4	-	-	fn	-	-	-
+ModifyReg	0x08003938	0x4c	-	-	fn	-	-	-
+ReaderA_AntiColl1	0x08003984	0xd0	-	-	fn	-	-	-
+ReaderA_AntiColl2	0x08003a54	0xd0	-	-	fn	-	-	-
+ReaderA_CardActivate	0x08003b24	0xbc	-	-	fn	-	-	-
+ReaderA_Select1	0x08003be0	0xc8	-	-	fn	-	-	-
+ReaderA_Select2	0x08003ca8	0xd0	-	-	fn	-	-	-
+ReaderA_Wakeup	0x08003d78	0x90	-	-	fn	-	-	-
+SVC_Handler	0x08003e08	0x4	-	-	fn	-	-	-
+SetAntenna	0x08003e0c	0x84	-	-	fn	-	-	-
+SetReg	0x08003e90	0x98	-	-	fn	-	-	-
+SysTick_Config	0x08003f28	0x4c	-	-	fn	-	-	-
+SysTick_Handler	0x08003f74	0x8	-	-	fn	-	-	-
+SystemInit	0x08003f7c	0xfc	-	-	fn	-	-	-
+TIMER5_IRQHandler	0x08004078	0x240	-	the two by-value frame copies loop as in stock but stock stores the loop counter twice (codegen); one add has its operands swapped (stock adds r2, r0, r2 at 0x080041ac), its source form not found	fn	-	-	-
+USART0_IRQHandler	0x080042b8	0xc0	-	-	fn	-	-	-
+__NVIC_EnableIRQ	0x08004378	0x34	-	codegen of the same C: a signed byte load is ldrb + sxtb in stock, movs #0 + ldrsb (register offset) in clang 23 (2 sites); every other instruction equal	fn	-	-	-
+delay:__NVIC_SetPriority	0x080043ac	0x80	-	codegen of the same C: a signed byte load is ldrb + sxtb in stock, movs #0 + ldrsb (register offset) in clang 23 (4 sites); every other instruction equal	fn	-	-	-
+misc:__NVIC_SetPriority	0x0800442c	0x88	-	codegen of the same C: a signed byte load is ldrb + sxtb in stock, movs #0 + ldrsb (register offset) in clang 23 (4 sites); every other instruction equal	fn	-	-	-
+__NVIC_SystemReset	0x080044b4	0x1c	-	-	fn	-	-	-
+add_round_key	0x080044d0	0x18	-	-	fn	-	-	-
+beep_gpio_init	0x080044e8	0x3c	-	-	fn	-	-	-
+beep_init	0x08004524	0xc	-	-	fn	-	-	-
+beep_off	0x08004530	0x10	-	-	fn	-	-	-
+beep_timer_init	0x08004540	0x90	-	-	fn	-	-	-
+cmd_get_rfid	0x080045d0	0xdc	-	-	fn	-	-	-
+crc8	0x080046ac	0x78	-	-	fn	-	-	-
+delay_ms	0x08004724	0x74	-	-	fn	-	-	-
+delay_us	0x08004798	0x80	-	-	fn	-	-	-
+delay_tick	0x08004818	0x18	-	-	fn	-	-	-
+wdg_feed	0x08004830	0x8	-	stock's name sorts between __NVIC_SystemReset and fputc (armlink's name order)	fn	-	-	-
+fputc	0x08004838	0xc	-	-	fn	-	-	-
+fwdgt_config	0x08004844	0xdc	-	-	fn	-	-	-
+fwdgt_counter_reload	0x08004920	0xc	-	-	fn	-	-	-
+fwdgt_enable	0x0800492c	0x10	-	-	fn	-	-	-
+wdg_init	0x0800493c	0x28	-	stock's name sorts between fwdgt_enable and gpio_af_set (armlink's name order)	fn	-	-	-
+get_key_a	0x08004964	0x4c	-	same bytes read and written; stock loads i into r2 and adds the row offset before the table address (0x08004982-0x0800498c), ours the reverse; source form not found	fn	-	-	-
+get_key_b	0x080049b0	0x50	-	-	fn	-	-	-
+gf_mul2	0x08004a00	0x2c	-	-	fn	-	-	-
+gpio_af_set	0x08004a2c	0xc0	-	-	fn	-	-	-
+gpio_bit_reset	0x08004aec	0x10	-	-	fn	-	-	-
+gpio_bit_set	0x08004afc	0x10	-	-	fn	-	-	-
+gpio_input_bit_get	0x08004b0c	0x2a	-	-	fn	-	-	-
+gpio_mode_set	0x08004b36	0x8e	-	-	fn	-	-	-
+gpio_output_options_set	0x08004bc4	0x8a	-	stock saves r4 and lr (push {r4, lr}, pop {r4, pc}) in this leaf that uses neither, ours returns by bx lr; every other instruction equal	fn	-	-	-
+rx_head_check	0x08004c4e	0x3a	-	stock's name sorts between gpio_output_options_set and main (armlink's name order)	fn	-	-	-
+key_expansion	0x08004c88	0xdc	-	-	fn	-	-	-
+main	0x08004d64	0x20	-	-	fn	-	-	-
+mix_columns	0x08004d84	0x154	-	-	fn	-	-	-
+nvic_irq_enable	0x08004ed8	0x2a	-	codegen of the same C: a signed byte load is ldrb + sxtb in stock, movs #0 + ldrsb (register offset) in clang 23 (2 sites); clang 23 keeps its 0 in a stack slot over the first call; every other instruction equal	fn	-	-	-
+nvic_system_reset	0x08004f02	0x6	-	-	fn	-	-	-
+nvic_vector_table_set	0x08004f08	0x24	-	-	fn	-	-	-
+rcu_all_reset_flag_clear	0x08004f2c	0x14	-	-	fn	-	-	-
+rcu_clock_freq_get	0x08004f40	0x2f8	-	codegen of the same C: (CFG2 & 3) == 3 is masked and compared in stock (movs, ands, cmp, bne at 0x080051ec), tested as (~CFG2 & 3) != 0 by clang 23 (mvns, lsls #30, cbnz); every other instruction equal	fn	-	-	-
+rcu_flag_get	0x08005238	0x34	-	-	fn	-	-	-
+rcu_periph_clock_enable	0x0800526c	0x24	-	-	fn	-	-	-
+rcu_periph_reset_disable	0x08005290	0x24	-	-	fn	-	-	-
+rcu_periph_reset_enable	0x080052b4	0x28	-	-	fn	-	-	-
+rfid_block_read	0x080052dc	0x78	-	-	fn	-	-	-
+rfid_card_auth	0x08005354	0x120	-	-	fn	-	-	-
+rfid_card_read	0x08005474	0xe4	-	-	fn	-	-	-
+rfid_block_decrypt	0x08005558	0x26	-	-	fn	-	-	-
+rfid_derive_block	0x0800557e	0x64	-	-	fn	-	-	-
+rfid_derive_key	0x080055e2	0x2a	-	-	fn	-	-	-
+i2c_gpio_init	0x0800560c	0x60	-	stock's name sorts between rcu_periph_reset_enable and rfid_init_info_read (armlink's name order)	fn	-	-	-
+rfid_init_info_read	0x0800566c	0x324	-	codegen of the same C: unaligned 16-byte copy, 0xFF store order, base add for offsets over 31, 2 spill slots; the 41-byte rfid_store union changes no layout stock code reads	fn	-	-	-
+rfid_info_read	0x08005990	0x70	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+reader_config_type_a	0x08005a00	0x48	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+rfid_card_find	0x08005a48	0x64	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+led_init	0x08005aac	0x3c	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+led_on	0x08005ae8	0xe	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+i2c_read_byte	0x08005af6	0xde	-	stock's name sorts between rfid_init_info_read and softReset (armlink's name order)	fn	-	-	-
+softReset	0x08005bd4	0x50	-	-	fn	-	-	-
+i2c_start	0x08005c24	0x30	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+i2c_stop	0x08005c54	0x34	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+i2c_write_byte	0x08005c88	0xfc	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rx_ring_push	0x08005d84	0x60	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rot_word	0x08005de4	0x28	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+cmd_dispatch	0x08005e0c	0x82	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+frame_check	0x08005e8e	0xba	-	codegen of the same C: the VLA epilogue rebuilds sp from r7 through r6, stock through r4; every other byte equal; stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+usart_init	0x08005f48	0xd8	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+reply_frame	0x08006020	0x114	-	codegen of the same C: the VLA epilogue rebuilds sp from r7 through r6, stock through r4; every other byte equal; stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rx_ring_pop	0x08006134	0x94	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rx_head_filter	0x080061c8	0x78	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rx_head_reset	0x08006240	0xc	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+reply_send	0x0800624c	0x30	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+timer5_init	0x0800627c	0x64	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+shift_rows	0x080062e0	0xf8	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rfid_info_print	0x080063d8	0xd0	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+rfid_poll	0x080064a8	0x164	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+sub_bytes	0x0800660c	0x58	-	-	fn	-	-	-
+sub_word	0x08006664	0x44	-	-	fn	-	-	-
+chip_id_read	0x080066a8	0x28	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+extra_init	0x080066d0	0x4	-	stock's name sorts between softReset and system_clock_72m_hxtal (armlink's name order)	fn	-	-	-
+system_clock_72m_hxtal	0x080066d4	0xe4	-	-	fn	-	-	-
+system_clock_config	0x080067b8	0x8	-	-	fn	-	-	-
+system_init	0x080067c0	0x30	-	-	fn	-	-	-
+systick_config	0x080067f0	0x60	-	-	fn	-	-	-
+timer_auto_reload_shadow_enable	0x08006850	0x14	-	-	fn	-	-	-
+timer_channel_output_config	0x08006864	0x2f4	-	-	fn	-	-	-
+timer_channel_output_mode_config	0x08006b58	0xa0	-	-	fn	-	-	-
+timer_channel_output_pulse_value_config	0x08006bf8	0x54	-	-	fn	-	-	-
+timer_channel_output_shadow_config	0x08006c4c	0x9e	-	-	fn	-	-	-
+timer_channel_output_struct_para_init	0x08006cea	0x22	-	-	fn	-	-	-
+timer_deinit	0x08006d0c	0xe8	-	-	fn	-	-	-
+timer_enable	0x08006df4	0x14	-	-	fn	-	-	-
+timer_init	0x08006e08	0xfc	-	-	fn	-	-	-
+timer_interrupt_enable	0x08006f04	0x14	-	-	fn	-	-	-
+timer_interrupt_flag_clear	0x08006f18	0x12	-	-	fn	-	-	-
+timer_interrupt_flag_get	0x08006f2a	0x3a	-	-	fn	-	-	-
+timer_struct_para_init	0x08006f64	0x28	-	-	fn	-	-	-
+usart_baudrate_set	0x08006f8c	0xb0	-	-	fn	-	-	-
+usart_data_receive	0x0800703c	0x10	-	-	fn	-	-	-
+usart_data_transmit	0x0800704c	0x18	-	-	fn	-	-	-
+usart_deinit	0x08007064	0x54	-	-	fn	-	-	-
+usart_enable	0x080070b8	0x12	-	-	fn	-	-	-
+usart_flag_clear	0x080070ca	0x1e	-	-	fn	-	-	-
+usart_flag_get	0x080070e8	0x3c	-	-	fn	-	-	-
+usart_interrupt_enable	0x08007124	0x24	-	-	fn	-	-	-
+usart_interrupt_flag_clear	0x08007148	0x40	-	-	fn	-	-	-
+usart_interrupt_flag_get	0x08007188	0x62	-	-	fn	-	-	-
+usart_parity_config	0x080071ea	0x2a	-	-	fn	-	-	-
+usart_receive_config	0x08007214	0x1e	-	-	fn	-	-	-
+usart_receiver_timeout_enable	0x08007232	0x14	-	-	fn	-	-	-
+usart_receiver_timeout_threshold_config	0x08007246	0x20	-	-	fn	-	-	-
+usart_stop_bit_set	0x08007266	0x2a	-	-	fn	-	-	-
+usart_transmit_config	0x08007290	0x1e	-	-	fn	-	-	-
+usart_word_length_set	0x080072ae	0x2a	-	-	fn	-	-	-
+xor_bytes	0x080072d8	0x40	-	-	fn	-	-	-
+aes_decrypt	0x08007318	0x80	-	stock's name sorts after usart_word_length_set (armlink's name order)	fn	-	-	-
+aes_encrypt	0x08007398	0x84	-	stock's name sorts after usart_word_length_set (armlink's name order)	fn	-	-	-
+scatterload_copy	0x0800746a	0x10	-	the same word copy (ldmia/stmia, size - 4 until 0), tested at the top; stock's second bx lr is unreachable	fn	-	-	-
+scatterload_zeroinit	0x0800747a	0xe	-	the same word clear (stmia of 0, size - 4 until 0), tested at the top	fn	-	-	-
+.L__const.rfid_info_print.data	0x08007d34	0x28	-	the initial value of rfid_info_print's local array data[10] (clang's constant; stock's reached by the same function's pool word 0x08006488): 10 field addresses of the tag record	data	-	-	-
+.L__const.rfid_info_print.name	0x08007d5c	0x28	-	the initial value of rfid_info_print's local array name[10] (pool word 0x08006484): 10 field-name strings	data	-	-	-
+inv_sbox	0x08007d84	0x100	-	the AES inverse S-box (pool word 0x08006660)	data	-	-	-
+sbox	0x08007eb4	0x100	-	the AES S-box	data	-	-	-
+__aeabi_uldivmod	0x0800329c	0x60	-	Arm's code: 64 restoring steps from bit 63 (rem >> bit by __aeabi_llsr against d, then rem -= d << bit and q += 1 << bit by __aeabi_llsl), q and rem on the stack, {q, r} in r0-r3; ours the same loop and calls in clang's registers, r0-r3 kept by a 16-byte vector return; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_dadd	0x08003380	0x148	-	Arm's code: on the packed bits, larger magnitude first; small zero returns the larger; exponent gap 64+ rounds the larger with a sticky rest; else the shifted significand (lasr, its lost bits by llsl as the rest) is added to the larger's bits, then a carry (shift right), a one-step drop (shift left) or a cancellation (normalise) is repaired and rounded; ours the same steps and calls; fn_diff equal, 20000 cases; const 0xfff00000: ours ands the high word with it before subs (+0xba, +0xf4), stock keeps those 12 bits as lsrs r0, r6, #20 in [sp, #12] (0x080033b2) and shifts them back by lsls #20 after a reload (0x08003426, 0x0800348a), the pair through a stack slot; const 0x7ff00000: ours ands the exponent field out of the high word before subs (+0x116), stock subtracts sign and exponent, [sp, #12] shifted by lsls r6, r2, #20 (0x08003452), no mask	fn	-	-	-
+__aeabi_dsub	0x080034c8	0xc	-	Arm's code: flips b's sign and branches into __aeabi_dadd's body (an entry inside it); C has no second entry, so ours flips and calls __aeabi_dadd; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_drsub	0x080034d4	0x10	-	Arm's code: flips a's sign and branches into __aeabi_dadd's body; ours flips and calls __aeabi_dadd; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_dmul	0x080034e4	0xd0	-	Arm's code: zero operand gives +0; exponent ea + eb - 0x3f3; 16-bit limb schoolbook product (j from min(i,3) down) into 8 limbs with a 64-bit carry, then normalise with the sign word; ours the same loops; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_ddiv	0x080035b4	0xf0	-	Arm's code: zero operand (divisor too) gives +0; exponent ea - eb + 0x3fd, +1 or numerator doubled; 53 restoring steps; rest 0, half, above or below half, then round with the sign; ours the same; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_d2ulz	0x080036a4	0x40	-	Arm's code: sign ignored; exponent below 0x3ff gives 0; else the significand by __aeabi_llsr(0x3ff + 52 - e) or __aeabi_llsl(e - (0x3ff + 52)), no saturation; ours the same calls; fn_diff equal, 20000 cases	fn	-	-	-
+dbl_compare	0x080036e4	0x28	-	Arm's code: positive operands mapped to 2^63 - bits, then a 64-bit unsigned compare whose Z and C flags are the result (the reversed compare of IHI 0043 note 1, but r0-r3 not preserved, so not __aeabi_cdrcmple); C cannot return flags: ours returns the comparison as an int, fn_diff maps it to Z and C; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_uidivmod	0x08003730	0x3e	-	Arm's code: by zero, quotient numerator ? ~0 : 0 through two NOPs where armlink dropped the bl to the undefined weak __aeabi_idiv0 (0x08003748), remainder the numerator; else 32 restoring steps from bit 31, {q, r} in r0-r1; ours the same, its weak call linked as a bl to the next instruction; fn_diff equal, 20000 cases	fn	-	-	-
+__aeabi_llsl	0x0800376e	0x20	-	Arm's code: shift >= 32: hi = lo << (shift - 32), lo = 0; else hi = hi << shift | lo >> (32 - shift), lo <<= shift, all register shifts; ours the same expressions, the (32 - shift) term through lsr_register and the (shift - 32) term through lsl_register, the core's register shifts in C (C leaves shifts by 32 or more undefined; the image's callers pass counts up to 972); fn_diff equal, 20000 cases with counts 0-63 and 64-1023	fn	-	-	-
+__aeabi_llsr	0x0800378e	0x22	-	Arm's code: shift >= 32: lo = hi >> (shift - 32), hi = 0; else lo = lo >> shift | hi << (32 - shift), hi >>= shift, all register shifts; ours the same expressions, the (32 - shift) term through lsl_register and the (shift - 32) term through lsr_register, the core's register shifts in C (C leaves shifts by 32 or more undefined; the image's callers pass counts up to 972); fn_diff equal, 20000 cases with counts 0-63 and 64-1023	fn	-	-	-
+__aeabi_lasr	0x080037b0	0x26	-	Arm's code: shift >= 32: lo = hi asr (shift - 32), hi = (hi asr 31) | (lo asr 31); else hi = hi asr shift, lo = lo >> shift | hi << (32 - shift); ours the same expressions, the (32 - shift) term through lsl_register and the (shift - 32) term through asr_register, the core's register shifts in C (C leaves shifts by 32 or more undefined; the image's callers pass counts up to 972); fn_diff equal, 20000 cases with counts 0-63 and 64-1023	fn	-	-	-
+dbl_round	0x080037d6	0x1a	-	Arm's code: rest's top bit set adds 1, and a rest of exactly half clears bit 0 (ties to even); ours the same; fn_diff equal, 20000 cases	fn	-	-	-
+dbl_normalise	0x080037f0	0xa4	-	Arm's code: shift by the leading zeros (count_leading_zeros of the high or low word), fold low's top bits and a sticky bit in, exponent e - n + 10 (below 0 gives +0), pack with the sign, round; ours the same calls; fn_diff equal, 20000 cases	fn	-	-	-
+printf	0x0800741c	0x20	-	Arm's code: pushes r0-r3 and passes the formatter the format, the va_list of the pushed arguments, &__stdout (0x20000000) and fputc (0x08004839), returning its count; ours the same through va_start; fn_diff equal over the image's 20 format strings and a 94-format grid with fputc trapped, 20000 cases	fn	-	-	-
+count_leading_zeros	0x0800743c	0x2e	-	Arm's code: halving search 16, 8, 4, 2, 1, 32 for 0; ours the same; fn_diff equal, 20000 cases	fn	-	-	-
+fp_digits	0x08007488	0x174	-	Arm's code: decimal exponent estimated as ((e - 0x3ff) * 0x4d10) >> 16, the value scaled by 5^n (squaring) and 2^n, rounded by + 0.5 and __aeabi_d2ulz below 2^64, up to 17 digits by __aeabi_uldivmod, retried until the count fits (mode 1 falls back to mode 0 with 17); ours the same steps and calls; the zero case's "0" compared by text; fn_diff equal, 20000 cases; const 0xfecc0d10: clang folded (e - 0x3ff) * 0x4d10 into e * 0x4d10 + 0xfecc0d10 (= 0xfffffc01 * 0x4d10 mod 2^32, +0x1e), stock loads 0xfffffc01 and 0x4d10 (pool 0x080075e0, 0x080075e4), adds, muls, asrs #16 (0x0800749a to 0x080074a2)	fn	-	-	-
+format_core	0x080075fc	0x6ec	-	Arm's code: per % the flags (bit c - 32 of 0x12809), width and precision (* from the arguments), size l, ll, j, h, hh, then n c s d i u o x X p e E f F g G, other characters echoed, a % at the end returns; integers by __aeabi_uldivmod, floats by fp_digits with the exponent by __aeabi_uidivmod, pad_before and pad_after around; ours the same steps and calls; fn_diff equal over the image's 20 format strings and a 94-format grid, 20000 cases	fn	-	-	-
+pad_after	0x08007ce8	0x20	-	Arm's code: with the - flag (bit 13) writes width spaces through the output routine and returns how many; ours the same; fn_diff equal, 20000 cases	fn	-	-	-
+pad_before	0x08007d08	0x2c	-	Arm's code: without the - flag writes width fill characters, 0 with the 0 flag (bit 16) else a space, and returns how many; its code ends at +0x2c, the bytes after are rfid_info_print's print table (0x08007d34) and the AES inverse S-box (0x08007d84); ours the same; fn_diff equal, 20000 cases	fn	-	-	-

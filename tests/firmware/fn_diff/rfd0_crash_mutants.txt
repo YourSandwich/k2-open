@@ -1,0 +1,3 @@
+# function|file|old|new: each crashes the harness; crash_selftest.sh needs each "crashed (exit N)"
+__aeabi_memcpy|firmware/rfid/src/microlib_string.c|& 3U) == 0U)|& 1U) == 0U)
+memset|firmware/rfid/src/microlib_string.c|__aeabi_memset(s, n, c);|__aeabi_memset(s, c, n);
