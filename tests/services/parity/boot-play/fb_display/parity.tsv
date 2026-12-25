@@ -1,0 +1,29 @@
+# programs/services/boot-play/fb_display.c against stock boot-play 1.1.8.0, 0x12ae8-0x137a0.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/boot-play/fb_display/parity.tsv
+stock	sbin/boot-play	e97bda6e5781bcd680bfe0215ca9c44d7fc516ed4b91fc081105bfe5a9b50666
+source	programs/services/boot-play/fb_display.c
+func	0x12ae8	0x12b4c	set_displayed_framebuffer
+func	0x12b4c	0x12b84	set8map
+func	0x12b84	0x12ba8	get8map.part.1
+func	0x12ba8	0x12bd8	fb_release
+func	0x12bd8	0x12c58	openFB
+func	0x12c58	0x12c5c	closeFB
+func	0x12c5c	0x12cac	getVarScreenInfo
+func	0x12cac	0x12d00	getCurrentRes
+func	0x12d00	0x12d50	setVarScreenInfo
+func	0x12d50	0x12da0	getFixScreenInfo
+func	0x12da0	0x12f6c	fb_init
+func	0x12f6c	0x12ff4	set332map
+func	0x12ff4	0x131b8	fill2FB
+func	0x131b8	0x13274	fb_show
+func	0x13274	0x13484	blit2FB
+func	0x13484	0x13674	convertRGB2FB
+func	0x13674	0x137a0	fb_display
+extern	0x250c8	stderr
+extern	0x25448	red
+extern	0x25648	green
+extern	0x25c48	blue
+extern	0x25848	red_b
+extern	0x25248	green_b
+extern	0x25a48	blue_b
+bss	0x25240

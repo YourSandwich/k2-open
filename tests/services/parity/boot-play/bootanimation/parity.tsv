@@ -1,0 +1,29 @@
+# programs/services/boot-play/bootanimation.c against stock boot-play 1.1.8.0, 0x11f40-0x12ae8.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/boot-play/bootanimation/parity.tsv
+stock	sbin/boot-play	e97bda6e5781bcd680bfe0215ca9c44d7fc516ed4b91fc081105bfe5a9b50666
+source	programs/services/boot-play/bootanimation.c
+func	0x11f40	0x11f50	filter
+func	0x11f50	0x11fa0	terminate
+func	0x11fa0	0x11fdc	systemTime
+func	0x11fdc	0x125ac	movie
+func	0x125ac	0x12764	preload_image.part.0
+func	0x12764	0x129e0	tina
+func	0x129e0	0x12a10	bootanimation_exit
+func	0x12a10	0x12ae8	bootanimation
+extern	0x12ba8	fb_release
+extern	0x12da0	fb_init
+extern	0x131b8	fb_show
+extern	0x13484	convertRGB2FB
+extern	0x137a0	fh_png_id
+extern	0x13810	fh_png_load
+extern	0x13b14	fh_png_getsize
+extern	0x13c40	de_display_init
+extern	0x13d44	de_disp_display
+extern	0x13e7c	de_disp_uninit
+extern	0x13efc	JpegDecoderInit
+extern	0x13f30	JpegDecompress
+extern	0x13f94	JpegDecoderUnInit
+extern	0x13fc8	__aeabi_ldivmod
+extern	0x250c8	stderr
+extern	0x25244	desc_fp
+bss	0x25110

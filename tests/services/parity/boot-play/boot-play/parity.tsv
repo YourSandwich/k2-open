@@ -1,0 +1,12 @@
+# programs/services/boot-play/boot-play.c against stock boot-play 1.1.8.0, 0x11b50-0x11d88, 0x11e78-0x11f40.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/boot-play/boot-play/parity.tsv
+stock	sbin/boot-play	e97bda6e5781bcd680bfe0215ca9c44d7fc516ed4b91fc081105bfe5a9b50666
+source	programs/services/boot-play/boot-play.c
+func	0x11b50	0x11d88	main
+func	0x11e78	0x11e8c	exit_timer_cb
+func	0x11e8c	0x11ee0	signal_shutdown
+func	0x11ee0	0x11f10	boot_play_cb
+func	0x11f10	0x11f40	music_play_cb
+extern	0x12a10	bootanimation
+extern	0x250c8	stderr
+bss	0x250d0

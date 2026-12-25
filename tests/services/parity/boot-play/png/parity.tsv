@@ -1,0 +1,7 @@
+# programs/services/boot-play/png.c against stock boot-play 1.1.8.0, 0x137a0-0x13c40.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/boot-play/png/parity.tsv
+stock	sbin/boot-play	e97bda6e5781bcd680bfe0215ca9c44d7fc516ed4b91fc081105bfe5a9b50666
+source	programs/services/boot-play/png.c
+func	0x137a0	0x13810	fh_png_id
+func	0x13810	0x13b14	fh_png_load
+func	0x13b14	0x13c40	fh_png_getsize

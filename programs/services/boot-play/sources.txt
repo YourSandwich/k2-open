@@ -1,0 +1,19 @@
+# What stock linked boot-play from, in its order; programs/services/build.sh reads this list. The names with .so are libraries of the stock
+# image, one that begins with - is an option of the link: this program exports its own names.
+-rdynamic
+lib/librt.so.1
+lib/libpthread.so.0
+lib/libm.so.6
+programs/services/boot-play/boot-play.c
+programs/services/boot-play/bootanimation.c
+programs/services/boot-play/fb_display.c
+programs/services/boot-play/png.c
+programs/services/boot-play/de_display.c
+programs/services/boot-play/jpeg_wrapper.c
+lib/libubox.so.20210516
+usr/lib/libpng16.so.16
+usr/lib/libuapi.so
+usr/lib/libjpegdecode.so
+lib/libdl.so.2
+-lgcc
+lib/libc.so.6

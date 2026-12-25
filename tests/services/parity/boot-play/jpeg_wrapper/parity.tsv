@@ -1,0 +1,7 @@
+# programs/services/boot-play/jpeg_wrapper.c against stock boot-play 1.1.8.0, 0x13efc-0x13fc8.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/boot-play/jpeg_wrapper/parity.tsv
+stock	sbin/boot-play	e97bda6e5781bcd680bfe0215ca9c44d7fc516ed4b91fc081105bfe5a9b50666
+source	programs/services/boot-play/jpeg_wrapper.c
+func	0x13efc	0x13f30	JpegDecoderInit
+func	0x13f30	0x13f94	JpegDecompress
+func	0x13f94	0x13fc8	JpegDecoderUnInit
