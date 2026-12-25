@@ -1,0 +1,89 @@
+# programs/camera/cam_util/SonixCamera.c against stock cam_util 1.1.8.0, 0x19fc0-0x22040.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/SonixCamera.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/SonixCamera.c
+func	0x19fc0	0x1a020	count_bytes
+func	0x1a020	0x1a0a8	SonixCam_Init
+func	0x1a0a8	0x1a160	SonixCam_InitByNumber
+func	0x1a160	0x1a1b8	SonixCam_UnInit
+func	0x1a1b8	0x1a1ec	SonixCam_RestartDevice
+func	0x1a1ec	0x1a2b8	SonixCam_AsicRegisterRead
+func	0x1a2b8	0x1a388	SonixCam_AsicRegisterWrite
+func	0x1a388	0x1a3d4	SonixCam_GetSerialFlashType
+func	0x1a3d4	0x1b1f4	SonixCam_GetFwVersion
+func	0x1b1f4	0x1c224	SonixCam_GetFwVersionFromFile
+func	0x1c224	0x1d0c8	SonixCam_GetFwVersionEx
+func	0x1d0c8	0x1dfa8	SonixCam_GetFwVersionFromChip
+func	0x1dfa8	0x1e028	SonixCam_XuRead
+func	0x1e028	0x1e0a8	SonixCam_XuWrite
+func	0x1e0a8	0x1e1a4	SonixCam_SensorRegisterRead
+func	0x1e1a4	0x1e290	SonixCam_SensorRegisterWrite
+func	0x1e290	0x1e328	SonixCam_SensorRegisterCustomRead
+func	0x1e328	0x1e410	SonixCam_SensorRegisterCustomWrite
+func	0x1e410	0x1e48c	SonixCam_SerialFlashRead
+func	0x1e48c	0x1e564	SonixCam_SerialFlashSectorWrite
+func	0x1e564	0x1e5e0	SonixCam_SerialFlashWrite
+func	0x1e5e0	0x1edf4	SonixCam_SerialFlashSectorCustomWrite
+func	0x1edf4	0x1f074	SonixCam_SerialFlashCustomRead
+func	0x1f074	0x1f0c8	SonixCam_GetManufacturer
+func	0x1f0c8	0x1f11c	SonixCam_GetProduct
+func	0x1f11c	0x1f1ec	SonixCam_GetVidPid
+func	0x1f1ec	0x1f240	SonixCam_GetString3
+func	0x1f240	0x1f294	SonixCam_GetInterface
+func	0x1f294	0x1f2e8	SonixCam_GetSerialNumber
+func	0x1f2e8	0x1f340	SonixCam_DisableSerialFlashWriteProtect
+func	0x1f340	0x1f3b0	SonixCam_EraseSerialFlash
+func	0x1f3b0	0x1f42c	SonixCam_EraseSectorFlash
+func	0x1f42c	0x1f4a8	SonixCam_EraseBlockFlash
+func	0x1f4a8	0x1f514	SonixCam_GetAsicRomType
+func	0x1f514	0x1fdd4	SonixCam_BurnerFW
+func	0x1fdd4	0x1ff10	set_params_crc
+func	0x1ff10	0x1fffc	set_param_text
+func	0x1fffc	0x20a44	SonixCam_CustomBurnerFW
+func	0x20a44	0x2120c	SonixCam_WriteFwToFlash
+func	0x2120c	0x21378	SonixCam_ExportFW
+func	0x21378	0x22040	SonixCam_SetParamTableFormFWFile
+extern	0x22040	open_camera
+extern	0x221b8	close_camera
+extern	0x22364	restart_camera
+extern	0x22440	read_register
+extern	0x22590	write_register
+extern	0x22be4	get_chip
+extern	0x22f44	sensor_read
+extern	0x23464	sensor_write
+extern	0x23acc	has_large_blocks
+extern	0x23af0	prepare_large_blocks
+extern	0x23d50	start_large_read
+extern	0x23ddc	start_large_write
+extern	0x23e68	read_large_block
+extern	0x23f70	write_large_block
+extern	0x24078	read_flash_large
+extern	0x2422c	write_flash_large
+extern	0x2540c	i2c_read
+extern	0x254f4	i2c_write
+extern	0x255dc	read_flash_block
+extern	0x25754	write_flash_block
+extern	0x258f4	read_flash
+extern	0x25a64	write_flash
+extern	0x25fa0	get_chip_name
+extern	0x265cc	set_register_bit
+extern	0x266f0	clear_register_bit
+extern	0x26810	xu_read
+extern	0x268b4	xu_write
+extern	0x26dfc	get_flash_type
+extern	0x26f38	unprotect_flash
+extern	0x27920	erase_flash_sector
+extern	0x27c38	erase_flash_block
+extern	0x27f44	erase_flash
+extern	0x28550	wait_flash_command
+extern	0x28798	find_params_in_image
+extern	0x28e98	find_params
+extern	0x29548	read_param_text
+extern	0x40120	flashModeRegister
+extern	0x40122	flashSelectRegister
+extern	0x40124	flashOutRegister
+extern	0x40126	flashInRegister
+extern	0x40128	flashGoRegister
+extern	0x40258	stderr
+extern	0x43fb4	cameraOpen
+extern	0x43fbc	video

@@ -1,0 +1,21 @@
+# programs/camera/cam_util/t31_camera.c against stock cam_util 1.1.8.0, 0x19230-0x19fc0.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/t31_camera.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/t31_camera.c
+func	0x19230	0x192c0	get_unit
+func	0x192c0	0x19344	set_control
+func	0x19344	0x193bc	get_control
+func	0x193bc	0x1944c	set_unit
+func	0x1944c	0x196d0	T31_FindDevice
+func	0x196d0	0x19824	T31_GetGeneralCmdData
+func	0x19824	0x199c0	T31_SetGeneralCmdData
+func	0x199c0	0x19ae8	T31_GetLight
+func	0x19ae8	0x19c24	T31_SetLight
+func	0x19c24	0x19d00	T31_GetVideoStreamBitrate
+func	0x19d00	0x19d9c	T31_SetVideoStreamBitrate
+func	0x19d9c	0x19e80	T31_GetGraphicCutParam
+func	0x19e80	0x19f20	T31_SetGraphicCutParam
+func	0x19f20	0x19fc0	T31_SetStartHidOta
+extern	0x3f3b0	devices
+extern	0x40258	stderr
+extern	0x43fbc	video

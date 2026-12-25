@@ -1,0 +1,100 @@
+# programs/camera/cam_util/sonix_device.c against stock cam_util 1.1.8.0, 0x22040-0x2975c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/sonix_device.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/sonix_device.c
+func	0x22040	0x221b8	open_camera
+func	0x221b8	0x2224c	close_camera
+func	0x2224c	0x222d8	xu_get
+func	0x222d8	0x22364	xu_set
+func	0x22364	0x22440	restart_camera
+func	0x22440	0x22590	read_register
+func	0x22590	0x2268c	write_register
+func	0x2268c	0x22b3c	select_registers
+func	0x22b3c	0x22be4	read_register_retrying
+func	0x22be4	0x22f44	get_chip
+func	0x22f44	0x23464	sensor_read
+func	0x23464	0x23924	sensor_write
+func	0x23924	0x239fc	read_register_word
+func	0x239fc	0x23aa8	write_register_word
+func	0x23aa8	0x23acc	has_second_i2c
+func	0x23acc	0x23af0	has_large_blocks
+func	0x23af0	0x23cd4	prepare_large_blocks
+func	0x23cd4	0x23d50	stop_large_blocks
+func	0x23d50	0x23ddc	start_large_read
+func	0x23ddc	0x23e68	start_large_write
+func	0x23e68	0x23f70	read_large_block
+func	0x23f70	0x24078	write_large_block
+func	0x24078	0x2422c	read_flash_large
+func	0x2422c	0x243a4	write_flash_large
+func	0x243a4	0x24434	set_i2c_bit
+func	0x24434	0x244cc	clear_i2c_bit
+func	0x244cc	0x248ac	i2c_write_short
+func	0x248ac	0x24c64	i2c_write_long
+func	0x24c64	0x25050	i2c_read_short
+func	0x25050	0x2540c	i2c_read_long
+func	0x2540c	0x254f4	i2c_read
+func	0x254f4	0x255dc	i2c_write
+func	0x255dc	0x25754	read_flash_block
+func	0x25754	0x258f4	write_flash_block
+func	0x258f4	0x25a64	read_flash
+func	0x25a64	0x25bb8	write_flash
+func	0x25bb8	0x25c58	find_xu_unit
+func	0x25c58	0x25d68	read_rom
+func	0x25d68	0x25fa0	find_chip_name
+func	0x25fa0	0x265cc	get_chip_name
+func	0x265cc	0x266f0	set_register_bit
+func	0x266f0	0x26810	clear_register_bit
+func	0x26810	0x268b4	xu_read
+func	0x268b4	0x26944	xu_write
+func	0x26944	0x26bc0	read_flash_id
+func	0x26bc0	0x26d3c	look_up_flash
+func	0x26d3c	0x26dfc	identify_flash
+func	0x26dfc	0x26f38	get_flash_type
+func	0x26f38	0x27920	unprotect_flash
+func	0x27920	0x27c38	erase_flash_sector
+func	0x27c38	0x27f44	erase_flash_block
+func	0x27f44	0x283ac	erase_flash
+func	0x283ac	0x2845c	read_boot_source
+func	0x2845c	0x28550	read_register_bit
+func	0x28550	0x285cc	wait_flash_command
+func	0x285cc	0x28798	wait_flash_idle
+func	0x28798	0x28e98	find_params_in_image
+func	0x28e98	0x29548	find_params
+func	0x29548	0x29740	read_param_text
+func	0x29740	0x2975c	count_flash_types
+extern	0x3fa28	nameAddresses
+extern	0x3fa34	chips
+extern	0x40114	chipIdRegister
+extern	0x40116	systemRegister
+extern	0x40118	register1005
+extern	0x4011a	portValueRegister
+extern	0x4011c	portEnableRegister
+extern	0x4011e	flashStateRegister
+extern	0x40120	flashModeRegister
+extern	0x40122	flashSelectRegister
+extern	0x40124	flashOutRegister
+extern	0x40126	flashInRegister
+extern	0x40128	flashGoRegister
+extern	0x4012a	register1088
+extern	0x4012c	register1089
+extern	0x4012e	i2cControlRegister
+extern	0x40130	i2cSpeedRegister
+extern	0x40132	i2cGoRegister
+extern	0x40134	i2cModeRegister
+extern	0x40136	i2cSlaveRegister
+extern	0x40138	i2cDataRegister
+extern	0x4013a	register1002
+extern	0x40140	families
+extern	0x40190	xuUnit
+extern	0x40194	flashOpcodes
+extern	0x401b8	flashTypes
+extern	0x43fb4	cameraOpen
+extern	0x43fb8	chip
+extern	0x43fbc	video
+extern	0x43fc0	longI2c
+extern	0x43fc4	largeBlocks
+extern	0x43fc8	chipId
+extern	0x43fc9	flashOpcodeSet
+extern	0x43fca	flashMaker
+extern	0x43fcb	flashModel
+extern	0x43fcc	flashSize

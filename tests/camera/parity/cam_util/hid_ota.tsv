@@ -1,0 +1,27 @@
+# programs/camera/cam_util/hid_ota.c against stock cam_util 1.1.8.0, 0x12df8-0x13e50.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/hid_ota.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/hid_ota.c
+func	0x12df8	0x12e28	get_checksum
+func	0x12e28	0x12f4c	open_hid
+func	0x12f4c	0x12f7c	close_hid
+func	0x12f7c	0x13014	write_report
+func	0x13014	0x13198	send_start
+func	0x13198	0x133b4	send_data
+func	0x133b4	0x13438	read_report
+func	0x13438	0x13738	read_answers
+func	0x13738	0x13948	hid_ota_start
+func	0x13948	0x13a50	save_version
+func	0x13a50	0x13b08	remove_saved_version
+func	0x13b08	0x13b88	open_video
+func	0x13b88	0x13c18	send_dfu_command
+func	0x13c18	0x13dac	find_usb_device
+func	0x13dac	0x13e50	dfu_ota_start
+extern	0x17fe0	dfu_util_download
+extern	0x19f20	T31_SetStartHidOta
+extern	0x43fd8	answerThread
+extern	0x43fdc	startThread
+extern	0x43fe0	sendThread
+extern	0x43fe4	frame1
+extern	0x43ff3	frame3
+bss	0x402a0

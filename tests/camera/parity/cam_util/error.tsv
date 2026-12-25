@@ -1,0 +1,14 @@
+# programs/camera/cam_util/error.c against stock cam_util 1.1.8.0, 0x12b14-0x12df8.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/error.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/error.c
+func	0x12b14	0x12bd8	err_doit
+func	0x12bd8	0x12ccc	log_doit
+func	0x12ccc	0x12cf0	err_quit
+func	0x12cf0	0x12d14	err_sys
+func	0x12d14	0x12d34	err_dump
+func	0x12d34	0x12d60	err_msg
+func	0x12d60	0x12d84	err_ret
+func	0x12d84	0x12da8	log_sys
+func	0x12da8	0x12dd4	log_msg
+func	0x12dd4	0x12df8	log_quit

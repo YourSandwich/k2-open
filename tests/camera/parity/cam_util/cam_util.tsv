@@ -1,0 +1,46 @@
+# programs/camera/cam_util/cam_util.c against stock cam_util 1.1.8.0, 0x11b70-0x12184 and 0x12274-0x12b14.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_util/cam_util.tsv
+stock	usr/bin/cam_util	bb44a2ba88b181ae4eeaee5be02d16fc316cb43325a3e05afd65065f8caedb30
+source	programs/camera/cam_util/cam_util.c
+func	0x11b70	0x12184	main
+func	0x12274	0x1228c	show_progress
+func	0x1228c	0x122dc	cam_model_restart
+func	0x122dc	0x12338	read_restart_count
+func	0x12338	0x1238c	write_restart_count
+func	0x1238c	0x12498	burn_firmware
+func	0x12498	0x126d8	show_all
+func	0x126d8	0x1270c	show_usage
+func	0x1270c	0x128bc	parse_commands
+func	0x128bc	0x12a24	parse_options
+func	0x12a24	0x12a54	check_std_model
+func	0x12a54	0x12b14	check_usb_device_type
+extern	0x13738	hid_ota_start
+extern	0x13948	save_version
+extern	0x13a50	remove_saved_version
+extern	0x13c18	find_usb_device
+extern	0x13dac	dfu_ota_start
+extern	0x1944c	T31_FindDevice
+extern	0x199c0	T31_GetLight
+extern	0x19ae8	T31_SetLight
+extern	0x19c24	T31_GetVideoStreamBitrate
+extern	0x19d00	T31_SetVideoStreamBitrate
+extern	0x19d9c	T31_GetGraphicCutParam
+extern	0x19e80	T31_SetGraphicCutParam
+extern	0x1a020	SonixCam_Init
+extern	0x1a160	SonixCam_UnInit
+extern	0x1a1b8	SonixCam_RestartDevice
+extern	0x1a388	SonixCam_GetSerialFlashType
+extern	0x1a3d4	SonixCam_GetFwVersion
+extern	0x1e290	SonixCam_SensorRegisterCustomRead
+extern	0x1e328	SonixCam_SensorRegisterCustomWrite
+extern	0x1f074	SonixCam_GetManufacturer
+extern	0x1f0c8	SonixCam_GetProduct
+extern	0x1f11c	SonixCam_GetVidPid
+extern	0x1f1ec	SonixCam_GetString3
+extern	0x1f240	SonixCam_GetInterface
+extern	0x1f294	SonixCam_GetSerialNumber
+extern	0x1f4a8	SonixCam_GetAsicRomType
+extern	0x1f514	SonixCam_BurnerFW
+extern	0x29c1c	stat
+extern	0x43fce	cutParam
+bss	0x40270
