@@ -1,0 +1,7 @@
+aes/aes.c -mno-unaligned-access
+app/rfid.c -mllvm -combiner-store-merging=false
+app_l3up/rs485_cmds.c -fno-jump-tables
+app_l3up/rs485_dispatch.c -fno-jump-tables
+app_l3up/rs485_receive.c -fno-jump-tables
+des_fm15/fm15l013.c -fno-jump-tables
+spl/adc.c -fno-jump-tables

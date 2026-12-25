@@ -1,0 +1,142 @@
+address	size	name	object	runs	called_by	in_our_image
+0x08003130	0x8	__main	__main.o	yes	Reset_Handler	image/port/startup.c
+0x08003138	0x34	__scatterload	__scatter.o	yes	__main	image/port/startup.c
+0x0800316c	0x5a	__decompress	__dczerorl2.o	yes	__scatterload	image/port/startup.c
+0x080031c8	0x1c	__scatterload_zeroinit	__scatter_zi.o	yes	__scatterload	image/port/startup.c
+0x080031e4	0x1c	_printf_percent	_printf_percent.o	yes	__printf	image/port/printf.c
+0x08003220	0x2c	__rt_lib_init	libinit.o	yes	__rt_entry	image/port/startup.c
+0x0800324c	0x8	__rt_lib_shutdown	libshutdown.o	yes	__rt_exit	nothing
+0x08003254	0x12	__rt_entry	__rtentry.o	yes	__main, __scatterload	image/port/startup.c
+0x08003266	0xe	__rt_exit	rtexit.o	yes	exit	nothing
+0x08003274	0x30	rand	rand.o	yes	auto_addr_poll, fm15_session_open	src/clib/stdlib.c
+0x080264b0	0x2	__use_no_semihosting_swi	use_no_semi.o	no	-	nothing
+0x080264b4	0x10	__rt_ctype_table	rt_ctype_table.o	yes	msh_isint, strtol	image/port/libc/ctype.h
+0x080264c4	0x2	__use_no_semihosting_swi	use_no_semi.o	no	-	nothing
+0x080264c6	0x2	__use_no_semihosting_swi	use_no_semi.o	no	-	nothing
+0x080264c8	0xee	_ll_udiv	lludivv7m.o	yes	drv_pwm_set, drv_pwm_get	LLVM udivmoddi4.c
+0x080265b6	0x1a	tolower	tolower.o	no	-	image/port/libc/ctype.h
+0x080265d0	0x14	__2printf	noretval__2printf.o	yes	board_test_report, rfid_test_run, rfid_batch_test, io_pin_test and 11 more	image/port/printf.c
+0x080265e8	0x22	__2sprintf	noretval__2sprintf.o	yes	board_test_report	image/port/printf.c
+0x08026610	0x2c	_printf_pre_padding	_printf_pad.o	yes	_printf_str, _printf_int_common	image/port/printf.c
+0x0802663c	0x22	_printf_post_padding	_printf_pad.o	yes	_printf_str, _printf_int_common	image/port/printf.c
+0x0802665e	0x52	_printf_str	_printf_str.o	yes	_printf_cs_common	image/port/printf.c
+0x080266b0	0x68	_printf_int_dec	_printf_dec.o	yes	_printf_percent	image/port/printf.c
+0x08026728	0x54	_printf_int_hex	_printf_hex_int.o	yes	_printf_percent	image/port/printf.c
+0x08026780	0x134	__printf	__printf_flags_wp.o	yes	_printf_char_common	image/port/printf.c
+0x080268b8	0x1a	atoi	atoi.o	yes	reverse_detooth_set, switch_mode_test, lcd_shell, bl24cxx and 17 more	image/port/strtod.c
+0x080268d2	0x1a	atol	atol.o	yes	preloading_shell	image/port/strtod.c
+0x080268ec	0x2a	srand	rand.o	yes	auto_addr_poll, fm15_session_open, _rand_init	src/clib/stdlib.c
+0x08026916	0x4	_rand_init	rand.o	yes	__rt_lib_init	src/clib/stdlib.c
+0x08026928	0x14	strchr	strchr.o	yes	msh_get_cmd_opt	src/clib/string.c
+0x0802693c	0x58	memcmp	-	yes	margin_estimation_and_read_rfid, auto_addr_uid_assign, rfid_mgr_fila_task, fm15_session_open and 1 more	src/clib/string.c
+0x08026994	0x48	strcpy	-	yes	finsh_get_prompt	src/clib/string.c
+0x080269dc	0x3e	strlen	strlen.o	yes	finsh_thread_entry, msh_auto_complete, msh_get_cmd_opt, msh_opt_auto_complete and 1 more	src/clib/string.c
+0x08026a1a	0x96	strncmp	strncmp.o	yes	msh_get_cmd, msh_auto_complete, msh_get_cmd_opt, msh_opt_complete	src/clib/string.c
+0x08026ab0	0x18	strcat	strcat.o	yes	finsh_get_prompt	src/clib/string.c
+0x08026ac8	0x8a	__aeabi_memcpy	rt_memcpy_v6.o	yes	engine_tag_text_set, frame_crc, auto_addr_reply_take, reply_frame_build and 20 more	src/clib/string.c
+0x08026b52	0x84	__aeabi_memmove	-	no	-	src/clib/string.c
+0x08026bd6	0x64	__aeabi_memcpy4	rt_memcpy_w.o	yes	rfid_mgr_fila_save, tag_text_print, rt_hw_i2c_init, __aeabi_memcpy	src/clib/string.c
+0x08026c3a	0x10	__aeabi_memset	aeabi_memset.o	yes	insert_queue_clear, main_pcb_test_mode, des3_ecb_encrypt	src/clib/string.c
+0x08026c4a	0x44	__aeabi_memclr	rt_memclr.o	yes	rfid_init_info_read_fm176xx, strncpy	src/clib/string.c
+0x08026c8e	0x4e	__aeabi_memclr4	rt_memclr_w.o	yes	main, margin_estimation_and_read_rfid, engine_init, ch_test_print and 15 more	src/clib/string.c
+0x08026cdc	0x56	strncpy	-	yes	finsh_get_prompt, msh_opt_complete	src/clib/string.c
+0x08026d34	0x80	strcmp	strcmpv7m.o	yes	read_motor_info, preloading_shell, lcd_shell, bl24cxx and 10 more	src/clib/string.c
+0x08026db4	0x2	__use_two_region_memory	heapauxi.o	no	-	nothing
+0x08026db6	0x2	__rt_heap_escrow$2region	heapauxi.o	no	-	nothing
+0x08026db8	0x2	__rt_heap_expand$2region	heapauxi.o	no	-	nothing
+0x08026dbc	0x8	__rt_locale	rt_locale_intlibspace.o	yes	__rt_lib_init, __rt_ctype_table, _fp_value	src/clib/errno.c
+0x08026dc4	0x8	__aeabi_errno_addr	rt_errno_addr_intlibspace.o	yes	atoi, atol, __read_errno, __set_errno and 4 more	src/clib/errno.c
+0x08026dcc	0xa	__read_errno	_rserrno.o	yes	__hardfp_atof	src/clib/errno_rw.c
+0x08026dd6	0xc	__set_errno	_rserrno.o	yes	__hardfp___mathlib_tofloat, __hardfp_atof, __hardfp_fmodf, __hardfp_ldexp	src/clib/errno_rw.c
+0x08026de2	0xb2	_printf_int_common	_printf_intcommon.o	yes	_printf_int_dec, _printf_int_hex	image/port/printf.c
+0x08026e94	0xa	_printf_input_char	_printf_char_common.o	no	-	image/port/printf.c
+0x08026e9e	0x20	_printf_char_common	_printf_char_common.o	yes	__2sprintf, _printf_char_file	image/port/printf.c
+0x08026ec4	0xa	_sputc	_sputc.o	yes	__2sprintf	image/port/printf.c
+0x08026ece	0x14	_printf_cs_common	_printf_char.o	yes	_printf_char, _printf_string	image/port/printf.c
+0x08026ee2	0x10	_printf_char	_printf_char.o	yes	_printf_percent	image/port/printf.c
+0x08026ef2	0x8	_printf_string	_printf_char.o	yes	_printf_percent	image/port/printf.c
+0x08026efc	0x20	_printf_char_file	_printf_char_file.o	yes	__2printf	image/port/printf.c
+0x08026f20	0x3c	_local_sscanf	strtod.o	yes	__strtod_int	image/port/strtod.c
+0x08026f5c	0x5a	__strtod_int	strtod.o	yes	__hardfp_atof	image/port/strtod.c
+0x08026fc4	0x70	strtol	strtol.o	yes	atoi, atol	image/port/strtod.c
+0x08027034	0x7a	__aeabi_memmove4	-	no	-	src/clib/string.c
+0x080270b0	0x8	__user_libspace	libspace.o	yes	__user_setup_stackheap	nothing
+0x080270b8	0x12	isspace	isspace.o	no	-	nothing
+0x080270ca	0x1e	_sgetc	_sgetc.o	no	-	nothing
+0x080270e8	0x22	_sbackspace	_sgetc.o	no	-	nothing
+0x0802710a	0x9e	_strtoul	_strtoul.o	yes	strtol	image/port/strtod.c
+0x080271a8	0x8	ferror	ferror.o	yes	_printf_char_file	nothing
+0x080271b0	0xd2	_initio	initio.o	yes	__rt_lib_init	nothing
+0x08027282	0x38	_terminateio	initio.o	yes	__rt_lib_shutdown	nothing
+0x080272e8	0x4a	__user_setup_stackheap	sys_stackheap_outer.o	yes	__rt_entry	image/port/startup.c
+0x08027332	0x1c	_chval	_chval.o	yes	_strtoul, _scanf_really_hex_real	image/port/strtod.c
+0x08027350	0x24c	_fp_value	scanf_fp.o	yes	-	image/port/strtod.c
+0x0802759c	0x2ac	_scanf_really_real	scanf_fp.o	yes	_scanf_real	image/port/strtod.c
+0x08027848	0x46	setvbuf	setvbuf.o	yes	_initio	nothing
+0x08027890	0x9e	freopen	fopen.o	yes	_initio	nothing
+0x0802792e	0x4a	fopen	fopen.o	no	-	nothing
+0x0802797c	0x4c	_fclose_internal	fclose.o	yes	_terminateio, freopen	nothing
+0x080279c8	0x12	exit	exit.o	yes	__rt_entry	nothing
+0x080279da	0xe	__rt_SIGRTRED	defsig_rtred_outer.o	yes	_initio	nothing
+0x080279e8	0xe0	_btod_etento	bigflt0.o	yes	_fp_value	image/port/strtod.c
+0x08027acc	0xf2	_fseek	fseek.o	yes	freopen	nothing
+0x08027bc4	0x14	_seterr	stdio.o	yes	_fseek, _writebuf	nothing
+0x08027bd8	0x54	_writebuf	stdio.o	yes	_fflush	nothing
+0x08027c2c	0x46	_fflush	stdio.o	yes	_fclose_internal	nothing
+0x08027c72	0x3c	_deferredlazyseek	stdio.o	no	-	nothing
+0x08027cb4	0xa	__sig_exit	defsig_exit.o	yes	__rt_SIGRTRED	nothing
+0x08027cc0	0xe	__rt_SIGRTRED_inner	defsig_rtred_inner.o	yes	__rt_SIGRTRED	nothing
+0x08027cf4	0x312	_scanf_really_hex_real	scanf_hexfp.o	yes	_scanf_hex_real	image/port/strtod.c
+0x08028014	0x124	_scanf_really_infnan	scanf_infnan.o	yes	_scanf_infnan	image/port/strtod.c
+0x08028148	0x42	_ftell_internal	ftell.o	yes	_fseek	nothing
+0x0802818a	0x32	__default_signal_display	defsig_general.o	yes	__rt_SIGRTRED_inner	nothing
+0x080281bc	0x26	_ll_shift_l	llshl.o	yes	_scanf_really_hex_real	src/clib/fplib.c
+0x080281e2	0x33a	__btod_div_common	btod.o	yes	_btod_ediv, _btod_edivd	image/port/strtod.c
+0x0802851c	0x7a	_e2d	btod.o	yes	_btod_edivd, _btod_emuld	image/port/strtod.c
+0x080285a0	0xdc	_e2e	btod.o	yes	_e2d, _btod_ediv, _btod_emul	image/port/strtod.c
+0x0802867c	0x2a	_btod_ediv	btod.o	yes	_btod_etento	image/port/strtod.c
+0x080286a6	0x2a	_btod_edivd	btod.o	yes	_fp_value	image/port/strtod.c
+0x080286d0	0x2a	_btod_emul	btod.o	yes	_btod_etento	image/port/strtod.c
+0x080286fa	0x2a	_btod_emuld	btod.o	yes	_fp_value	image/port/strtod.c
+0x08028724	0x244	__btod_mult_common	btod.o	yes	_btod_emul, _btod_emuld	image/port/strtod.c
+0x08028968	0xe8	__hardfp___mathlib_tofloat	narrow.o	yes	__mathlib_narrow	image/port/strtod.c
+0x08028a60	0x2c	__hardfp_atof	atof.o	yes	odo_mag, ms3791_pid_set	src/clib/stdlib.c
+0x08028a98	0xb0	__hardfp_fmodf	fmodf.o	yes	encoder_read_count	src/clib/fplib.c
+0x08028b48	0xc8	__hardfp_ldexp	ldexp.o	yes	__support_ldexp	image/port/strtod.c
+0x08028c18	0x18	__mathlib_dbl_overflow	dunder.o	yes	__hardfp_ldexp	image/port/strtod.c
+0x08028c38	0x18	__mathlib_dbl_underflow	dunder.o	yes	__hardfp_ldexp	image/port/strtod.c
+0x08028c58	0xa	__mathlib_flt_invalid	funder.o	yes	__hardfp_fmodf	src/clib/fplib.c
+0x08028c68	0x12	__mathlib_narrow	narrow.o	yes	_fp_value, _scanf_really_hex_real	image/port/strtod.c
+0x08028c7a	0x14	__support_ldexp	ldexp.o	yes	_scanf_really_hex_real	image/port/strtod.c
+0x08028c8e	0xe	_is_digit	__printf_wp.o	yes	__printf, _fp_value	src/clib/stdlib.c
+0x08028ca0	0x76	frexp	frexp.o	yes	__hardfp___mathlib_tofloat	image/port/strtod.c
+0x08028d2c	0x2c	_get_lc_ctype	lc_ctype_c.o	yes	__rt_lib_init	nothing
+0x08028d58	0x2c	_get_lc_numeric	lc_numeric_c.o	yes	__rt_lib_init	nothing
+0x08028d84	0x62	_d2f	d2f.o	yes	aht10_read, ms3791_pid_set, __hardfp___mathlib_tofloat	src/clib/fplib.c
+0x08028de8	0x14c	_dadd	daddsub_clz.o	no	-	src/clib/fplib.c
+0x08028f38	0xa	__fpl_dcheck_NaN1	dcheck1.o	yes	__ARM_scalbn	with its callers
+0x08028f48	0x18	__fpl_dcmp_Inf	dcmpi.o	yes	_dcmpeq, _dcmple	with its callers
+0x08028f60	0x2ac	_ddiv	ddiv.o	yes	pwm	LLVM divdf3.c
+0x08029210	0x78	_dcmpeq	deqf.o	yes	__hardfp___mathlib_tofloat, __hardfp_ldexp	LLVM comparedf2.c
+0x08029288	0x5e	_dfix	dfix.o	yes	pwm	src/clib/fplib.c
+0x080292e8	0x5a	_dfixu	dfixu.o	yes	odo_mag	src/clib/fplib.c
+0x08029342	0x2e	_dflt	dflt_clz.o	yes	hub_trim_set	src/clib/fplib.c
+0x08029370	0x26	_dfltu	dflt_clz.o	yes	aht10_read, pwm, feed_stage8	src/clib/fplib.c
+0x08029398	0x78	_dcmple	dleqf.o	yes	feed_stage8	LLVM comparedf2.c
+0x08029410	0x14c	_dmul	dmul.o	yes	aht10_read, pwm, __mathlib_dbl_overflow, __mathlib_dbl_underflow and 1 more	LLVM muldf3.c
+0x08029564	0x9c	__fpl_dnaninf	dnaninf.o	yes	_d2f, _dadd, _ddiv, _dcmpeq and 5 more	with its callers
+0x08029600	0xc	__fpl_dretinf	dretinf.o	yes	_dadd, _ddiv, _dmul, _f2d	with its callers
+0x0802960c	0x6c	_drcmple	drleqf.o	yes	hub_trim_set, __hardfp___mathlib_tofloat	LLVM comparedf2.c
+0x08029678	0x1d0	_dsub	daddsub_clz.o	yes	aht10_read, feed_stage8	src/clib/fplib.c
+0x0802984c	0x56	_f2d	f2d.o	yes	feed_stage8	src/clib/fplib.c
+0x080298a2	0x8c	__fpl_fnaninf	fnaninf.o	yes	_f2d, _frem	with its callers
+0x0802992e	0xa	_fp_init	fpinit.o	yes	__rt_lib_init	image/port/startup.c
+0x08029938	0xf4	_frem	-	yes	__hardfp_fmodf	src/clib/fplib.c
+0x08029a2c	0xa	__fpl_fretinf	fretinf.o	yes	_d2f	with its callers
+0x08029a36	0x6	__ieee_status	istatus.o	yes	_fp_value	with its callers
+0x08029a3c	0x64	__fpl_return_NaN	retnan.o	yes	__fpl_dcheck_NaN1	with its callers
+0x08029aa0	0x5c	__ARM_scalbn	scalbn.o	yes	__hardfp_ldexp	image/port/strtod.c
+0x08029afc	0x4	_scanf_real	scanf1.o	yes	_local_sscanf	image/port/strtod.c
+0x08029b00	0x4	_scanf_hex_real	scanf2.o	yes	_fp_value	image/port/strtod.c
+0x08029b04	0x4	_scanf_infnan	scanf2.o	yes	_fp_value	image/port/strtod.c
+0x08029b08	0x30	__fpl_cmpreturn	trapv.o	yes	__fpl_return_NaN	with its callers
