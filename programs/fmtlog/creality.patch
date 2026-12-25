@@ -1,0 +1,310 @@
+--- a/fmtlog.h
++++ b/fmtlog.h
+@@ -168,9 +168,17 @@
+   // Note that user must not call poll() himself when the thread is running
+   static void startPollingThread(int64_t pollInterval = 1000000000) noexcept;
+ 
++  static bool isRunningPollingThread() noexcept;
++
+   // Stop the polling thread
+   static void stopPollingThread() noexcept;
+ 
++  // Let the polling thread flush at its next turn, and wake it
++  static void notifyForcePolling() noexcept;
++
++  // Write everything out from the calling thread; the polling thread ends
++  static void emergencyFlush() noexcept;
++
+   // https://github.com/MengRao/SPSC_Queue
+   class SPSCVarQueueOPT
+   {
+@@ -240,7 +248,7 @@
+   struct ThreadBuffer
+   {
+     SPSCVarQueueOPT varq;
+-    bool shouldDeallocate = false;
++    std::atomic<bool> shouldDeallocate{false};
+     char name[32];
+     size_t nameSize;
+   };
+--- a/fmtlog-inl.h
++++ b/fmtlog-inl.h
+@@ -22,6 +22,8 @@
+ SOFTWARE.
+ */
+ #include "fmtlog.h"
++#include <condition_variable>
++#include <iostream>
+ #include <mutex>
+ #include <thread>
+ #include <limits>
+@@ -34,10 +36,14 @@
+ #include <windows.h>
+ #include <processthreadsapi.h>
+ #else
++#include <sys/stat.h>
+ #include <sys/syscall.h>
+ #include <unistd.h>
+ #endif
+ 
++// Nothing uses it: stock's library has room for one more variable of this size.
++static volatile int leftOver;
++
+ namespace {
+ void fmtlogEmptyFun(void*) {
+ }
+@@ -168,7 +174,7 @@
+ 
+     ~ThreadBufferDestroyer() {
+       if (fmtlog::threadBuffer != nullptr) {
+-        fmtlog::threadBuffer->shouldDeallocate = true;
++        fmtlog::threadBuffer->shouldDeallocate.store(true, std::memory_order_release);
+         fmtlog::threadBuffer = nullptr;
+       }
+     }
+@@ -219,6 +225,7 @@
+   int64_t midnightNs;
+   fmt::string_view headerPattern;
+   bool shouldDeallocateHeader = false;
++  std::string fileName;
+   FILE* outputFp = nullptr;
+   bool manageFp = false;
+   size_t fpos = 0; // file position of membuf, used only when manageFp == true
+@@ -269,20 +276,28 @@
+   std::vector<fmt::basic_format_arg<fmtlog::Context>> args;
+ 
+   volatile bool threadRunning = false;
++  volatile bool forcePolling = false;
+   std::thread thr;
++  std::condition_variable pollCondition;
++  std::mutex pollMutex;
++  std::recursive_mutex fileMutex;
+ 
+   void resetDate() {
+     time_t rawtime = fmtlogWrapper<>::impl.tscns.rdns() / 1000000000;
+     struct tm* timeinfo = localtime(&rawtime);
++    int thisYear = timeinfo->tm_year;
++    int thisMonth = timeinfo->tm_mon;
++    int today = timeinfo->tm_mday;
++    int weekday = timeinfo->tm_wday;
+     timeinfo->tm_sec = timeinfo->tm_min = timeinfo->tm_hour = 0;
+-    midnightNs = mktime(timeinfo) * 1000000000;
+-    year.fromi(1900 + timeinfo->tm_year);
+-    month.fromi(1 + timeinfo->tm_mon);
+-    day.fromi(timeinfo->tm_mday);
++    midnightNs = (int64_t)mktime(timeinfo) * 1000000000;
++    year.fromi(1900 + thisYear);
++    month.fromi(1 + thisMonth);
++    day.fromi(today);
+     const char* weekdays[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+-    weekdayName = weekdays[timeinfo->tm_wday];
++    weekdayName = weekdays[weekday];
+     const char* monthNames[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+-    monthName = monthNames[timeinfo->tm_mon];
++    monthName = monthNames[thisMonth];
+   }
+ 
+   void preallocate() {
+@@ -312,43 +327,94 @@
+     value_ = arg;
+   }
+ 
+-  void flushLogFile() {
++  bool hasName() {
++    struct stat st;
++    if (fstat(fileno(outputFp), &st) == -1) {
++      perror("fstat failed");
++      return false;
++    }
++    if (st.st_nlink == 0) return false;
++    return true;
++  }
++
++  // A log file that somebody deleted is made again under its name.
++  void reopenDeletedFile() {
++    std::unique_lock<std::recursive_mutex> lock(fileMutex);
++    if (outputFp && !hasName()) {
++      fclose(outputFp);
++      outputFp = fopen(fileName.c_str(), "a");
++      if (!outputFp) {
++        std::string err = fmt::format("Unable to open file: {}: {}", fileName, strerror(errno));
++        fmt::print(err.c_str());
++        return;
++      }
++      setbuf(outputFp, nullptr);
++      fpos = ftell(outputFp);
++      manageFp = true;
++    }
++  }
++
++  void flushLogFile(bool force) {
++    reopenDeletedFile();
++    std::unique_lock<std::recursive_mutex> lock(fileMutex);
+     if (outputFp) {
+       fwrite(membuf.data(), 1, membuf.size(), outputFp);
+-      if (!manageFp) fflush(outputFp);
+-      else
++      if (!manageFp) {
++        fflush(outputFp);
++        if (force) fsync(fileno(outputFp));
++      }
++      else {
+         fpos += membuf.size();
++        if (force) {
++          fflush(outputFp);
++          fsync(fileno(outputFp));
++        }
++      }
+     }
+     membuf.clear();
+     nextFlushTime = (std::numeric_limits<int64_t>::max)();
+   }
+ 
+   void closeLogFile() {
+-    if (membuf.size()) flushLogFile();
++    std::unique_lock<std::recursive_mutex> lock(fileMutex);
++    if (membuf.size()) flushLogFile(true);
+     if (manageFp) fclose(outputFp);
+     outputFp = nullptr;
+     manageFp = false;
++    fileName.clear();
+   }
+ 
+   void startPollingThread(int64_t pollInterval) {
+     stopPollingThread();
+     threadRunning = true;
++    forcePolling = false;
+     thr = std::thread([pollInterval, this]() {
+-      while (threadRunning) {
+-        int64_t before = fmtlogWrapper<>::impl.tscns.rdns();
+-        poll(false);
+-        int64_t delay = fmtlogWrapper<>::impl.tscns.rdns() - before;
+-        if (delay < pollInterval) {
+-          std::this_thread::sleep_for(std::chrono::nanoseconds(pollInterval - delay));
++      try {
++        while (threadRunning) {
++          int64_t before = fmtlogWrapper<>::impl.tscns.rdns();
++          poll(forcePolling);
++          forcePolling = false;
++          int64_t delay = fmtlogWrapper<>::impl.tscns.rdns() - before;
++          if (delay < pollInterval && threadRunning) {
++            std::unique_lock<std::mutex> lock(pollMutex);
++            pollCondition.wait_for(lock, std::chrono::nanoseconds(pollInterval - delay), [this] { return !threadRunning; });
++          }
+         }
++        poll(true);
++      }
++      catch (const std::exception& e) {
++        std::cerr << "Polling thread encountered an exception: " << e.what() << std::endl;
++      }
++      catch (...) {
++        std::cerr << "Polling thread encountered an unknown exception." << std::endl;
+       }
+-      poll(true);
+     });
+   }
+ 
+   void stopPollingThread() {
+     if (!threadRunning) return;
+     threadRunning = false;
++    pollCondition.notify_one();
+     if (thr.joinable()) thr.join();
+   }
+ 
+@@ -401,7 +467,7 @@
+     }
+     membuf.push_back('\n');
+     if (membuf.size() >= flushBufSize || info.logLevel >= flushLogLevel) {
+-      flushLogFile();
++      flushLogFile(false);
+     }
+   }
+ 
+@@ -442,11 +508,14 @@
+       auto& node = bgThreadBuffers[i];
+       if (node.header) continue;
+       node.header = node.tb->varq.front();
+-      if (!node.header && node.tb->shouldDeallocate) {
+-        delete node.tb;
+-        node = bgThreadBuffers.back();
+-        bgThreadBuffers.pop_back();
+-        i--;
++      if (!node.header && node.tb->shouldDeallocate.load(std::memory_order_acquire)) {
++        bool expected = true;
++        if (node.tb->shouldDeallocate.compare_exchange_strong(expected, false)) {
++          delete node.tb;
++          node = bgThreadBuffers.back();
++          bgThreadBuffers.pop_back();
++          i--;
++        }
+       }
+     }
+ 
+@@ -468,13 +537,14 @@
+     }
+ 
+     if (membuf.size() == 0) return;
++    reopenDeletedFile();
+     if (!manageFp || forceFlush) {
+-      flushLogFile();
++      flushLogFile(forceFlush);
+       return;
+     }
+     int64_t now = fmtlogWrapper<>::impl.tscns.tsc2ns(tsc);
+     if (now > nextFlushTime) {
+-      flushLogFile();
++      flushLogFile(false);
+     }
+     else if (nextFlushTime == (std::numeric_limits<int64_t>::max)()) {
+       nextFlushTime = now + flushDelay;
+@@ -544,6 +614,7 @@
+ template<int _>
+ void fmtlogT<_>::setLogFile(const char* filename, bool truncate) {
+   auto& d = fmtlogDetailWrapper<>::impl;
++  std::unique_lock<std::recursive_mutex> lock(d.fileMutex);
+   FILE* newFp = fopen(filename, truncate ? "w" : "a");
+   if (!newFp) {
+     std::string err = fmt::format("Unable to open file: {}: {}", filename, strerror(errno));
+@@ -555,11 +626,13 @@
+   closeLogFile();
+   d.outputFp = newFp;
+   d.manageFp = true;
++  d.fileName = filename;
+ }
+ 
+ template<int _>
+ void fmtlogT<_>::setLogFile(FILE* fp, bool manageFp) {
+   auto& d = fmtlogDetailWrapper<>::impl;
++  std::unique_lock<std::recursive_mutex> lock(d.fileMutex);
+   closeLogFile();
+   if (manageFp) {
+     setbuf(fp, nullptr);
+@@ -631,5 +704,28 @@
+   fmtlogDetailWrapper<>::impl.stopPollingThread();
+ }
+ 
++template<int _>
++bool fmtlogT<_>::isRunningPollingThread() noexcept {
++  return fmtlogDetailWrapper<>::impl.threadRunning;
++}
++
++template<int _>
++void fmtlogT<_>::notifyForcePolling() noexcept {
++  auto& d = fmtlogDetailWrapper<>::impl;
++  d.forcePolling = true;
++  d.pollCondition.notify_one();
++}
++
++template<int _>
++void fmtlogT<_>::emergencyFlush() noexcept {
++  auto& d = fmtlogDetailWrapper<>::impl;
++  if (d.threadRunning) {
++    d.threadRunning = false;
++    d.pollCondition.notify_one();
++  }
++  d.poll(true);
++  if (d.membuf.size()) d.flushLogFile(true);
++}
++
+ template class fmtlogT<0>;
+ 
