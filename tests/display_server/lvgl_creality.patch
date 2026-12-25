@@ -1,0 +1,188 @@
+Creality's LVGL 8.3.3 as display-server 1.1.8.0 links it, against upstream tag v8.3.3, as read: a sound at each touch
+(0x1dd808), an object without a class is not taken down (0x1e3448), a screen without a display is not looked for in its
+list (0x1f1a08), the random touches of the stress test follow a turned display (0x2378cc), an option of a drop-down list is
+found by its whole text (0x276258) and by its number (0x2763b0), a label without memory logs its text (0x27a88c); 126 masks
+at a time where LVGL has 16 (0x1f8014).
+--- a/src/core/lv_indev.c
++++ b/src/core/lv_indev.c
+@@ -12,6 +12,7 @@
+ #include "lv_indev_scroll.h"
+ #include "lv_group.h"
+ #include "lv_refr.h"
++#include "commu_thread.h"
+ 
+ #include "../hal/lv_hal_tick.h"
+ #include "../misc/lv_timer.h"
+@@ -887,6 +888,7 @@
+ 
+             /*Call the ancestor's event handler about the press*/
+             lv_event_send(indev_obj_act, LV_EVENT_PRESSED, indev_act);
++            PlayTouchTone(1);
+             if(indev_reset_check(proc)) return;
+ 
+             if(indev_act->proc.wait_until_release) return;
+--- a/src/core/lv_obj_class.c
++++ b/src/core/lv_obj_class.c
+@@ -133,6 +133,7 @@
+ 
+ void _lv_obj_destruct(lv_obj_t * obj)
+ {
++    if(obj == NULL || obj->class_p == NULL) return;
+     if(obj->class_p->destructor_cb) obj->class_p->destructor_cb(obj->class_p, obj);
+ 
+     if(obj->class_p->base_class) {
+--- a/src/core/lv_obj_tree.c
++++ b/src/core/lv_obj_tree.c
+@@ -391,18 +391,20 @@
+     /*Remove the screen for the screen list*/
+     if(obj->parent == NULL) {
+         lv_disp_t * disp = lv_obj_get_disp(obj);
+-        uint32_t i;
+-        /*Find the screen in the list*/
+-        for(i = 0; i < disp->screen_cnt; i++) {
+-            if(disp->screens[i] == obj) break;
+-        }
++        if(disp) {
++            uint32_t i;
++            /*Find the screen in the list*/
++            for(i = 0; i < disp->screen_cnt; i++) {
++                if(disp->screens[i] == obj) break;
++            }
+ 
+-        uint32_t id = i;
+-        for(i = id; i < disp->screen_cnt - 1; i++) {
+-            disp->screens[i] = disp->screens[i + 1];
++            uint32_t id = i;
++            for(i = id; i < disp->screen_cnt - 1; i++) {
++                disp->screens[i] = disp->screens[i + 1];
++            }
++            disp->screen_cnt--;
++            disp->screens = lv_mem_realloc(disp->screens, disp->screen_cnt * sizeof(lv_obj_t *));
+         }
+-        disp->screen_cnt--;
+-        disp->screens = lv_mem_realloc(disp->screens, disp->screen_cnt * sizeof(lv_obj_t *));
+     }
+     /*Remove the object from the child list of its parent*/
+     else {
+--- a/src/draw/lv_draw_mask.h
++++ b/src/draw/lv_draw_mask.h
+@@ -24,7 +24,7 @@
+  *********************/
+ #define LV_MASK_ID_INV  (-1)
+ #if LV_DRAW_COMPLEX
+-# define _LV_MASK_MAX_NUM     16
++# define _LV_MASK_MAX_NUM     126
+ #else
+ # define _LV_MASK_MAX_NUM     1
+ #endif
+--- a/src/extra/others/monkey/lv_monkey.c
++++ b/src/extra/others/monkey/lv_monkey.c
+@@ -158,11 +158,21 @@
+ {
+     lv_monkey_t * monkey = timer->user_data;
+     lv_indev_data_t * data = &monkey->indev_data;
++    lv_coord_t hor_res = LV_HOR_RES;
++    lv_coord_t ver_res = LV_VER_RES;
+ 
+     switch(monkey->indev_drv.type) {
+         case LV_INDEV_TYPE_POINTER:
+-            data->point.x = (lv_coord_t)lv_monkey_random(0, LV_HOR_RES - 1);
+-            data->point.y = (lv_coord_t)lv_monkey_random(0, LV_VER_RES - 1);
++            /*The points are those of the panel, not of the turned picture*/
++            if(lv_scr_act() && lv_obj_get_disp(lv_scr_act())) {
++                lv_disp_rot_t rotation = lv_disp_get_rotation(lv_obj_get_disp(lv_scr_act()));
++                if(rotation == LV_DISP_ROT_90 || rotation == LV_DISP_ROT_270) {
++                    hor_res = lv_disp_get_ver_res(lv_obj_get_disp(lv_scr_act()));
++                    ver_res = lv_disp_get_hor_res(lv_obj_get_disp(lv_scr_act()));
++                }
++            }
++            data->point.x = (lv_coord_t)lv_monkey_random(0, hor_res - 1);
++            data->point.y = (lv_coord_t)lv_monkey_random(0, ver_res - 1);
+             break;
+         case LV_INDEV_TYPE_ENCODER:
+             data->enc_diff = (int16_t)lv_monkey_random(monkey->config.input_range.min, monkey->config.input_range.max);
+--- a/src/widgets/lv_dropdown.c
++++ b/src/widgets/lv_dropdown.c
+@@ -404,11 +404,17 @@
+     uint32_t char_i = 0;
+     uint32_t opt_i = 0;
+     const char * start = opts;
++    uint16_t len = strlen(opts);
++    LV_UNUSED(len);
++    char text[100];
++    memset(text, 0, sizeof(text));
+ 
+-    while(start[char_i] != '\0') {
++    while(start[0] != '\0') {
+         for(char_i = 0; (start[char_i] != '\n') && (start[char_i] != '\0'); char_i++);
++        memset(text, 0, sizeof(text));
++        memcpy(text, start, LV_MIN(char_i, sizeof(text) - 1));
+ 
+-        if(memcmp(start, option, LV_MIN(strlen(option), char_i)) == 0) return opt_i;
++        if(strcmp(text, option) == 0) return opt_i;
+         start = &start[char_i];
+         if(start[0] == '\n') start++;
+         opt_i++;
+@@ -417,6 +423,47 @@
+     return -1;
+ }
+ 
++/*The text of an option; -1 if there is no such option*/
++int32_t lv_dropdown_get_option_by_index(const lv_obj_t * obj, char * buf, uint32_t buf_size, uint8_t option_index)
++{
++    lv_dropdown_t * dropdown = (lv_dropdown_t *)obj;
++
++    uint32_t i;
++    uint32_t line = 0;
++    uint32_t txt_len;
++    int option_cnt = dropdown->option_cnt;
++
++    LV_LOG_ERROR("dropdown option cnt: %d, option_index : %d", option_cnt, option_index);
++    if(option_index >= option_cnt) {
++        buf[0] = '\0';
++        return -1;
++    }
++
++    if(dropdown->options) {
++        txt_len = strlen(dropdown->options);
++    }
++    else {
++        buf[0] = '\0';
++        return -1;
++    }
++
++    for(i = 0; i < txt_len && line != option_index; i++) {
++        if(dropdown->options[i] == '\n') line++;
++    }
++
++    /*Copy it up to its end or the end of the buffer*/
++    uint32_t c;
++    for(c = 0; i < txt_len && dropdown->options[i] != '\n'; c++, i++) {
++        if(buf_size && c >= buf_size - 1) {
++            LV_LOG_WARN("lv_dropdown_get_selected_str: the buffer was too small");
++            break;
++        }
++        buf[c] = dropdown->options[i];
++    }
++
++    buf[c] = '\0';
++    return 0;
++}
+ 
+ const char * lv_dropdown_get_symbol(lv_obj_t * obj)
+ {
+--- a/src/widgets/lv_label.c
++++ b/src/widgets/lv_label.c
+@@ -132,6 +132,12 @@
+ 
+         /*Allocate space for the new text*/
+         label->text = lv_mem_alloc(len);
++        if(label->text == NULL) {
++            char start[100];
++            memset(start, 0, sizeof(start));
++            strncpy(start, text, sizeof(start) - 1);
++            LV_LOG_ERROR("-------alloc text :%s , len is %ld", start, len);
++        }
+         LV_ASSERT_MALLOC(label->text);
+         if(label->text == NULL) return;
+         strcpy(label->text, text);
