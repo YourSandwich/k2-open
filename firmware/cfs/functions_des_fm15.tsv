@@ -1,0 +1,98 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+des_init	0x080133d8	0x6	mbedtls	not in Ghidra's export	p	-	-	-
+des_free	0x080133de	0xc	mbedtls	-	p	-	-	-
+des3_init	0x080133ea	0x8	mbedtls	not in Ghidra's export	p	-	-	-
+des3_free	0x080133f2	0xe	mbedtls	-	p	-	-	-
+des_key_check_weak	0x08013400	0x24	mbedtls	-	p	i	-	-
+des_setkey	0x08013424	0x2f4	mbedtls	const 0x0ffffffe: des.c's & 0x0FFFFFFF on a left-shifted key half whose bit 0 is zero, so clang's mask (also used for three field masks) where stock clears the top nibble with bic.w #0xf0000000, an arithmetic mask, not an address; const 0x20020000: des.c's (x << 15) & 0x20020000, no Thumb-2 immediate, so clang loads it where stock ANDs x << 15 with 0x20000000 and with 0x20000 and ORs the two, an arithmetic mask, not an address	pp	-	-	-
+des_setkey_enc	0x08013718	0xa	mbedtls	-	pp	i	-	-
+des_setkey_dec	0x08013722	0x3c	mbedtls	not in Ghidra's export	pp	i	-	-
+des3_set2key	0x0801375e	0x78	mbedtls	-	ppp	-	-	-
+des3_set2key_enc	0x080137d6	0x22	mbedtls	-	pp	i	-	-
+des3_set2key_dec	0x080137f8	0x1c	mbedtls	-	pp	i	-	-
+des3_set3key	0x08013814	0x7c	mbedtls	-	ppp	-	-	-
+des3_set3key_enc	0x08013890	0x1a	mbedtls	-	pp	i	-	-
+des3_set3key_dec	0x080138aa	0x1c	mbedtls	-	pp	i	-	-
+des_crypt_ecb	0x080138c6	0x1da	mbedtls	-	ppp	i	-	-
+des_crypt_cbc	0x08013aa0	0x88	mbedtls	-	pi(0,1,2)i(0,8,16,24,9,40)ppp	i	-	-
+des3_crypt_ecb	0x08013b28	0x3d2	mbedtls	Ghidra's body stops at 0x08013ee0	ppp	i	-	-
+des3_crypt_cbc	0x08013efa	0x86	mbedtls	-	pi(0,1,2)i(0,8,16,24,9,40)ppp	i	-	-
+des_ecb_encrypt	0x08013f80	0x8e	mbedtls	-	ppi(0,8,16,24,32,13,7)p	i	-	-
+des_ecb_decrypt	0x0801400e	0x3a	mbedtls	not in Ghidra's export	ppi(0,8,16,24,32,13,7)p	i	-	-
+des_cbc_encrypt	0x08014048	0x3a	mbedtls	not in Ghidra's export	ppi(0,8,16,24,13)pp	i	-	-
+des_cbc_decrypt	0x08014082	0x38	mbedtls	not in Ghidra's export	ppi(0,8,16,24,13)pp	i	-	-
+des3_ecb_encrypt	0x080140ba	0xa4	mbedtls	-	ppi(0,8,16,24,32,13)pi(16,24)	i	-	-
+des3_ecb_encrypt#badkey	0x080140ba	0xa4	mbedtls	case set: keylen not 16 or 24 with a length that runs no block, so the unset schedule is never read	ppi(0,13)pi(0,8,32)	i	-	-
+des3_ecb_decrypt	0x0801415e	0x54	mbedtls	-	ppi(0,8,16,24,32,13)pi(16,24)	i	-	-
+des3_ecb_decrypt#badkey	0x0801415e	0x54	mbedtls	case set: keylen not 16 or 24 with a length that runs no block, so the unset schedule is never read	ppi(0,13)pi(0,8,32)	i	-	-
+des3_cbc_encrypt	0x080141b2	0x8a	mbedtls	-	ppi(0,8,16,24,13,5)pi(16,24)p	i	-	rt_calloc:ii:i=536901632 rt_free:p:-
+des3_cbc_encrypt#badkey	0x080141b2	0x8a	mbedtls	case set: keylen not 16 or 24 with a length that runs no block, so the unset schedule is never read	ppi(0)pi(0,8,32)p	i	-	rt_calloc:ii:i=536901632 rt_free:p:-
+des3_cbc_decrypt	0x0801423c	0x58	mbedtls	-	ppi(0,8,16,24,13,5)pi(16,24)p	i	-	-
+des3_cbc_decrypt#badkey	0x0801423c	0x58	mbedtls	case set: keylen not 16 or 24 with a length that runs no block, so the unset schedule is never read	ppi(0,13)pi(0,8,32)p	i	-	-
+des_self_test	0x08014294	0x78	mbedtls	prints "DES Algorithm Test"	-	-	-	printf:s:i
+des_zeroize	0x0801430c	0x10	mbedtls	-	pi(0-64)	-	-	-
+des_test_plain	0x0801431c	0x20	mbedtls	stock bytes: gen_des_fm15_data.py writes them per build	data	-	-	-
+des_test_key	0x0801433c	0x10	mbedtls	stock bytes: gen_des_fm15_data.py writes them per build	data	-	-	-
+des_test_cipher	0x0801434c	0x20	mbedtls	stock bytes: gen_des_fm15_data.py writes them per build	data	-	-	-
+fm15_dump	0x080143b0	0x36	ours	-	i(0-40)p	-	-	rt_kprintf:s:i
+fm15_get_key	0x080143e6	0xa	ours	nothing calls it	p	i	-	rfid_key_read:p:-
+fm15_get_chip_id	0x080143f0	0x18	ours	-	p	i	rand@0x1ffff7e8+12	-
+fm15_init	0x08014408	0x70	ours	-	-	i	rand@0x1ffff7e8+12 word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:- rcu_periph_clock_enable:i:- rt_mutex_init:psi:i rt_kprintf:s:i
+fm15_i2c_stop	0x08014478	0x2c	ours	-	-	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:-
+fm15_i2c_write	0x080144a4	0xa6	ours	-	i(0-255)p	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=1,0 rt_hw_us_delay:i:-
+fm15_i2c_start	0x0801454a	0x2c	ours	-	-	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:-
+rfid_fm15l013_check	0x08014576	0x48	string:0x0802a6b0	-	-	i	rand@0x1ffff7e8+12 word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:- rcu_periph_clock_enable:i:- rt_mutex_init:psi:i rt_kprintf:s:i rt_thread_mdelay:i:i
+fm15_detect	0x080145be	0x18	ours	const 0x20003912: the second of the two bytes, which stock's loop reaches by its index and clang stores unrolled	-	-	rand@0x1ffff7e8+12 word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:- rcu_periph_clock_enable:i:- rt_mutex_init:psi:i rt_kprintf:s:i rt_thread_mdelay:i:i
+fm15_i2c_read_ack	0x080145d6	0x82	ours	-	p	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:-
+fm15_memmove	0x08014658	0x42	ours	-	i(0x20006000,0x20006010,0x20006020,0)i(0x20006000,0x20006008,0x20006018,0)i(0-48)	i	-	-
+fm15_encrypt_pad	0x0801469a	0x5c	ours	-	pi(0-17)pi(16,24)pp	-	-	-
+fm15_decrypt_unpad	0x080146f6	0x42	ours	-	pi(0,8,16,24,6)pi(16)pp	-	-	-
+fm15_err_sw	0x08014738	0x46	ours	-	i(0-16)	i	-	-
+fm15_send	0x0801477e	0x108	ours	-	i(2,48)pi(0-32)	i	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:- _rt_mutex_take:pii:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_recv	0x08014886	0xcc	ours	-	pp	i	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,0,16,0,0 rt_hw_us_delay:i:- _rt_mutex_take:pii:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_transceive	0x08014952	0x50	ours	-	pi(0-32)ppi(0-3)i(0-40)	i	-	fm15_send:ipi:i=0,0,12 fm15_recv:pp:i=12,4,0,13 rt_thread_mdelay:i:i
+fm15_session_open	0x080149a2	0xbc	ours	-	pp	i	-	srand:i:- rand:-:i=0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88 rfid_key_read:p:->0:16=h00112233445566778899aabbccddeeff fm15_get_chip_id:p:i fm15_auth_challenge:ipp:i=36864,0>2:8=h496bd7a351364453>2:4=(0xa3d76b49,0) fm15_auth_response:i:i=(36864,1)
+fm15_tag_detect	0x08014a5e	0xe4	ours	-	i(0xff00,0x1234)i(0-3)p	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_ins75_byte	0x08014b42	0x8e	ours	nothing calls it	ii(0xff81,0x10)i(0-255)	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_write	0x08014bd0	0x6c	ours	-	i(0x11,0x12)i(0-8)p	i	word@0x20000588=131072 word@fm15_plain=144	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_auth	0x08014c3c	0xb4	ours	-	i(0xff81,0xff01,0x80)i(0-3)ppp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_read_page	0x08014cf0	0xa2	ours	-	i(0xff80-0xff84,0x80,0x10080,0xff00)pppi(0-3)	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_write_ext	0x08014d92	0x9c	ours	nothing calls it	i(0xff81,0x81,0x10081,0xff01)i(0-16)piipi(0,1,7)	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_chip_version	0x08014e2e	0x10e	ours	-	pp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,0,0,12
+fm15_ins85_short	0x08014f3c	0x94	ours	nothing calls it	i(0xff84)ppi(0-3)p	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_reader_set	0x08014fd0	0xb2	ours	-	i(0)i(0)i(0-15)pi(0x28,0x29)i(0)pp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_read_block	0x08015082	0xa2	ours	-	i(0xff84-0xff86)ppi(0-3)pp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_tag_read_value	0x08015124	0x84	ours	-	i(0x10-0x12)pp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_life_get	0x080151a8	0x84	ours	-	pp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_life_dec	0x0801522c	0x8c	ours	-	i(0-8)ppp	i	word@fm15_rx_len=2 word@0x20004bc4=36864	fm15_transceive:pippii:i=0,12,0,4
+fm15_power_on	0x080152b8	0x12c	ours	-	-	i	word@0x20000588=1048576	fm15_send:ipi:i=0,12 fm15_recv:pp:i=0,12,0 fm15_chip_version:p:i=36864,1 fm15_session_open:pp:i=36864,7 fm15_reader_set:iiipiip:i=36864,9 rt_thread_mdelay:i:i rt_kprintf:s:i
+rfid_auth_check	0x080153e4	0x48	string:0x0802a6c4	-	i(27013,27272,36864,0-3)	-	-	fm15_detect:-:- fm15_power_on:-:i=0,1 rt_kprintf:s:i
+rfid_detect_tag	0x0801542c	0x106	string:0x0802a6d4	-	p	i	-	fm15_power_on:-:i=0,1 fm15_tag_detect:iip:i=(36864,40693,27013,1) rfid_auth_check:i:- rt_kprintf:s:i
+fm15_tag_read	0x08015532	0x366	ours	-	p	i	-	rfid_derive_key:p:- rfid_block_decrypt:pp:- fm15_tag_read_block:ip:i=36864,36864,36864,1 fm15_tag_read_page:ip:i=36864,36864,36864,36864,36864,2 fm15_tag_auth:iip:i=36864 fm15_tag_read_value:ip:i=36864 fm15_life_get:p:i=36864 rfid_auth_check:i:- fm15_dump:ip:-
+fm15_tag_read#mifare	0x08015532	0x366	ours	case set: a 4-byte MIFARE tag (fills: ATQA 04 00, SAK 8, UID length 4), so blocks 4-6 are read under the derived key	p	i	word@0x2000703c=0x5a3c0004 word@0x20007048=0x04080000	rfid_derive_key:p:- rfid_block_decrypt:pp:- fm15_tag_read_block:ip:i=36864,36864,36864,1 fm15_tag_read_page:ip:i=36864,36864,36864,36864,36864,2 fm15_tag_auth:iip:i=36864 fm15_tag_read_value:ip:i=36864 fm15_life_get:p:i=36864 rfid_auth_check:i:- fm15_dump:ip:-
+fm15_life_check	0x08015898	0xe2	ours	nothing calls it; x: the out-buffers of fm15_life_get and fm15_life_dec are this frame's uninitialised locals, whose bytes differ by image	p	i	-	fm15_tag_auth:ii:i=36864,1 fm15_life_get:xx:i=36864>1:2=(4,4,4,2)>0:4=(0,1,0x100,0x10000,0x1000000) fm15_life_dec:isxx:i=(36864,36864,36864,5)>3:2=(4,4,4,2)>2:4=(0,1,0x100,0x10000,0x1000000)
+fm15_life_empty	0x0801597a	0x6e	ours	not in Ghidra's export; nothing calls it	p	i	-	fm15_tag_auth:ii:i=36864,1 fm15_life_get:-:i=36864,2 rt_kprintf:s:i
+fm15_to_bcd	0x080159e8	0x5a	ours	-	pi	-	-	-
+fm15_life_update	0x08015a42	0x178	ours	x: the out-buffers of fm15_life_get and fm15_life_dec are this frame's uninitialised locals, whose bytes differ by image	pi	i	-	fm15_tag_auth:ii:i=36864,1 fm15_to_bcd:-:- fm15_tag_write:ii:i=36864,36864,3 fm15_life_get:xx:i=36864>1:2=(4,4,4,2)>0:4=(0,1,0x100,0x10000,0x1000000) fm15_life_dec:isxx:i=(36864,36864,36864,5)>3:2=(4,4,4,2)>2:4=(0,1,0x100,0x10000,0x1000000) rfid_auth_check:i:- rt_kprintf:s:i
+fm15_sda_out	0x08015bba	0xa	ours	-	-	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:-
+fm15_sda_in	0x08015bc4	0xa	ours	-	-	-	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:-
+fm15_i2c_read_nack	0x08015bce	0x7e	ours	-	-	i	word@fm15_pins=26 word@0x20000598=27	rt_pin_mode:ii:- rt_pin_write:ii:- rt_pin_read:i:i=0,1,1,0,1,0,0,1 rt_hw_us_delay:i:-
+fm15_auth_challenge	0x08015c4c	0x60	ours	-	i(0-16)ppp	i	-	fm15_transceive:pippii:i=0,12,0,4
+fm15_auth_response	0x08015cac	0x108	ours	-	i(0-8)ppp	i	-	fm15_transceive:pippii:i=0,12,0,4
+des_sb	0x08029da4	0x800	mbedtls	FIPS 46-3's S1-S8 through P (pool words at 0x08013d30-0x08013d3c)	data	-	-	-
+des_lhs	0x0802a5a4	0x40	mbedtls	the PC-1 nibble spread (des_weak_keys - 0x80)	data	-	-	-
+des_rhs	0x0802a5e4	0x40	mbedtls	the PC-1 nibble spread (des_weak_keys - 0x40)	data	-	-	-
+des_weak_keys	0x0802a624	0x80	mbedtls	the 4 weak and 12 semi-weak keys (pool word 0x080137f4)	data	-	-	-
+rfid_key_cached	0x200001f1	0x1	ours	app object, data; cleared by rfid_auth_check	data	-	-	-
+fm15_session_ok	0x20000588	0x1	ours	data	data	-	-	-
+fm15_inited	0x20000589	0x1	ours	data	data	-	-	-
+fm15_plain_len	0x2000058a	0x2	ours	data	data	-	-	-
+fm15_rx_len	0x2000058c	0x2	ours	data	data	-	-	-
+fm15_seed	0x20000590	0x4	ours	data, .data 0	data	-	-	-
+fm15_pins	0x20000594	0x8	ours	data, .data 26 and 27 (PB10 SCL, PB11 SDA)	data	-	-	-
+fm15_reader_cfg	0x2000059c	0xf	ours	data, .data stock bytes: written per build, never committed	data	-	-	-
+fm15_plain	0x20004a80	0x40	ours	data	data	-	-	-
+fm15_tx	0x20004ac0	0x105	ours	data	data	-	-	-
+fm15_rx	0x20004bc5	0x40	ours	data	data	-	-	-
+fm15_key	0x20004c05	0x10	ours	data, the session key	data	-	-	-
+fm15_i2c_lock	0x20004c18	0x2c	ours	data, struct rt_mutex "i2c"	data	-	-	-

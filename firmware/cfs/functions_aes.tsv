@@ -1,0 +1,20 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+rfid_sector_trailer	0x0802607e	0x28	ours	MIFARE sector trailer: the 6-byte key at 0-5 and 10-15, access bits ff 07 80 69 (the default, public) at 6-9	pp	-	-	-
+rfid_derive_key	0x080260a6	0x5c	ours	key A of a tag: aes_encrypt_block of the 4-byte uid repeated 4 times under word 0 of each rfid_aes_keys record, first 6 bytes; reads the key object	pp	-	-	-
+rfid_trailer_from_uid	0x08026102	0x14	ours	rfid_derive_key, then rfid_sector_trailer; the stub logs the uid and writes a made-up 6-byte key through its out argument (x: this row's stack, as specs.py STUB_FIX)	pp	-	-	rfid_derive_key:px:->1:6=h0a1b2c3d4e5f
+rfid_block_encrypt	0x08026116	0x20	ours	rfid_block_key, __aeabi_memcpy 16 B, aes_encrypt_block; the stub writes a made-up 16-byte key through its one argument (x: this row's stack, as specs.py STUB_FIX)	pp	-	-	rfid_block_key:x:->0:16=h0f1e2d3c4b5a69788796a5b4c3d2e1f0
+rfid_block_decrypt	0x08026136	0x20	ours	rfid_block_key, __aeabi_memcpy 16 B, aes_decrypt_block; the stub writes a made-up 16-byte key through its one argument (x: this row's stack, as specs.py STUB_FIX)	pp	-	-	rfid_block_key:x:->0:16=h0f1e2d3c4b5a69788796a5b4c3d2e1f0
+rfid_block_key	0x08026156	0x20	ours	the block key: word 1 of each rfid_aes_keys record (stride 12); reads the key object	p	-	-	-
+aes_key_expansion	0x080261c0	0x86	ours	AES-128 key expansion into aes_round_keys (44 words); Rcon a local word from {1,0,0,0} doubled by xtime	p	-	-	-
+aes_shift_rows	0x08026246	0x78	ours	ShiftRows, or InvShiftRows when the flag is not 0 (cbz)	pi(0,1,2-0xffffffff)	-	-	-
+aes_mix_columns	0x080262be	0xdc	ours	MixColumns, or InvMixColumns when the flag is 1 (cmp #1): MixColumns plus the (u, v, u, v) term	pi(0,1,2-0xffffffff)	-	-	-
+aes_encrypt_block	0x0802639a	0x5e	ours	AES-128 encryption of one block in place: key expansion, 10 rounds (FIPS-197 Cipher)	pp	-	-	-
+aes_decrypt_block	0x080263f8	0x60	ours	AES-128 decryption of one block in place (FIPS-197 InvCipher)	pp	-	-	-
+xtime	0x08026458	0x10	ours	multiplication by x in GF(2^8): (x << 1) & 0xff, ^ 0x1b when x >= 0x80	i(0-255)	i	-	-
+aes_xor_bytes	0x08026468	0x18	ours	dst[i] ^= src[i] for i < n, an 8-bit counter	ppi(0-255)	-	-	-
+aes_sub_bytes	0x08026480	0x1a	ours	SubBytes through the S-box, or the inverse S-box when the flag is not 0 (cbz)	pi(0,1,2-0xffffffff)	-	-	-
+aes_add_round_key	0x0802649a	0x4	ours	aes_xor_bytes of 16 bytes (a tail branch)	pp	-	-	-
+rfid_aes_keys	0x0802bd59	0x30	ours	key material: 4 records of 12 B (words 0 and 1 used); generated at build, never committed	data	-	-	-
+aes_sbox	0x0802bd89	0x100	ours	the AES S-box, aes_tables.c (gen_aes_tables.py); read by aes_sub_bytes (flag 0) and aes_key_expansion	data	-	-	-
+aes_inv_sbox	0x0802be89	0x100	ours	the inverse S-box, aes_tables.c (gen_aes_tables.py); read by aes_sub_bytes (flag not 0)	data	-	-	-
+aes_round_keys	0x200063f8	0xb0	ours	RAM: the round-key schedule, 176 B; aes_data.c the differential does not compile	data	-	-	-
