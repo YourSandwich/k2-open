@@ -1,0 +1,11 @@
+[Unit]
+Description=Fluidd's page on port 4408
+After=k2-moonraker.service network.target
+
+[Service]
+ExecStart=/usr/lib/k2/web
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

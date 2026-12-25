@@ -1,0 +1,12 @@
+[Unit]
+Description=The printer's buzzer, on master-server's order
+After=k2-master-server.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/lib/k2/audio-server
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

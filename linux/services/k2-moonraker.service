@@ -1,0 +1,13 @@
+[Unit]
+Description=Moonraker, Klipper's interface for the web
+After=k2-klippy.service network.target
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+Environment=HOME=/mnt/UDISK
+ExecStart=/usr/lib/k2/moonraker
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

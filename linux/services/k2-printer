@@ -1,0 +1,43 @@
+#!/bin/sh
+# Starts the printer's programs in their order and stops them in the reverse one, for an init without service files
+# (BusyBox, Buildroot, OpenWrt). A program that ends by itself is not started again.
+# usage: k2-printer start | stop
+export HOME=/mnt/UDISK
+log=/mnt/UDISK/printer_data/logs
+
+start() { # NAME COMMAND...
+  name=$1
+  shift
+  setsid "$@" > "$log/$name.console" 2>&1 < /dev/null &
+  echo $! > "/run/k2-$name.pid"
+}
+
+stop() { # NAME
+  [ -e "/run/k2-$1.pid" ] || return 0
+  pid=$(cat "/run/k2-$1.pid")
+  rm "/run/k2-$1.pid"
+  kill "$pid" 2> /dev/null
+  waited=0
+  while kill -0 "$pid" 2> /dev/null; do
+    [ $waited -lt 20 ] || { kill -KILL "$pid"; break; }
+    sleep 1
+    waited=$((waited + 1))
+  done
+}
+
+case ${1:-} in
+  start)
+    /usr/lib/k2/boards-on
+    start host-mcu /usr/lib/k2/host-mcu -r
+    # the vendor's system gives klippy the second core as well
+    start klippy taskset 2 /usr/lib/k2/klippy
+    start moonraker /usr/lib/k2/moonraker
+    start web /usr/lib/k2/web
+    # Creality's servers and the screen, in an image of linux/build.sh --services
+    for name in master-server audio-server display-server; do
+      [ ! -x "/usr/bin/$name" ] || start $name "/usr/lib/k2/$name"
+    done
+    ;;
+  stop) for name in display-server audio-server master-server web moonraker klippy host-mcu; do stop $name; done ;;
+  *) echo "usage: $0 start | stop" >&2; exit 2 ;;
+esac

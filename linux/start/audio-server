@@ -1,0 +1,3 @@
+#!/bin/sh
+# The buzzer's program (programs/services/audio-server): it waits for master-server's orders and calls beep.sh for each beep.
+exec audio-server "$@"

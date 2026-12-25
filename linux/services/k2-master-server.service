@@ -1,0 +1,13 @@
+[Unit]
+Description=Creality's server for the screen, the app and the LAN page
+After=k2-klippy.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/lib/k2/master-server
+# the vendor's Monitor starts it again however it ended
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

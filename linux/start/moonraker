@@ -1,0 +1,6 @@
+#!/bin/sh
+# Moonraker on the same data folder; it asks for klippy's socket until it is there. `moonraker -d FOLDER` takes another one.
+config=/mnt/UDISK/printer_data/config
+# a factory reset from the screen has emptied the folder
+[ -e $config/moonraker.conf ] || cp /usr/share/k2-config/*.conf $config/
+exec python3 /usr/share/moonraker/moonraker/moonraker.py -d /mnt/UDISK/printer_data "$@"

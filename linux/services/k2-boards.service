@@ -1,0 +1,10 @@
+[Unit]
+Description=Power of the printer's boards
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/k2/boards-on
+
+[Install]
+WantedBy=multi-user.target

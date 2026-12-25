@@ -1,0 +1,6 @@
+#!/bin/sh
+# klippy, with its log, configuration and socket where the vendor's system has them.
+data=/mnt/UDISK/printer_data
+# a factory reset from the screen has emptied the folder
+[ -e $data/config/printer.cfg ] || cp /usr/share/k2-config/*.cfg $data/config/
+exec python3 /usr/share/klipper/klippy/klippy.py $data/config/printer.cfg -l $data/logs/klippy.log -a /tmp/klippy_uds "$@"

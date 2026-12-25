@@ -1,0 +1,16 @@
+[Unit]
+Description=Klipper
+After=k2-boards.service k2-host-mcu.service
+Wants=k2-boards.service k2-host-mcu.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+Environment=HOME=/mnt/UDISK
+ExecStart=/usr/lib/k2/klippy
+# the vendor's system gives klippy the second core as well
+CPUAffinity=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Creality's server for the screen, the app and the LAN page (programs/master_server/). It asks for klippy's socket until it is there.
+# The folders are those the vendor's start script makes.
+data=/mnt/UDISK/creality
+mkdir -p $data/local_gcode/humbnail $data/userdata/delay_image/video $data/userdata/log /tmp/creality/original
+exec env HOME=/root "PATH=/usr/lib/k2/busybox:$PATH" master-server "$@"

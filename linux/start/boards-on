@@ -1,0 +1,5 @@
+#!/bin/sh
+# Power for the boards: pin PE12, low is on (docs/hardware.md). They then wait about 15 s for an update before they
+# start their programs, and klippy asks the motors only a few times.
+gpioset 2000000.pinctrl 140=0 || exit 1
+sleep 30

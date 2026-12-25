@@ -1,0 +1,11 @@
+[Unit]
+Description=The printer's own processor as an MCU
+After=k2-boards.service
+
+[Service]
+ExecStart=/usr/lib/k2/host-mcu -r
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

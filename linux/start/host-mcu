@@ -1,0 +1,3 @@
+#!/bin/sh
+# The printer's own processor as an MCU, for the EEPROM. On the printer with -r: it asks for real-time priority.
+exec klipper_mcu "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# nginx with Fluidd's page on port 4408 (/etc/nginx/conf.d/fluidd.conf).
+exec nginx -g 'daemon off;' "$@"
