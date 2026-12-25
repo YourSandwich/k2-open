@@ -1,0 +1,11 @@
+--- a/klippy/extras/heaters.py
++++ b/klippy/extras/heaters.py
+@@ -18,7 +18,7 @@
+     def __init__(self, config, sensor):
+         self.config = config
+         self._info_array = [0]*1
+-        self.info_array = np.array(self._info_array, dtype=np.int)
++        self.info_array = np.array(self._info_array, dtype=int)
+         self.info_array_addr_int = self.info_array.ctypes.data
+         self.printer = config.get_printer()
+         self.name = config.get_name().split()[-1]

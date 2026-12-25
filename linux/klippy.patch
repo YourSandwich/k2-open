@@ -1,0 +1,76 @@
+--- a/klippy/extras/auto_addr_wrapper.py
++++ b/klippy/extras/auto_addr_wrapper.py
+@@ -44,6 +44,7 @@
+ DEV_TYPE_MB = 1
+ DEV_TYPE_CLM = 2
+ DEV_TYPE_BTM = 3
++DEV_TYPE_CFS_PRO = 10
+ # 下标偏移量
+ DEV_TYPE_INDEX_OFFSET = DEV_TYPE_MB
+ 
+@@ -107,6 +108,7 @@
+     acked: int
+     lost_cnt: int
+     mode: int
++    type: int = 0
+ 
+ # 料盒地址
+ addr_manager_table_mb = [
+@@ -344,6 +346,7 @@
+                         addr_manager_table[i].uniid == uniid and \
+                         addr_manager_table[i].acked == 0:
+                         addr_manager_table[i].acked = 1
++                        addr_manager_table[i].type = ack_data.dev_type
+                         addr_manager_table[i].online = ONLINE_STATE_ONLINE
+                         addr_manager_table[i].lost_cnt = 0
+                         self.dprintf("addr %d acked" % addr_manager_table[i].addr)
+@@ -373,6 +376,7 @@
+                     if addr_manager_table[i].addr == addr and \
+                         addr_manager_table[i].uniid == uniid:
+                         addr_manager_table[i].acked = 1
++                        addr_manager_table[i].type = ack_data.dev_type
+                         addr_manager_table[i].online = ONLINE_STATE_ONLINE
+                         addr_manager_table[i].lost_cnt = 0
+                         self.dprintf("addr %d acked" % addr_manager_table[i].addr)
+@@ -392,6 +396,7 @@
+                         addr_manager_table[i].uniid = uniid
+                         addr_manager_table[i].mapped = 1
+                         addr_manager_table[i].acked = 1
++                        addr_manager_table[i].type = ack_data.dev_type
+                         addr_manager_table[i].online = ONLINE_STATE_ONLINE 
+                         addr_manager_table[i].lost_cnt = 0
+                         self.uniid_changed = True 
+--- a/klippy/gcode.py
++++ b/klippy/gcode.py
+@@ -12,6 +12,11 @@
+ class CommandError(Exception):
+     pass
+ 
++class ModuleCommandError(CommandError):
++    def __init__(self, message):
++        super().__init__(message)
++        self.message = message
++
+ Coord = collections.namedtuple('Coord', ('x', 'y', 'z', 'e'))
+ 
+ class GCodeCommand:
+--- a/klippy/util.py
++++ b/klippy/util.py
+@@ -5,6 +5,7 @@
+ # This file may be distributed under the terms of the GNU GPLv3 license.
+ import sys, os, pty, fcntl, termios, signal, logging, json, time
+ import subprocess, traceback, shlex
++from functools import partial
+ 
+ 
+ ######################################################################
+@@ -157,3 +158,9 @@
+     if from_file:
+         return get_version_from_file(klippy_src)
+     return "?"
++
++# Whether key stands anywhere in a tree of dicts and lists
++def key_exists(tree, key):
++    if isinstance(tree, dict):
++        return key in tree or any(key_exists(v, key) for v in tree.values())
++    return isinstance(tree, list) and any(key_exists(v, key) for v in tree)

@@ -1,0 +1,200 @@
+# The printer's host system on Debian 12 armhf, from the context linux/build.sh prepares: klipper/ (Creality's public
+# tree without its compiled files, newer open files over it), modules/ (this repository's), lib/ (the Rust parts).
+# Debian 12: its Python 3.11 still has configparser.readfp, its Cython is 0.29 as the modules expect.
+# whole: the stage a disk is made of, system or services
+ARG whole=system
+FROM docker.io/arm32v7/debian@sha256:03393ea9d59bb976992e50a2f1e67b293d94141975a2f26d50e5a23df6d82d4f AS base
+RUN rm /etc/apt/sources.list.d/debian.sources \
+ && printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/%s\n' \
+      'debian/20261215T000000Z bookworm main' \
+      'debian-security/20261215T000000Z bookworm-security main' > /etc/apt/sources.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      python3 python3-cffi python3-greenlet python3-jinja2 python3-numpy python3-serial \
+ && rm -rf /var/lib/apt/lists/*
+
+FROM base AS tools
+RUN apt-get update && apt-get install -y --no-install-recommends cython3 g++ libc6-dev libjson-c-dev make python3-dev
+
+# the two packages of Moonraker's that Debian 12 does not have. The first one imports smart_open for uploads to a cloud, which
+# Moonraker does not make and Debian ties to 200 MB of other packages
+FROM tools AS web-build
+COPY packages /packages
+RUN mkdir /site && cp -R /packages/streaming_form_data/src/streaming_form_data /packages/inotify_simple/inotify_simple.py /site/ \
+ && gcc -O2 -fPIC -shared $(python3-config --includes) -o /site/streaming_form_data/_parser.so /site/streaming_form_data/_parser.c \
+ && rm /site/streaming_form_data/_parser.c && sed -i '/^import smart_open/d' /site/streaming_form_data/targets.py
+
+# Moonraker, and Fluidd behind nginx: no klippy in it, another Klipper on this Debian starts from here
+FROM base AS web
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      nginx-light python3-dbus-fast python3-distro python3-importlib-metadata python3-libnacl python3-pil \
+      python3-tornado \
+ && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
+COPY --from=web-build /site /usr/local/lib/python3.11/dist-packages
+COPY moonraker /usr/share/moonraker
+COPY fluidd /usr/share/fluidd
+COPY web/fluidd.conf /etc/nginx/conf.d/fluidd.conf
+COPY start/moonraker start/web /usr/lib/k2/
+# a package that is missing or too old fails here and not at the first start
+RUN nginx -t && cd /usr/share/moonraker && python3 -B -c 'import importlib; \
+[importlib.import_module("moonraker.components." + name) for name in ("application", "dbus_manager", "database", "file_manager.file_manager", \
+ "file_manager.metadata", "authorization", "klippy_apis", "machine", "history", "http_client", "announcements", "template")]'
+
+FROM tools AS build
+COPY klipper /klipper
+COPY modules /modules
+COPY lib /lib-rust
+# the motion module: Cython names a module after its file
+RUN cp /modules/mymodule/move.pyx /tmp/mymovie.pyx && cd /tmp && cython3 -2 --cplus mymovie.pyx \
+ && g++ -O2 -fPIC -shared $(python3-config --includes) -o /klipper/klippy/mymodule/mymovie.so mymovie.cpp
+# the host's own "MCU", for the EEPROM (host_mcu.patch leaves out what needs the boards' closed objects)
+RUN cd /klipper && printf 'CONFIG_LOW_LEVEL_OPTIONS=y\nCONFIG_MACH_LINUX=y\n' > .config \
+ && make CROSS_PREFIX= CR_BUILD_OBJ= olddefconfig && make CROSS_PREFIX= CR_BUILD_OBJ=
+# klippy's C helper: the public tree's open files and our three objects, without the Rust library around them
+RUN cd /klipper/klippy/chelper \
+ && ar x /lib-rust/libchelper.a $(ar t /lib-rust/libchelper.a | grep '^chelper-') \
+ && gcc -Wall -O2 -fPIC -shared -Wl,--no-undefined -o c_helper.so *.c chelper-*.o -lm -lpthread && rm chelper-*.o
+RUN cp /modules/*.py /klipper/klippy/extras/
+# the update tools of the boards, if their source is there; the vendor links his log library into the second one and uses nothing of it
+COPY tools /tools
+RUN mkdir /update && cd /update && if [ -e /tools/mcu_util.c ]; then \
+      gcc -std=gnu99 -Os -Wall -D_FORTIFY_SOURCE=2 -o mcu_util /tools/mcu_util.c -lpthread \
+      && gcc -std=gnu99 -Os -Wall -D_FORTIFY_SOURCE=2 -o mcu_util_485 /tools/mcu_util_485.c -l:libjson-c.a -lm -lpthread; \
+    fi
+
+# stand in for the EEPROM's bus, and with --services for the screen and its touch panel, in an emulated run; not part of the system
+FROM build AS shim
+RUN mkdir /shim && { [ ! -e /tools/panel.c ] || gcc -O2 -Wall -Wextra -Werror -shared -fPIC -o /shim/panel.so /tools/panel.c -ldl; }
+RUN gcc -shared -o /shim/libi2c_shim.so -Wl,--whole-archive /lib-rust/libi2c_shim.a -Wl,--no-whole-archive \
+      -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc
+
+FROM scratch AS emulation
+COPY --from=shim /shim /
+
+FROM web AS system
+COPY --from=build /klipper/klippy /usr/share/klipper/klippy
+COPY --from=build /klipper/config/F008_CR0CN240319C13 /usr/share/klipper/config/F008_CR0CN240319C13
+COPY --from=build /klipper/COPYING /usr/share/klipper/COPYING
+COPY --from=build /klipper/out/klipper.elf /usr/bin/klipper_mcu
+COPY --from=build /update /usr/bin
+COPY start first_contact.py /usr/lib/k2/
+COPY services/*.service /usr/lib/systemd/system/
+COPY services/k2-printer services/calc_psd /usr/bin/
+# klippy keeps its data in /mnt/UDISK on the vendor's system and in /usr/data elsewhere; the config names /mnt/UDISK
+RUN mkdir -p /mnt/UDISK/printer_data/config /mnt/UDISK/printer_data/logs /mnt/UDISK/printer_data/gcodes \
+      /mnt/UDISK/creality/userdata/config /mnt/UDISK/creality/userdata/box \
+ && ln -s /mnt/UDISK /usr/data \
+ && cp /usr/share/klipper/config/F008_CR0CN240319C13/*.cfg /mnt/UDISK/printer_data/config/
+COPY web/moonraker.conf /mnt/UDISK/printer_data/config/moonraker.conf
+# a factory reset from Creality's screen empties that folder; the start scripts fill it again from here
+RUN cp -R /mnt/UDISK/printer_data/config /usr/share/k2-config
+# before a print klippy reads the file with the Python of the vendor's folder, and stays at its first line when that fails.
+# Moonraker warns on its page when Klipper has no docs folder
+RUN mkdir -p /usr/share/klippy-env/bin /usr/share/klipper/docs \
+ && ln -s /usr/bin/python3 /usr/share/klippy-env/bin/python3
+# a part that cannot be loaded fails here and not at the first start or the first print
+RUN cd /usr/share/klipper/klippy && python3 -B -c 'import chelper, mymodule.mymovie; chelper.get_ffi()' \
+ && printf 'G28\n' > /tmp/one.gcode \
+ && /usr/share/klippy-env/bin/python3 -B extras/metadata.py -f one.gcode -p /tmp | grep -q '"model_info"' && rm /tmp/one.gcode
+
+# Creality's servers and screen program from source, for `linux/build.sh --services` alone: master-server, audio-server for the
+# buzzer, wifi-server and display-server. The PC's own processor compiles them, some twenty times faster than an emulated one, against Debian's ARM libraries.
+# Debian has them all but for the logger (programs/fmtlog/) and OpenWrt's libubox and libubus
+FROM --platform=linux/amd64 docker.io/library/debian@sha256:6b2217693a4963470f76adbee0d8d5371293fd102bfe3bcb77615566b0b0efe7 AS services-build
+RUN rm /etc/apt/sources.list.d/debian.sources \
+ && printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/%s\n' \
+      'debian/20261215T000000Z bookworm main' \
+      'debian-security/20261215T000000Z bookworm-security main' > /etc/apt/sources.list \
+ && dpkg --add-architecture armhf && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      cmake g++-arm-linux-gnueabihf make pkg-config protobuf-c-compiler \
+      libfreetype-dev:armhf libinotifytools0-dev:armhf libjpeg62-turbo-dev:armhf libjson-c-dev:armhf libjsoncpp-dev:armhf \
+      libpng-dev:armhf libprotobuf-c-dev:armhf libssl-dev:armhf libwpa-client-dev:armhf
+ENV CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ PKG_CONFIG_LIBDIR=/usr/lib/arm-linux-gnueabihf/pkgconfig:/usr/share/pkgconfig
+COPY services-src /src
+RUN sed -i 's/-Wall -Werror/-Wall/' /src/libubox/CMakeLists.txt /src/ubus/CMakeLists.txt \
+ && for part in libubox ubus; do \
+      cmake -S /src/$part -B /tmp/$part -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_FIND_ROOT_PATH=/usr/arm-linux-gnueabihf -DBUILD_LUA=OFF -DBUILD_EXAMPLES=OFF \
+        -DCMAKE_INSTALL_PREFIX=/usr/arm-linux-gnueabihf && cmake --build /tmp/$part --parallel 4 && cmake --install /tmp/$part || exit 1; \
+    done
+RUN cd /src/programs/fmtlog && $CXX -O2 -std=c++17 -shared -fPIC -I . -I fmt/include -o /usr/arm-linux-gnueabihf/lib/libfmtlog-wrapper.so \
+      fmtlog.cc fmt/src/format.cc fmt/src/os.cc /src/logger/logc.cpp /src/logger/LogRoller.cpp -lpthread
+# ffmpeg with nothing but what master-server asks for: the camera's pictures into an .mp4, and the length of one. Debian's brings 80 packages
+RUN mkdir /tmp/ffmpeg && cd /tmp/ffmpeg && /src/ffmpeg/configure --enable-cross-compile --cross-prefix=arm-linux-gnueabihf- --arch=arm --cpu=cortex-a7 \
+      --target-os=linux --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf --disable-everything --disable-autodetect --disable-doc --disable-network --disable-debug \
+      --enable-small --disable-avdevice --disable-swscale --disable-ffplay --disable-ffprobe --enable-protocol=file --enable-demuxer=h264,mov \
+      --enable-muxer=mp4 --enable-parser=h264 --enable-decoder=h264 --enable-bsf=extract_extradata \
+ && make -j4 && make install
+RUN make -j4 -C /src/programs/master_server MINI=/src/mini KEYS=/src/keys OUT=/objects
+# the small servers' four other files are master-server's; wifimg.c stands in for the closed library of the Wi-Fi chip's maker
+RUN cd /src/programs/services && for name in audio-server wifi-server; do protoc-c --c_out=/tmp -I $name/Base/Proto $name/Base/Proto/*.proto || exit 1; done \
+ && small="$CC -Os -fno-caller-saves -D_FORTIFY_SOURCE=2 -Wno-unused-result -I /tmp -I /src/programs/master_server/include" \
+ && shared="/objects/ConfigFile_FileManager.o /objects/SystemCmd_SystemCmd.o /objects/SystemProto_SystemServer.pb-c.o /objects/utils_base64.o \
+      $(pkg-config --cflags --libs json-c libprotobuf-c libcrypto libjpeg libpng) -lfmtlog-wrapper -lpthread -lrt -lm" \
+ && cd /src/programs/services/audio-server && $small -I include -o /objects/audio-server \
+      Message/ServerMessage.c UserMain/Main.c qlist/qlist.c /tmp/AudioServer.pb-c.c $shared \
+ && cd /src/programs/services/wifi-server && $small -I include -I /src/keys -o /objects/wifi-server \
+      Message/ServerMessage.c Message/wifiServerWpa_T113.c UserMain/Main.c /src/wifimg.c /tmp/WifiServer.pb-c.c $shared -lwpa_client
+RUN CPPFLAGS='-DEVDEV_NAME=\"/run/k2-touch\"' make -j4 -C /src/programs/display_server LVGL=/src/lvgl DATA=/src/pictures KEYS=/src/keys OUT=/objects/screen
+RUN mkdir -p /out/usr/bin /out/usr/lib && cp /objects/master-server /objects/audio-server /objects/wifi-server /objects/screen/display-server /usr/bin/ffmpeg /out/usr/bin/ \
+ && cd /usr/arm-linux-gnueabihf/lib && cp -a libubox.so* libubus.so* libblobmsg_json.so* libfmtlog-wrapper.so /out/usr/lib/ \
+ && arm-linux-gnueabihf-strip /out/usr/bin/* /out/usr/lib/*.so
+
+# Creality's camera programs with the live picture, beside the servers. libnice and libsrtp come from their sources, at Creality's
+# versions: Debian's bring a web library and Mozilla's cryptography with them, more than all four programs
+FROM services-build AS camera-build
+RUN apt-get install -y --no-install-recommends meson \
+      libcjson-dev:armhf libglib2.0-dev:armhf libwebsockets-dev:armhf
+RUN printf "[binaries]\nc = '$CC'\nar = 'arm-linux-gnueabihf-ar'\npkgconfig = 'pkg-config'\n[host_machine]\nsystem = 'linux'\ncpu_family = 'arm'\ncpu = 'armv7'\nendian = 'little'\n" > /arm \
+ && meson setup /libnice /src/libnice --cross-file /arm --prefix=/usr --libdir=lib/arm-linux-gnueabihf --buildtype=release --default-library=static \
+      -Dgupnp=disabled -Dgstreamer=disabled -Dcrypto-library=openssl -Dintrospection=disabled -Dtests=disabled -Dexamples=disabled -Dgtk_doc=disabled \
+ && meson install -C /libnice \
+ && cd /src/libsrtp && ./configure --host=arm-linux-gnueabihf --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf && make libsrtp2.a && make install
+# Creality's program for the live picture listens to this machine alone here: Fluidd's page passes the calls on
+RUN sed -i 's/= INADDR_ANY;/= htonl(INADDR_LOOPBACK);/' /src/webrtc/httpserver/httpserver.h && grep -q INADDR_LOOPBACK /src/webrtc/httpserver/httpserver.h \
+ && make -j4 -C /src/programs/camera WEBRTC=/src/webrtc OUT=/objects \
+ && mkdir -p /out/usr/bin && cd /objects && cp cam_app cam_sub_app capture webrtc_local /out/usr/bin/ && arm-linux-gnueabihf-strip /out/usr/bin/*
+
+FROM system AS services
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      busybox libcjson1 libfreetype6 libglib2.0-0 libinotifytools0 libjpeg62-turbo libjson-c5 libjsoncpp25 libpng16-16 libprotobuf-c1 libssl3 libwebsockets17 p7zip-full \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=camera-build /out /
+COPY services/beep.sh services/brightness.sh services/nozzle_cam_power.sh services/screen.sh get_sn_mac.sh /usr/bin/
+COPY web/webcam.conf /mnt/UDISK/printer_data/config/webcam.conf
+RUN printf '\n[include webcam.conf]\n' >> /mnt/UDISK/printer_data/config/moonraker.conf && cp /mnt/UDISK/printer_data/config/*.conf /usr/share/k2-config/
+COPY defData /etc/sysConfig/defData
+COPY UIResource /etc/sysConfig/UIResource
+# the screen's font, 10 MB, lies on the user partition: a slot of the printer has no room for it (disk). A factory reset empties creality/ there
+COPY font /mnt/UDISK/font
+RUN ln -s /mnt/UDISK/font/SourceHanSansCN-Normal.otf /etc/sysConfig/defData/
+# four tools whose output the servers read as BusyBox prints it; only their start scripts look there
+RUN mkdir /usr/lib/k2/busybox && for tool in ifconfig killall ping ps; do ln -s /usr/bin/busybox /usr/lib/k2/busybox/$tool; done
+# a library that is missing fails here and not at the first start. ldd would start the loader as a program, and qemu puts that at an
+# address which display-server covers
+RUN ldconfig && for program in master-server audio-server wifi-server display-server cam_app cam_sub_app webrtc_local; do \
+      LD_TRACE_LOADED_OBJECTS=1 /usr/bin/$program || exit 1; \
+    done > /tmp/libraries && ! grep 'not found' /tmp/libraries && rm /tmp/libraries
+
+# The same system as a disk of its own, for linux/disk.sh: systemd, network by cable and Wi-Fi, ssh. klippy is started by hand until
+# it has met the boards on this kernel (ON_THE_PRINTER.md). A slot has 300 MiB: udev's names of PC hardware, NumPy's tests and the
+# C files of dbus_fast would take 35 of them
+FROM ${whole} AS disk
+# python3-pil asks for mailcap, and that for the whole of Perl, 40 MB: an empty package stands in for it
+RUN mkdir -p /tmp/empty/DEBIAN \
+ && printf '%s\n' 'Package: k2-no-mailcap' 'Version: 1' 'Architecture: all' 'Maintainer: k2-open' 'Provides: mime-support' \
+      'Description: stands in for mailcap, which nothing here uses' > /tmp/empty/DEBIAN/control \
+ && dpkg-deb --build /tmp/empty /tmp/empty.deb && dpkg -i /tmp/empty.deb && rm -r /tmp/empty /tmp/empty.deb \
+ && apt-get purge -y --autoremove mailcap mime-support && ! dpkg -s perl
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      e2fsprogs gpiod iproute2 kmod libubootenv-tool openssh-server systemd-sysv systemd-timesyncd udev util-linux \
+      wireless-regdb wpasupplicant \
+ && rm -rf /var/lib/apt/lists/* /etc/ssh/ssh_host_* \
+ && rm -rf /usr/lib/udev/hwdb.* /etc/udev/hwdb.* && find /usr/lib/python3/dist-packages/numpy -type d -name tests -prune -exec rm -rf {} + \
+ && rm -f /usr/lib/python3/dist-packages/dbus_fast/*.c /usr/lib/python3/dist-packages/dbus_fast/_private/*.c \
+ && update-alternatives --set regulatory.db /lib/firmware/regulatory.db-upstream \
+ && systemctl disable nginx wpa_supplicant && systemctl enable k2-boards k2-moonraker k2-web systemd-networkd ssh
+COPY disk/ /
+COPY services/beep.sh /usr/bin/
+# the data is on the user partition (disk/etc/fstab)
+RUN rm -rf /mnt/UDISK/* && systemctl enable k2-wifi k2-start-log && for version in /usr/lib/modules/*; do depmod "${version##*/}"; done

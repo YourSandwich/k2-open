@@ -1,0 +1,16 @@
+# Files of the system that the vendor's image holds too, apart from Debian's packages: klippy's readable files and the K2 Plus
+# configuration. They come from Creality's public GPL tree, the newer ones from the user's own image (firmware_files.sha256).
+# None of them is compiled.
+usr/share/klipper/COPYING
+usr/share/klipper/klippy/*.py
+usr/share/klipper/klippy/*.c
+usr/share/klipper/klippy/*.h
+usr/share/klipper/klippy/*.cfg
+usr/share/klipper/klippy/chelper/Makefile
+usr/share/klipper/config/F008_CR0CN240319C13/*.cfg
+mnt/UDISK/printer_data/config/*.cfg
+# once more, for the start after a factory reset (start/klippy)
+usr/share/k2-config/*.cfg
+# Both folders are the projects' own releases as build.sh fetches them by checksum; the vendor ships some of the same files.
+usr/share/moonraker/*
+usr/share/fluidd/*
