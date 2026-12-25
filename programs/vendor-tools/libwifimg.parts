@@ -1,0 +1,1191 @@
+= include/wifi_log.h
+< AAWG include/wifi_log.h 1 139
+= include/wifimg.h
+< AAWG include/wifimg.h 1 33
++#define PSK_MAX_LEN 	64
+< AAWG include/wifimg.h 35 515
++wmg_status_t wifi_sta_reconnect(char *nid);
+< AAWG include/wifimg.h 515 742
+= include/linkd.h
+< AAWG include/linkd.h 1 58
+= include/wmg_common.h
+< AAWG include/wmg_common.h 1 103
++	wmg_status_t (*sta_reconnect)(char *);
+< AAWG include/wmg_common.h 104 178
++#define WMG_STA_CMD_RECONNECT                   0xf
+< AAWG include/wmg_common.h 179 252
++#define WMG_STA_ACT_RECONNECT           0x6
+< AAWG include/wmg_common.h 253 273
++int __wifi_sta_reconnect(void **call_argv,void **cb_argv);
+< AAWG include/wmg_common.h 274 308
+= include/wmg_sta.h
+< AAWG include/wmg_sta.h 1 37
++#define STA_CMD_RECONNECT                      0xc
+< AAWG include/wmg_sta.h 38 61
+= include/wmg_ap.h
+< AAWG include/wmg_ap.h 1 59
+= include/wmg_p2p.h
+< AAWG include/wmg_p2p.h 1 60
+= include/wmg_monitor.h
+< AAWG include/wmg_monitor.h 1 66
+= include/os/linux/event.h
+< V853 include/os/linux/event.h 1 66
+= include/os/linux/utils.h
+< PLATFORM include/os/linux/utils.h 1 13
++#define CMD_MAX_LEN     100
+< PLATFORM include/os/linux/utils.h 15 24
++int wpa_ssid_unescape(const char *in, char *out, size_t out_len);
+< PLATFORM include/os/linux/utils.h 25 30
+= include/os/linux/linux_sta.h
+< PLATFORM include/os/linux/linux_sta.h 1 44
+= include/os/linux/udhcpc.h
+< PLATFORM include/os/linux/udhcpc.h 1 11
++void start_udhcpc(const char *inf);
++int is_ip_exist(const char *inf);
+< PLATFORM include/os/linux/udhcpc.h 21 26
+= include/os/linux/linux_common.h
+< PLATFORM include/os/linux/linux_common.h 1 23
++/* which process a command goes to */
+< R128 src/wmg_common.c 21 21
++#define P2P_MODE_NUM 1
++#define AP_MODE_NUM  2
+< PLATFORM include/os/linux/linux_common.h 43 46
++	int mode_type;
+< PLATFORM include/os/linux/linux_common.h 48 52
++wmg_status_t linux_common_set_mac(const char *ifname, uint8_t *mac_addr);
++wmg_status_t linux_common_get_mac(const char *ifname, uint8_t *mac_addr);
+< PLATFORM include/os/linux/linux_common.h 56 57
++wmg_status_t deinit_wpad(int mode_type);
++wmg_status_t command_to_wpad(char const *cmd, char *reply, size_t reply_len, int mode_type);
+< PLATFORM include/os/linux/linux_common.h 62 67
+= include/os/linux/wpa_ctrl.h
+< PLATFORM include/os/linux/wpa_ctrl.h 1 618
+= include/os/linux/scan.h
+< PLATFORM include/os/linux/scan.h 1 14
++#define SCAN_TRY_MAX	  3
+< PLATFORM include/os/linux/scan.h 16 42
+= include/os/linux/linux_get_config.h
+< PLATFORM include/os/linux/linux_get_config.h 1 13
++wmg_status_t get_config(const char *config_path, const char *config_name, char *config_buf);
+< PLATFORM include/os/linux/linux_get_config.h 13 18
+= include/os/linux/linux_ap.h
+< PLATFORM include/os/linux/linux_ap.h 1 47
+= src/wifimg.c
+< R128 src/wifimg.c 1 53
++wmg_status_t wifi_sta_reconnect(char *nid)
+< R128 src/wifimg.c 25 26
++	if(act_transfer(&wmg_act_handle,WMG_ACT_TABLE_STA_ID,WMG_STA_ACT_RECONNECT,1,1,nid,&cb_msg)){
+< R128 src/wifimg.c 48 362
+= src/wmg_common.c
+< R128 src/wmg_common.c 1 12
+< R128 src/wmg_common.c 14 34
++static char NONE_char[] = "NONE";
++static char WEP_char[] = "WEP";
++static char WPA_PSK_char[] = "WPAPSK";
++static char WPA2_PSK_char[] = "WPA2PSK";
+< R128 src/wmg_common.c 35 39
+< V853 src/wmg_common.c 722 724
+< V853 src/os/linux/linux_wpa.c 1089 1089
++		return NONE_char;
+< V853 src/os/linux/linux_wpa.c 1119 1119
++		return WEP_char;
+< V853 src/os/linux/linux_wpa.c 1097 1097
++		return WPA_PSK_char;
+< V853 src/os/linux/linux_wpa.c 1098 1098
++		return WPA2_PSK_char;
+< R128 src/wmg_common.c 51 55
+< R128 src/wmg_common.c 40 152
++int __wifi_sta_reconnect(void **call_argv,void **cb_argv)
+< R128 src/wmg_common.c 86 87
++	char *nid = (char *)call_argv[0];
+< R128 src/wmg_common.c 124 127
++	if (nid == NULL) {
++		WMG_ERROR("invalid para: nid is NULL\n");
+< R128 src/wmg_common.c 194 197
++	*cb_status = wifimg_object->sta_reconnect(nid);
+< R128 src/wmg_common.c 370 370
+< R128 src/wmg_common.c 162 167
+< R128 src/wmg_common.c 153 553
++
+< V853 src/wmg_common.c 499 499
+< R128 src/wmg_common.c 499 501
+< V853 src/wmg_common.c 507 518
++	*cb_status = wifimg_object->set_mac(wmg_ifname, mac_addr);
+< R128 src/wmg_common.c 333 333
++		WMG_ERROR("wifi set mac addr fail\n");
+< R128 src/wmg_common.c 590 600
++
+< V853 src/wmg_common.c 499 499
+< R128 src/wmg_common.c 499 501
+< V853 src/wmg_common.c 507 518
++	*cb_status = wifimg_object->get_mac(wmg_ifname, mac_addr);
+< R128 src/wmg_common.c 626 857
+< R128 src/wmg_common.c 880 913
+< R128 src/wmg_common.c 915 916
+< R128 src/wmg_common.c 923 932
++	[WMG_STA_ACT_RECONNECT] = {__wifi_sta_reconnect, "__wifi_sta_reconnect"},
+< R128 src/wmg_common.c 933 1324
++static wmg_status_t wifimg_sta_reconnect(char *nid)
++{
++	return wifimg_mode_ctl_cmd(STA_MODE_NUM , WMG_STA_CMD_RECONNECT, (void *)nid, NULL);
+< R128 src/wmg_common.c 1323 1487
+< V853 src/wmg_common.c 1373 1374
+< PLATFORM src/os/linux/linux_ap.c 557 557
+< V853 src/wmg_common.c 1377 1378
+< V853 src/wmg_common.c 1384 1386
+< R128 src/wmg_common.c 1476 1476
++		ret = wifimg_mode_ctl_cmd(STA_MODE_NUM , WMG_STA_CMD_SET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
+< R128 src/wmg_common.c 1478 1478
++		ret = wifimg_mode_ctl_cmd(AP_MODE_NUM , WMG_AP_CMD_SET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
+< R128 src/wmg_common.c 1509 1509
++		ret = wifimg_mode_ctl_cmd(MONITOR_MODE_NUM , WMG_MONITOR_CMD_SET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
++	} else {
++		WMG_ERROR("wifimg current mode unsupport set mac\n");
+< V853 src/wmg_common.c 1413 1418
+< PLATFORM src/os/linux/linux_ap.c 557 557
+< V853 src/wmg_common.c 1377 1378
+< V853 src/wmg_common.c 1384 1386
+< R128 src/wmg_common.c 1476 1476
++		ret = wifimg_mode_ctl_cmd(STA_MODE_NUM , WMG_STA_CMD_GET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
+< R128 src/wmg_common.c 1478 1478
++		ret = wifimg_mode_ctl_cmd(AP_MODE_NUM , WMG_AP_CMD_GET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
+< R128 src/wmg_common.c 1509 1509
++		ret = wifimg_mode_ctl_cmd(MONITOR_MODE_NUM , WMG_MONITOR_CMD_GET_MAC, (void *)&common_mac_para, NULL);
+< V853 src/wmg_common.c 1312 1314
++	} else {
++		WMG_ERROR("wifimg current mode unsupport get mac\n");
+< V853 src/wmg_common.c 1052 1055
+< R128 src/wmg_common.c 1488 1537
+< R128 src/wmg_common.c 1545 1561
++	.sta_reconnect =  wifimg_sta_reconnect,
+< R128 src/wmg_common.c 1562 1592
+< V853 src/wmg_common.c 1499 1499
+< V853 src/wmg_common.c 1500 1500
+< R128 src/wmg_common.c 1593 1596
+< R128 src/wmg_common.c 1600 1609
+= src/log/wifi_log.c
+< R128 src/log/wifi_log.c 1 96
+= src/wmg_sta.c
+< R128 src/wmg_sta.c 1 123
++static wmg_status_t sta_reconnect(void *param,void *cb_msg)
++{
+< R128 src/wmg_sta.c 120 120
++	return sta_object.platform_inf[PLATFORM]->sta_platform_extension(STA_CMD_RECONNECT, param, NULL);
+< R128 src/wmg_sta.c 122 167
+< R128 src/wmg_sta.c 167 188
++static wmg_status_t sta_set_mac(void *param,void *cb_msg)
++{
++	return sta_object.platform_inf[PLATFORM]->sta_platform_extension(STA_CMD_SET_MAC, param, NULL);
++}
++
++static wmg_status_t sta_get_mac(void *param,void *cb_msg)
++{
++	return sta_object.platform_inf[PLATFORM]->sta_platform_extension(STA_CMD_GET_MAC, param, NULL);
+< R128 src/wmg_sta.c 187 214
+< R128 src/wmg_sta.c 214 320
++		case WMG_STA_CMD_RECONNECT:
++			return sta_reconnect(param,cb_msg);
+< R128 src/wmg_sta.c 321 336
++		case WMG_STA_CMD_SET_MAC:
++			return sta_set_mac(param,cb_msg);
++		case WMG_STA_CMD_GET_MAC:
++			return sta_get_mac(param,cb_msg);
+< R128 src/wmg_sta.c 337 376
+= src/os/linux/udhcpc.c
+< V853 src/os/linux/udhcpc.c 1 12
+< R128 src/wmg_sta.c 11 11
+< V853 src/os/linux/udhcpc.c 14 53
++int is_ip_exist(const char *inf)
+< V853 src/os/linux/udhcpc.c 55 58
++	get_net_ip(inf, ipaddr, &len, &vflag);
++
+< V853 src/os/linux/udhcpc.c 61 61
++}
++
++void start_udhcpc(const char *inf)
+< V853 src/os/linux/udhcpc.c 65 67
++	char cmd[256] = {0}, kill_cmd[256] = {0};
++
++	if(inf == NULL) {
++		sprintf(kill_cmd, "%s", "kill `ps | grep udhcpc | grep wlan0 | awk '{print $1}'`");
++		sprintf(cmd, "%s", "/etc/wifi/udhcpc_wlan0 start >/dev/null");
++	} else {
++		sprintf(cmd, "/sbin/udhcpc -i %s -S -t 5 -T 6 -b", inf);
++		sprintf(kill_cmd, "kill `ps | grep udhcpc | grep %s | awk '{print $1}'`", inf);
++	}
++
+< V853 src/os/linux/udhcpc.c 70 70
++	system(kill_cmd);
+< PLATFORM src/os/linux/linux_common.c 105 105
+< V853 src/os/linux/udhcpc.c 72 74
++	usleep(300000);
++	times = 0;
++	do {
++		get_net_ip(inf, ipaddr, &len, &vflag);
++		if (vflag == 0) {
+< V853 src/os/linux/udhcpc.c 75 75
++			times++;
++		}
+< V853 src/os/linux/udhcpc.c 81 86
++		WMG_ERROR("udhcpc %s timeout\n", inf);
++	}
++}
+= src/os/linux/event.c
+< PLATFORM src/os/linux/event.c 1 11
++#include "linux_sta.h"
+< PLATFORM src/os/linux/event.c 13 113
++	ret = TEMP_FAILURE_RETRY(poll(&rfds, 1, 7000));
+< PLATFORM src/os/linux/event.c 115 132
+= src/os/linux/linux_sta.c
+< PLATFORM src/os/linux/linux_sta.c 1 16
+< PLATFORM src/os/linux/linux_sta.c 18 29
++
+< AAWG include/linkd.h 20 20
++	char old_ssid[SSID_MAX_LEN + 1];
++	char new_ssid[SSID_MAX_LEN + 1];
+< PLATFORM src/os/linux/linux_sta.c 56 56
+< PLATFORM src/os/linux/linux_sta.c 58 85
+< V853 src/os/linux/linux_wpa.c 406 409
+< PLATFORM src/os/linux/linux_ap.c 59 59
++
+< V853 src/os/linux/linux_wpa.c 412 412
+< V853 src/os/linux/linux_wpa.c 413 413
++	char bssid[18] = {0};
++	char ssid[SSID_MAX_LEN + 1] = {0};
+< V853 src/os/linux/linux_wpa.c 416 434
++			pch = strtok(status, "\n");
+< V853 src/os/linux/linux_wpa.c 436 449
++					/* ssid may be escaped */
++					if(wpa_ssid_unescape((pch + 5), ssid, sizeof(ssid)) < 0) {
++						WMG_DEBUG("ssid unescape failed or too long\n");
++						return -1;
++					}
+< V853 src/os/linux/linux_wpa.c 455 468
++				pch = strtok(NULL, "\n");
+< V853 src/os/linux/linux_wpa.c 470 491
++			if (strncmp(sec, "WPA2-PSK", 8) == 0) {
+< V853 src/os/linux/linux_wpa.c 493 493
++			} else if (strncmp(tmp, "WPA-PSK", 7) == 0) {
+< V853 src/os/linux/linux_wpa.c 495 495
++			} else if (strncmp(tmp, "WPA2-SAE", 8) == 0) {
++				sta_info->sec = WIFI_SEC_WPA3_PSK;
+< V853 src/os/linux/linux_wpa.c 496 498
++
++
+< V853 src/os/linux/linux_wpa.c 499 504
+< V853 src/os/linux/linux_wpa.c 506 509
+< V853 src/os/linux/linux_wpa.c 511 515
++		return -1;
++	}
++
+< PLATFORM src/os/linux/linux_sta.c 174 174
++
++	pch = strtok(status, "\n");
+< V853 src/os/linux/linux_wpa.c 522 527
++		pch = strtok(NULL, "\n");
+< V853 src/os/linux/linux_wpa.c 529 533
+< PLATFORM src/os/linux/linux_sta.c 189 190
++	return command_to_wpad(cmd, reply, reply_len, STA_MODE_NUM);
+< V853 src/os/linux/linux_wpa.c 532 542
+< V853 src/os/linux/linux_wpa.c 547 547
+< V853 src/os/linux/linux_wpa.c 544 545
++	char tmp_ssid[SSID_MAX_LEN + 1];
++	char *delim = "\n\t";
++	char *id = NULL, *pch = NULL;
++
+< V853 src/os/linux/linux_wpa.c 548 556
++	} else if (key_mgmt == WIFI_SEC_WPA3_PSK) {
++		strncpy(key_type, "SAE", 128);
+< V853 src/os/linux/linux_wpa.c 557 560
+< PLATFORM src/os/linux/linux_sta.c 233 235
+< V853 src/os/linux/linux_wpa.c 565 568
++	if(strlen(reply) < 34)
++		return -1;
++
++	id = strtok((reply + 34), delim);
++	while(id != NULL) {
+< V853 src/os/linux/linux_wpa.c 669 669
++		if(pch == NULL)
++			break;
++		if((wpa_ssid_unescape(pch, tmp_ssid, sizeof(tmp_ssid)) < 0) || strcmp(ssid, tmp_ssid)) {
++			strtok(NULL, delim);
++			strtok(NULL, delim);
++			id = strtok(NULL, delim);
+< PLATFORM src/os/linux/linux_common.c 474 474
++		}
++
++		flag = 0;
++		strtok(NULL, delim);
+< V853 src/os/linux/linux_wpa.c 669 669
++		if(pch != NULL && strstr(pch, "CURRENT"))
++			flag = 2;
++
++		strncpy(net_id, id, *len - 1);
+< V853 src/os/linux/linux_wpa.c 602 602
++
++
++
++
++
++
++
++
++
++
+< PLATFORM src/os/linux/linux_sta.c 305 305
++		sprintf(cmd, "GET_NETWORK %s key_mgmt", id);
+< PLATFORM src/os/linux/linux_sta.c 1652 1652
++		if(linux_command_to_supplicant(cmd, key_reply, sizeof(key_reply))) {
++			WMG_ERROR("do get network %s key_mgmt error!\n", id);
++			return -1;
++		}
++
++		WMG_EXCESSIVE("GET_NETWORK %s key_mgmt reply %s\n", id, key_reply);
++		WMG_EXCESSIVE("new key type %s\n", key_type);
++
+< V853 src/os/linux/linux_wpa.c 618 618
++			flag += 1;
+< V853 src/os/linux/linux_wpa.c 620 620
+< V853 src/os/linux/linux_wpa.c 632 632
++		}
++
++
++		WMG_DEBUG("remove old same name network(net_id:%s) config\n", id);
++		sprintf(cmd, "REMOVE_NETWORK %s", id);
++		if(linux_command_to_supplicant(cmd, reply, sizeof(reply)))
++			WMG_ERROR("do remove network %s error!\n", id);
++		id = strtok(NULL, delim);
++	}
++
++	return -1;
++}
++
+< V853 src/os/linux/linux_wpa.c 638 643
++	char *delim = "\n\t";
++	char tmp_ssid[SSID_MAX_LEN + 1];
+< V853 src/os/linux/linux_wpa.c 645 652
++
++
++
++
++
+< PLATFORM src/os/linux/linux_sta.c 1564 1574
+< V853 src/os/linux/linux_wpa.c 663 669
++		if(pch == NULL) {
++			break;
++		}
++		if((wpa_ssid_unescape(pch, tmp_ssid, sizeof(tmp_ssid)) >= 0) && (strcmp(ssid, tmp_ssid) == 0)){
+< V853 src/os/linux/linux_wpa.c 671 687
+< PLATFORM src/os/linux/linux_sta.c 525 576
++static int linux_sta_cmd_status()
+< PLATFORM src/os/linux/linux_sta.c 550 553
+< PLATFORM src/os/linux/linux_sta.c 581 583
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< V853 src/os/linux/linux_wpa.c 1047 1064
++static wmg_status_t wpas_select_network(wifi_sta_cn_para_t *cn_para, char *netid, int len)
+< PLATFORM src/os/linux/linux_ap.c 110 114
+< V853 src/os/linux/linux_wpa.c 1072 1073
++	if(linux_command_to_supplicant(cmd, netid, len + 1)) {
+< V853 src/os/linux/linux_wpa.c 1076 1081
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< V853 src/os/linux/linux_wpa.c 1084 1084
++		goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1086 1090
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< PLATFORM src/os/linux/linux_sta.c 649 649
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1095 1099
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< PLATFORM src/os/linux/linux_sta.c 662 662
++			goto err_remove_network;
++		}
++
+< V853 src/os/linux/linux_wpa.c 1106 1106
+< PLATFORM src/os/linux/linux_sta.c 667 667
+< V853 src/os/linux/linux_wpa.c 1109 1109
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1111 1112
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< V853 src/os/linux/linux_wpa.c 1115 1115
++			goto err_remove_network;
++		}
++		break;
+< PLATFORM src/os/linux/linux_sta.c 351 351
++		printf("wpa3 connect netid:%s,ssid:%s,pw:%s\n", netid, cn_para->ssid, cn_para->password);
++		sprintf(cmd, "SET_NETWORK %s key_mgmt SAE", netid);
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< PLATFORM src/os/linux/linux_sta.c 719 719
++			goto err_remove_network;
++		}
++
+< V853 src/os/linux/linux_wpa.c 1106 1106
+< PLATFORM src/os/linux/linux_sta.c 667 667
+< V853 src/os/linux/linux_wpa.c 1109 1109
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1111 1112
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< V853 src/os/linux/linux_wpa.c 1115 1115
++			goto err_remove_network;
++		}
++
+< PLATFORM src/os/linux/linux_sta.c 734 734
++		sprintf(cmd, "SET_NETWORK %s ieee80211w 1", netid);
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< PLATFORM src/os/linux/linux_sta.c 737 737
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1117 1120
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< V853 src/os/linux/linux_wpa.c 1093 1093
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1125 1135
++			goto err_remove_network;
++		}
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< V853 src/os/linux/linux_wpa.c 1115 1115
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1142 1143
+< PLATFORM src/os/linux/linux_sta.c 640 640
+< V853 src/os/linux/linux_wpa.c 1146 1146
++			goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1148 1151
++		goto err_remove_network;
++	}
++
++	sprintf(cmd, "SET_NETWORK %s scan_ssid 1", netid);
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< PLATFORM src/os/linux/linux_sta.c 778 778
++		goto err_remove_network;
+< V853 src/os/linux/linux_wpa.c 1153 1155
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< V853 src/os/linux/linux_wpa.c 1158 1158
++		goto err_remove_network;
+< PLATFORM src/os/linux/linux_sta.c 824 827
++err_remove_network:
+< PLATFORM src/os/linux/linux_sta.c 829 829
+< V853 src/os/linux/linux_wpa.c 1592 1592
++	if(linux_command_to_supplicant(cmd, reply, sizeof(reply)))
++		WMG_ERROR("select network faile, do remove network %s error!\n", netid);
+< PLATFORM src/os/linux/linux_ap.c 101 101
++}
++
+< PLATFORM src/os/linux/linux_sta.c 837 844
++		if(linux_sta_cmd_status() == 2){
+< PLATFORM src/os/linux/linux_sta.c 846 852
+< PLATFORM src/os/linux/linux_sta.c 1108 1108
+< PLATFORM src/os/linux/linux_sta.c 854 880
+< PLATFORM src/os/linux/linux_sta.c 1305 1306
++			WMG_INFO("receive wpas event '%s'\n", wmg_sta_event_to_str(event));
+< PLATFORM src/os/linux/linux_sta.c 884 895
++		} else if (ret_tmp == 0) {
+< PLATFORM src/os/linux/linux_sta.c 915 916
+< PLATFORM src/os/linux/linux_sta.c 896 920
++
+< PLATFORM src/os/linux/linux_sta.c 922 951
+< V853 src/os/linux/linux_wpa.c 1279 1283
++	if((is_ip_exist(inf)) != 4) {
++		WMG_DEBUG("IPv4 is not exist, need to start_udhcpc\n");
++		start_udhcpc(inf);
++		if((is_ip_exist(inf)) == 4) {
+< V853 src/os/linux/linux_wpa.c 1288 1297
++			start_udhcpc(inf);
++			if((is_ip_exist(inf)) == 4) {
+< V853 src/os/linux/linux_wpa.c 1300 1309
++				start_udhcpc(inf);
++				if((is_ip_exist(inf) == 4)) {
+< V853 src/os/linux/linux_wpa.c 1312 1326
+< PLATFORM src/os/linux/linux_sta.c 1064 1066
++	int ret, i = 0;
+< PLATFORM src/os/linux/linux_sta.c 1068 1103
+< PLATFORM src/os/linux/linux_sta.c 1107 1117
+< V853 src/os/linux/linux_wpa.c 1385 1385
+< PLATFORM src/os/linux/linux_sta.c 1120 1120
+< V853 src/os/linux/linux_wpa.c 1388 1388
+< PLATFORM src/os/linux/linux_sta.c 1122 1122
+< V853 src/os/linux/linux_wpa.c 1391 1392
+< PLATFORM src/os/linux/linux_sta.c 1643 1644
+< V853 src/os/linux/linux_wpa.c 1395 1396
+< PLATFORM src/os/linux/linux_sta.c 1107 1109
+< PLATFORM src/os/linux/linux_sta.c 1134 1135
++		sta_inf_object.sta_auto_reconn = WMG_TRUE;
+< PLATFORM src/os/linux/linux_sta.c 1136 1139
++	}
++
++	return 0;
++}
++
++
++
++
+< PLATFORM src/os/linux/linux_sta.c 1146 1164
++		memset(((linux_sta_private_data_t *)(sta_inf_object.sta_private_data))->old_ssid, 0,
+< PLATFORM src/os/linux/linux_sta.c 1166 1166
++		memset(((linux_sta_private_data_t *)(sta_inf_object.sta_private_data))->new_ssid, 0,
+< PLATFORM src/os/linux/linux_sta.c 1166 1166
+< PLATFORM src/os/linux/linux_sta.c 1169 1178
+< V853 src/os/linux/linux_hapd.c 827 827
++		memset(((linux_sta_private_data_t *)(sta_inf_object.sta_private_data))->old_ssid, 0,
+< PLATFORM src/os/linux/linux_sta.c 1166 1166
++		memset(((linux_sta_private_data_t *)(sta_inf_object.sta_private_data))->new_ssid, 0,
+< PLATFORM src/os/linux/linux_sta.c 1166 1166
+< PLATFORM src/os/linux/linux_sta.c 1184 1196
+< PLATFORM src/os/linux/linux_sta.c 1198 1199
+< PLATFORM src/os/linux/linux_sta.c 1206 1206
++		.mode_type = STA_MODE_NUM,
+< PLATFORM src/os/linux/linux_sta.c 1208 1211
+< PLATFORM src/os/linux/linux_sta.c 1211 1217
++			deinit_wpad(STA_MODE_NUM);;
+< PLATFORM src/os/linux/linux_sta.c 1219 1228
+< PLATFORM src/os/linux/linux_sta.c 1232 1232
++		if (deinit_wpad(STA_MODE_NUM) == WMG_STATUS_SUCCESS) {
+< PLATFORM src/os/linux/linux_sta.c 1234 1244
++static void linux_sta_cmd_scan()
+< PLATFORM src/os/linux/linux_sta.c 550 553
+< PLATFORM src/os/linux/linux_sta.c 867 868
++	linux_command_to_supplicant(cmd, reply, sizeof(reply));
+< V853 src/os/linux/linux_wpa.c 1570 1579
++	linux_sta_private_data_t *private_data = (linux_sta_private_data_t *)sta_inf_object.sta_private_data;
+< V853 src/os/linux/linux_wpa.c 1582 1593
+< PLATFORM src/os/linux/linux_sta.c 1677 1678
+< V853 src/os/linux/linux_wpa.c 1596 1605
+< PLATFORM src/os/linux/linux_sta.c 1291 1294
+< V853 src/os/linux/linux_wpa.c 1610 1611
++
++	ret_tmp = wpas_select_network(cn_para, netid, len);
+< V853 src/os/linux/linux_wpa.c 1613 1622
+< PLATFORM src/os/linux/linux_sta.c 1396 1407
++				linux_sta_cmd_scan();
+< PLATFORM src/os/linux/linux_sta.c 1408 1422
+< V853 src/os/linux/linux_wpa.c 1653 1655
+< PLATFORM src/os/linux/linux_sta.c 1349 1350
+< V853 src/os/linux/linux_wpa.c 1658 1665
+< PLATFORM src/os/linux/linux_sta.c 1349 1350
+< V853 src/os/linux/linux_wpa.c 1668 1678
++	if(linux_sta_cmd_status() != 0){
+< PLATFORM src/os/linux/linux_sta.c 1444 1451
+< V853 src/os/linux/linux_hapd.c 963 963
+< PLATFORM src/os/linux/linux_sta.c 1442 1442
+< V853 src/os/linux/linux_wpa.c 1690 1700
+< PLATFORM src/os/linux/linux_sta.c 1527 1528
+< V853 src/os/linux/linux_wpa.c 1703 1712
+< PLATFORM src/os/linux/linux_sta.c 1527 1539
+< V853 src/os/linux/linux_wpa.c 1726 1733
++	char *delim_entry = "\n";
++	char *delim_item = "\t";
++
+< PLATFORM src/os/linux/linux_sta.c 1552 1574
++		return -1;
+< PLATFORM src/os/linux/linux_sta.c 1577 1588
+< V853 src/os/linux/linux_wpa.c 1771 1778
++			if(wpa_ssid_unescape(pch_item, sta_list->list_nod[i].ssid, sizeof(sta_list->list_nod[i].ssid)) < 0) {
++				WMG_WARNG("ssid unescape failed: %s\n", pch_item);
++				sta_list->list_nod[i].ssid[0] = '\0';
++			}
+< V853 src/os/linux/linux_wpa.c 1780 1802
++	char *delim = "\n\t";
+< V853 src/os/linux/linux_wpa.c 1804 1810
+< PLATFORM src/os/linux/linux_sta.c 1637 1645
+< V853 src/os/linux/linux_wpa.c 1820 1826
+< PLATFORM src/os/linux/linux_sta.c 1653 1663
+< V853 src/os/linux/linux_wpa.c 1838 1841
+< PLATFORM src/os/linux/linux_sta.c 1677 1678
+< V853 src/os/linux/linux_wpa.c 1844 1855
+< PLATFORM src/os/linux/linux_sta.c 1687 1689
++		return -1;
++	}
++
+< PLATFORM src/os/linux/event.c 95 95
++}
++
++static int linux_supplicant_getnetwork_priority(int netid)
+< PLATFORM src/os/linux/linux_sta.c 550 553
++
++	snprintf(cmd, CMD_MAX_LEN, "GET_NETWORK %d priority", netid);
++	if(!linux_command_to_supplicant(cmd, reply, sizeof(reply))) {
++		WMG_DUMP("get priority network %d success\n", netid);
++	} else {
++		WMG_WARNG("failed to get priority %d\n", netid);
++	}
++	return atoi(reply);
++}
++
++static int linux_supplicant_networklist_max_priority(wifi_sta_list_nod_t *network, int list_num)
++{
++	int i, priority, max_priority = 0;
++	wifi_sta_list_nod_t list_nod[LIST_ENTRY_NUME_MAX];
++	wifi_sta_list_t sta_list;
++
++	sta_list.list_num = list_num;
++	sta_list.list_nod = list_nod;
++
++
++	if(linux_supplicant_list_networks(&sta_list)) {
++		WMG_WARNG("failed to get max priority\n");
++	}
++	for(i = 0; i < sta_list.sys_list_num; i++) {
++		if(network->id == sta_list.list_nod[i].id) {
++			memcpy(network, &sta_list.list_nod[i], sizeof(wifi_sta_list_nod_t));
++		}
++		priority = linux_supplicant_getnetwork_priority(sta_list.list_nod[i].id);
++		if(priority > max_priority) {
++			max_priority = priority;
++		}
++	}
++	return max_priority;
++}
++
++static int linux_supplicant_setnetwork_priority(char *netid, int priority)
+< PLATFORM src/os/linux/linux_sta.c 550 553
++
++	snprintf(cmd, CMD_MAX_LEN, "SET_NETWORK %s priority %d", netid, priority);
++	if(!linux_command_to_supplicant(cmd, reply, sizeof(reply))) {
++		WMG_DUMP("set priority network %s priority %d success\n", netid, priority);
++	} else {
++		WMG_WARNG("failed to get priority %s\n", netid);
+< PLATFORM src/os/linux/linux_sta.c 558 562
++static wmg_status_t linux_supplicant_reconnect_to_ap(char *netid)
++{
++	int ret;
++	char reply[EVENT_BUF_SIZE] = {0}, cmd[CMD_MAX_LEN + 1] = {0};
++	wifi_sta_list_nod_t network;
++	linux_sta_private_data_t *private_data = (linux_sta_private_data_t *)sta_inf_object.sta_private_data;
++	memset(&network, 0, sizeof(network));
++	WMG_INFO("linux_supplicant_reconnect_to_ap %s\n", netid);
++	if(netid == NULL) {
+< PLATFORM src/os/linux/linux_sta.c 95 96
++	network.id = atoi(netid);
++	ret = linux_supplicant_networklist_max_priority(&network, LIST_ENTRY_NUME_MAX);
++
++	if(linux_supplicant_setnetwork_priority(netid, ret + 1)) {
++		WMG_DUMP("linux_supplicant_reconnect_to_ap setprio fail\n");
++	}
++
++	ret = evt_socket_clear(sta_inf_object.sta_event_handle);
++	if(ret)
+< PLATFORM src/os/linux/linux_sta.c 1293 1294
++
++	strcpy(private_data->new_ssid, network.ssid);
++	sprintf(cmd, "SET_NETWORK %s scan_ssid 1", netid);
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< PLATFORM src/os/linux/linux_sta.c 778 778
+< PLATFORM src/os/linux/linux_common.c 548 548
++	}
++	memset(cmd, 0, sizeof(cmd));
+< V853 src/os/linux/linux_wpa.c 1155 1155
+< PLATFORM src/os/linux/linux_sta.c 235 235
+< V853 src/os/linux/linux_wpa.c 1158 1160
+< PLATFORM src/os/linux/linux_sta.c 1342 1342
+< V853 src/os/linux/linux_wpa.c 1654 1655
++
++		if(linux_command_to_supplicant(cmd, reply, sizeof(reply)))
+< V853 src/os/linux/linux_wpa.c 1660 1661
+< V853 src/os/linux/linux_wpa.c 1862 1890
+< PLATFORM src/os/linux/linux_sta.c 1696 1700
++		case STA_CMD_RECONNECT:
++			return linux_supplicant_reconnect_to_ap((char *)cmd_para);
+< PLATFORM src/os/linux/linux_sta.c 1701 1710
+< PLATFORM src/os/linux/linux_sta.c 1713 1714
++		case STA_CMD_SET_MAC:
++			{
+< V853 src/os/linux/linux_hapd.c 1058 1058
+< V853 src/os/linux/linux_wpa.c 1947 1948
++		case STA_CMD_GET_MAC:
++			{
+< V853 src/os/linux/linux_hapd.c 1058 1058
+< V853 src/os/linux/linux_wpa.c 1952 1954
+< PLATFORM src/os/linux/linux_sta.c 1716 1720
+< V853 src/os/linux/linux_wpa.c 1961 1965
+< PLATFORM src/os/linux/linux_sta.c 1727 1745
+= src/os/linux/linux_common.c
+< PLATFORM src/os/linux/linux_common.c 1 12
+< PLATFORM src/os/linux/linux_common.c 14 15
+< PLATFORM src/os/linux/linux_common.c 17 61
+< V853 src/os/linux/linux_common.c 49 178
++
++static const char WMG_CONFIG_FILE[] = WMG_CONNFIG_PATH "/wifimg.config";
++static const char WPA_STA_IFACE[] = "wlan0";
++static const char WPA_STA_CONFIG_FILE[] = WMG_CONNFIG_PATH "/wpa_supplicant/wpa_supplicant.conf";
++static const char WPA_P2P_IFACE[] = "p2p-dev-wlan0";
++static const char WPA_P2P_CONFIG_FILE[] = WMG_CONNFIG_PATH "/wpa_supplicant/wpa_supplicant_p2p.conf";
++static const char WPA_IFACE_PATH[] = WMG_CONNFIG_PATH "/wpa_supplicant/sockets";
++static const char HAPD_IFACE[] = "wlan0";
++static const char HAPD_CONFIG_FILE[] = WMG_CONNFIG_PATH "/hostapd/hostapd.conf";
++static const char HAPD_IFACE_PATH[] = WMG_CONNFIG_PATH "/hostapd/sockets";
++
++#define MODE_TYPE_NUM  3
+< AAWG include/linkd.h 20 20
+< PLATFORM src/os/linux/linux_common.c 139 139
++	struct wpa_ctrl *ctrl_conn[MODE_TYPE_NUM];
++	struct wpa_ctrl *monitor_conn[MODE_TYPE_NUM];
++	os_net_thread_t pid[MODE_TYPE_NUM];
++	void * thread_args[MODE_TYPE_NUM];
++	dispatch_event_t wpad_dispatch_event[MODE_TYPE_NUM];
++	void *private_data[MODE_TYPE_NUM];
+< PLATFORM src/os/linux/linux_common.c 146 146
+< PLATFORM src/os/linux/linux_common.c 154 154
+< PLATFORM src/os/linux/linux_common.c 168 168
+< PLATFORM src/os/linux/linux_common.c 722 723
+< PLATFORM src/os/linux/linux_common.c 725 732
++	.wpad_indep_bitmap = 0x2,
++};
+< PLATFORM src/os/linux/linux_common.c 387 391
+< PLATFORM src/os/linux/linux_ap.c 27 30
+< PLATFORM src/os/linux/linux_common.c 111 116
++static uint8_t linux_support_list[16] = {1,2,4,0,0,0,0,0,0,0,0,0,0,0,0,0};
+< PLATFORM src/os/linux/linux_get_config.c 13 13
++	.item_num = 3,
++	.item_table = linux_support_list,
+< PLATFORM src/os/linux/linux_get_config.c 16 43
++	if(!get_config(WMG_CONFIG_FILE, "support_list", support_list_buf)) {
+< PLATFORM src/os/linux/linux_get_config.c 45 52
+< PLATFORM src/os/linux/linux_common.c 117 120
++	if(!get_config(WMG_CONFIG_FILE, "wpad_indep_bitmap", wpad_indep_bitmap_buf)) {
+< PLATFORM src/os/linux/linux_common.c 122 134
++static wmg_status_t stop_linux_process(char* process)
+< PLATFORM src/os/linux/linux_common.c 178 186
+< PLATFORM src/os/linux/linux_common.c 105 105
+< PLATFORM src/os/linux/linux_common.c 188 197
++static wmg_status_t start_linux_process(char* process, char* process_para)
+< PLATFORM src/os/linux/linux_common.c 199 210
+< PLATFORM src/os/linux/linux_common.c 105 105
+< PLATFORM src/os/linux/linux_common.c 188 196
++static wmg_status_t start_wpad(int mode_type)
+< PLATFORM src/os/linux/linux_common.c 222 226
++	if(wmg_get_debug_level() != WMG_MSG_EXCESSIVE) {
+< PLATFORM src/os/linux/linux_common.c 228 228
++	} else {
++		if(mode_type == AP_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 231 232
+< PLATFORM src/os/linux/linux_common.c 238 238
+< PLATFORM src/os/linux/linux_common.c 240 244
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++	if(mode_type == AP_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 246 253
++		sprintf(cmd, "hostapd %s %s", debug_flag, HAPD_CONFIG_FILE);
+< PLATFORM src/os/linux/linux_common.c 255 262
+< PLATFORM src/os/linux/linux_common.c 264 265
++			if(mode_type == STA_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 263 263
++				sprintf(cmd, "wpa_supplicant -i%s -Dnl80211 -c %s -O %s %s"
++					, WPA_STA_IFACE, WPA_STA_CONFIG_FILE, WPA_IFACE_PATH, debug_flag);
++			} else if (mode_type == P2P_MODE_NUM) {
++				sprintf(process, "p2p_supplicant");
++				sprintf(cmd, "p2p_supplicant -i%s -Dnl80211 -c %s -O %s %s"
++					, WPA_P2P_IFACE, WPA_P2P_CONFIG_FILE, WPA_IFACE_PATH, debug_flag);
++			}
+< PLATFORM src/os/linux/linux_common.c 279 279
++		} else {
+< PLATFORM src/os/linux/linux_common.c 263 263
++			sprintf(cmd, "wpa_supplicant -i%s -Dnl80211 -c %s -m %s -O %s %s"
++				, WPA_STA_IFACE, WPA_STA_CONFIG_FILE, WPA_P2P_CONFIG_FILE, WPA_IFACE_PATH, debug_flag);
+< PLATFORM src/os/linux/linux_common.c 287 294
++	if(mode_type == STA_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 296 296
++	} else if(mode_type == P2P_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 298 298
++	} else if(mode_type == AP_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 300 305
++static wmg_status_t stop_wpad(int mode_type)
++{
++	if(mode_type == AP_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 309 312
+< V853 src/os/linux/linux_hapd.c 827 827
+< PLATFORM src/os/linux/linux_common.c 314 316
++			if(mode_type == STA_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 318 321
++			} else if (mode_type == P2P_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 323 330
++			if(mode_type == STA_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 332 332
++			} else if(mode_type == P2P_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 334 347
++	if(mode_type == STA_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 349 349
++	} else if(mode_type == P2P_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 351 351
++	} else if(mode_type == AP_MODE_NUM) {
+< PLATFORM src/os/linux/linux_common.c 353 358
++static int wifi_ctrl_recv(char *reply, size_t *reply_len, struct wpa_ctrl *monitor_conn)
+< PLATFORM src/os/linux/linux_common.c 360 371
++	WMG_DEBUG("poll = %d, ctrlfd = %d, id = %lu\n", res, ctrlfd, pthread_self());
+< PLATFORM src/os/linux/linux_common.c 373 380
++			res = wpa_ctrl_recv(monitor_conn, reply, reply_len);
++		}
++	}
++
+< PLATFORM src/os/linux/linux_common.c 385 385
++}
++
++static int wifi_wait_on_socket(char *buf, size_t buflen, struct wpa_ctrl *monitor_conn)
+< PLATFORM src/os/linux/linux_common.c 393 401
++	result = wifi_ctrl_recv(buf, &nread, monitor_conn);
++
+< PLATFORM src/os/linux/linux_common.c 404 404
++		WMG_ERROR("wifi_ctrl_recv failed(result:%d): %s\n", result, strerror(errno));
+< PLATFORM src/os/linux/linux_common.c 406 407
+< V853 src/os/linux/linux_hapd.c 499 502
+< PLATFORM src/os/linux/linux_common.c 412 454
+< PLATFORM src/os/linux/linux_common.c 456 459
++	int mode_type;
++	mode_type = *(int *)args;
++
++	WMG_DEBUG("create wpas event thread mode type %d\n", mode_type);
++
++	for (;;) {
++		size = wifi_wait_on_socket(buf, sizeof(buf), wpad_object.monitor_conn[mode_type]);
++		if (size > 0) {
++			ret = wpad_object.wpad_dispatch_event[mode_type](buf, size);
+< PLATFORM src/os/linux/linux_common.c 469 477
++	WMG_INFO("event thread(mode_type:%d) exit now\n", mode_type);
+< PLATFORM src/os/linux/linux_common.c 479 483
++static wmg_status_t wifi_connect_on_socket(int mode_type)
+< PLATFORM src/os/linux/linux_common.c 485 488
+< V853 src/os/linux/linux_hapd.c 839 839
+< PLATFORM src/os/linux/linux_common.c 490 491
++	if (mode_type == STA_MODE_NUM) {
++		snprintf(path, sizeof(path), "%s/%s", WPA_IFACE_PATH, WPA_STA_IFACE);
++	} else if (mode_type == P2P_MODE_NUM) {
++		snprintf(path, sizeof(path), "%s/%s", WPA_IFACE_PATH, WPA_P2P_IFACE);
++	} else if (mode_type == AP_MODE_NUM) {
++		snprintf(path, sizeof(path), "%s/%s", HAPD_IFACE_PATH, HAPD_IFACE);
++	}
++
++	wpad_object.ctrl_conn[mode_type] = wpa_ctrl_open(path);
++	while (wpad_object.ctrl_conn[mode_type] == NULL && supplicant_timeout > 0){
+< PLATFORM src/os/linux/linux_common.c 502 503
++		wpad_object.ctrl_conn[mode_type] = wpa_ctrl_open(path);
++	}
++	if (wpad_object.ctrl_conn[mode_type] == NULL) {
+< PLATFORM src/os/linux/linux_common.c 507 513
++	wpad_object.monitor_conn[mode_type] = wpa_ctrl_open(path);
++	if (wpad_object.monitor_conn[mode_type] == NULL) {
+< PLATFORM src/os/linux/linux_common.c 516 516
++		wpa_ctrl_close(wpad_object.ctrl_conn[mode_type]);
++		wpad_object.ctrl_conn[mode_type] = NULL;
+< PLATFORM src/os/linux/linux_common.c 509 513
++	if (wpa_ctrl_attach(wpad_object.monitor_conn[mode_type]) != 0) {
+< PLATFORM src/os/linux/linux_common.c 525 527
++		wpa_ctrl_close(wpad_object.monitor_conn[mode_type]);
++		wpa_ctrl_close(wpad_object.ctrl_conn[mode_type]);
++		wpad_object.ctrl_conn[mode_type] = wpad_object.monitor_conn[mode_type] = NULL;
+< PLATFORM src/os/linux/linux_common.c 531 535
++	if(wpad_object.thread_args[mode_type] = malloc(sizeof(int))) {
++		*(int *)wpad_object.thread_args[mode_type] = mode_type;
++	} else {
+< PLATFORM src/os/linux/linux_common.c 539 539
++	}
++
++	ret_tmp = os_net_thread_create(&wpad_object.pid[mode_type], NULL, wpas_event_thread,
++			wpad_object.thread_args[mode_type], 0, 4096);
+< PLATFORM src/os/linux/linux_common.c 544 544
++		WMG_ERROR("failed to create linux event(mode_type:%d) handle thread\n", mode_type);
++		free(wpad_object.thread_args[mode_type]);
++		wpad_object.thread_args[mode_type] = NULL;
+< PLATFORM src/os/linux/linux_common.c 548 550
++	WMG_DEBUG("create linux event(mode_type%d) handle thread success\n", mode_type);
+< PLATFORM src/os/linux/linux_common.c 552 556
++		wpa_ctrl_close(wpad_object.monitor_conn[mode_type]);
++		wpa_ctrl_close(wpad_object.ctrl_conn[mode_type]);
++		wpad_object.ctrl_conn[mode_type] = wpad_object.monitor_conn[mode_type] = NULL;
++
+< PLATFORM src/os/linux/event.c 95 95
++}
++
++
++
++
++static void wifi_close_sockets(int mode_type)
++{
++	if(wpad_object.pid[mode_type] != -1) {
++		os_net_thread_delete(&wpad_object.pid[mode_type]);
++		wpad_object.pid[mode_type] = -1;
++		WMG_DEBUG("thread delete mode_type(%d)\n", mode_type);
++	}
++
++	if(wpad_object.thread_args[mode_type]) {
++		free(wpad_object.thread_args[mode_type]);
++		wpad_object.thread_args[mode_type] = NULL;
++	}
++
++	if (wpad_object.monitor_conn[mode_type] != NULL) {
++		wpa_ctrl_detach(wpad_object.monitor_conn[mode_type]);
++		wpa_ctrl_close(wpad_object.monitor_conn[mode_type]);
++		wpad_object.monitor_conn[mode_type] = NULL;
++	}
++
++	if (wpad_object.ctrl_conn[mode_type] != NULL) {
++		wpa_ctrl_close(wpad_object.ctrl_conn[mode_type]);
++		wpad_object.ctrl_conn[mode_type] = NULL;
++	}
+< PLATFORM src/os/linux/linux_common.c 625 628
++	if(start_wpad(wpad_para.mode_type)){
+< PLATFORM src/os/linux/linux_ap.c 117 117
++	}
++
++	if(wifi_connect_on_socket(wpad_para.mode_type))
++	{
++		stop_wpad(wpad_para.mode_type);
+< PLATFORM src/os/linux/linux_ap.c 117 117
++	}
++
++	wpad_object.wpad_dispatch_event[wpad_para.mode_type] = wpad_para.dispatch_event;
++	wpad_object.private_data[wpad_para.mode_type] = wpad_para.linux_mode_private_data;
+< PLATFORM src/os/linux/linux_common.c 193 196
++wmg_status_t deinit_wpad(int mode_type)
++{
++	wifi_close_sockets(mode_type);
++	stop_wpad(mode_type);
++	wpad_object.wpad_dispatch_event[mode_type] = NULL;
++	wpad_object.private_data[mode_type] = NULL;
+< PLATFORM src/os/linux/linux_common.c 132 134
++static int wifi_send_command(const char *cmd, char *reply, size_t *reply_len, int mode_type)
++{
++	int ret;
++	if (wpad_object.ctrl_conn[mode_type] == NULL) {
+< PLATFORM src/os/linux/linux_common.c 679 682
++	ret = wpa_ctrl_request(wpad_object.ctrl_conn[mode_type], cmd, strlen(cmd), reply, reply_len, NULL);
+< PLATFORM src/os/linux/linux_common.c 684 695
++wmg_status_t command_to_wpad(char const *cmd, char *reply, size_t reply_len, int mode_type)
+< PLATFORM src/os/linux/linux_common.c 697 703
++	WMG_EXCESSIVE("do cmd(mode_type %d) %s\n", mode_type, cmd);
+< PLATFORM src/os/linux/linux_common.c 705 706
++	if (wifi_send_command(cmd, reply, &reply_len, mode_type) != 0) {
+< PLATFORM src/os/linux/linux_common.c 700 703
++	WMG_EXCESSIVE("do cmd(mode_type %d) %s, reply: %s\n", mode_type, cmd, reply);
+< PLATFORM src/os/linux/linux_common.c 713 721
+= src/os/linux/scan.c
+< PLATFORM src/os/linux/scan.c 1 8
+< PLATFORM src/os/linux/linux_ap.c 20 20
+< PLATFORM src/os/linux/scan.c 10 23
++/* the ssid as wpa_supplicant prints it, back to its bytes; one that does not fit is left empty */
++static int copy_ssid(const char *str, size_t len, char *ssid)
++{
++	char buf[SSID_MAX_LEN * 4 + 1];
++
++	if (len > SSID_MAX_LEN * 4)
++		len = SSID_MAX_LEN * 4;
++	memcpy(buf, str, len);
++	buf[len] = '\0';
++	if (wpa_ssid_unescape(buf, ssid, SSID_MAX_LEN + 1) < 0) {
++		ssid[0] = '\0';
++		return 0;
++	}
++	return strlen(ssid);
+< PLATFORM src/os/linux/scan.c 57 69
+< V853 src/os/linux/scan.c 35 35
+< PLATFORM src/os/linux/linux_ap.c 327 327
++
++
+< V853 src/os/linux/scan.c 36 59
+< V853 src/os/linux/scan.c 75 75
+< PLATFORM src/os/linux/scan.c 103 115
+< V853 src/os/linux/scan.c 75 75
+< V853 src/os/linux/scan.c 69 92
++			else if (strncmp(pos, "WPA2-SAE", 8) == 0)
++				scan_results->key_mgmt = WIFI_SEC_WPA3_PSK;
+< V853 src/os/linux/scan.c 93 97
++
+< V853 src/os/linux/scan.c 97 104
++				len = copy_ssid(pre, strlen(pre), scan_results->ssid);
+< V853 src/os/linux/scan.c 114 116
++
++
+< V853 src/os/linux/scan.c 117 119
++				len = copy_ssid(pre, pos - pre, scan_results->ssid);
+< V853 src/os/linux/scan.c 127 136
+= src/os/linux/utils.c
+< PLATFORM src/os/linux/utils.c 1 5
+< PLATFORM src/os/linux/linux_get_config.c 5 5
+< PLATFORM src/os/linux/utils.c 6 38
++
++static int hex2num(char c)
++{
++	if (isdigit(c))
++		return c - '0';
++	if (c >= 'a' && c <= 'f')
++		return c - 'a' + 10;
++	if (c >= 'A' && c <= 'F')
++		return c - 'A' + 10;
++	return -1;
++}
++
++static int hex2byte(const char *hex)
++{
++	int a, b;
++
++	if (hex[0] == '\0' || hex[1] == '\0')
++		return -1;
++	a = hex2num(hex[0]);
++	b = hex2num(hex[1]);
++	if (a < 0 || b < 0)
++		return -1;
++	return (a << 4) | b;
++}
++
++int wpa_ssid_unescape(const char *in, char *out, size_t out_len)
++{
++	int val;
++	size_t len = 0;
++
++	if (in == NULL || out == NULL || out_len == 0)
++		return -1;
++
++	while (*in) {
++		if (len == SSID_MAX_LEN || len + 1 >= out_len)
++			return -1;
++		if (*in != '\\') {
++			out[len++] = *in;
++			in++;
+< PLATFORM src/os/linux/linux_common.c 474 474
++		}
++		in++;
++		switch (*in) {
++		case '\0':
++			return -1;
++		case '\\':
++			out[len++] = '\\';
++			in++;
++			break;
++		case '"':
++			out[len++] = '"';
++			in++;
++			break;
++		case 'n':
++			out[len++] = '\n';
++			in++;
++			break;
++		case 'r':
++			out[len++] = '\r';
++			in++;
++			break;
++		case 't':
++			out[len++] = '\t';
++			in++;
++			break;
++		case 'e':
++			out[len++] = '\033';
++			in++;
++			break;
++		case 'x':
++			in++;
++			val = hex2byte(in);
++			if (val < 0)
++				val = 0;
++			else
++				in += 2;
++			out[len++] = val;
++			break;
++		default:
++			out[len++] = *in;
++			in++;
++			break;
++		}
++	}
++	out[len] = '\0';
++	return len;
++}
+= src/os/linux/linux_get_config.c
+< PLATFORM src/os/linux/linux_get_config.c 1 6
+< PLATFORM src/os/linux/linux_get_config.c 8 8
++char *del_left_trim(char *str)
+< PLATFORM src/os/linux/linux_get_config.c 54 59
++char *del_both_trim(char * str)
+< PLATFORM src/os/linux/linux_get_config.c 61 69
++wmg_status_t get_config(const char *config_path, const char *config_name, char *config_buf)
++{
++	FILE * fp;
++	char s[64];
++	char tmp[64];
+< PLATFORM src/os/linux/linux_get_config.c 74 74
++	char *p;
++	char ch;
++	fp = fopen(config_path, "r");
+< PLATFORM src/os/linux/linux_get_config.c 95 96
++			strcpy(tmp, p);
++			ch=del_left_trim(tmp)[0];
++
+< PLATFORM src/os/linux/linux_get_config.c 98 100
++			p=strtok(tmp, delim);
+< PLATFORM src/os/linux/linux_get_config.c 102 105
+< PLATFORM src/os/linux/linux_get_config.c 109 118
+< PLATFORM src/os/linux/linux_get_config.c 124 124
+< PLATFORM src/os/linux/linux_get_config.c 126 128
+= src/linkd.c
+< R128 src/linkd.c 1 8
+< R128 src/linkd.c 10 181
+= src/wmg_ap.c
+< R128 src/wmg_ap.c 1 144
++static wmg_status_t ap_set_mac(void *param,void *cb_msg)
++{
++	return ap_object.platform_inf[PLATFORM]->ap_platform_extension(AP_CMD_SET_MAC, param, NULL);
++}
++
++static wmg_status_t ap_get_mac(void *param,void *cb_msg)
++{
++	return ap_object.platform_inf[PLATFORM]->ap_platform_extension(AP_CMD_GET_MAC, param, NULL);
+< R128 src/wmg_ap.c 143 279
++		case WMG_AP_CMD_SET_MAC:
++			return ap_set_mac(param,cb_msg);
++		case WMG_AP_CMD_GET_MAC:
++			return ap_get_mac(param,cb_msg);
+< R128 src/wmg_ap.c 280 316
+= src/os/linux/linux_ap.c
+< PLATFORM src/os/linux/linux_ap.c 1 105
++	return command_to_wpad(cmd, reply, reply_len, AP_MODE_NUM);
+< PLATFORM src/os/linux/linux_ap.c 107 140
+< V853 src/os/linux/linux_hapd.c 247 248
+< PLATFORM src/os/linux/linux_ap.c 142 143
+< V853 src/os/linux/linux_hapd.c 252 257
+< PLATFORM src/os/linux/linux_ap.c 150 175
+< V853 src/os/linux/linux_hapd.c 287 291
+< PLATFORM src/os/linux/linux_ap.c 181 210
+< V853 src/os/linux/linux_hapd.c 287 291
+< PLATFORM src/os/linux/linux_ap.c 216 474
+< PLATFORM src/os/linux/linux_ap.c 476 482
++		.mode_type = AP_MODE_NUM,
+< PLATFORM src/os/linux/linux_ap.c 484 493
++			deinit_wpad(AP_MODE_NUM);;
+< PLATFORM src/os/linux/linux_ap.c 495 536
+< V853 src/os/linux/linux_hapd.c 940 940
++	system("dnsmasq -C /etc/dnsmasq.conf -l /var/dnsmasq.leases -x /var/dnsmasq.pid");
+< PLATFORM src/os/linux/linux_ap.c 540 559
+< PLATFORM src/os/linux/linux_ap.c 561 588
++		if (deinit_wpad(AP_MODE_NUM) == WMG_STATUS_SUCCESS) {
+< PLATFORM src/os/linux/linux_ap.c 590 595
+< V853 src/os/linux/linux_hapd.c 963 966
+< PLATFORM src/os/linux/linux_ap.c 601 661
+< V853 src/os/linux/linux_wpa.c 1865 1890
+< PLATFORM src/os/linux/linux_ap.c 662 675
++		case AP_CMD_SET_MAC:
++			return linux_set_mac(((common_mac_para_t *)cmd_para)->ifname,
++					((common_mac_para_t *)cmd_para)->mac_addr);
++		case AP_CMD_GET_MAC:
++			return linux_get_mac(((common_mac_para_t *)cmd_para)->ifname,
++					((common_mac_para_t *)cmd_para)->mac_addr);
+< PLATFORM src/os/linux/linux_ap.c 676 752
+= src/os/linux/linkd/linkd_softap/linkd_softap.c
+< V853 src/os/linux/linkd/linkd_softap/linkd_softap.c 1 138

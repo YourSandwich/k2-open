@@ -1,0 +1,20 @@
+= include/videoOutPort.h
+< SAME include/videoOutPort.h 1 187
+< SAME include/videoOutPort.h 190 225
+= videoOutPort.c
+< SAME videoOutPort.c 1 196
++	config.info.screen_win.x = src->rect.x;
++	config.info.screen_win.y = src->rect.y;
++	config.info.screen_win.width = src->rect.width;
++	config.info.screen_win.height = src->rect.height;
+< SAME videoOutPort.c 198 292
++			cmp_ratio = 666;
+< SAME videoOutPort.c 294 334
++	}
+< SAME videoOutPort.c 337 866
+< SAME videoOutPort.c 871 1243
++		if (!enable) // a layer that is switched on shows with its next picture
++			ret = LayerSetPara(vout_hd->disp_fd, &config, i);
+< SAME videoOutPort.c 1245 1576
+< SAME videoOutPort.c 1591 2108
+< SAME videoOutPort.c 2111 2120

@@ -1,0 +1,27 @@
+= BurnSdBoot.c
+< SAME BurnSdBoot.c 1 173
++    if (buffer == NULL) {
++        printf("%s malloc failed!\n", __func__);
++        return -1;
++    }
+< SAME BurnSdBoot.c 174 279
++        if (empty_buffer == NULL) {
++            printf("%s malloc failed!\n", __func__);
++            return -1;
++        }
+< SAME BurnSdBoot.c 280 296
+= BurnSpinor.c
+< SAME BurnSpinor.c 1 148
++		close(flash_handle);
+< SAME BurnSpinor.c 149 154
++	close(flash_handle);
+< SAME BurnSpinor.c 155 196
++		close(flash_handle);
+< SAME BurnSpinor.c 197 202
++	close(flash_handle);
+< SAME BurnSpinor.c 203 209
+= Utils.c
+< SAME Utils.c 1 247
++    if (fp)
++        fclose(fp);
+< SAME Utils.c 249 461

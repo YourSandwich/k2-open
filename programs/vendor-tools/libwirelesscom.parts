@@ -1,0 +1,5 @@
+= api_action/api_action.c
+< SAME api_action/api_action.c 1 6
+< SAME api_action/api_action.c 8 162
++    va_start(ap, tot_arg);
+< SAME api_action/api_action.c 165 287
