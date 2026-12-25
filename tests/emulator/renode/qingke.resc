@@ -1,0 +1,6 @@
+:description: starts a ch32v30x.repl machine the way QingKeCore expects
+:usage: include with $entry set to the image's reset address
+: mtvt points at the vector window (QingKeCore), then the stub jumps to $entry in t0
+cpu AssembleBlock 0xF0020000 "lui t1, 0xF0010; csrw 0x307, t1; jr t0"
+cpu SetRegister 5 $entry
+cpu PC 0xF0020000

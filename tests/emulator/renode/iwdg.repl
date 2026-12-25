@@ -1,0 +1,7 @@
+// The IWDG (CH32IWDG.cs) on a motor board, for K2_BOOT_485C: 0x40003000-0x400033FF (CH32 RM V2.5, Figure 1-13), LSI 40
+// kHz (3.3.1, Figures 3-2 and 3-3).
+iwdg: Timers.CH32IWDG @ sysbus <0x40003000, +0x400>
+    cpu: cpu
+    lsiFrequency: 40000
+    preinit:
+        include @CH32IWDG.cs

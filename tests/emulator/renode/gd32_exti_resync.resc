@@ -1,0 +1,5 @@
+:description: the EXTI line resync for one GD32 machine (renode/gd32_exti_resync.py): Renode's STM32F1AFIO drops the
+:  first edge of a pin that was already high when the firmware selected its port
+:usage: include after the machine's platform description, with that machine current
+include @gd32_exti_resync.py
+sysbus SetHookBeforePeripheralWrite sysbus.afio "import gd32_exti_resync; gd32_exti_resync.write(machine, self, offset, value)"
