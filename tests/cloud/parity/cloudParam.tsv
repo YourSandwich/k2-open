@@ -1,0 +1,21 @@
+# programs/cloud/src/cloudInfo/cloudParam.cpp against stock libcrealitycloud.so 1.1.8.0, 0x1b130-0x1b550.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/cloudParam.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudInfo/cloudParam.cpp
+func	0x15bb0	0x15cb8	_GLOBAL__sub_I_cloudParam.cpp
+func	0x1b130	0x1b2fc	cloudParam::cloudParam()
+func	0x1b2fc	0x1b300	cloudParam::set_logpath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1b300	0x1b308	cloudParam::set_filepath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1b308	0x1b34c	cloudParam::set_deviceinfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1b34c	0x1b380	cloudParam::set_versioninfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1b380	0x1b388	cloudParam::set_language(CloudLang_t)
+func	0x1b388	0x1b3b4	cloudParam::set_platforminfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned short&, unsigned short&)
+func	0x1b3b4	0x1b3b8	std::_Sp_counted_ptr<cloudParam*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x1b3b8	0x1b3c0	std::_Sp_counted_ptr<cloudParam*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x1b3c0	0x1b3d8	std::_Sp_counted_ptr<cloudParam*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x1b3d8	0x1b3dc	std::_Sp_counted_ptr<cloudParam*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1b3dc	0x1b4a8	std::shared_ptr<cloudParam>::~shared_ptr()
+func	0x1b4a8	0x1b528	cloudParam::~cloudParam()
+func	0x1b528	0x1b550	std::_Sp_counted_ptr<cloudParam*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+bss	0x470b8
+extern	0x47000	__dso_handle

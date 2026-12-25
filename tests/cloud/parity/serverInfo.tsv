@@ -1,0 +1,24 @@
+# programs/cloud/src/cloudInfo/serverInfo.cpp against stock libcrealitycloud.so 1.1.8.0, 0x1a020-0x1b130.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/serverInfo.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudInfo/serverInfo.cpp
+func	0x15a90	0x15b5c	_GLOBAL__sub_I.00101_serverInfo.cpp
+func	0x15b5c	0x15bb0	_GLOBAL__sub_I_serverInfo.cpp
+func	0x1a020	0x1a098	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.28]
+func	0x1a098	0x1a840	serverInfo::serverInfo()
+func	0x1a840	0x1a968	serverInfo::~serverInfo()
+func	0x1a968	0x1a96c	std::_Sp_counted_ptr<serverInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x1a96c	0x1a974	std::_Sp_counted_ptr<serverInfo*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x1a974	0x1a98c	std::_Sp_counted_ptr<serverInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x1a98c	0x1a990	std::_Sp_counted_ptr<serverInfo*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1a990	0x1aa5c	std::shared_ptr<serverInfo>::~shared_ptr()
+func	0x1aa5c	0x1ab50	serverAddr::serverAddr(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x1ab50	0x1ae28	httpAddr::httpAddr()
+func	0x1ae28	0x1aeb8	httpAddr::~httpAddr()
+func	0x1aeb8	0x1aeec	std::_Rb_tree<int, std::pair<int const, serverAddr*>, std::_Select1st<std::pair<int const, serverAddr*> >, std::less<int>, std::allocator<std::pair<int const, serverAddr*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, serverAddr*> >*)
+func	0x1aeec	0x1af44	std::_Rb_tree<int, std::pair<int const, serverAddr*>, std::_Select1st<std::pair<int const, serverAddr*> >, std::less<int>, std::allocator<std::pair<int const, serverAddr*> > >::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<int const, serverAddr*> >*)
+func	0x1af44	0x1b048	std::_Rb_tree<int, std::pair<int const, serverAddr*>, std::_Select1st<std::pair<int const, serverAddr*> >, std::less<int>, std::allocator<std::pair<int const, serverAddr*> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, serverAddr*> >, int const&)
+func	0x1b048	0x1b108	std::map<int, serverAddr*, std::less<int>, std::allocator<std::pair<int const, serverAddr*> > >::operator[](int&&)
+func	0x1b108	0x1b130	std::_Sp_counted_ptr<serverInfo*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+bss	0x470ac
+extern	0x47000	__dso_handle

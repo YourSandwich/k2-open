@@ -1,0 +1,31 @@
+# programs/cloud/src/cloudInfo/userInfo.cpp against stock libcrealitycloud.so 1.1.8.0, 0x1c5c4-0x1d428.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/userInfo.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudInfo/userInfo.cpp
+func	0x15dc0	0x15e8c	_GLOBAL__sub_I.00101_userInfo.cpp
+func	0x15e8c	0x15ee0	_GLOBAL__sub_I_userInfo.cpp
+func	0x1c5c4	0x1c5d4	userInfo::checkTokenIsValid()
+func	0x1c5d4	0x1c604	userInfo::setPrintId(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1c604	0x1c758	userInfo::reset()
+func	0x1c758	0x1c798	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.28]
+func	0x1c798	0x1c874	userInfo::userInfo()
+func	0x1c874	0x1cb64	userInfo::getUserFromFile()
+func	0x1cb64	0x1cdb4	userInfo::saveUserToFile()
+func	0x1cdb4	0x1ceec	userInfo::setUserInfo(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1ceec	0x1d1dc	userInfo::getUserInfoFromServer()
+func	0x1d1dc	0x1d218	userInfo::setToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1d218	0x1d254	userInfo::setAvatarFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1d254	0x1d258	std::_Sp_counted_ptr<userInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x1d258	0x1d260	std::_Sp_counted_ptr<userInfo*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x1d260	0x1d278	std::_Sp_counted_ptr<userInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x1d278	0x1d27c	std::_Sp_counted_ptr<userInfo*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1d27c	0x1d2a4	JsonInter::add(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x1d2a4	0x1d2d8	std::mutex::lock()
+func	0x1d2d8	0x1d31c	__gnu_cxx::__enable_if<std::__is_char<char>::__value, bool>::__type std::operator==<char>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1d31c	0x1d334	std::shared_ptr<userInfo>::~shared_ptr()
+func	0x1d334	0x1d36c	std::lock_guard<std::mutex>::~lock_guard()
+func	0x1d36c	0x1d3a0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1d3a0	0x1d400	userInfo::~userInfo()
+func	0x1d400	0x1d428	std::_Sp_counted_ptr<userInfo*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+bss	0x470d0
+extern	0x47000	__dso_handle

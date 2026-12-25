@@ -1,0 +1,31 @@
+# programs/cloud/src/cloudInfo/tbInfo.cpp against stock libcrealitycloud.so 1.1.8.0, 0x1b550-0x1c5c4.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/tbInfo.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudInfo/tbInfo.cpp
+func	0x15cb8	0x15dc0	_GLOBAL__sub_I_tbInfo.cpp
+func	0x1b550	0x1b584	tbInfo::tbIsValid()
+func	0x1b584	0x1b62c	tbInfo::reset()
+func	0x1b62c	0x1b714	tbInfo::init()
+func	0x1b714	0x1b754	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.30]
+func	0x1b754	0x1b7b4	tbInfo::tbInfo()
+func	0x1b7b4	0x1b854	tbInfo::setObject(json_object*, char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x1b854	0x1baf4	tbInfo::getTbFromFile()
+func	0x1baf4	0x1bd14	tbInfo::saveTbToFile()
+func	0x1bd14	0x1bf58	tbInfo::parseTbInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x1bf58	0x1bf5c	std::_Sp_counted_ptr<tbInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x1bf5c	0x1bf64	std::_Sp_counted_ptr<tbInfo*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x1bf64	0x1bf7c	std::_Sp_counted_ptr<tbInfo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x1bf7c	0x1bf80	std::_Sp_counted_ptr<tbInfo*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1bf80	0x1bfe0	fileCoding::writeFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1bfe0	0x1bff8	std::shared_ptr<tbInfo>::~shared_ptr()
+func	0x1bff8	0x1c04c	std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_add_ref_copy()
+func	0x1c04c	0x1c0d4	void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)
+func	0x1c0d4	0x1c218	fileCoding::decrypt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1c218	0x1c2e8	fileCoding::readFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1c2e8	0x1c35c	fileCoding::decryptJsonFromFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1c35c	0x1c4d4	fileCoding::encrypt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x1c4d4	0x1c55c	fileCoding::encryptJsonToFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x1c55c	0x1c59c	tbInfo::~tbInfo()
+func	0x1c59c	0x1c5c4	std::_Sp_counted_ptr<tbInfo*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+bss	0x470c4
+extern	0x47000	__dso_handle

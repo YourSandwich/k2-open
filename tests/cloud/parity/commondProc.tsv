@@ -1,0 +1,29 @@
+# programs/cloud/src/cloudManager/commondProc.cpp against stock libcrealitycloud.so 1.1.8.0, 0x21154-0x2223c.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/commondProc.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudManager/commondProc.cpp
+func	0x160ec	0x161f4	_GLOBAL__sub_I_commondProc.cpp
+func	0x21154	0x21194	std::_Function_base::_Base_manager<commondProc::commondProc()::{lambda(int, json_object*, void*)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x21194	0x21220	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.42]
+func	0x21220	0x213c8	commondProc::appToken_proc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x213c8	0x21528	commondProc::ResponseCmd(int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x21528	0x216dc	commondProc::CmdProc(CMD_TYPE const&, int&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x216dc	0x21a40	commondProc::AppParseMethod(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int&)
+func	0x21a40	0x21bbc	commondProc::jwtToken_proc(int, json_object*)
+func	0x21bbc	0x21bcc	std::_Function_handler<int (int, json_object*, void*), commondProc::commondProc()::{lambda(int, json_object*, void*)#1}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x21bcc	0x21eac	commondProc::RegistorCmd(CMD_TYPE const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<int (int, json_object*, void*)>, void*)
+func	0x21eac	0x21fb0	commondProc::commondProc()
+func	0x21fb0	0x21fb4	std::_Sp_counted_ptr<commondProc*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x21fb4	0x21fbc	std::_Sp_counted_ptr<commondProc*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x21fbc	0x21fd4	std::_Sp_counted_ptr<commondProc*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x21fd4	0x21fd8	std::_Sp_counted_ptr<commondProc*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x21fd8	0x21ff0	std::shared_ptr<commondProc>::~shared_ptr()
+func	0x21ff0	0x2203c	std::function<int (int, json_object*, void*)>::function(std::function<int (int, json_object*, void*)> const&)
+func	0x2203c	0x220a4	std::function<int (int, json_object*, void*)>::operator=(std::function<int (int, json_object*, void*)> const&)
+func	0x220a4	0x220e8	std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> > >::_M_erase(std::_Rb_tree_node<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> >*)
+func	0x220e8	0x22110	commondProc::~commondProc()
+func	0x22110	0x22138	std::_Sp_counted_ptr<commondProc*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x22138	0x22198	std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> > >::find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x22198	0x2223c	std::_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE>, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, CMD_INTERFACE> > >::_M_get_insert_unique_pos(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+bss	0x470f4
+extern	0x47000	__dso_handle
