@@ -1,0 +1,472 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_PrintHome.c against stock display-server 1.1.8.0, 0x1755b0-0x1836d4.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_PrintHome/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_PrintHome.c
+func	0x1755b0	0x1755f4	lv_pct
+func	0x1755f4	0x175624	lv_color_hex
+func	0x175624	0x175688	lv_obj_set_style_pad_all
+func	0x175688	0x1756ac	lv_scr_act
+func	0x1756ac	0x1756d0	lv_layer_top
+func	0x1756d0	0x175720	ui_event_panelFilamentCover
+func	0x175720	0x175768	ui_event_buttonMove
+func	0x175768	0x1757b0	ui_event_buttonFiles
+func	0x1757b0	0x1757f8	ui_event_buttonSettings
+func	0x1757f8	0x175840	ui_event_buttonService
+func	0x175840	0x175888	ui_event_panelNozzle
+func	0x175888	0x1758d0	ui_event_panelBed
+func	0x1758d0	0x175918	ui_event_switchLight
+func	0x175918	0x175960	ui_event_panelPause
+func	0x175960	0x1759a8	ui_event_panelStop
+func	0x1759a8	0x1759f0	ui_event_panelChamber
+func	0x1759f0	0x175b7c	ui_event_panelExclude
+func	0x175b7c	0x175bc4	ui_event_panelFiles
+func	0x175bc4	0x175bfc	AskPrintState
+func	0x175bfc	0x175df0	ui_event_screen_PrintHome
+func	0x175df0	0x1762ac	CreateStep
+func	0x1762ac	0x1763e4	SetStepState
+func	0x1763e4	0x17645c	IsStepDone
+func	0x17645c	0x1764d0	CloseSteps
+func	0x1764d0	0x1765ac	SetStepText
+func	0x1765ac	0x176614	HideStepLine
+func	0x176614	0x17d780	ui_screen_PrintHome_screen_init
+func	0x17d780	0x17d7a4	PrintHomeLoad
+func	0x17d7a4	0x17d7c8	MovePressed
+func	0x17d7c8	0x17d7ec	FilesPressed
+func	0x17d7ec	0x17d810	SettingsPressed
+func	0x17d810	0x17d834	ServicePressed
+func	0x17d834	0x17d8a8	NozzleTargetEntered
+func	0x17d8a8	0x17d91c	BedTargetEntered
+func	0x17d91c	0x17da24	AskNozzleTarget
+func	0x17da24	0x17db2c	AskBedTarget
+func	0x17db2c	0x17db90	LightPressed
+func	0x17db90	0x17dbd4	ShowBusyGif
+func	0x17dbd4	0x17dc54	PrintHomeIsChanging
+func	0x17dc54	0x17dcac	PrintHomeSetRetry
+func	0x17dcac	0x17df54	StopPressed
+func	0x17df54	0x17e2ec	PausePressed
+func	0x17e2ec	0x17e3b0	ChamberTargetEntered
+func	0x17e3b0	0x17e4b8	AskChamberTarget
+func	0x17e4b8	0x17e598	PrintHomeWatchNozzle
+func	0x17e598	0x17e670	PrintHomeWatchBed
+func	0x17e670	0x17e730	ShowNozzleHeating
+func	0x17e730	0x17e9d8	PrintHomeShowNozzleTemp
+func	0x17e9d8	0x17ea98	ShowBedHeating
+func	0x17ea98	0x17ed40	PrintHomeShowBedTemp
+func	0x17ed40	0x17ee6c	ShowChamberHeating
+func	0x17ee6c	0x17f138	PrintHomeShowChamberTemp
+func	0x17f138	0x17f1c8	PrintHomeShowLight
+func	0x17f1c8	0x17f240	ShowLightSwitch
+func	0x17f240	0x17f2c8	PrintHomeShowWifiLevel
+func	0x17f2c8	0x17f484	ShowWifiPicture
+func	0x17f484	0x17f4f4	PrintHomeShowExclude
+func	0x17f4f4	0x17f518	ShowExcludeButton
+func	0x17f518	0x17f5ac	PrintHomeShowCamera
+func	0x17f5ac	0x17f624	ShowCameraPicture
+func	0x17f624	0x17f720	ShowRestingChamber
+func	0x17f720	0x17f82c	ShowPercent
+func	0x17f82c	0x17f94c	ShowRemaining
+func	0x17f94c	0x17f9e4	ShowCrealityMark
+func	0x17f9e4	0x17fa10	ShowFileName
+func	0x17fa10	0x17fbb8	PrintHomeShowTimes
+func	0x17fbb8	0x17fc50	PrintHomeSetFile
+func	0x17fc50	0x17fe74	ShowModelPicture
+func	0x17fe74	0x17ff44	PrintHomeSetPicture
+func	0x17ff44	0x180018	ShowPausePicture
+func	0x180018	0x18007c	CompletedPressed
+func	0x18007c	0x180094	PreparingClosed
+func	0x180094	0x180554	PrintHomeShowState
+func	0x180554	0x18076c	ShowCompleted
+func	0x18076c	0x180808	IsNotPrinting
+func	0x180808	0x18083c	IsPrintRunning
+func	0x18083c	0x180870	IsPrintInPause
+func	0x180870	0x1808a4	IsPrintNone
+func	0x1808a4	0x180918	IsPrintOver
+func	0x180918	0x18096c	IsPrintResuming
+func	0x18096c	0x1809c8	PausePrint
+func	0x1809c8	0x180a0c	ForgetFile
+func	0x180a0c	0x180a4c	PrintHomeStop
+func	0x180a4c	0x180a98	StopConfirmed
+func	0x180a98	0x180ab4	StopDeclined
+func	0x180ab4	0x180b74	AskStop
+func	0x180b74	0x180d00	ResumePrint
+func	0x180d00	0x180e18	PowerLossResume
+func	0x180e18	0x180e50	PowerLossCancel
+func	0x180e50	0x181070	PrintHomeShowPowerLoss
+func	0x181070	0x181094	RunoutForget
+func	0x181094	0x1810b8	PrintHomeIsStarting
+func	0x1810b8	0x1810e0	PrintHomeSetStarting
+func	0x1810e0	0x181104	RunoutRefill
+func	0x181104	0x18118c	PrintAgainPressed
+func	0x18118c	0x1813b4	PrintHomeSetFilamentRunout
+func	0x1813b4	0x1813e4	PrintHomeSetLayer
+func	0x1813e4	0x181404	PrintHomeNothing
+func	0x181404	0x1819cc	PrintHomeShowPrepare
+func	0x1819cc	0x1819f0	PrintHomeGetUsedFilament
+func	0x1819f0	0x181a10	PrintHomeGetPicture
+func	0x181a10	0x181a48	IsPrintHomeShown
+func	0x181a48	0x181ab4	PlaceNozzleUnit
+func	0x181ab4	0x181b74	PlaceNozzleTarget
+func	0x181b74	0x181be0	PlaceBedUnit
+func	0x181be0	0x181ca0	PlaceBedTarget
+func	0x181ca0	0x181d0c	PlaceChamberUnit
+func	0x181d0c	0x181dcc	PlaceChamberTarget
+func	0x181dcc	0x181fac	ShowBusy
+func	0x181fac	0x182000	PrintHomeSetLowTempFilament
+func	0x182000	0x182024	PrintHomeIsLowTempFilament
+func	0x182024	0x182060	HideLight
+func	0x182060	0x1822d0	PrintHomeShowCfs
+func	0x1822d0	0x182410	ShowPane
+func	0x182410	0x18244c	ui_event_moduleTest
+func	0x18244c	0x182478	PrintHomeTouchTone
+func	0x182478	0x1824b8	ui_event_panelAvatar
+func	0x1824b8	0x182524	ui_event_panelStage
+func	0x182524	0x18255c	ui_event_buttonStepsOk
+func	0x18255c	0x182680	PrintHomeShowCloud
+func	0x182680	0x1828e0	PrintHomeShowUser
+func	0x1828e0	0x182b34	PrintHomeShowLanguage
+func	0x182b34	0x182b5c	PrintHomeClearCompleted
+func	0x182b5c	0x182b70	PrintHomeCloseCompleted
+func	0x182b70	0x182bc0	PrintHomeIsKlipperGone
+func	0x182bc0	0x182d34	PrintHomeShowPrepareSteps
+func	0x182d34	0x183168	PrepareStepText
+func	0x183168	0x183354	PrintHomeShowPrepareStep
+func	0x183354	0x18338c	ClearSteps
+func	0x18338c	0x1834e8	ShowStageGif
+func	0x1834e8	0x183558	RunFilesGif
+func	0x183558	0x1835c8	RunBusyGif
+func	0x1835c8	0x183640	ShowDryingPicture
+func	0x183640	0x1836d4	PrintHomeShowDrying
+extern	0x13bac	GetUpdataPara
+extern	0x13be8	GetDeviceState
+extern	0x223a0	FilamentGrams
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x44c48	CmdTouchTone
+extern	0x44d40	CmdSetHeaterTemp
+extern	0x44dd4	CmdSetChamberTemp
+extern	0x44fe0	CmdSetLight
+extern	0x454f8	CmdPausePrint
+extern	0x4552c	CmdStopPrint
+extern	0x45560	CmdResumePrint
+extern	0x45594	CmdResumeAfterPowerLoss
+extern	0x455c8	CmdStopAfterPowerLoss
+extern	0x46ab8	CmdGetPrintProgress
+extern	0x471b4	CmdGetCurrentPrint
+extern	0x4a854	AskMaintenance
+extern	0x4a868	IsCalibrationDue
+extern	0x4a89c	IsPartDue
+extern	0x4a8f4	IsNozzleHeating
+extern	0x4a928	IsBedHeating
+extern	0x4a95c	IsChamberHeating
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x5028c	PauseGif
+extern	0x502dc	ResumeGif
+extern	0x78bfc	ExcludeObjectClear
+extern	0xf584c	WifiLevelToBars
+extern	0xf9240	SettingsOpenAccount
+extern	0x1021fc	EnterUpdatePage
+extern	0x109220	ShowMsgbox
+extern	0x109508	BlockSideBarByDialog
+extern	0x1095a8	SetMsgboxClosed
+extern	0x10c268	IsAppraisalMsgboxShown
+extern	0x10e654	ShowPrintCompletedMsg
+extern	0x10edc4	ClosePrintCompletedMsg
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x124384	AllowMessageboxClose
+extern	0x124dac	ShowNumberKeys
+extern	0x12d6a4	AxisMoveSelectTab
+extern	0x148924	AxisMoveGetFilamentAction
+extern	0x175118	PrintHistorySetRefresh
+extern	0x1a7270	IsFilamentMoving
+extern	0x1abca8	ColorBoxDrawHomeBoxes
+extern	0x1abd00	ColorBoxDrawHomeRack
+extern	0x1abe24	ColorBoxDeleteHomeBoxes
+extern	0x1be934	IsNoFilamentLoaded
+extern	0x1be9d8	IsCfsEnabled
+extern	0x1bea0c	SetCfsEnabled
+extern	0x1beaa8	SetRackEmpty
+extern	0x1bed40	CountCfsBoxes
+extern	0x1bfb44	ClearCfsSlotsInPrint
+extern	0x1bfbe0	ClearRackInPrint
+extern	0x1c5414	ForgetColorSlots
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e859c	lv_obj_is_visible
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1efe5c	lv_obj_set_style_bg_grad_color
+extern	0x1efe9c	lv_obj_set_style_bg_grad_dir
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x1f0f9c	lv_obj_clean
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f18cc	lv_obj_get_child_cnt
+extern	0x1fea18	lv_img_cache_invalidate_src
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x216888	lv_gif_create
+extern	0x2168c4	lv_gif_set_src
+extern	0x25a038	lv_disp_get_default
+extern	0x25b2b8	lv_tick_get
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26d868	lv_bar_create
+extern	0x26d8a4	lv_bar_set_value
+extern	0x26d978	lv_bar_set_start_value
+extern	0x26db58	lv_bar_set_mode
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x278f34	lv_img_set_zoom
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x2817bc	lv_switch_create
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x623c2c	ui_img_PrintHome_426x360
+extern	0x67a308	ui_img_PrintHome_23x23
+extern	0x680b64	ui_img_PrintHome_52x52
+extern	0x681080	ui_img_shared_18x18
+extern	0x68198c	ui_img_PrintHome_24x24
+extern	0x681ea8	ui_img_PrintHome_18x18
+extern	0xcfcb98	ui_img_shared_300x300
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10499c4	ui_img_shared_80x96_4
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x12e3030	deviceModel
+extern	0x12e3494	textInputRange_1
+extern	0x12e34c0	textInputRange_2
+extern	0x12e34ec	textOK_2
+extern	0x12e3518	textStop
+extern	0x12e3544	textConfirmThisAction_1
+extern	0x12e3570	textAreYouSureToStopPrinting
+extern	0x12e3af0	textCancel_1
+extern	0x12e3ba0	textTips
+extern	0x12e3fc0	textPausingPrintingPleaseDoNotOperate
+extern	0x12e3fec	textResumingPrintingPleaseDoNotOperate
+extern	0x12e4018	textPrintingIsStoppingPleaseDoNot
+extern	0x12e4044	textStartingPrintingPleaseDoNotOperate
+extern	0x12e4070	textPrintingCalibrationInProgressPausingNot
+extern	0x12e409c	textPleaseWaitWhilePreparingToPrint
+extern	0x12e4750	textStart_1
+extern	0x12e4dd8	textLogin
+extern	0x12e4e04	textTapToAccessFiles
+extern	0x12e4e30	textPrinting
+extern	0x12e4e5c	textDetectedUnfinishedTaskDoYouWish
+extern	0x12e4e88	textOutOfFilamentsPrintingPausedNeed
+extern	0x12e4ee0	textLoadingFilamentPleaseDoNotOperate
+extern	0x12e4f0c	textUnloadingFilamentPleaseDoNotOperate
+extern	0x12e4f38	textForLowTemperatureFilamentsChamberTemperature
+extern	0x12e5014	textMotorInitializationFailed
+extern	0x12e5bf0	textFlowRatioCalibration
+extern	0x12e687c	textForget_1
+extern	0x12e68d4	textRefill
+extern	0x12e7400	textFinish_3
+extern	0x12e7534	textForeignObjectDetectionInProgress
+extern	0x12e7560	textHoming_1
+extern	0x12e758c	textNozzleCleaningInProgress
+extern	0x12e75b8	textHoming_2
+extern	0x12e75e4	textLeveling
+extern	0x12e7610	textLaserCalibrationInProgress
+extern	0x12e763c	textInputShaping_3
+extern	0x12e7668	textHeatedBedDeformationCalibrating
+extern	0x12e76c0	textFlowCalibrationPatternPrinting
+extern	0x12e76ec	textBeltTensioningInProgress_2
+extern	0x12e7718	textCooling_2
+extern	0x12e7744	textScanning
+extern	0x12e7770	textFirstLayerScanningInProgress_1
+extern	0x12e779c	textFirstLayerPrintingInProgress
+extern	0x12e77c8	textNozzleCoolingInProgress
+extern	0x12e77f4	textFirstLayerScanningInProgress_2
+extern	0x12e7820	textCalculating
+extern	0x12e784c	textNozzleHeatingInProgress
+extern	0x12e7a04	textResumePrinting
+extern	0x12ea478	textSpoolHolder
+extern	0x12ea688	textCheckFilamentPosition
+extern	0x12eaa24	textExtrusionOfRetractionInProgressUnable
+extern	0x12ec1f8	printedSeconds
+extern	0x12ec1fc	remainingSeconds
+extern	0x12ec200	percentDone
+extern	0x12ec204	printLayer
+extern	0x12ec208	endedAs
+extern	0x12ec20c	retryType
+extern	0x137a613	filamentSensorState
+extern	0x137a629	hasCfs
+extern	0x137a62c	checkUpdateFlag
+extern	0x137a644	systemState
+extern	0x137ad94	checkVersionFlag
+extern	0x137ad98	checkCfsVersionFlag
+extern	0x137ad99	firstUpgradeCheck
+extern	0x137ada0	currentPrint
+extern	0x1aba9c0	ui_screen_PrintHome
+extern	0x1aba9c4	panelNavigation
+extern	0x1aba9c8	imageHome
+extern	0x1aba9cc	buttonMove
+extern	0x1aba9d0	buttonFiles
+extern	0x1aba9d4	buttonSettings
+extern	0x1aba9d8	buttonService
+extern	0x1aba9dc	panelContent
+extern	0x1aba9e0	panelTop
+extern	0x1aba9e4	imageWifi
+extern	0x1aba9e8	imageCamera
+extern	0x1aba9ec	imageDrying
+extern	0x1aba9f0	panelAvatar
+extern	0x1aba9f4	imageAvatar
+extern	0x1aba9f8	imageAvatarMask
+extern	0x1aba9fc	labelLogin
+extern	0x1abaa00	panelRest
+extern	0x1abaa04	panelFiles
+extern	0x1abaa08	gifFiles
+extern	0x1abaa0c	labelFiles
+extern	0x1abaa10	panelFilament
+extern	0x1abaa14	panelRack
+extern	0x1abaa18	labelRack
+extern	0x1abaa1c	panelRackLine
+extern	0x1abaa20	panelCfs
+extern	0x1abaa24	labelCfs
+extern	0x1abaa28	panelCfsBoxes
+extern	0x1abaa2c	panelFilamentCover
+extern	0x1abaa30	panelModel
+extern	0x1abaa34	panelPicture
+extern	0x1abaa38	imageModel
+extern	0x1abaa3c	imageCreality
+extern	0x1abaa40	labelFile
+extern	0x1abaa44	panelPrint
+extern	0x1abaa48	panelStage
+extern	0x1abaa4c	gifStage
+extern	0x1abaa50	labelStage
+extern	0x1abaa54	panelExclude
+extern	0x1abaa58	panelStop
+extern	0x1abaa5c	panelPause
+extern	0x1abaa60	imagePause
+extern	0x1abaa64	panelProgress
+extern	0x1abaa6c	labelRemaining
+extern	0x1abaa70	barProgress
+extern	0x1abaa74	labelPercent
+extern	0x1abaa78	labelPercentSign
+extern	0x1abaa7c	panelState
+extern	0x1abaa84	panelNozzle
+extern	0x1abaa88	imageNozzle
+extern	0x1abaa8c	labelNozzle
+extern	0x1abaa90	labelNozzleUnit
+extern	0x1abaa94	panelNozzleHeating
+extern	0x1abaa98	imageNozzleHeating
+extern	0x1abaa9c	labelNozzleHeating
+extern	0x1abaaa0	labelNozzleHeatingUnit
+extern	0x1abaaa4	labelNozzleTarget
+extern	0x1abaaac	panelBed
+extern	0x1abaab0	imageBed
+extern	0x1abaab4	labelBed
+extern	0x1abaab8	labelBedUnit
+extern	0x1abaabc	panelBedHeating
+extern	0x1abaac0	imageBedHeating
+extern	0x1abaac4	labelBedHeating
+extern	0x1abaacc	labelBedTarget
+extern	0x1abaad0	labelBedHeatingUnit
+extern	0x1abaad4	panelChamber
+extern	0x1abaad8	imageChamber
+extern	0x1abaadc	labelChamber
+extern	0x1abaae0	labelChamberUnit
+extern	0x1abaae4	panelChamberHeating
+extern	0x1abaae8	imageChamberHeating
+extern	0x1abaaec	labelChamberHeating
+extern	0x1abaaf4	labelChamberTarget
+extern	0x1abaaf8	labelChamberHeatingUnit
+extern	0x1abaafc	panelLight
+extern	0x1abab00	imageLight
+extern	0x1abab04	switchLight
+extern	0x1abab08	panelBusy
+extern	0x1abab0c	gifBusy
+extern	0x1abab10	panelStepsDialog
+extern	0x1abab14	panelStepsBox
+extern	0x1abab18	panelSteps
+extern	0x1abab1c	buttonStepsOk
+extern	0x1abab20	labelStepsOk
+extern	0x1abab24	shownChamberTemp
+extern	0x1abab26	shownChamberTarget
+extern	0x1abab28	shownNozzleTemp
+extern	0x1abab2a	shownNozzleTarget
+extern	0x1abab2c	shownBedTemp
+extern	0x1abab2e	shownBedTarget
+extern	0x1abab30	printFile
+extern	0x1abac30	printPicture
+extern	0x1abad30	shownState
+extern	0x1abad34	filamentRunout
+extern	0x1abad35	powerLossAsked
+extern	0x1abad36	completedShown
+extern	0x1abad37	runoutForgotten
+extern	0x1abad38	usedFilament
+extern	0x1abad3c	retryResult
+extern	0x1abad40	lowTempFilament
+extern	0x1abad41	lightOn
+extern	0x1abad42	wifiBars
+extern	0x1abad43	cameraThere
+extern	0x1abad44	excludeThere
+extern	0x1abad46	chamberHeating
+extern	0x1abad47	nozzleHeating
+extern	0x1abad48	bedHeating
+extern	0x1abad49	drying
+extern	0x1abad4a	userLoaded
+extern	0x1abad4b	userShown
+extern	0x1abad50	lastRefresh
+extern	0x1abad5c	nozzleSteady
+extern	0x1abad60	bedSteady
+extern	0x20794c4	currentLanguage
+extern	0x207958c	lv_font30
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x2079690	lv_font20

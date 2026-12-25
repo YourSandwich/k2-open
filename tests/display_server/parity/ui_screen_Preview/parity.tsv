@@ -1,0 +1,278 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_Preview.c against stock display-server 1.1.8.0, 0x169a48-0x171c64.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_Preview/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_Preview.c
+func	0x169a48	0x169a8c	lv_pct
+func	0x169a8c	0x169abc	lv_color_hex
+func	0x169abc	0x169b20	lv_obj_set_style_pad_all
+func	0x169b20	0x169b44	lv_scr_act
+func	0x169b44	0x169b68	lv_layer_top
+func	0x169b68	0x169bc8	PreviewIsCfsOn
+func	0x169bc8	0x169c10	ui_event_buttonHome
+func	0x169c10	0x169c58	ui_event_buttonMove
+func	0x169c58	0x169ca0	ui_event_buttonSettings
+func	0x169ca0	0x169ce8	ui_event_buttonService
+func	0x169ce8	0x169d30	ui_event_buttonBack
+func	0x169d30	0x169d78	ui_event_buttonPrint
+func	0x169d78	0x16a0f4	ui_event_imagePlate
+func	0x16a0f4	0x16a190	ui_event_checkboxCfs
+func	0x16a190	0x16a21c	ui_event_imageWeightMore
+func	0x16a21c	0x16a2a8	ui_event_panelColorsCover
+func	0x16a2a8	0x16a304	PrepareLoad
+func	0x16a304	0x16a3f4	ClearPage
+func	0x16a3f4	0x16a508	ui_event_screen_Preview
+func	0x16a508	0x16d9d8	ui_screen_Preview_screen_init
+func	0x16d9d8	0x16da0c	PreviewLoad
+func	0x16da0c	0x16da30	HomePressed
+func	0x16da30	0x16da54	MovePressed
+func	0x16da54	0x16da78	SettingsPressed
+func	0x16da78	0x16da9c	ServicePressed
+func	0x16da9c	0x16db58	BackPressed
+func	0x16db58	0x16dc90	PrintWithoutFilament
+func	0x16dc90	0x16ddc4	PrintFromRack
+func	0x16ddc4	0x16df14	PrintFromCfs
+func	0x16df14	0x16e0b0	PrintAsChosen
+func	0x16e0b0	0x16e27c	PreviewPrintAnyway
+func	0x16e27c	0x16e448	ShortageAccepted
+func	0x16e448	0x16e474	QuestionDeclined
+func	0x16e474	0x16e7e4	RackAccepted
+func	0x16e7e4	0x16eaa4	CfsAccepted
+func	0x16eaa4	0x16ed4c	NoFilamentAccepted
+func	0x16ed4c	0x16ed60	IndexErrorClosed
+func	0x16ed60	0x16fea8	PrintPressed
+func	0x16fea8	0x17019c	PreviewSetFile
+func	0x17019c	0x170330	PreviewSetPicture
+func	0x170330	0x1704f4	ShowTemps
+func	0x1704f4	0x170528	PreviewSetLevel
+func	0x170528	0x17067c	PreviewShowLanguage
+func	0x17067c	0x170854	PreviewShowCopy
+func	0x170854	0x1709dc	PreviewShowDetails
+func	0x1709dc	0x170e00	CreatePlateButtons
+func	0x170e00	0x170ef8	DeletePlateButtons
+func	0x170ef8	0x171050	PreviewSetPlateCount
+func	0x171050	0x171098	PreviewSetFrom
+func	0x171098	0x1710fc	PreviewSet3mf
+func	0x1710fc	0x171120	PreviewIs3mf
+func	0x171120	0x1712e4	PreviewShowPlate
+func	0x1712e4	0x1716d0	PreviewShowWeight
+func	0x1716d0	0x1716ec	ProblemDeclined
+func	0x1716ec	0x171708	ProblemAccepted
+func	0x171708	0x171918	AskAboutProblem
+func	0x171918	0x17193c	GetFileProblem
+func	0x17193c	0x171a0c	SetCfsChosen
+func	0x171a0c	0x171a30	PreviewGetMatchPanel
+func	0x171a30	0x171a88	ChooseCfsIfThere
+func	0x171a88	0x171bdc	AskFile
+func	0x171bdc	0x171c64	IsCfsChosen
+extern	0x345f4	GetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x453b8	CmdStartPrint
+extern	0x46190	CmdEnableCfs
+extern	0x46b74	CmdListParentFolder
+extern	0x46cd8	CmdGetFiles
+extern	0x46e94	CmdGetFileDetails
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x109220	ShowMsgbox
+extern	0x109508	BlockSideBarByDialog
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x148924	AxisMoveGetFilamentAction
+extern	0x16310c	FileManageGetPage
+extern	0x16314c	FileManageSetRefresh
+extern	0x1810b8	PrintHomeSetStarting
+extern	0x181fac	PrintHomeSetLowTempFilament
+extern	0x1a7270	IsFilamentMoving
+extern	0x1acc58	IsAutoRefillOn
+extern	0x1bdb0c	GetAutoRefillCount
+extern	0x1bdb30	GetAutoRefillItems
+extern	0x1becb8	GetCfsSlot
+extern	0x1bed40	CountCfsBoxes
+extern	0x1bef3c	IsCfsPosition
+extern	0x1c0170	ClearCfsMatched
+extern	0x1c5308	GetGcodeColors
+extern	0x1c5348	ResetGcodeColors
+extern	0x1c5508	CheckRackMaterial
+extern	0x1c5f00	SendColorMatch
+extern	0x1c63c0	IsPrintWithPla
+extern	0x1c66e4	CountGcodeColors
+extern	0x1c7850	CloseSlotDialog
+extern	0x1c84f8	CreateMatchHelp
+extern	0x1c85a4	AlignMatchHelp
+extern	0x1c8608	HideMatchHelp
+extern	0x1c86cc	CheckSlotsChosen
+extern	0x1c89e8	CloseSlotHint
+extern	0x1c8a24	CheckSlots
+extern	0x1cc708	ClearMatchPanel
+extern	0x1cc768	HideMatchHint
+extern	0x1cc7d0	ShowMatchPanel
+extern	0x1ccc58	DrawGcodeColors
+extern	0x1ccd88	GetGcodeWeight
+extern	0x1ccf1c	CountWeightedColors
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7070	lv_obj_get_x
+extern	0x1e859c	lv_obj_is_visible
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x1fea18	lv_img_cache_invalidate_src
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xcfcb98	ui_img_shared_300x300
+extern	0xff080c	ui_img_shared_22x22_1
+extern	0x103a9ac	ui_img_shared_80x96_2
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x11581d4	ui_img_shared_22x22_2
+extern	0x12e3030	deviceModel
+extern	0x12e34ec	textOK_2
+extern	0x12e3a6c	textPrint
+extern	0x12e3ac4	textBack
+extern	0x12e3af0	textCancel_1
+extern	0x12e3ba0	textTips
+extern	0x12e3ca8	textWarning
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12e4aec	textCalibration_1
+extern	0x12e4ee0	textLoadingFilamentPleaseDoNotOperate
+extern	0x12e4f0c	textUnloadingFilamentPleaseDoNotOperate
+extern	0x12e5014	textMotorInitializationFailed
+extern	0x12e5618	textNothingHere_2
+extern	0x12e5670	textTheFileDoesNotExist
+extern	0x12e574c	textTheFileIndexIsInvalid
+extern	0x12e5e84	textCopying
+extern	0x12e5eb0	textFileCopyFailedInsufficientStorage
+extern	0x12e5edc	textFileCopyFailed
+extern	0x12e7980	textStopPrinting
+extern	0x12e7a04	textResumePrinting
+extern	0x12e7a30	textNoFilamentsDetectedContinuePrinting
+extern	0x12e9e74	textEnableCFS
+extern	0x12ea898	textUndefinedFilamentToCFSSlotMappings
+extern	0x12ea8c4	textFilamentUnknownTapConfirmToContinue
+extern	0x12ea8f0	textSpoolHolderFilamentAndTheFile
+extern	0x12ea91c	textCFSFilamentAndTheFileDont
+extern	0x12ea948	textEmptySlotDetectedUnableToPrint
+extern	0x12eaa24	textExtrusionOfRetractionInProgressUnable
+extern	0x12eb7e4	textTheFileWasNotGeneratedBy
+extern	0x12eb810	textTheSlicerDoesNotMatchThe
+extern	0x12eb83c	textTheNozzleDiameterInTheFile
+extern	0x12eb868	textThePrintingTemperatureIsAboveThe
+extern	0x12eba4c	textOopsTheresNotEnoughFilaments
+extern	0x12eba78	textTheChannelSpoolMayNotBe_1
+extern	0x12ebaa4	textSpoolForAutoFillUndetected
+extern	0x12ebad0	textTheChannelSpoolMayNotBe_2
+extern	0x12ebafc	textSpoolForAutoFillDetected
+extern	0x12ebb28	textTheChannelSpoolMayNotBe_3
+extern	0x12ec1e8	fromTopLevel
+extern	0x12ec1ec	plateCount
+extern	0x12ec1f0	languageShown
+extern	0x137a613	filamentSensorState
+extern	0x137a629	hasCfs
+extern	0x137a644	systemState
+extern	0x1aba71c	ui_screen_Preview
+extern	0x1aba720	panelNavigation
+extern	0x1aba724	buttonHome
+extern	0x1aba728	buttonMove
+extern	0x1aba72c	imageFiles
+extern	0x1aba730	buttonSettings
+extern	0x1aba734	buttonService
+extern	0x1aba738	panelBody
+extern	0x1aba73c	panelContent
+extern	0x1aba740	panelPicture
+extern	0x1aba744	imagePicture
+extern	0x1aba748	panelDetails
+extern	0x1aba74c	labelName
+extern	0x1aba750	panelLine
+extern	0x1aba754	imageTime
+extern	0x1aba758	labelTime
+extern	0x1aba75c	panelMaterial
+extern	0x1aba760	labelMaterial
+extern	0x1aba764	imageWeight
+extern	0x1aba768	labelWeight
+extern	0x1aba76c	imageWeightMore
+extern	0x1aba770	imageColorsArrow
+extern	0x1aba774	panelColorsCover
+extern	0x1aba778	panelColors
+extern	0x1aba77c	imageNozzle
+extern	0x1aba780	labelNozzle
+extern	0x1aba784	imageBed
+extern	0x1aba788	labelBed
+extern	0x1aba78c	checkboxCalibrate
+extern	0x1aba790	panelLine2
+extern	0x1aba794	panelFacts
+extern	0x1aba798	checkboxCfs
+extern	0x1aba79c	imagePlateBack
+extern	0x1aba7a0	imagePlateOn
+extern	0x1aba7a4	labelPlate
+extern	0x1aba7a8	panelButtons
+extern	0x1aba7ac	buttonBack
+extern	0x1aba7b0	labelBack
+extern	0x1aba7b4	buttonPrint
+extern	0x1aba7b8	labelPrint
+extern	0x1aba7bc	picturePath
+extern	0x1aba8bc	fileName
+extern	0x1aba8fc	pictureStart
+extern	0x1aba8fe	pictureEnd
+extern	0x1aba900	pictureModelHeight
+extern	0x1aba904	pictureLayerHeight
+extern	0x1aba908	fileId
+extern	0x1aba90c	fileList
+extern	0x1aba910	is3mfFile
+extern	0x1aba914	fileProblem
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
