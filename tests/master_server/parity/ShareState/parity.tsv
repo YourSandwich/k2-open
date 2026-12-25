@@ -1,0 +1,141 @@
+# Static parity table of programs/master_server/Base/ShareState/ShareState.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/ShareState/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/ShareState/ShareState.c
+func	0x3e578	0x3e5b0	ring_clear
+func	0x3e5b0	0x3e608	ring_put_between
+func	0x3e608	0x3e640	ring_put_first
+func	0x3e640	0x3e678	ring_put_last
+func	0x3e678	0x3e6b4	ring_close_gap
+func	0x3e6b4	0x3e704	ring_take
+func	0x3e704	0x3e798	ShareStateShmCreate
+func	0x3e798	0x3e7b8	ShareStateShmRelease
+func	0x3e7b8	0x3e854	ShareStateShmWrite
+func	0x3e854	0x3e8f8	ShareStateGetPicture
+func	0x3e8f8	0x3e980	ShareStateInit
+func	0x3e980	0x3ead4	ShareStatePublish
+func	0x3ead4	0x3eb34	ShareStateSetUpdataPara
+func	0x3eb34	0x3ebd0	ShareStateGetUpdataPara
+func	0x3ebd0	0x3ebf8	ShareStateGetNozzleDiameterReady
+func	0x3ebf8	0x3ec2c	ShareStateSetNozzleDiameterReady
+func	0x3ec2c	0x3ecc4	ShareStateGetDeviceState
+func	0x3ecc4	0x3ed08	ShareStateSetKlipperReady
+func	0x3ed08	0x3ed4c	ShareStateSetConfigReady
+func	0x3ed4c	0x3ed9c	ShareStateSetUdiskMounted
+func	0x3ed9c	0x3ede0	ShareStateSetEthernetPlugged
+func	0x3ede0	0x3ee38	ShareStateSetCameraIsExist
+func	0x3ee38	0x3ee7c	ShareStateSetLaserIsExist
+func	0x3ee7c	0x3eec0	ShareStateSetScannerPlugged
+func	0x3eec0	0x3ef38	ShareStateSetDeviceStatus
+func	0x3ef38	0x3ef7c	ShareStateForceDeviceStatus
+func	0x3ef7c	0x3efc0	ShareStateSetDevMode
+func	0x3efc0	0x3f004	ShareStateSetPrintState
+func	0x3f004	0x3f05c	ShareStateSetNozzleTemp
+func	0x3f05c	0x3f0ac	ShareStateSetNozzleTarget
+func	0x3f0ac	0x3f104	ShareStateSetNozzlePower
+func	0x3f104	0x3f148	ShareStateSetExtruderTemperatureWait
+func	0x3f148	0x3f1a0	ShareStateSetBedTemp
+func	0x3f1a0	0x3f1f0	ShareStateSetBedTarget
+func	0x3f1f0	0x3f248	ShareStateSetBedPower
+func	0x3f248	0x3f28c	ShareStateSetBedTemperatureWait
+func	0x3f28c	0x3f2e4	ShareStateSetChamberHeaterTemp
+func	0x3f2e4	0x3f33c	ShareStateSetChamberTarget
+func	0x3f33c	0x3f394	ShareStateSetChamberPower
+func	0x3f394	0x3f3ec	ShareStateSetChamberTemp
+func	0x3f3ec	0x3f43c	ShareStateSetFanState
+func	0x3f43c	0x3f48c	ShareStateSetFanSpeed
+func	0x3f48c	0x3f4dc	ShareStateSetFanPercentage
+func	0x3f4dc	0x3f520	ShareStateSetMotorReady
+func	0x3f520	0x3f564	ShareStateSetUnused07c
+func	0x3f564	0x3f5a8	ShareStateSetWifiState
+func	0x3f5a8	0x3f5ec	ShareStateSetPauseStatus
+func	0x3f5ec	0x3f63c	ShareStateSetMaterialDetector
+func	0x3f63c	0x3f688	ShareStateSetMaterialDetect
+func	0x3f688	0x3f6d8	ShareStateSetBestFlowPercentage
+func	0x3f6d8	0x3f71c	ShareStateSetPrintSpeed
+func	0x3f71c	0x3f760	ShareStateSetPrintFlow
+func	0x3f760	0x3f7a4	ShareStateSetRealTimeSpeed
+func	0x3f7a4	0x3f7e8	ShareStateSetRealTimeFlow
+func	0x3f7e8	0x3f82c	ShareStateSetPrintTime
+func	0x3f82c	0x3f870	ShareStateSetRemainTime
+func	0x3f870	0x3f8b4	ShareStateSetFilamentUsed
+func	0x3f8b4	0x3f8f8	ShareStateSetPrintProgress
+func	0x3f8f8	0x3f93c	ShareStateSetCurrentLayer
+func	0x3f93c	0x3f980	ShareStateSetLayerCount
+func	0x3f980	0x3f9c4	ShareStateSetUnused144
+func	0x3f9c4	0x3fa3c	ShareStateSetFault
+func	0x3fa3c	0x3fa9c	ShareStateSetFaultPopup
+func	0x3fa9c	0x3fb18	ShareStateGetFault
+func	0x3fb18	0x3fb98	ShareStateGetFaultPopup
+func	0x3fb98	0x3fbe4	ShareStateSetRepoPlrStatus
+func	0x3fbe4	0x3fc38	ShareStateSetLivePosition
+func	0x3fc38	0x3fc8c	ShareStateSetPosition
+func	0x3fc8c	0x3fce0	ShareStateSetHomed
+func	0x3fce0	0x3fd24	ShareStateSetAutoLevelProgress
+func	0x3fd24	0x3fd68	ShareStateSetAutoPidProgress
+func	0x3fd68	0x3fdb4	ShareStateSetKlipperStatus
+func	0x3fdb4	0x3fe00	ShareStateSetKlipperPrint
+func	0x3fe00	0x3fe5c	ShareStateSetGcodePath
+func	0x3fe5c	0x3feb8	ShareStateSetUdiskPath
+func	0x3feb8	0x3ff04	ShareStateSetQmodeFlag
+func	0x3ff04	0x3ff58	ShareStateSetPrepareStage
+func	0x3ff58	0x3ffa4	ShareStateSetLoadMaterial
+func	0x3ffa4	0x3fff0	ShareStateSetQuitMaterial
+func	0x3fff0	0x4003c	ShareStateSetMqttState
+func	0x4003c	0x40088	ShareStateSetExportLogProgress
+func	0x40088	0x400e4	ShareStateSetScanFileProgress
+func	0x400e4	0x40130	ShareStateSetExportLogState
+func	0x40130	0x40180	ShareStateSetBeltCurTension
+func	0x40180	0x401d0	ShareStateSetCutState
+func	0x401d0	0x40220	ShareStateSetCutPosX
+func	0x40220	0x40270	ShareStateSetPresState
+func	0x40270	0x402cc	ShareStateSetPresData
+func	0x402cc	0x40320	ShareStateSetZEndstopPin
+func	0x40320	0x4036c	ShareStateSetBedSteadyRemainTime
+func	0x4036c	0x403b8	ShareStateSetPeripheralReady
+func	0x403b8	0x403d8	ShareStateGetPrintInfo
+func	0x403d8	0x40404	ShareStateClearPrintJob
+func	0x40404	0x40430	ShareStateClearPowerLossFile
+func	0x40430	0x4045c	ShareStateClearStartFlags
+func	0x4045c	0x40588	ShareStateFreePrintInfo
+func	0x40588	0x406dc	ShareStateNotifyPrintJob
+func	0x406dc	0x40700	ShareStateGetColorMatchRefresh
+func	0x40700	0x40734	ShareStateSetColorMatchRefresh
+func	0x40734	0x407b8	ShareStateAddPrepareStep
+func	0x407b8	0x4089c	ShareStateClearPrepareSteps
+func	0x4089c	0x40918	ShareStateGetPrepareStepCount
+func	0x40918	0x409cc	ShareStateGetPrepareStep
+func	0x409cc	0x40a90	ShareStateCopyPrepareSteps
+func	0x40a90	0x40aa8	ShareStateGetPrepareStepTotal
+func	0x40aa8	0x40ce8	ShareStateSyncPrepareStepArrayToPrintState
+func	0x40ce8	0x40df8	ShareStateInsertPrepareStep
+func	0x40df8	0x40eb8	ShareStateRemovePrepareStepAt
+func	0x40eb8	0x40f68	ShareStateRemovePrepareStep
+func	0x40f68	0x41070	ShareStateSetPrepareStepIndex
+func	0x41070	0x41168	ShareStateNextPrepareStep
+func	0x41168	0x411b0	ShareStateGetPrepareStepIndex
+func	0x411b0	0x41334	ShareStatePlayAudio
+extern	0x2b328	audio_num__pack
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x9afa0	FaultCodeFilterManagerUpdateStatus
+extern	0xe1298	SmartLedSetDeviceState
+extern	0xe132c	SmartLedSetErrorState
+extern	0xf0dc8	DataTrackingPrintLifecycleStage
+extern	0x1a8484	SystemCmdShmOpen
+extern	0x1a86c4	SystemCmdShmWrite
+extern	0x1a87c8	SystemCmdShmRelease
+extern	0x1b6238	audio_num__descriptor
+extern	0x23ff60	shareStateShm
+extern	0x23ff78	updataPara
+extern	0x245380	updataParaLock
+extern	0x2453a0	deviceState
+extern	0x246c18	deviceStateLock
+extern	0x246c38	nozzleDiameterReady
+extern	0x246c3c	prepareStepList
+extern	0x246c44	prepareStepListLock
+extern	0x246c68	printInfo
+extern	0x24b9f8	refreshColorMatch
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464744	mainDisplayHandle
+extern	0x46474c	mainAudioHandle

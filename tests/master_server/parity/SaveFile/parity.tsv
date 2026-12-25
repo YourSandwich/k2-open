@@ -1,0 +1,248 @@
+# programs/master_server/Base/SaveFile/SaveFile.c against stock master-server 1.1.8.0, 0x2bf68-0x3df58.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/SaveFile/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/SaveFile/SaveFile.c
+bss	0x23fb8c
+func	0x2bf68	0x2c198	SaveFileLogJsonKeys
+func	0x2c198	0x2c460	SaveFileLogFileContent
+func	0x2c460	0x2c934	SaveFileAtomicWrite
+func	0x2c934	0x2c9bc	SaveFileAtomicWriteJson
+func	0x2c9bc	0x2c9e0	SaveFileIsInitDone
+func	0x2c9e0	0x2ca08	SaveFileSetInitDone
+func	0x2ca08	0x2cdac	SaveFileGetDeviceModelId
+func	0x2cdac	0x2cdd0	DefaultBedLength
+func	0x2cdd0	0x2cdf4	DefaultBedWidth
+func	0x2cdf4	0x2ce18	DefaultBedHeight
+func	0x2ce18	0x2ce84	DefaultUiDirection
+func	0x2ce84	0x2cea8	DefaultZDirection
+func	0x2cea8	0x2cecc	DefaultSwapWay
+func	0x2cecc	0x2cef0	DefaultDeploySetting
+func	0x2cef0	0x2cfc4	DefaultCustomer
+func	0x2cfc4	0x2d080	ReadServerOpt
+func	0x2d080	0x2d0e8	DefaultLanguage
+func	0x2d0e8	0x2d10c	DefaultSoundSize
+func	0x2d10c	0x2d130	DefaultSoundSw
+func	0x2d130	0x2d154	DefaultSoundEffect
+func	0x2d154	0x2d178	DefaultLightSw
+func	0x2d178	0x2d19c	DefaultSmartLightSw
+func	0x2d19c	0x2d1c0	DefaultHotbedWaitSw
+func	0x2d1c0	0x2d1e4	DefaultDarkUpgradeSw
+func	0x2d1e4	0x2d208	DefaultLightValue
+func	0x2d208	0x2d22c	DefaultWifiSw
+func	0x2d22c	0x2d250	DefaultThemeMode
+func	0x2d250	0x2d274	DefaultSelfTestSw
+func	0x2d274	0x2d298	DefaultScreensaver
+func	0x2d298	0x2d2bc	DefaultScreenValue
+func	0x2d2bc	0x2d2e0	DefaultFullScreen
+func	0x2d2e0	0x2d304	DefaultAutoPowerOff
+func	0x2d304	0x2d328	DefaultUpgradeRemind
+func	0x2d328	0x2d38c	DefaultServerLocal
+func	0x2d38c	0x2d3b0	DefaultAgreePrivacy
+func	0x2d3b0	0x2d3d4	DefaultDataCollect
+func	0x2d3d4	0x2d3f8	StockFn2d3d4
+func	0x2d3f8	0x2d41c	StockFn2d3f8
+func	0x2d41c	0x2d440	StockFn2d41c
+func	0x2d440	0x2d464	StockFn2d440
+func	0x2d464	0x2d488	DefaultDelayImageSwitch
+func	0x2d488	0x2d4ac	DefaultDelayImageLocation
+func	0x2d4ac	0x2d4d0	DefaultDelayImageFrame
+func	0x2d4d0	0x2d4f4	DefaultDelayImageInterval
+func	0x2d4f4	0x2d518	DefaultDelayImageMinTime
+func	0x2d518	0x2d53c	DefaultPowerLossSwitch
+func	0x2d53c	0x2d560	DefaultAiSwitch
+func	0x2d560	0x2d5dc	DefaultAiWasteSwitch
+func	0x2d5dc	0x2d600	DefaultAiDetection
+func	0x2d600	0x2d624	DefaultAiPausePrint
+func	0x2d624	0x2d648	DefaultAiFirstFloor
+func	0x2d648	0x2d6f8	DefaultAiPastaTime
+func	0x2d6f8	0x2d830	DefaultAiPastaTruth
+func	0x2d830	0x2d918	DefaultAiWasteTruth
+func	0x2d918	0x2d93c	DefaultAiDataCollect
+func	0x2d93c	0x2d9bc	DefaultAiSundriesTruth
+func	0x2d9bc	0x2da54	DefaultAiPlateMissingTruth
+func	0x2da54	0x2da78	DefaultAiFlowDetect
+func	0x2da78	0x2da9c	DefaultAiFlowDetectMode
+func	0x2da9c	0x2dac0	DefaultAiFlowEmDetect
+func	0x2dac0	0x2db14	DefaultAiOptimalHeight
+func	0x2db14	0x2db54	DefaultAiPlateMissingOptimalHeight
+func	0x2db54	0x2db78	DefaultAiMode
+func	0x2db78	0x2db9c	DefaultEnableSelfTest
+func	0x2db9c	0x2dbc0	DefaultServerConfig
+func	0x2dbc0	0x2de8c	Utf8CharLen
+func	0x2de8c	0x2dffc	SaveFileSaveUserData
+func	0x2dffc	0x2e1a0	SaveFileLoadUserData
+func	0x2e1a0	0x2e2b4	SaveFileCheckServerConfig
+func	0x2e2b4	0x2e4c0	SaveFileSaveSystemVersion
+func	0x2e4c0	0x2e94c	SaveFileLoadSystemVersion
+func	0x2e94c	0x2f32c	SaveFileSaveSystemConfig
+func	0x2f32c	0x2f414	GenerateDeploySetting
+func	0x2f414	0x2f594	RestartWebrtc
+func	0x2f594	0x2f6e8	SetReport
+func	0x2f6e8	0x2f844	SetDefaultMaterialDatabasePath
+func	0x2f844	0x30f4c	SaveFileLoadSystemConfig
+func	0x30f4c	0x31120	SaveFileNotifySystemConfig
+func	0x31120	0x31188	SaveFileGetSystemConfig
+func	0x31188	0x311c8	SaveFileSetFirstBootTracked
+func	0x311c8	0x31240	SaveFileIsValidHostName
+func	0x31240	0x32f2c	SaveFileUpdateSystemConfig
+func	0x32f2c	0x33a74	SaveUserPrintRefer
+func	0x33a74	0x33af4	AddCopiedKey
+func	0x33af4	0x33bf8	RemoveGarbledKeys
+func	0x33bf8	0x34914	SaveFileReadUserPrintRefer
+func	0x34914	0x34cbc	SaveFileReadServerConfigFromKeybox
+func	0x34cbc	0x34eac	SaveFileUpdateServerConfig
+func	0x34eac	0x350a0	NotifyMaterialPrefer
+func	0x350a0	0x3535c	SaveFileSetMaterialPrefer
+func	0x3535c	0x3545c	FillMaterialPrefer
+func	0x3545c	0x357dc	SaveFileGetMaterialPrefer
+func	0x357dc	0x358b0	SaveFileFreeMaterialPrefer
+func	0x358b0	0x35aa4	NotifyAutoPidPrefer
+func	0x35aa4	0x35c08	SaveFileSetAutoPidPrefer
+func	0x35c08	0x35d08	FillAutoPidPrefer
+func	0x35d08	0x36088	SaveFileGetAutoPidPrefer
+func	0x36088	0x3615c	SaveFileFreeAutoPidPrefer
+func	0x3615c	0x362b0	NotifyDelayImagePrefer
+func	0x362b0	0x364d0	SaveFileSetDelayImagePrefer
+func	0x364d0	0x366d4	SaveFileGetDelayImagePrefer
+func	0x366d4	0x36828	NotifyPowerLossPrefer
+func	0x36828	0x368d8	SaveFileSetPowerLossPrefer
+func	0x368d8	0x3697c	SaveFileGetPowerLossPrefer
+func	0x3697c	0x36ad0	NotifyAiControlPrefer
+func	0x36ad0	0x37648	SaveFileSetAiControlPrefer
+func	0x37648	0x37c7c	SaveFileGetAiControlPrefer
+func	0x37c7c	0x37e40	AddOldHistoryRecords
+func	0x37e40	0x380d8	UpdateHistoryRecord
+func	0x380d8	0x38210	IsHistoryRecordSaved
+func	0x38210	0x386f8	SaveFileAddHistory
+func	0x386f8	0x38dac	SaveFileGetHistoryRecords
+func	0x38dac	0x38fb8	SaveFileFreeHistoryRecords
+func	0x38fb8	0x39200	AddOldDelayImages
+func	0x39200	0x39258	GetFileName
+func	0x39258	0x39780	SaveFileAddDelayImage
+func	0x39780	0x39dec	SaveFileGetDelayImageInfo
+func	0x39dec	0x39ec4	SetDelayImagePrintId
+func	0x39ec4	0x39ff4	SetDelayImageName
+func	0x39ff4	0x3a184	SetDelayImageUpload
+func	0x3a184	0x3a2b8	RemoveDelayImage
+func	0x3a2b8	0x3a570	SaveFileModifyDelayImageInfo
+func	0x3a570	0x3a6a0	AddOldFaultCodes
+func	0x3a6a0	0x3a7ec	FaultCodeToJson
+func	0x3a7ec	0x3ac30	SaveFileAddFault
+func	0x3ac30	0x3ae14	SaveFileMarkFaultsProcessed
+func	0x3ae14	0x3b1d0	CreateStructureConfigFile
+func	0x3b1d0	0x3b5b8	CreatePrintParaConfigFile
+func	0x3b5b8	0x3b730	SaveFileGetCameraModel
+func	0x3b730	0x3b8dc	SaveFileUpdateCamDetectConfig
+func	0x3b8dc	0x3ba94	SaveFileGetCamDetectConfig
+func	0x3ba94	0x3bcc4	SaveProductionSn
+func	0x3bcc4	0x3bd44	SaveFileGetZPos
+func	0x3bd44	0x3bdec	SaveFileSetZPos
+func	0x3bdec	0x3c364	SaveFileParseBoxMaterial
+func	0x3c364	0x3c514	AddBoxMaterialJson
+func	0x3c514	0x3c638	SaveFileRackMaterialToJson
+func	0x3c638	0x3c6e0	SaveFileBoxMaterialToJson
+func	0x3c6e0	0x3ca74	SaveFileSaveMaterialModifyInfo
+func	0x3ca74	0x3ccf0	SaveFileCheckMaterialDatabase
+func	0x3ccf0	0x3d210	SaveFileLoadMaterialModifyInfo
+func	0x3d210	0x3d380	MasterSyncMaterialBoxConfig
+func	0x3d380	0x3d5d4	SaveFileInit
+func	0x3d5d4	0x3d8a8	SaveFileReset
+func	0x3d8a8	0x3d8f4	SaveFileFreePrefer
+func	0x3d8f4	0x3db80	SaveFileLoadMaterialBoxConfig
+func	0x3db80	0x3dcb8	SaveMaterialBoxConfigToFile
+func	0x3dcb8	0x3df58	UpdateMaterialBoxConfig
+extern	0x3e7b8	ShareStateShmWrite
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ef38	ShareStateForceDeviceStatus
+extern	0x3fff0	ShareStateSetMqttState
+extern	0x532ec	DataTrackingActivationFirstStart
+extern	0x533ac	DataTrackingActivationLanguage
+extern	0x53478	DataTrackingActivationPrivacyAgreed
+extern	0x9e2e4	FaultCodeFilterManagerGetLastFault
+extern	0x9ef70	DataTrackingSelfTestBootBegin
+extern	0x9f010	DataTrackingSelfTestBootEnd
+extern	0xe124c	SmartLedSwitch
+extern	0x1a4c18	FileManagerWriteFile
+extern	0x1a4ce8	FileManagerReadFile
+extern	0x1a4e94	FileManagerGetSystemConfigPath
+extern	0x1a4ea0	FileManagerGetSystemVersionPath
+extern	0x1a4eac	FileManagerGetUserDataNotDeletedPath
+extern	0x1a4ef4	FileManagerGetUserPrintReferPath
+extern	0x1a4f18	FileManagerGetPrintHistoryRecordPath
+extern	0x1a4f3c	FileManagerGetConfigPath
+extern	0x1a4ffc	FileManagerGetDelayImageInfoPath
+extern	0x1a5020	FileManagerGetFaultCodePath
+extern	0x1a502c	FileManagerGetFaultCodeInfoPath
+extern	0x1a5038	FileManagerGetBoxConfigPath
+extern	0x1a5080	FileManagerGetMaterialModifyInfoPath
+extern	0x1a508c	FileManagerGetMaterialBoxConfigPath
+extern	0x1a5098	FileManagerGetMaterialDatabasePath
+extern	0x1a50b0	FileManagerGetBoxUsrMaterialPath
+extern	0x1a52d8	FileManagerGetZPosPath
+extern	0x1a52e4	FileManagerGetDeviceStructureConfigPath
+extern	0x1a52f0	FileManagerGetCamDetectConfigPath
+extern	0x1a52fc	FileManagerGetPrintParaConfigPath
+extern	0x1a5320	FileManagerGetMachineProductionInfoPath
+extern	0x1a5398	FileManagerGetDefaultDefDataMaterialPath
+extern	0x1a53b0	FileManagerGetMaterialOptionPath
+extern	0x1a53bc	FileManagerGetMaterialDryInfoPath
+extern	0x1a53e0	FileManagerGetCamVersionPath
+extern	0x1a54f4	FileManagerGetOtaGetCurrentVersionScript
+extern	0x1a550c	FileManagerGetOtaGetBoardNameScript
+extern	0x1a5518	FileManagerGetGetSnCmd
+extern	0x1a5524	FileManagerGetGetMacCmd
+extern	0x1a5530	FileManagerGetGetModelCmd
+extern	0x1a553c	FileManagerGetAudioSettingScript
+extern	0x1a5548	FileManagerGetBrightnessScript
+extern	0x1a5554	FileManagerGetTimezoneScript
+extern	0x1a5578	FileManagerGetWebrtcRestartCmd
+extern	0x1a5584	FileManagerGetReportCmd
+extern	0x1a55a8	FileManagerGetGetMachineSnCmd
+extern	0x1a55b4	FileManagerGetClearMachineSnCmd
+extern	0x1a55c0	FileManagerGetGetStructureVersionCmd
+extern	0x1a55d8	FileManagerGetGetCustomerIdCmd
+extern	0x1a6b40	CopyFileWithProgress
+extern	0x1a7a10	SystemCmdWriteEncryptedFile
+extern	0x1a7a58	SystemCmdReadEncryptedFile
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a844c	SystemCmdFormatTime
+extern	0x1a8fb8	ActiveRestartAppServer
+extern	0x1a9290	material_prefer__init
+extern	0x1a92e0	temp_auto_pid_prefer__init
+extern	0x1a9668	history_record__init
+extern	0x1a96a4	delay_image_info__init
+extern	0x1a9f14	material_prefer_list__pack
+extern	0x1aa114	temp_auto_pid_prefer_list__pack
+extern	0x1aa414	ai_control_prefer__pack
+extern	0x1abd58	mutable_type_data__pack
+extern	0x2043ec	material_prefer__descriptor
+extern	0x2044a0	material_prefer_list__descriptor
+extern	0x204568	temp_auto_pid_prefer__descriptor
+extern	0x204630	temp_auto_pid_prefer_list__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x2057b8	history_record__descriptor
+extern	0x20592c	delay_image_info__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x23fb30	unused
+extern	0x23fb8c	systemConfig
+extern	0x23fec4	systemConfigLock
+extern	0x23fee4	delayImageLock
+extern	0x23ff04	preferJson
+extern	0x23ff08	initDone
+extern	0x23ff0c	materialBoxConfigLock
+extern	0x23ff2c	materialBoxInfoLock
+extern	0x23ff4c	systemConfigLoaded
+extern	0x23ff54	file
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

@@ -1,0 +1,21 @@
+# programs/master_server/ConfigFile/CopyFile.c against stock master-server 1.1.8.0, 0x1a63b0-0x1a6cb8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/CopyFile/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/ConfigFile/CopyFile.c
+bss	0x464354
+func	0x1a63b0	0x1a6524	RemoveFolder
+func	0x1a6524	0x1a6678	CopyOneFile
+func	0x1a6678	0x1a6898	CopyFolder
+func	0x1a6898	0x1a68f8	GetPathSize
+func	0x1a68f8	0x1a69d4	GetFolderSize
+func	0x1a69d4	0x1a6ab0	ProgressThread
+func	0x1a6ab0	0x1a6b40	CheckFreeSpace
+func	0x1a6b40	0x1a6ca4	CopyFileWithProgress
+func	0x1a6ca4	0x1a6cb8	CopyFileCancel
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a5314	FileManagerGetMntUDISKPath
+extern	0x1a5d40	DiskInfoGetFreeSize
+extern	0x1b2c90	stat
+extern	0x1b2ca0	fstat
+extern	0x23f9d0	stderr
+extern	0x464354	copyTask

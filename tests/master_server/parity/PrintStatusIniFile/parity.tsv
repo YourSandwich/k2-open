@@ -1,0 +1,25 @@
+# programs/master_server/Base/SaveFile/PrintStatusIniFile.c against stock master-server 1.1.8.0, 0x3df58-0x3e578.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PrintStatusIniFile/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/SaveFile/PrintStatusIniFile.c
+func	0x3df58	0x3e180	PrintStatusIniFileOpen
+func	0x3e180	0x3e228	PrintStatusIniFileClose
+func	0x3e228	0x3e2a4	PrintStatusIniFileGetLayers
+func	0x3e2a4	0x3e310	PrintStatusIniFileSetLayers
+func	0x3e310	0x3e358	PrintStatusIniFileGetPrintTime
+func	0x3e358	0x3e3ac	PrintStatusIniFileSetPrintTime
+func	0x3e3ac	0x3e3f4	PrintStatusIniFileGetPath
+func	0x3e3f4	0x3e448	PrintStatusIniFileSetPath
+func	0x3e448	0x3e4c4	PrintStatusIniFileGetStatus
+func	0x3e4c4	0x3e530	PrintStatusIniFileSetStatus
+func	0x3e530	0x3e578	PrintStatusIniFileSave
+extern	0x1a4f9c	FileManagerGetPrinterUIPath
+extern	0x1a4fa8	FileManagerGetPrintStatusPath
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1af284	FileSystemCreate
+extern	0x1af378	FileSystemDestroy
+extern	0x1afbe4	IniToolCreate
+extern	0x1afc60	IniToolDestroy
+extern	0x23ff50	tool
+extern	0x23ff54	file
+extern	0x23ff58	ini

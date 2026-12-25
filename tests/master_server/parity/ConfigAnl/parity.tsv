@@ -1,0 +1,50 @@
+# Static parity table of programs/master_server/Base/KlipperConfig/ConfigAnl.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/ConfigAnl/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/KlipperConfig/ConfigAnl.c
+func	0x26aa8	0x26ac8	ConfigAnlGetForcedLeveling
+func	0x26ac8	0x26ae8	ConfigAnlGetNozzleMcuSerial
+func	0x26ae8	0x26b08	ConfigAnlGetLevelingMcuSerial
+func	0x26b08	0x26b28	ConfigAnlGetExtruder
+func	0x26b28	0x26b48	ConfigAnlGetBedMaxTemp
+func	0x26b48	0x26b68	ConfigAnlGetLoadMaterialGcode
+func	0x26b68	0x26b88	ConfigAnlGetQuitMaterialGcode
+func	0x26b88	0x26ba8	ConfigAnlGetBoxLoadMaterialGcode
+func	0x26ba8	0x26bc8	ConfigAnlGetBoxQuitMaterialGcode
+func	0x26bc8	0x26be8	ConfigAnlGetPrintCalibrationGcode
+func	0x26be8	0x26c08	ConfigAnlGetLaserOffset
+func	0x26c08	0x26c28	ConfigAnlGetHotendFanHeaterTemp
+func	0x26c28	0x26c48	ConfigAnlGetFanFeedback
+func	0x26c48	0x26c68	ConfigAnlGetStepperX
+func	0x26c68	0x26c88	ConfigAnlGetStepperY
+func	0x26c88	0x26ca8	ConfigAnlGetStepperZ
+func	0x26ca8	0x26cc8	ConfigAnlGetUnused
+func	0x26cc8	0x26e50	ConfigAnlParseGcodeMacro
+func	0x26e50	0x28e78	ConfigAnlParseConfig
+func	0x28e78	0x28e9c	ConfigAnlParseSettings
+func	0x28e9c	0x28fac	ConfigAnlParseConfigfile
+func	0x28fac	0x29088	ConfigAnlRelease
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ed08	ShareStateSetConfigReady
+extern	0x3fe00	ShareStateSetGcodePath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x23fab0	forcedLeveling
+extern	0x23fab4	nozzleMcuSerial
+extern	0x23fab8	levelingMcuSerial
+extern	0x23fac0	extruder
+extern	0x23fad0	bedMaxTemp
+extern	0x23fad8	loadMaterialGcode
+extern	0x23fadc	quitMaterialGcode
+extern	0x23fae0	boxLoadMaterialGcode
+extern	0x23fae4	boxQuitMaterialGcode
+extern	0x23fae8	printCalibrationGcode
+extern	0x23faec	laserOffset
+extern	0x23faf8	hotendFanHeaterTemp
+extern	0x23fafc	fanFeedback
+extern	0x23fb00	stepperX
+extern	0x23fb10	stepperY
+extern	0x23fb20	stepperZ
+extern	0x23fb30	unused

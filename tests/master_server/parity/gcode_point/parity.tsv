@@ -1,0 +1,34 @@
+# Static parity table of programs/master_server/Base/PluginGcode/gcode_point.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/gcode_point/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/PluginGcode/gcode_point.c
+func	0x29088	0x290c0	ring_clear
+func	0x290c0	0x29118	ring_put_between
+func	0x29118	0x29150	ring_put_last
+func	0x29150	0x2918c	ring_close_gap
+func	0x2918c	0x291dc	ring_take
+func	0x291dc	0x29260	list_count
+func	0x29260	0x292f4	GcodePointAlloc
+func	0x292f4	0x29388	GcodePointListFree
+func	0x29388	0x2946c	GcodePointListPrint
+func	0x2946c	0x296a0	GcodePointParse
+func	0x296a0	0x29708	GcodePointIsMove
+func	0x29708	0x29b68	GcodePointInterpolate
+func	0x29b68	0x2a088	GcodePointReadFirstLayer
+func	0x2a088	0x2a0d0	GcodePointMax
+func	0x2a0d0	0x2a118	GcodePointMin
+func	0x2a118	0x2a358	GcodePointRange
+func	0x2a358	0x2a3d8	GcodePointGetRange
+func	0x2a3d8	0x2a488	GcodePointRangeValid
+func	0x2a488	0x2a4e0	GcodePointSetMoveOffset
+func	0x2a4e0	0x2a6f0	GcodePointCheckMoveOffset
+func	0x2a6f0	0x2aa40	GcodePointGetFirstLayer
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x1a544c	FileManagerGetPointCloudGcodeReductionPointPath
+extern	0x23fb70	modelMaxX
+extern	0x23fb74	modelMaxY
+extern	0x23fb78	modelMinX
+extern	0x23fb7c	modelMinY
+extern	0x23fb80	moveXOffset
+extern	0x23fb84	moveYOffset
+extern	0x23fb88	moveZOffset

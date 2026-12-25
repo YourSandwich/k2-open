@@ -1,0 +1,32 @@
+# programs/master_server/ConfigFile/DiskInfo.c against stock master-server 1.1.8.0, 0x1a56d8-0x1a63b0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DiskInfo/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/ConfigFile/DiskInfo.c
+bss	0x464338
+func	0x1a56d8	0x1a5790	CompareChangeTime
+func	0x1a5790	0x1a585c	IsListed
+func	0x1a585c	0x1a58a8	CompareSizeUp
+func	0x1a58a8	0x1a58ec	CompareTypeDown
+func	0x1a58ec	0x1a5938	CompareTypeUp
+func	0x1a5938	0x1a597c	CompareTimeDown
+func	0x1a597c	0x1a59c8	CompareTimeUp
+func	0x1a59c8	0x1a5a0c	CompareSizeDown
+func	0x1a5a0c	0x1a5a54	CompareNameDown
+func	0x1a5a54	0x1a5aa4	CompareNameUp
+func	0x1a5aa4	0x1a5b74	FindFolder
+func	0x1a5b74	0x1a5b84	DiskInfoInit
+func	0x1a5b84	0x1a5bdc	DiskInfoGetSize
+func	0x1a5bdc	0x1a5cdc	DiskInfoGetUdiskSize
+func	0x1a5cdc	0x1a5d40	DiskInfoGetUsedSize
+func	0x1a5d40	0x1a5d9c	DiskInfoGetFreeSize
+func	0x1a5d9c	0x1a5ec0	DiskInfoGetFolderSize
+func	0x1a5ec0	0x1a5f0c	DiskInfoGetUserData
+func	0x1a5f0c	0x1a6040	DiskInfoGetMemory
+func	0x1a6040	0x1a61c0	DiskInfoListFolder
+func	0x1a61c0	0x1a61f8	DiskInfoListFiles
+func	0x1a61f8	0x1a63b0	DiskInfoGetSortedFolder
+extern	0x1a5314	FileManagerGetMntUDISKPath
+extern	0x1a7c90	SystemCmdEndsWith
+extern	0x1b2cb0	lstat
+extern	0x464338	listedPath
+extern	0x46433c	listLock
