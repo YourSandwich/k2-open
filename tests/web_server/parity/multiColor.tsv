@@ -1,0 +1,57 @@
+# programs/web_server/DataManager/multiColor/multiColor.cpp against stock web-server 1.1.8.0, 0x8b630-0x917e4. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/multiColor.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/multiColor/multiColor.cpp
+func	0x8b630	0x8b664	__gthread_active_p()
+func	0x8b664	0x8b704	multiColorInit()
+func	0x8b704	0x8b784	multiColorRelease()
+func	0x8b784	0x8bb10	UserGetMaterialBoxsResult(MsgHeadBuf_t*)
+func	0x8bb10	0x8bd4c	procModifyMaterial(MsgHeadBuf_t*)
+func	0x8bd4c	0x8c12c	refreshBoxProc[abi:cxx11](json_object*, int)
+func	0x8c12c	0x8c5fc	colorMatchProc[abi:cxx11](json_object*, int)
+func	0x8c5fc	0x8c970	reqColorMatchProc[abi:cxx11](json_object*, int)
+func	0x8c970	0x8cef0	getFilamentId(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x8cef0	0x8e0f8	modifyMaterialProc[abi:cxx11](json_object*, int)
+func	0x8e0f8	0x8e940	dryBoxProc[abi:cxx11](json_object*, int)
+func	0x8e940	0x8ee34	autoDryProc[abi:cxx11](json_object*, int)
+func	0x8ee34	0x8f32c	dryPauseProc[abi:cxx11](json_object*, int)
+func	0x8f32c	0x8f820	autoHumProc[abi:cxx11](json_object*, int)
+func	0x8f820	0x8fde4	feedProc[abi:cxx11](json_object*, int)
+func	0x8fde4	0x90188	multiColorPrintProc[abi:cxx11](json_object*, int)
+func	0x90188	0x90420	reqMaterialBoxsInfoProc[abi:cxx11](json_object*, int)
+func	0x90420	0x90714	boxConfigToJson()
+func	0x90714	0x907bc	askBoxConfig()
+func	0x907bc	0x909cc	procBoxConfig(MsgHeadBuf_t*)
+func	0x909cc	0x909fc	reqBoxConfigProc[abi:cxx11](json_object*, int)
+func	0x909fc	0x90f1c	boxConfigProc[abi:cxx11](json_object*, int)
+func	0x90f1c	0x9103c	getFeedState(int, int)
+func	0x9103c	0x911a0	setPrintFrom(int)
+func	0x911a0	0x91448	errorHandlingProc[abi:cxx11](json_object*, int)
+func	0x91448	0x9146c	multiColorIsConnected()
+func	0x9146c	0x91740	getMaterialBinStatus[abi:cxx11](json_object*, int)
+func	0x91740	0x917cc	__static_initialization_and_destruction_0(int, int)
+func	0x917cc	0x917e4	_GLOBAL__sub_I_boxList
+extern	0x69a64	AttributeProc::addAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)
+extern	0x69c38	AttributeProc::setAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void const*)
+extern	0xa3658	sendToMaster(MsgHeadBuf_t const*, unsigned int)
+extern	0xcf8e0	WebSocket::sendAll(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0xe8418	FileManagerGetMaterialDatabasePath
+extern	0xe84b4	FileManagerGetLocalGcodeFileInfoPath
+extern	0xeaefc	SystemCmdShmOpen
+extern	0xeb1cc	SystemCmdShmRead
+extern	0xee840	mutable_type_data__unpack
+extern	0xee858	mutable_type_data__free_unpacked
+extern	0xef128	material_box_config__unpack
+extern	0xef140	material_box_config__free_unpacked
+extern	0xef4b0	web_control_print__pack
+extern	0xefe30	CfsTypeToModel
+extern	0x1073f0	load_quit_material__descriptor
+extern	0x107b48	mutable_type_data__descriptor
+extern	0x10802c	refresh_rfid_material__descriptor
+extern	0x1081b4	material_box_config__descriptor
+extern	0x1084ac	web_control_print__descriptor
+extern	0x1089b0	dry_box__descriptor
+extern	0x143004	__dso_handle
+extern	0x143824	AttributeProc::m_instance
+extern	0x143a04	WebSocket::m_instance
+bss	0x1438b0

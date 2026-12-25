@@ -1,0 +1,203 @@
+# programs/web_server/DataManager/CommondProc.cpp against stock web-server 1.1.8.0, 0x291b8-0x519bc. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/CommondProc.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/CommondProc.cpp
+func	0x291b8	0x291ec	__gthread_active_p()
+func	0x291ec	0x2939c	CommondProc::CommondProc()::{lambda(json_object*, int)#1}::operator()(json_object*, int) const
+func	0x2939c	0x29428	CommondProc::CommondProc()::{lambda(json_object*, int)#2}::operator()(json_object*, int) const
+func	0x29428	0x2e6ec	CommondProc::CommondProc()
+func	0x2e6ec	0x2e824	CommondProc::GetCmdProc(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x2e824	0x2e9e4	CommondProc::SetCmdProc(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x2e9e4	0x2eac4	CommondProc::removeLogs()
+func	0x2eac4	0x2eaf8	reportExportProgress(int)
+func	0x2eaf8	0x2ed94	CommondProc::exportLog()
+func	0x2ed94	0x2eefc	CommondProc::exportLogInfo[abi:cxx11](char const*)
+func	0x2eefc	0x35db0	CommondProc::getPrinterConfig[abi:cxx11]()
+func	0x35db0	0x43cc0	CommondProc::setPrinterConfig[abi:cxx11](json_object*)
+func	0x43cc0	0x44030	CommondProc::removeProbedMatrix[abi:cxx11]()
+func	0x44030	0x45038	CommondProc::getProbedMatrix[abi:cxx11]()
+func	0x45038	0x45250	CommondProc::removeVideo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x45250	0x454c8	CommondProc::renameVideo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x454c8	0x455b4	CommondProc::ratesToJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x455b4	0x45778	CommondProc::positionToJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x45778	0x459a8	CommondProc::getMaterials[abi:cxx11]()
+func	0x459a8	0x45a54	CommondProc::reqMaterialsProc[abi:cxx11](json_object*, int)
+func	0x45a54	0x45be0	CommondProc::reportDiskInfoProc[abi:cxx11](json_object*, int)
+func	0x45be0	0x45d38	CommondProc::getGcodeFiles(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x45d38	0x46790	CommondProc::getGcodeFileList(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x46790	0x46aa0	CommondProc::getHistory[abi:cxx11]()
+func	0x46aa0	0x46c98	CommondProc::getElapseVideos[abi:cxx11]()
+func	0x46c98	0x46e30	CommondProc::sendExportLogState(int, int)
+func	0x46e30	0x470a0	CommondProc::fanProc[abi:cxx11](json_object*, int)
+func	0x470a0	0x47310	CommondProc::fanCaseProc[abi:cxx11](json_object*, int)
+func	0x47310	0x47580	CommondProc::fanAuxiliaryProc[abi:cxx11](json_object*, int)
+func	0x47580	0x477d8	CommondProc::nozzleTempControlProc[abi:cxx11](json_object*, int)
+func	0x477d8	0x47a30	CommondProc::boxTempControlProc[abi:cxx11](json_object*, int)
+func	0x47a30	0x47ec0	CommondProc::bedTempControlProc[abi:cxx11](json_object*, int)
+func	0x47ec0	0x480e4	CommondProc::stopProc[abi:cxx11](json_object*, int)
+func	0x480e4	0x48308	CommondProc::pauseProc[abi:cxx11](json_object*, int)
+func	0x48308	0x4852c	CommondProc::repoPlrStatusProc[abi:cxx11](json_object*, int)
+func	0x4852c	0x48798	CommondProc::gcodeCmdProc[abi:cxx11](json_object*, int)
+func	0x48798	0x48a1c	CommondProc::setFeedratePctProc[abi:cxx11](json_object*, int)
+func	0x48a1c	0x48c84	CommondProc::setFlowratePctProc[abi:cxx11](json_object*, int)
+func	0x48c84	0x48ef0	CommondProc::setPositionProc[abi:cxx11](json_object*, int)
+func	0x48ef0	0x4915c	CommondProc::autohomeProc[abi:cxx11](json_object*, int)
+func	0x4915c	0x49380	CommondProc::enableSelfTestProc[abi:cxx11](json_object*, int)
+func	0x49380	0x49bd8	CommondProc::opGcodeFileProc[abi:cxx11](json_object*, int)
+func	0x49bd8	0x49e44	CommondProc::setZOffsetProc[abi:cxx11](json_object*, int)
+func	0x49e44	0x4a068	CommondProc::motorLockProc[abi:cxx11](json_object*, int)
+func	0x4a068	0x4a28c	CommondProc::heatersOffProc[abi:cxx11](json_object*, int)
+func	0x4a28c	0x4a500	CommondProc::velocityLimitsProc[abi:cxx11](json_object*, int)
+func	0x4a500	0x4a774	CommondProc::accelerationLimitsProc[abi:cxx11](json_object*, int)
+func	0x4a774	0x4a9e8	CommondProc::cornerVelocityLimitsProc[abi:cxx11](json_object*, int)
+func	0x4a9e8	0x4ac5c	CommondProc::accelToDecelLimitsProc[abi:cxx11](json_object*, int)
+func	0x4ac5c	0x4aec8	CommondProc::pressureAdvanceProc[abi:cxx11](json_object*, int)
+func	0x4aec8	0x4b134	CommondProc::smoothTimeProc[abi:cxx11](json_object*, int)
+func	0x4b134	0x4b358	CommondProc::videoElapseProc[abi:cxx11](json_object*, int)
+func	0x4b358	0x4b57c	CommondProc::nozzleMoveSnapshotProc[abi:cxx11](json_object*, int)
+func	0x4b57c	0x4b7a0	CommondProc::videoElapseFrameProc[abi:cxx11](json_object*, int)
+func	0x4b7a0	0x4b9c4	CommondProc::videoElapseIntervalProc[abi:cxx11](json_object*, int)
+func	0x4b9c4	0x4bbe8	CommondProc::bedTempAutoPidProc[abi:cxx11](json_object*, int)
+func	0x4bbe8	0x4be0c	CommondProc::nozzleTempAutoPidProc[abi:cxx11](json_object*, int)
+func	0x4be0c	0x4c030	CommondProc::startAutoPidProc[abi:cxx11](json_object*, int)
+func	0x4c030	0x4c2a4	CommondProc::materialDetectProc[abi:cxx11](json_object*, int)
+func	0x4c2a4	0x4c4c8	CommondProc::powerLossSwProc[abi:cxx11](json_object*, int)
+func	0x4c4c8	0x4c734	CommondProc::resonanceTestProc[abi:cxx11](json_object*, int)
+func	0x4c734	0x4c9a0	CommondProc::manualLevelProc[abi:cxx11](json_object*, int)
+func	0x4c9a0	0x4cbc4	CommondProc::autoLevelProc[abi:cxx11](json_object*, int)
+func	0x4cbc4	0x4cde8	CommondProc::restartKlipperProc[abi:cxx11](json_object*, int)
+func	0x4cde8	0x4d00c	CommondProc::restartFirmwareProc[abi:cxx11](json_object*, int)
+func	0x4d00c	0x4d230	CommondProc::resetSystemProc[abi:cxx11](json_object*, int)
+func	0x4d230	0x4d340	CommondProc::exportLogProc[abi:cxx11](json_object*, int)
+func	0x4d340	0x4d718	CommondProc::linuxUpgradeProc[abi:cxx11](json_object*, int)
+func	0x4d718	0x4daa4	CommondProc::mcuUpgradeProc[abi:cxx11](json_object*, int)
+func	0x4daa4	0x4dcc8	CommondProc::lightSwProc[abi:cxx11](json_object*, int)
+func	0x4dcc8	0x4dd8c	CommondProc::setPrinterCfgProc[abi:cxx11](json_object*, int)
+func	0x4dd8c	0x4de2c	CommondProc::rmProbedMatrixProc[abi:cxx11](json_object*, int)
+func	0x4de2c	0x4e050	CommondProc::saveParaProc[abi:cxx11](json_object*, int)
+func	0x4e050	0x4e29c	CommondProc::aiSwProc[abi:cxx11](json_object*, int)
+func	0x4e29c	0x4e4e8	CommondProc::aiDetectionProc[abi:cxx11](json_object*, int)
+func	0x4e4e8	0x4e734	CommondProc::aiPausePrintProc[abi:cxx11](json_object*, int)
+func	0x4e734	0x4e980	CommondProc::aiFirstFloorProc[abi:cxx11](json_object*, int)
+func	0x4e980	0x4ebf0	CommondProc::deleteHistoryProc[abi:cxx11](json_object*, int)
+func	0x4ebf0	0x4ee40	CommondProc::cleanErrProc[abi:cxx11](json_object*, int)
+func	0x4ee40	0x4f33c	CommondProc::ctrlVideoFilesProc[abi:cxx11](json_object*, int)
+func	0x4f33c	0x4f6f4	CommondProc::excludeObjectsProc[abi:cxx11](json_object*, int)
+func	0x4f6f4	0x4f95c	CommondProc::setHostnameProc[abi:cxx11](json_object*, int)
+func	0x4f95c	0x4fbc0	CommondProc::setSpeedModeProc[abi:cxx11](json_object*, int)
+func	0x4fbc0	0x4fe28	CommondProc::hostnameProc[abi:cxx11](json_object*, int)
+func	0x4fe28	0x500d8	CommondProc::ReqPrinterParaProc[abi:cxx11](json_object*, int)
+func	0x500d8	0x501f8	CommondProc::reqGcodeFileProc[abi:cxx11](json_object*, int)
+func	0x501f8	0x502b4	CommondProc::reqHistoryProc[abi:cxx11](json_object*, int)
+func	0x502b4	0x50370	CommondProc::reqElapseVideoListProc[abi:cxx11](json_object*, int)
+func	0x50370	0x5067c	CommondProc::reqOtaInfoProc[abi:cxx11](json_object*, int)
+func	0x5067c	0x50738	CommondProc::reqPrinterCfgProc[abi:cxx11](json_object*, int)
+func	0x50738	0x507f4	CommondProc::reqProbedMatrixProc[abi:cxx11](json_object*, int)
+func	0x507f4	0x5097c	CommondProc::reqPrintObjectsProc[abi:cxx11](json_object*, int)
+func	0x5097c	0x50a1c	CommondProc::isCmdRunning(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x50a1c	0x50b9c	CommondProc::response(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x50b9c	0x50d90	CommondProc::sendResponse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x50d90	0x50ec0	CommondProc::setRfidResult(_WebControlPrint const*)
+func	0x50ec0	0x50fa4	CommondProc::getTokenProc[abi:cxx11](json_object*, int)
+func	0x50fa4	0x510a0	CommondProc::getToken[abi:cxx11]()
+func	0x510a0	0x510c4	CommondProc::CommondProc()::{lambda(json_object*, int)#1}&& std::forward<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>(std::remove_reference<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::type&)
+func	0x510c4	0x51120	std::enable_if<std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::_Callable<std::decay<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::type, std::result_of<std::decay<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::type& (json_object*, int)>::type>::value, std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>&>::type std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::operator=<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>(CommondProc::CommondProc()::{lambda(json_object*, int)#1}&&)
+func	0x51120	0x51144	CommondProc::CommondProc()::{lambda(json_object*, int)#2}&& std::forward<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>(std::remove_reference<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::type&)
+func	0x51144	0x511a0	std::enable_if<std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::_Callable<std::decay<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::type, std::result_of<std::decay<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::type& (json_object*, int)>::type>::value, std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>&>::type std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::operator=<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>(CommondProc::CommondProc()::{lambda(json_object*, int)#2}&&)
+func	0x511a0	0x511c4	std::remove_reference<CommondProc::CommondProc()::{lambda(json_object*, int)#1}&>::type&& std::move<CommondProc::CommondProc()::{lambda(json_object*, int)#1}&>(CommondProc::CommondProc()::{lambda(json_object*, int)#1}&)
+func	0x511c4	0x51260	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::function<CommondProc::CommondProc()::{lambda(json_object*, int)#1}, void, void>(CommondProc::CommondProc()::{lambda(json_object*, int)#1})
+func	0x51260	0x51284	std::remove_reference<CommondProc::CommondProc()::{lambda(json_object*, int)#2}&>::type&& std::move<CommondProc::CommondProc()::{lambda(json_object*, int)#2}&>(CommondProc::CommondProc()::{lambda(json_object*, int)#2}&)
+func	0x51284	0x51320	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int)>::function<CommondProc::CommondProc()::{lambda(json_object*, int)#2}, void, void>(CommondProc::CommondProc()::{lambda(json_object*, int)#2})
+func	0x51320	0x51344	bool std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_not_empty_function<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>(CommondProc::CommondProc()::{lambda(json_object*, int)#1} const&)
+func	0x51344	0x51380	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_init_functor(std::_Any_data&, CommondProc::CommondProc()::{lambda(json_object*, int)#1}&&)
+func	0x51380	0x513e4	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int), CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_invoke(std::_Any_data const&, json_object*&&, int&&)
+func	0x513e4	0x5148c	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x5148c	0x514b0	bool std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_not_empty_function<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>(CommondProc::CommondProc()::{lambda(json_object*, int)#2} const&)
+func	0x514b0	0x514ec	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_init_functor(std::_Any_data&, CommondProc::CommondProc()::{lambda(json_object*, int)#2}&&)
+func	0x514ec	0x51550	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (json_object*, int), CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_invoke(std::_Any_data const&, json_object*&&, int&&)
+func	0x51550	0x515f8	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x515f8	0x5164c	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_init_functor(std::_Any_data&, CommondProc::CommondProc()::{lambda(json_object*, int)#1}&&, std::integral_constant<bool, true>)
+func	0x5164c	0x51684	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0x51684	0x516ac	CommondProc::CommondProc()::{lambda(json_object*, int)#1}*& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#1}*>()
+func	0x516ac	0x51700	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x51700	0x51728	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x51728	0x5177c	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_init_functor(std::_Any_data&, CommondProc::CommondProc()::{lambda(json_object*, int)#2}&&, std::integral_constant<bool, true>)
+func	0x5177c	0x517b4	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_get_pointer(std::_Any_data const&)
+func	0x517b4	0x517dc	CommondProc::CommondProc()::{lambda(json_object*, int)#2}*& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#2}*>()
+func	0x517dc	0x51830	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x51830	0x51858	std::_Function_base::_Base_manager<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x51858	0x51880	CommondProc::CommondProc()::{lambda(json_object*, int)#1} const& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>() const
+func	0x51880	0x518a4	CommondProc::CommondProc()::{lambda(json_object*, int)#1} const* std::__addressof<CommondProc::CommondProc()::{lambda(json_object*, int)#1} const>(CommondProc::CommondProc()::{lambda(json_object*, int)#1} const&)
+func	0x518a4	0x518cc	CommondProc::CommondProc()::{lambda(json_object*, int)#1}& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#1}>()
+func	0x518cc	0x518f4	CommondProc::CommondProc()::{lambda(json_object*, int)#2} const& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>() const
+func	0x518f4	0x51918	CommondProc::CommondProc()::{lambda(json_object*, int)#2} const* std::__addressof<CommondProc::CommondProc()::{lambda(json_object*, int)#2} const>(CommondProc::CommondProc()::{lambda(json_object*, int)#2} const&)
+func	0x51918	0x51940	CommondProc::CommondProc()::{lambda(json_object*, int)#2}& std::_Any_data::_M_access<CommondProc::CommondProc()::{lambda(json_object*, int)#2}>()
+func	0x51940	0x519a4	__static_initialization_and_destruction_0(int, int)
+func	0x519a4	0x519bc	_GLOBAL__sub_I__ZN11CommondProc10m_instanceE
+extern	0x73ff0	createToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+extern	0x8bd4c	refreshBoxProc[abi:cxx11](json_object*, int)
+extern	0x8c12c	colorMatchProc[abi:cxx11](json_object*, int)
+extern	0x8c5fc	reqColorMatchProc[abi:cxx11](json_object*, int)
+extern	0x8cef0	modifyMaterialProc[abi:cxx11](json_object*, int)
+extern	0x8e0f8	dryBoxProc[abi:cxx11](json_object*, int)
+extern	0x8e940	autoDryProc[abi:cxx11](json_object*, int)
+extern	0x8ee34	dryPauseProc[abi:cxx11](json_object*, int)
+extern	0x8f32c	autoHumProc[abi:cxx11](json_object*, int)
+extern	0x8f820	feedProc[abi:cxx11](json_object*, int)
+extern	0x8fde4	multiColorPrintProc[abi:cxx11](json_object*, int)
+extern	0x90188	reqMaterialBoxsInfoProc[abi:cxx11](json_object*, int)
+extern	0x909cc	reqBoxConfigProc[abi:cxx11](json_object*, int)
+extern	0x909fc	boxConfigProc[abi:cxx11](json_object*, int)
+extern	0x9103c	setPrintFrom(int)
+extern	0x911a0	errorHandlingProc[abi:cxx11](json_object*, int)
+extern	0x9146c	getMaterialBinStatus[abi:cxx11](json_object*, int)
+extern	0xa3658	sendToMaster(MsgHeadBuf_t const*, unsigned int)
+extern	0xcfa28	WebSocket::sendTo(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0xe6118	CompressFile
+extern	0xe81fc	FileManagerGetVarLogMessagesPath
+extern	0xe828c	FileManagerGetHistoryPath
+extern	0xe8298	FileManagerGetPrintHistoryRecordPath
+extern	0xe82bc	FileManagerGetConfigPath
+extern	0xe82e0	FileManagerGetLogPath
+extern	0xe82f8	FileManagerGetPrinterDataLogsPath
+extern	0xe837c	FileManagerGetDelayImageInfoPath
+extern	0xe83a0	FileManagerGetFaultCodePath
+extern	0xe8418	FileManagerGetMaterialDatabasePath
+extern	0xe8484	FileManagerGetTmpReadmeSystemInfoPath
+extern	0xe84b4	FileManagerGetLocalGcodeFileInfoPath
+extern	0xe85d4	FileManagerGetPrinterCfgPath
+extern	0xe8694	FileManagerGetMntUDISKPath
+extern	0xe8910	FileManagerGetZipLogsPasswordCmd
+extern	0xe8a24	FileManagerGetSwupdateLogPath
+extern	0xe90c0	DiskInfoGetFreeSize
+extern	0xe9240	DiskInfoGetUserData
+extern	0xeaa24	SystemCmdGetOutput
+extern	0xeb298	SystemCmdWriteDeviceInfo
+extern	0xeb5b4	SystemCmdRemoveLogArchives
+extern	0xec0a4	upgrade_info__init
+extern	0xee2f8	upgrade_info_list__pack
+extern	0xef4b0	web_control_print__pack
+extern	0xef5b4	file_control__pack
+extern	0xef8c0	export_log_state__pack
+extern	0xf03b0	stat
+extern	0xf3768	vtable for std::_Sp_counted_ptr_inplace<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, (__gnu_cxx::_Lock_policy)2>
+extern	0xf3784	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0xf3834	typeinfo for std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (*)(json_object*, int)
+extern	0xf388c	typeinfo for std::_Bind<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (CommondProc::*(CommondProc*, std::_Placeholder<1>, std::_Placeholder<2>))(json_object*, int)>
+extern	0x106920	ai_control_prefer__descriptor
+extern	0x106d40	extruder__descriptor
+extern	0x106dd8	chamber__descriptor
+extern	0x106e6c	heater_bed__descriptor
+extern	0x106f0c	multi_fan__descriptor
+extern	0x107794	upgrade_info_list__descriptor
+extern	0x107b48	mutable_type_data__descriptor
+extern	0x1084ac	web_control_print__descriptor
+extern	0x108568	file_control__descriptor
+extern	0x108784	export_log_state__descriptor
+extern	0x142694	vtable for __cxxabiv1::__class_type_info
+extern	0x1426ec	std::placeholders::_2
+extern	0x142758	std::placeholders::_1
+extern	0x143004	__dso_handle
+extern	0x143824	AttributeProc::m_instance
+extern	0x143a04	WebSocket::m_instance
+bss	0x14371c
