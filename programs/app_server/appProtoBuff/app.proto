@@ -1,0 +1,15 @@
+// The objects of a print as app-server sends them to the cloud. The names, the field numbers and the types are stock's, read from the
+// descriptors in stock 1.1.8.0's app-server. GPLv3.
+syntax = "proto2";
+
+message ExclusionObject {
+  required int32 center = 1; // tenths of a millimetre: x in the upper 16 bits, y in the lower
+  required bytes name = 2;
+  repeated int32 polygon = 3;
+}
+
+message ExclusionObjectData {
+  optional bytes current = 1;
+  repeated bytes excluded = 2;
+  repeated ExclusionObject objects = 3;
+}

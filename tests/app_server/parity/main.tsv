@@ -1,0 +1,68 @@
+# programs/app_server/Main/main.cpp against stock app-server 1.1.8.0, 0x5c180-0x5ce88.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/main.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Main/main.cpp
+bss	0xb9b74
+func	0x5c180	0x5c244	PrintBacktrace(int)
+func	0x5c244	0x5c320	HandleSignal(int)
+func	0x5c320	0x5c410	SetSignals()
+func	0x5c410	0x5c510	CreateServiceQrCode()
+func	0x5c510	0x5c760	cloudLibInit()
+func	0x5c760	0x5c788	cloudLibStart()::{lambda(int)#1}::operator()(int) const
+func	0x5c788	0x5c7fc	cloudLibStart()
+func	0x5c7fc	0x5c8b4	Register()
+func	0x5c8b4	0x5ca78	main
+func	0x5ca78	0x5ca9c	std::remove_reference<cloudLibStart()::{lambda(int)#1}&>::type&& std::move<cloudLibStart()::{lambda(int)#1}&>(cloudLibStart()::{lambda(int)#1}&)
+func	0x5ca9c	0x5cb38	std::function<void (int)>::function<cloudLibStart()::{lambda(int)#1}, void, void>(cloudLibStart()::{lambda(int)#1})
+func	0x5cb38	0x5cb5c	bool std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_not_empty_function<cloudLibStart()::{lambda(int)#1}>(cloudLibStart()::{lambda(int)#1} const&)
+func	0x5cb5c	0x5cb98	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_init_functor(std::_Any_data&, cloudLibStart()::{lambda(int)#1}&&)
+func	0x5cb98	0x5cbe0	std::_Function_handler<void (int), cloudLibStart()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&)
+func	0x5cbe0	0x5cc88	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x5cc88	0x5cccc	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_init_functor(std::_Any_data&, cloudLibStart()::{lambda(int)#1}&&, std::integral_constant<bool, true>)
+func	0x5cccc	0x5cd04	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0x5cd04	0x5cd2c	cloudLibStart()::{lambda(int)#1}*& std::_Any_data::_M_access<cloudLibStart()::{lambda(int)#1}*>()
+func	0x5cd2c	0x5cd70	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x5cd70	0x5cd98	std::_Function_base::_Base_manager<cloudLibStart()::{lambda(int)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x5cd98	0x5cdc0	cloudLibStart()::{lambda(int)#1} const& std::_Any_data::_M_access<cloudLibStart()::{lambda(int)#1}>() const
+func	0x5cdc0	0x5cde4	cloudLibStart()::{lambda(int)#1} const* std::__addressof<cloudLibStart()::{lambda(int)#1} const>(cloudLibStart()::{lambda(int)#1} const&)
+func	0x5cde4	0x5ce0c	cloudLibStart()::{lambda(int)#1}& std::_Any_data::_M_access<cloudLibStart()::{lambda(int)#1}>()
+func	0x5ce0c	0x5ce70	__static_initialization_and_destruction_0(int, int)
+func	0x5ce70	0x5ce88	_GLOBAL__sub_I__Z13cloudLibStartv
+extern	0x228cc	CxyQrCode::CxyQrCode()
+extern	0x22950	CxyQrCode::~CxyQrCode()
+extern	0x23054	CxyQrCode::Create(char const*, char const*, int)
+extern	0x25734	Upgrade_Init()
+extern	0x2e8ac	Log_Upload_Init()
+extern	0x2f234	RegisterMaterialBoxes()
+extern	0x2f5d0	ReleaseMaterialBoxes()
+extern	0x533ac	RegisterPrintInfo()
+extern	0x55608	RegisterDeviceInfo()
+extern	0x59e40	RegisterSystemConfig()
+extern	0x5b294	GetModelName[abi:cxx11]()
+extern	0x5b2c0	GetDeviceName[abi:cxx11]()
+extern	0x5b2ec	GetDeviceMac[abi:cxx11]()
+extern	0x5b318	GetSystemVersion[abi:cxx11]()
+extern	0x5b370	GetHardwareVersion[abi:cxx11]()
+extern	0x5b4a4	GetCloudServer()
+extern	0x5b558	GetOsVersion[abi:cxx11]()
+extern	0x5b69c	GetAgreePrivacy()
+extern	0x5b730	GetCloudLanguage()
+extern	0x5bd84	GetProductionSn[abi:cxx11]()
+extern	0x5e280	HandleCloudState(int)
+extern	0x5f470	ServerMessageInit()
+extern	0x5f6bc	ServerMessageRelease()
+extern	0x696dc	SetMethod_Init()
+extern	0x74a84	GetMethod_Init()
+extern	0x754c4	ReleasePrintObjects()
+extern	0x78ec8	FileManagerInit
+extern	0x7a9bc	FileManagerMakeWorkDirs
+extern	0x7ae9c	FileManagerGetCloudPath
+extern	0x7aea8	FileManagerGetConfigPath
+extern	0x7aecc	FileManagerGetLogPath
+extern	0x7b034	FileManagerGetTmpCrealityPath
+extern	0x7b124	FileManagerGetTmpUserServiceQrcodePath
+extern	0x7badc	DiskInfoInit
+extern	0x829bc	MemCheckStart
+extern	0xb88ec	vtable for __cxxabiv1::__class_type_info
+extern	0xb9004	__dso_handle
+extern	0xb9824	printIdProc::printId[abi:cxx11]

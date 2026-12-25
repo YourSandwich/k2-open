@@ -1,0 +1,97 @@
+# programs/app_server/Message/ServerMessage.cpp against stock app-server 1.1.8.0, 0x5d010-0x5f758.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/ServerMessage.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Message/ServerMessage.cpp
+bss	0xb9b78
+func	0x5d010	0x5d0b8	SendCloudReady()
+func	0x5d0b8	0x5d228	HandleCloudReset(MsgHeadBuf_t*)
+func	0x5d228	0x5d2b8	HandleSelfTest(MsgHeadBuf_t*)
+func	0x5d2b8	0x5d3d8	HandleResonance(MsgHeadBuf_t*)
+func	0x5d3d8	0x5d4c8	HandleAutoLevel(MsgHeadBuf_t*)
+func	0x5d4c8	0x5d568	HandlePowerLoss(MsgHeadBuf_t*)
+func	0x5d568	0x5d634	HandleControlPrint(MsgHeadBuf_t*)
+func	0x5d634	0x5d820	HandlePosition(MsgHeadBuf_t*)
+func	0x5d820	0x5d91c	HandleFileList(MsgHeadBuf_t*)
+func	0x5d91c	0x5dab8	HandleUserInfo(MsgHeadBuf_t*)
+func	0x5dab8	0x5dbc8	HandleUploadVideo(MsgHeadBuf_t*)
+func	0x5dbc8	0x5dcd8	HandleVideoReady(MsgHeadBuf_t*)
+func	0x5dcd8	0x5ddac	HandleUploadLog(MsgHeadBuf_t*)
+func	0x5ddac	0x5deb8	HandleDeviceState(MsgHeadBuf_t*)
+func	0x5deb8	0x5dfb8	HandleUpdataPara(MsgHeadBuf_t*)
+func	0x5dfb8	0x5e0c0	HandleSystemConfig(MsgHeadBuf_t*)
+func	0x5e0c0	0x5e280	CreateBindQrCode()
+func	0x5e280	0x5e4bc	HandleCloudState(int)
+func	0x5e4bc	0x5e6cc	HandleWebrtc(MsgHeadBuf_t*)
+func	0x5e6cc	0x5e6ec	HandlePrintObjects(MsgHeadBuf_t*)
+func	0x5e6ec	0x5ece8	HandleMessage()
+func	0x5ece8	0x5ed60	EmptyQueue()
+func	0x5ed60	0x5ee08	AskSystemConfig()
+func	0x5ee08	0x5eeb0	AskUpdataPara()
+func	0x5eeb0	0x5ef58	AskDeviceState()
+func	0x5ef58	0x5f118	AskPrefers()
+func	0x5f118	0x5f1c0	AskNetworks()
+func	0x5f1c0	0x5f28c	PingWebrtc()
+func	0x5f28c	0x5f470	MessageThread(void*)
+func	0x5f470	0x5f504	ServerMessageInit()
+func	0x5f504	0x5f54c	ServerMessageStop()
+func	0x5f54c	0x5f604	SendToManager(void*, unsigned int)
+func	0x5f604	0x5f6bc	SendToWebrtc(void*, unsigned int)
+func	0x5f6bc	0x5f6dc	ServerMessageRelease()
+func	0x5f6dc	0x5f740	__static_initialization_and_destruction_0(int, int)
+func	0x5f740	0x5f758	_GLOBAL__sub_I__Z16CreateBindQrCodev
+extern	0x228cc	CxyQrCode::CxyQrCode()
+extern	0x22950	CxyQrCode::~CxyQrCode()
+extern	0x23054	CxyQrCode::Create(char const*, char const*, int)
+extern	0x23b2c	Video_Upload_Local(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+extern	0x23f98	ProcVideoAddPrintid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+extern	0x2585c	HandleUpgradeCheck(MsgHeadBuf_t*, bool)
+extern	0x26a88	HandleUpgradeStart(MsgHeadBuf_t*)
+extern	0x26ebc	HandleUpgradeStop(MsgHeadBuf_t*)
+extern	0x27030	HandleUpgradeState(MsgHeadBuf_t*)
+extern	0x271e4	HandleUpgradeReboot(MsgHeadBuf_t*)
+extern	0x2ba50	SelfChecking::endChecking(CheckingType)
+extern	0x2e734	Log_Upload_Local()
+extern	0x2e804	Log_Upload_Stop()
+extern	0x30b38	HandleMaterialBoxes(MsgHeadBuf_t*)
+extern	0x30d10	UserGetMaterialList(MsgHeadBuf_t*)
+extern	0x30d80	HandleModifyMaterial(MsgHeadBuf_t*)
+extern	0x3131c	AskMaterialBoxes()
+extern	0x36470	AskMaterialBoxConfig()
+extern	0x36518	HandleMaterialBoxConfig(MsgHeadBuf_t*)
+extern	0x53adc	HandlePrintWork(MsgHeadBuf_t*)
+extern	0x5448c	HandleDelayImage(MsgHeadBuf_t*)
+extern	0x57264	UpdateDeviceState(DeviceState)
+extern	0x58aa8	UpdateUpdataPara(UpdataPara)
+extern	0x58be8	HandleNetworks(MsgHeadBuf_t*)
+extern	0x58fe0	SetChatteringOpt(int)
+extern	0x5a694	UpdateSystemConfig(SystemConfig)
+extern	0x5b2c0	GetDeviceName[abi:cxx11]()
+extern	0x5b39c	GetServerCode[abi:cxx11]()
+extern	0x5b4a4	GetCloudServer()
+extern	0x5b800	HandleAiControl(MsgHeadBuf_t*)
+extern	0x5be64	SetCloudState(int)
+extern	0x73cb8	UpdatePrintObjects()
+extern	0x7b118	FileManagerGetTmpBindQrcodePath
+extern	0x7dae4	SystemCmdShmOpen
+extern	0x7ddb4	SystemCmdShmRead
+extern	0x7de28	SystemCmdShmRelease
+extern	0x7f170	general_res__pack
+extern	0x7f1e8	general_res__unpack
+extern	0x7f200	general_res__free_unpacked
+extern	0x7f2e4	send_string__unpack
+extern	0x7f2fc	send_string__free_unpacked
+extern	0x7f9e8	power_loss_prefer__unpack
+extern	0x7fa00	power_loss_prefer__free_unpacked
+extern	0x7fed8	axis_position_info__unpack
+extern	0x7fef0	axis_position_info__free_unpacked
+extern	0x80698	app_control_print__unpack
+extern	0x806b0	app_control_print__free_unpacked
+extern	0x80790	get_gcode_file_list__unpack
+extern	0x807a8	get_gcode_file_list__free_unpacked
+extern	0x80d60	report_auto_level_res__unpack
+extern	0x80d78	report_auto_level_res__free_unpacked
+extern	0x813b8	mutable_type_data__pack
+extern	0x8f03c	general_res__descriptor
+extern	0x908f8	mutable_type_data__descriptor
+extern	0xb9004	__dso_handle
+extern	0xb95ec	SelfChecking::instance

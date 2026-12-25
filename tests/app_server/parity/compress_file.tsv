@@ -1,0 +1,5 @@
+# programs/app_server/ConfigFile/compress_file.c against stock app-server 1.1.8.0, 0x78d04-0x78ec8.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/compress_file.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/ConfigFile/compress_file.c
+func	0x78d04	0x78ec8	CompressFile

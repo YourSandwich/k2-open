@@ -1,0 +1,22 @@
+# programs/app_server/Information/printinfo.cpp against stock app-server 1.1.8.0, 0x53378-0x54784.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/printinfo.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Information/printinfo.cpp
+bss	0xb9824
+func	0x53378	0x533ac	SetPrintLocalFile(bool)
+func	0x533ac	0x536c0	RegisterPrintInfo()
+func	0x536c0	0x5374c	RequestPrintId(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x5374c	0x53adc	SendInsufficientConsumables(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x53adc	0x5448c	HandlePrintWork(MsgHeadBuf_t*)
+func	0x5448c	0x54648	HandleDelayImage(MsgHeadBuf_t*)
+func	0x54648	0x5476c	__static_initialization_and_destruction_0(int, int)
+func	0x5476c	0x54784	_GLOBAL__sub_I__ZN11printIdProc7printIdB5cxx11E
+extern	0x30658	GetInsufficientConsumables(json_object*)
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x7ae54	FileManagerGetIotprintInfoPath
+extern	0x7b0a0	FileManagerGetLocalGcodeFileInfoPath
+extern	0x7f8e8	delay_image_prefer__unpack
+extern	0x7f900	delay_image_prefer__free_unpacked
+extern	0x805a0	print_work_info__unpack
+extern	0x805b8	print_work_info__free_unpacked
+extern	0xb9004	__dso_handle

@@ -1,0 +1,15 @@
+# Where app-server 1.1.8.0 holds the texts of ../texts/app_server.tsv: tests/display_server/stock_data.py reads this table.
+# array: one text in 11 languages, named by the English one. The names are ours.
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+array	0xb9050	TEXT_AI_DETECTION
+array	0xb907c	TEXT_SENSITIVITY
+array	0xb90a8	TEXT_CONVENTIONAL
+array	0xb90d4	TEXT_DETECT_EVERY_SECONDS
+array	0xb9100	TEXT_PROFESSIONAL
+array	0xb912c	TEXT_INCREASING_THE_FREQUENCY
+array	0xb9158	TEXT_FIRST_LAYER_DETECTION
+array	0xb9184	TEXT_MOTION_ADVANCE
+array	0xb91b0	TEXT_SUPPORTS_CREALITY_PRINT_ONLY
+array	0xb91dc	TEXT_ABNORMALITIES_IN_PRINTING
+array	0xb9208	TEXT_PRINTING_PAUSED_DUE_TO_FAULTS
+array	0xb9234	TEXT_FLOW_RATIO_CALIBRATION

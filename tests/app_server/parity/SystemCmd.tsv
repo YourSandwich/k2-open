@@ -1,0 +1,62 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock app-server 1.1.8.0, 0x7c318-0x7e878.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/SystemCmd.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x7c318	0x7c3ec	SystemCmdAesEncrypt
+func	0x7c3ec	0x7c4c0	SystemCmdAesDecrypt
+func	0x7c4c0	0x7c4f8	CompareFileTime
+func	0x7c4f8	0x7c50c	SystemCmdJpegErrorExit
+func	0x7c50c	0x7c718	LoadJPG
+func	0x7c718	0x7ca24	PutPNG
+func	0x7ca24	0x7cd7c	CountProtobufMessageFieldsRecursive
+func	0x7cd7c	0x7cf1c	SystemCmdGetOutputTimeout.part.1
+func	0x7cf1c	0x7cf48	SystemCmdGetClock
+func	0x7cf48	0x7cfe4	SystemCmdEncryptEncode
+func	0x7cfe4	0x7d070	SystemCmdDecodeDecrypt
+func	0x7d070	0x7d0b8	SystemCmdWriteEncryptedFile
+func	0x7d0b8	0x7d150	SystemCmdReadEncryptedFile
+func	0x7d150	0x7d274	SystemCmdRegexMatch
+func	0x7d274	0x7d2f0	SystemCmdCopyMatch
+func	0x7d2f0	0x7d354	SystemCmdEndsWith
+func	0x7d354	0x7d420	SystemCmdLogMatches
+func	0x7d420	0x7d588	SystemCmdGetLastFileNumber
+func	0x7d588	0x7d5bc	SystemCmdReverseText
+func	0x7d5bc	0x7d60c	SystemCmdGetOutputTimeout
+func	0x7d60c	0x7d614	SystemCmdGetOutput
+func	0x7d614	0x7d6b8	SystemCmdGetFileMd5
+func	0x7d6b8	0x7d968	SystemCmdGetNetInfo
+func	0x7d968	0x7d998	SystemCmdJsonGet
+func	0x7d998	0x7daac	SystemCmdJsonRead
+func	0x7daac	0x7dae4	SystemCmdFormatTime
+func	0x7dae4	0x7dc84	SystemCmdShmOpen
+func	0x7dc84	0x7dd24	SystemCmdShmClose
+func	0x7dd24	0x7ddb4	SystemCmdShmWrite
+func	0x7ddb4	0x7de28	SystemCmdShmRead
+func	0x7de28	0x7de80	SystemCmdShmRelease
+func	0x7de80	0x7e19c	SystemCmdWriteDeviceInfo
+func	0x7e19c	0x7e238	SystemCmdRemoveLogArchives
+func	0x7e238	0x7e308	SystemCmdJpgToPng
+func	0x7e308	0x7e444	SystemCmdVersionToNumber
+func	0x7e444	0x7e478	SystemCmdVersionNewer
+func	0x7e478	0x7e4f0	SystemCmdFileContains
+func	0x7e4f0	0x7e618	SystemCmdKeepNewestJpg
+func	0x7e618	0x7e72c	ActiveRestartAppServer
+func	0x7e72c	0x7e7a4	ActiveRestartDisplayServer
+func	0x7e7a4	0x7e81c	ActiveRestartMasterServer
+func	0x7e81c	0x7e854	SystemCmdCountText
+func	0x7e854	0x7e878	CountProtobufMessageFields
+extern	0x17930	__longjmp_chk
+extern	0x78a90	Base64_decode
+extern	0x78b8c	Base64_encode
+extern	0x7ab84	FileManagerWriteFile
+extern	0x7ac54	FileManagerReadFile
+extern	0x7ad44	FileManagerGetFileSize
+extern	0x7ae00	FileManagerGetSystemConfigPath
+extern	0x7ae0c	FileManagerGetSystemVersionPath
+extern	0x7ae30	FileManagerGetTbInfoPath
+extern	0x7ae48	FileManagerGetUserInfoPath
+extern	0x7aecc	FileManagerGetLogPath
+extern	0x7b040	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x7b28c	FileManagerGetMachineProductionInfoPath
+extern	0x82a64	stat
+extern	0x82a74	fstat

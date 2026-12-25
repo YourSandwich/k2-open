@@ -1,0 +1,8 @@
+# programs/master_server/utils/memCheck.c against stock app-server 1.1.8.0, 0x82878-0x82a04.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/memCheck.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/master_server/utils/memCheck.c
+bss	0xc5604
+func	0x82878	0x82920	MemCheckReadKb
+func	0x82920	0x829bc	Watch
+func	0x829bc	0x82a04	MemCheckStart

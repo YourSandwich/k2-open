@@ -1,0 +1,48 @@
+# programs/app_server/Information/systemconfig.cpp against stock app-server 1.1.8.0, 0x59b98-0x5bf38.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/systemconfig.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Information/systemconfig.cpp
+bss	0xb9a8c
+func	0x59b98	0x59cf4	ReadProductionSn()
+func	0x59cf4	0x59e40	RegisterFeatures()
+func	0x59e40	0x5a694	RegisterSystemConfig()
+func	0x5a694	0x5b270	UpdateSystemConfig(SystemConfig)
+func	0x5b270	0x5b294	GetModel()
+func	0x5b294	0x5b2c0	GetModelName[abi:cxx11]()
+func	0x5b2c0	0x5b2ec	GetDeviceName[abi:cxx11]()
+func	0x5b2ec	0x5b318	GetDeviceMac[abi:cxx11]()
+func	0x5b318	0x5b344	GetSystemVersion[abi:cxx11]()
+func	0x5b344	0x5b370	GetStVersion[abi:cxx11]()
+func	0x5b370	0x5b39c	GetHardwareVersion[abi:cxx11]()
+func	0x5b39c	0x5b4a4	GetServerCode[abi:cxx11]()
+func	0x5b4a4	0x5b558	GetCloudServer()
+func	0x5b558	0x5b69c	GetOsVersion[abi:cxx11]()
+func	0x5b69c	0x5b6c0	GetAgreePrivacy()
+func	0x5b6c0	0x5b6e4	GetEnableSelfTest()
+func	0x5b6e4	0x5b708	GetTotalTime()
+func	0x5b708	0x5b730	GetTotalWeight()
+func	0x5b730	0x5b7dc	GetCloudLanguage()
+func	0x5b7dc	0x5b800	GetLanguage()
+func	0x5b800	0x5bd84	HandleAiControl(MsgHeadBuf_t*)
+func	0x5bd84	0x5be1c	GetProductionSn[abi:cxx11]()
+func	0x5be1c	0x5be40	GetDarkUpgradeSw()
+func	0x5be40	0x5be64	GetCloudState()
+func	0x5be64	0x5be94	SetCloudState(int)
+func	0x5be94	0x5bf20	__static_initialization_and_destruction_0(int, int)
+func	0x5bf20	0x5bf38	_GLOBAL__sub_I__Z20RegisterSystemConfigv
+extern	0x1a324	aiSetting_Init()
+extern	0x27618	StartDarkUpgrade()
+extern	0x27654	StopDarkUpgrade()
+extern	0x54cf0	GetFilamentWeight(int)
+extern	0x7b28c	FileManagerGetMachineProductionInfoPath
+extern	0x7d150	SystemCmdRegexMatch
+extern	0x7d60c	SystemCmdGetOutput
+extern	0x7fae4	ai_control_prefer__unpack
+extern	0x7fafc	ai_control_prefer__free_unpacked
+extern	0xb9004	__dso_handle
+extern	0xb929c	aiState::aiTest[abi:cxx11]
+extern	0xb92b4	aiState::sensitivity[abi:cxx11]
+extern	0xb92cc	aiState::faultStop[abi:cxx11]
+extern	0xb92e4	aiState::flow[abi:cxx11]
+extern	0xb92fc	aiState::flowRate[abi:cxx11]
+extern	0xb9314	aiState::firstLayer[abi:cxx11]
