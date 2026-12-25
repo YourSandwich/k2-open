@@ -1,0 +1,42 @@
+# programs/camera/cam_app/allwinner_video.cpp against stock cam_app 1.1.8.0, 0x123b8-0x15950.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_app/allwinner_video.tsv
+# 0x176f0: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x1786c: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x178fc: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x179cc: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x17b40: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x17b94: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x17bdc: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x17d2c: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x17e40: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x18918: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+# 0x189a8: comes from the image; h264_sps.cpp is written anew, tests/camera/h264_sps/check.sh compares what both do
+stock	usr/bin/cam_app	28273d14f09014116165984392123920703ebe42bfd9caaa44918c8be7b7203d
+source	programs/camera/cam_app/allwinner_video.cpp
+bss	0x2d0b8
+func	0x123b8	0x123dc	usage()
+func	0x123dc	0x12428	get_time_us()
+func	0x12428	0x12af8	get_camera_model()
+func	0x12af8	0x12c34	signal_handler(int)
+func	0x12c34	0x12dac	xioctl(int, unsigned long, void*)
+func	0x12dac	0x12f20	wait_buffer(int, int)
+func	0x12f20	0x13180	read_frame(int, v4l2_buffer*, int)
+func	0x13180	0x133e8	set_frame_rate(int, int*)
+func	0x133e8	0x13838	v4l2_mmap(int, buffer_t**, int)
+func	0x13838	0x138b8	v4l2_munmap(buffer_t*, int)
+func	0x138b8	0x139a0	find_start_code(unsigned char*, unsigned int, unsigned int*)
+func	0x139a0	0x13bec	check_picture(unsigned char*, int)
+func	0x13bec	0x13cb0	print_hex(unsigned char*, unsigned int)
+func	0x13da8	0x15950	main
+extern	0x17e40	h264_clear_sps_timing(unsigned char*, unsigned int)
+extern	0x172a0	init_timelapse_file
+extern	0x17448	uninit_timelapse_file
+extern	0x17490	write_timelapse_file
+extern	0x1ad7c	init_ai_image_file
+extern	0x1af30	uninit_ai_image_file
+extern	0x1af78	write_ai_image_file
+extern	0x2d00c	cam_support_list
+extern	0x1b660	lstat
+extern	0x2d004	__dso_handle
+extern	0x2cc84	vtable for std::_Sp_counted_ptr_inplace<deliveryStation, std::allocator<deliveryStation>, (__gnu_cxx::_Lock_policy)2>
+extern	0x2cca0	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>

@@ -1,0 +1,24 @@
+# programs/camera/cam_sub_app/allwinner_sub_video.c against stock cam_sub_app 1.1.8.0, 0x112e8-0x14e28.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_sub_app/allwinner_sub_video.tsv
+stock	usr/bin/cam_sub_app	9e533b2c2c35433263223620a65f6d1b5e7e318ffa9016de2f4b8ba9d67376de
+source	programs/camera/cam_sub_app/allwinner_sub_video.c
+bss	0x270b8
+func	0x112e8	0x1130c	usage
+func	0x1130c	0x11358	get_time_us
+func	0x11358	0x121a4	parse_jpeg_header
+func	0x121a4	0x12738	get_camera_model
+func	0x12738	0x12864	signal_handler
+func	0x12864	0x129c4	xioctl
+func	0x129c4	0x12b34	wait_buffer
+func	0x12b34	0x12d6c	read_frame
+func	0x12d6c	0x12fb4	set_frame_rate
+func	0x12fb4	0x133d4	v4l2_mmap
+func	0x133d4	0x13454	v4l2_munmap
+func	0x13454	0x14e28	main
+extern	0x15320	init_ai_image_group
+extern	0x154cc	uninit_ai_image_group
+extern	0x156cc	write_ai_image_group
+extern	0x27008	type
+extern	0x2700c	cam_support_list
+extern	0x279c0	jpgd
+extern	0x158e0	lstat

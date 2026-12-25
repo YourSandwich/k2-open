@@ -1,0 +1,9 @@
+# programs/camera/cam_app/timelapse.c against stock cam_app 1.1.8.0, 0x171b8-0x176f0.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_app/timelapse.tsv
+stock	usr/bin/cam_app	28273d14f09014116165984392123920703ebe42bfd9caaa44918c8be7b7203d
+source	programs/camera/cam_app/timelapse.c
+func	0x171b8	0x172a0	save_pid
+func	0x172a0	0x17448	init_timelapse_file
+func	0x17448	0x17490	uninit_timelapse_file
+func	0x17490	0x176f0	write_timelapse_file
+extern	0x1b650	fstat
