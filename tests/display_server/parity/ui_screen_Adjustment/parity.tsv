@@ -1,0 +1,167 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_Adjustment.c against stock display-server 1.1.8.0, 0x129c2c-0x12d26c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_Adjustment/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_Adjustment.c
+func	0x129c2c	0x129c5c	lv_color_hex
+func	0x129c5c	0x129cc0	lv_obj_set_style_pad_all
+func	0x129cc0	0x129d08	ui_event_buttonHome
+func	0x129d08	0x129d50	ui_event_buttonFiles
+func	0x129d50	0x129d98	ui_event_buttonSettings
+func	0x129d98	0x129de0	ui_event_buttonService
+func	0x129de0	0x129e28	ui_event_smallZStep
+func	0x129e28	0x129e70	ui_event_largeZStep
+func	0x129e70	0x129eb8	ui_event_panelAxisTemp
+func	0x129eb8	0x129f00	ui_event_panelFilament
+func	0x129f00	0x129f48	ui_event_panelCooling
+func	0x129f48	0x129f90	ui_event_zUp
+func	0x129f90	0x129fd8	ui_event_zDown
+func	0x129fd8	0x12a020	ui_event_step1
+func	0x12a020	0x12a068	ui_event_step5
+func	0x12a068	0x12a0b0	ui_event_step10
+func	0x12a0b0	0x12a0f8	ui_event_step25
+func	0x12a0f8	0x12a140	ui_event_zOffset
+func	0x12a140	0x12a188	ui_event_printSpeed
+func	0x12a188	0x12a1d0	ui_event_printFlow
+func	0x12a1d0	0x12a298	ui_event_switchSilent
+func	0x12a298	0x12a3c8	ui_event_mode
+func	0x12a3c8	0x12c4f8	ui_screen_Adjustment_screen_init
+func	0x12c4f8	0x12c564	AdjustmentLoad
+func	0x12c564	0x12c588	HomePressed
+func	0x12c588	0x12c5ac	FilesPressed
+func	0x12c5ac	0x12c5d0	SettingsPressed
+func	0x12c5d0	0x12c5f4	ServicePressed
+func	0x12c5f4	0x12c618	AxisTempPressed
+func	0x12c618	0x12c638	FilamentPressed
+func	0x12c638	0x12c658	CoolingPressed
+func	0x12c658	0x12c688	SmallZStepPressed
+func	0x12c688	0x12c6b8	LargeZStepPressed
+func	0x12c6b8	0x12c714	AdjustmentGetZStep
+func	0x12c714	0x12c75c	SaveParameters
+func	0x12c75c	0x12c7dc	ZUpPressed
+func	0x12c7dc	0x12c85c	ZDownPressed
+func	0x12c85c	0x12c88c	Step1Pressed
+func	0x12c88c	0x12c8bc	Step5Pressed
+func	0x12c8bc	0x12c8ec	Step10Pressed
+func	0x12c8ec	0x12c91c	Step25Pressed
+func	0x12c91c	0x12c9a0	AdjustmentGetStep
+func	0x12c9a0	0x12c9e8	ZOffsetEntered
+func	0x12c9e8	0x12ca58	PrintSpeedEntered
+func	0x12ca58	0x12cac8	PrintFlowEntered
+func	0x12cac8	0x12cb84	ZOffsetPressed
+func	0x12cb84	0x12cc40	PrintSpeedPressed
+func	0x12cc40	0x12ccfc	PrintFlowPressed
+func	0x12ccfc	0x12cd94	ShowZOffset
+func	0x12cd94	0x12ce28	ShowPrintSpeed
+func	0x12ce28	0x12cebc	ShowPrintFlow
+func	0x12cebc	0x12ced4	ShowZStep
+func	0x12ced4	0x12ceec	ShowStep
+func	0x12ceec	0x12cf44	AdjustmentShowZOffset
+func	0x12cf44	0x12cf9c	AdjustmentShowPrintSpeed
+func	0x12cf9c	0x12cff4	AdjustmentShowPrintFlow
+func	0x12cff4	0x12d26c	AdjustmentShowLanguage
+extern	0x345c8	PlayTouchTone
+extern	0x3dd08	SetPrinterItem
+extern	0x455fc	CmdSetZOffset
+extern	0x456bc	CmdSetPrintSpeed
+extern	0x45730	CmdSetPrintFlow
+extern	0x459a0	CmdSaveParameters
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x124dac	ShowNumberKeys
+extern	0x18244c	PrintHomeTouchTone
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1ef814	lv_obj_set_style_width
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cb4	lv_obj_set_style_blend_mode
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10589dc	ui_img_shared_80x96_6
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x12e3030	deviceModel
+extern	0x12e4f64	textAxisTemp
+extern	0x12e50c4	textExtrudeRetract
+extern	0x12e50f0	textCooling_1
+extern	0x12e5148	textCalibration_2
+extern	0x12e5174	textSpeed
+extern	0x12e51a0	textNormalMode
+extern	0x12e51cc	textSilent
+extern	0x12e9fa8	textFilament_1
+extern	0x12ec194	smallZStep
+extern	0x12ec198	printFlow
+extern	0x12ec19c	printSpeed
+extern	0x1ab9d08	ui_screen_Adjustment
+extern	0x1ab9d0c	panelNavigation
+extern	0x1ab9d10	buttonHome
+extern	0x1ab9d14	imageMove
+extern	0x1ab9d18	buttonFiles
+extern	0x1ab9d1c	buttonSettings
+extern	0x1ab9d20	buttonService
+extern	0x1ab9d24	panelTabs
+extern	0x1ab9d28	panelAxisTemp
+extern	0x1ab9d2c	labelAxisTemp
+extern	0x1ab9d30	panelFilament
+extern	0x1ab9d34	labelFilament
+extern	0x1ab9d38	panelCooling
+extern	0x1ab9d3c	labelCooling
+extern	0x1ab9d40	panelCalibration
+extern	0x1ab9d44	labelCalibration
+extern	0x1ab9d48	panelContent
+extern	0x1ab9d4c	panelSpeed
+extern	0x1ab9d60	labelZOffset
+extern	0x1ab9d68	labelSpeed
+extern	0x1ab9d74	labelPrintSpeed
+extern	0x1ab9d8c	labelPrintFlow
+extern	0x1ab9d98	panelModes
+extern	0x1ab9da0	switchSilent
+extern	0x1ab9da4	checkboxSilent
+extern	0x1ab9da8	checkboxNormal
+extern	0x1ab9dac	zOffset
+extern	0x1ab9db0	stepChoice
+extern	0x1ab9db1	zOffsetKnown
+extern	0x1ab9db2	printFlowKnown
+extern	0x1ab9db3	printSpeedKnown
+extern	0x1ab9db4	timerSave
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
