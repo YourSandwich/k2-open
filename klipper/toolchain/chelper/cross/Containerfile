@@ -1,0 +1,10 @@
+# debian:buster linux/amd64, pulled 2026-12-22
+# The compiler of klipper/toolchain/chelper as a cross compiler: gcc-8/g++-8 8.3.0 for the same target, run by a 64-bit PC as stock's
+# was. It needs no emulation, and where GCC's choices depend on the machine it runs on it makes stock's.
+# image.sh builds it.
+FROM docker.io/library/debian@sha256:2a0c1b9175adf759420fe0fbd7f5b449038319171eb76554bb76cbe172b62b42
+RUN printf '%s\n' 'deb http://snapshot.debian.org/archive/debian/20240612T000000Z buster main' > /etc/apt/sources.list \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && apt-get install -y --no-install-recommends gcc-8-arm-linux-gnueabihf=8.3.0-2cross1 g++-8-arm-linux-gnueabihf=8.3.0-2cross1 \
+ && rm -rf /var/lib/apt/lists/* \
+ && ln -s arm-linux-gnueabihf-gcc-8 /usr/bin/gcc-8 && ln -s arm-linux-gnueabihf-g++-8 /usr/bin/g++-8

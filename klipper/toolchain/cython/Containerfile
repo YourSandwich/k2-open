@@ -1,0 +1,14 @@
+# debian:buster linux/arm/v7 sha256:81cd707548e590cc6db6f230af43bfb4009adb77c7dedbf1f0f53bb08259dafb, pulled 2026-10-01
+# Cython build image: gcc-8 and g++-8 8.3.0 (standing in for stock's OpenWrt/CodeSourcery GCC
+# 8.3.0) and glibc 2.28 (stock rootfs runs 2.29), plus python3 (3.7) to run Cython 0.29.21 from its
+# sdist. g++-8 builds the .pyx modules stock compiled as C++ (mymodule/mymovie).
+# Build: podman build --arch arm -t localhost/k2-cython-buster klipper/toolchain/cython
+FROM docker.io/library/debian@sha256:81cd707548e590cc6db6f230af43bfb4009adb77c7dedbf1f0f53bb08259dafb
+RUN printf '%s\n' \
+      'deb http://snapshot.debian.org/archive/debian/20240612T000000Z buster main' \
+      'deb http://snapshot.debian.org/archive/debian-security/20240612T000000Z buster/updates main' \
+      > /etc/apt/sources.list \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && apt-get install -y --no-install-recommends gcc-8=8.3.0-6 g++-8=8.3.0-6 libc6-dev=2.28-10+deb10u3 binutils \
+      python3 \
+ && rm -rf /var/lib/apt/lists/*
