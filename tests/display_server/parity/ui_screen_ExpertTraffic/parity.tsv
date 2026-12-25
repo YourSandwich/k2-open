@@ -1,0 +1,96 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_ExpertTraffic.c against stock display-server 1.1.8.0, 0x159278-0x15a68c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_ExpertTraffic/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_ExpertTraffic.c
+func	0x159278	0x1592a8	lv_color_hex
+func	0x1592a8	0x1592cc	lv_scr_act
+func	0x1592cc	0x1592f0	lv_layer_top
+func	0x1592f0	0x1593d0	CreateLine
+func	0x1593d0	0x159564	CreateCheckbox
+func	0x159564	0x1595fc	CreateDot
+func	0x1595fc	0x1596c8	ExpertTrafficCreateLabel
+func	0x1596c8	0x1597b4	StepChosen
+func	0x1597b4	0x159870	MoreFlow
+func	0x159870	0x159940	LessFlow
+func	0x159940	0x1599bc	ShowFlow
+func	0x1599bc	0x159a08	ExpertTrafficShowPercent
+func	0x159a08	0x159b2c	ui_event_imageMore
+func	0x159b2c	0x159c50	ui_event_imageLess
+func	0x159c50	0x159c98	ui_event_panelBack
+func	0x159c98	0x15a58c	ui_screen_ExpertTraffic_screen_init
+func	0x15a58c	0x15a5cc	ExpertTrafficOpen
+func	0x15a5cc	0x15a610	HidePage
+func	0x15a610	0x15a638	ExpertTrafficLoad
+func	0x15a638	0x15a68c	ExpertTrafficShowLanguage
+extern	0x345f4	GetPrinterItem
+extern	0x45730	CmdSetPrintFlow
+extern	0x47190	CmdGetHomedAxes
+extern	0x4f3ac	GetLanguage
+extern	0x7b054	ExpertModeCloseParts
+extern	0x109220	ShowMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a2c	lv_event_get_current_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cb4	lv_obj_set_style_blend_mode
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f1910	lv_obj_get_index
+extern	0x25a038	lv_disp_get_default
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x12e4438	textFlow
+extern	0x12e4f90	textAlreadyMinimumValue
+extern	0x12e4fbc	textAlreadyTheMaximumValue
+extern	0x12ec1c0	steps
+extern	0x1aba3d4	flow
+extern	0x1aba3d8	chosen
+extern	0x1aba3dc	panelBack
+extern	0x1aba3e0	labelFlow
+extern	0x1aba3e4	labelPercent
+extern	0x1aba3e8	checkboxStep
+extern	0x1aba3fc	panelDot
+extern	0x1aba410	activeIndex
+extern	0x1aba414	panelBetween
+extern	0x1aba424	imageMore
+extern	0x1aba428	imageLess
+extern	0x2079600	lv_font25
+extern	0x2079d3c	ui_Screen_ExpertMode

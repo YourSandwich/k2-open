@@ -1,0 +1,132 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_ExpertHotPid.c against stock display-server 1.1.8.0, 0x156aa4-0x159278.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_ExpertHotPid/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_ExpertHotPid.c
+func	0x156aa4	0x156ad4	lv_color_hex
+func	0x156ad4	0x156b38	lv_obj_set_style_pad_all
+func	0x156b38	0x156b5c	lv_scr_act
+func	0x156b5c	0x156c48	CreateLine
+func	0x156c48	0x156d28	CreateLabel
+func	0x156d28	0x156e24	CreateFrame
+func	0x156e24	0x156f1c	CreateButton
+func	0x156f1c	0x1570a8	ui_event_imageMore
+func	0x1570a8	0x1571c0	ui_event_imageLess
+func	0x1571c0	0x15720c	ui_event_buttonBack
+func	0x15720c	0x1573ac	ui_event_buttonStart
+func	0x1573ac	0x157440	ui_event_screen_ExpertHotPid
+func	0x157440	0x158a14	ui_screen_ExpertHotPid_screen_init
+func	0x158a14	0x158cb8	ShowStage
+func	0x158cb8	0x158d6c	ExpertHotPidRefreshButton
+func	0x158d6c	0x158e40	ExpertHotPidShowTemp
+func	0x158e40	0x158f7c	ExpertHotPidShowProgress
+func	0x158f7c	0x159234	ExpertHotPidShowLanguage
+func	0x159234	0x159278	IsNotRunning
+extern	0x13bac	GetUpdataPara
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x4f3ac	GetLanguage
+extern	0x7b054	ExpertModeCloseParts
+extern	0x109220	ShowMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cb4	lv_obj_set_style_blend_mode
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xa3164c	ui_img_shared_52x52_1
+extern	0x113ab00	ui_img_shared_30x30_2
+extern	0x1141968	ui_img_shared_52x52_2
+extern	0x11582ec	ui_img_shared_16x15
+extern	0x12e3ac4	textBack
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12e4490	textNozzlePIDDetection
+extern	0x12e44bc	textNozzlePIDCalibrationIsExpectedTo
+extern	0x12e44e8	textNozzlePIDCheckAndCalibrationIn
+extern	0x12e4514	textItIsExpectedToTakeA_1
+extern	0x12e4540	textNozzlePIDCheckAndCalibrationCompleted
+extern	0x12e456c	textNoAbnormalityDetected_1
+extern	0x12e4750	textStart_1
+extern	0x12e5568	textMaxTemperatureReached
+extern	0x12e5594	textAlreadyMinimumTemperature
+extern	0x12ec1bc	targetTemp
+extern	0x137a644	systemState
+extern	0x1aba348	shownStage
+extern	0x1aba34c	labelNozzlePIDDetection
+extern	0x1aba354	panelLine
+extern	0x1aba358	imageNozzle
+extern	0x1aba35c	imageMore
+extern	0x1aba360	imageLess
+extern	0x1aba364	panelSetup
+extern	0x1aba368	labelNozzlePIDCalibrationIs
+extern	0x1aba36c	buttonStart
+extern	0x1aba370	labelStart
+extern	0x1aba374	buttonBack
+extern	0x1aba378	labelBack
+extern	0x1aba37c	panelTarget
+extern	0x1aba380	labelTarget
+extern	0x1aba384	labelUnit
+extern	0x1aba388	labelNow
+extern	0x1aba38c	panelRunning
+extern	0x1aba390	labelNozzlePIDCheckAnd
+extern	0x1aba394	labelItIsExpectedTo
+extern	0x1aba398	imageArrow
+extern	0x1aba39c	labelRunningTarget
+extern	0x1aba3a0	labelRunningNow
+extern	0x1aba3a8	labelBack2
+extern	0x1aba3ac	buttonBack2
+extern	0x1aba3b0	labelBack3
+extern	0x1aba3b4	imageWait
+extern	0x1aba3b8	panelDone
+extern	0x1aba3bc	labelNozzlePIDCheckAnd2
+extern	0x1aba3c0	labelNoAbnormalityDetected
+extern	0x1aba3c4	labelResult
+extern	0x1aba3c8	buttonBack3
+extern	0x1aba3cc	imageDone
+extern	0x1aba3d0	running
+extern	0x2079308	nozzleTempText
+extern	0x2079330	pidPercent
+extern	0x20794e4	nozzleTargetText
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x20796ac	lv_font28
+extern	0x2079d2c	ui_Screen_ExpertModeParts
+extern	0x207a300	ui_screen_ExpertHotPid

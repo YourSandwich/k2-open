@@ -1,0 +1,98 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_ExpertZoffset.c against stock display-server 1.1.8.0, 0x15a68c-0x15bf98.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_ExpertZoffset/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_ExpertZoffset.c
+func	0x15a68c	0x15a6bc	lv_color_hex
+func	0x15a6bc	0x15a720	lv_obj_set_style_pad_all
+func	0x15a720	0x15a744	lv_scr_act
+func	0x15a744	0x15a824	CreateLine
+func	0x15a824	0x15a9c8	CreateCheckbox
+func	0x15a9c8	0x15aa60	CreateDot
+func	0x15aa60	0x15ab68	StepChosen
+func	0x15ab68	0x15acd8	MoreOffset
+func	0x15acd8	0x15ae40	LessOffset
+func	0x15ae40	0x15b154	ShowOffset
+func	0x15b154	0x15b194	ExpertZoffsetShowOffset
+func	0x15b194	0x15b2d8	ui_event_imageMore
+func	0x15b2d8	0x15b41c	ui_event_imageLess
+func	0x15b41c	0x15b464	ui_event_panelBack
+func	0x15b464	0x15be98	ui_screen_ExpertZoffset_screen_init
+func	0x15be98	0x15bed8	ExpertZoffsetOpen
+func	0x15bed8	0x15bf1c	HidePage
+func	0x15bf1c	0x15bf44	ExpertZoffsetLoad
+func	0x15bf44	0x15bf98	ExpertZoffsetShowLanguage
+extern	0x345f4	GetPrinterItem
+extern	0x455fc	CmdSetZOffset
+extern	0x47190	CmdGetHomedAxes
+extern	0x4f3ac	GetLanguage
+extern	0x7b054	ExpertModeCloseParts
+extern	0x109220	ShowMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a2c	lv_event_get_current_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cb4	lv_obj_set_style_blend_mode
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f1910	lv_obj_get_index
+extern	0x25a038	lv_disp_get_default
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x12e440c	textZOffset
+extern	0x12e4fe8	textHasReachedTheLimitValue
+extern	0x12ec1cc	steps
+extern	0x137aae4	uiStart
+extern	0x1aba430	zOffset
+extern	0x1aba438	chosen
+extern	0x1aba43c	panelBack
+extern	0x1aba440	panelContent
+extern	0x1aba444	labelZOffset
+extern	0x1aba448	labelOffset
+extern	0x1aba44c	checkboxStep
+extern	0x1aba460	panelDot
+extern	0x1aba474	activeIndex
+extern	0x1aba478	panelBetween
+extern	0x1aba488	imageMore
+extern	0x1aba48c	imageLess
+extern	0x2079600	lv_font25
+extern	0x2079d3c	ui_Screen_ExpertMode
