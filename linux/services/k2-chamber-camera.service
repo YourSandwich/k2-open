@@ -1,0 +1,13 @@
+[Unit]
+Description=Pictures of the chamber camera
+ConditionFileIsExecutable=/usr/bin/cam_app
+BindsTo=dev-k2\x2dchamber\x2dcamera.device
+After=dev-k2\x2dchamber\x2dcamera.device
+Wants=k2-live-picture.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+# without -c, which asks cam_util for the camera's maker and stops at one that Creality does not know
+ExecStart=/usr/bin/cam_app -i /dev/k2-chamber-camera -t 0 -w 1920 -h 1080 -f 15
+Restart=always
+RestartSec=5

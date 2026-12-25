@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Between Fluidd and webrtc_local, Creality's program for the live picture (programs/camera/webrtc). Both want the same offer and answer of
+WebRTC: Fluidd as WHEP does it, the text alone, webrtc_local in JSON and Base64. nginx passes /webcam/ on to here (web/webcam_nginx.conf)."""
+import base64
+import http.server
+import ipaddress
+import json
+import urllib.request
+
+CALL = 'http://127.0.0.1:8000/call/webrtc_local'
+LONGEST = 10000  # bytes; the offer of a browser has some 6000
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def reply(self, status, body=b'', **headers):
+        self.send_response(status)
+        for name, value in headers.items():
+            self.send_header(name.replace('_', '-'), value)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        length = self.headers.get('Content-Length', '')
+        if not length.isdecimal() or int(length) > LONGEST:
+            return self.reply(413)
+        text = self.rfile.read(int(length)).decode(errors='replace')
+        try:
+            # webrtc_local looks for the browser once it has been told one address, and finds the right port by itself
+            viewer = ipaddress.IPv4Address(self.headers.get('X-Real-IP', ''))
+            text += f'a=candidate:1 1 udp 2130706431 {viewer} 9 typ host generation 0\r\n'
+        except ValueError:
+            pass  # a viewer by IPv6
+        offer = {'type': 'offer', 'sdp': text}
+        try:
+            with urllib.request.urlopen(CALL, base64.b64encode(json.dumps(offer).encode()), timeout=20) as answer:
+                text = json.loads(base64.b64decode(answer.read(LONGEST)))['sdp'].encode()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as reason:  # HTTPError is an OSError
+            self.log_error('no answer from webrtc_local: %r', reason)
+            return self.reply(502)
+        return self.reply(201, text, Content_Type='application/sdp', Location='session')
+
+    def do_OPTIONS(self):
+        self.reply(204)
+
+    def do_PATCH(self):
+        """the browser's own addresses, one by one: webrtc_local learns them when the browser calls"""
+        self.reply(204)
+
+    def do_DELETE(self):
+        self.reply(200)
+
+    def log_request(self, code='-', size='-'):
+        """only what goes wrong"""
+
+
+if __name__ == '__main__':
+    http.server.ThreadingHTTPServer(('127.0.0.1', 8001), Handler).serve_forever()

@@ -1,0 +1,4 @@
+# The chamber camera is plugged into the processor's first USB port, the nozzle camera into a hub at the second one (docs/hardware.md).
+# Each gets a name of its own, and starts the service of that name if there is one. A camera makes two devices, the pictures come from the first.
+SUBSYSTEM=="video4linux", ATTR{index}=="0", ENV{ID_PATH}=="platform-4101000.usb-usb-0:1:1.0", SYMLINK+="k2-chamber-camera", TAG+="systemd", ENV{SYSTEMD_WANTS}+="k2-chamber-camera.service"
+SUBSYSTEM=="video4linux", ATTR{index}=="0", ENV{ID_PATH}=="platform-4200000.usb-usb-0:1.*:1.0", SYMLINK+="k2-nozzle-camera", TAG+="systemd", ENV{SYSTEMD_WANTS}+="k2-nozzle-camera.service"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Creality's program on the touch screen
+After=k2-master-server.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/lib/k2/display-server
+# it ends itself when its drawing loop has stood still for 30 s
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

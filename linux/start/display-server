@@ -1,0 +1,21 @@
+#!/bin/sh
+# Creality's program on the touch screen (programs/display_server/). It draws on /dev/fb0 and reads the panel at /run/k2-touch.
+# The kernel numbers input devices as it finds them, and a camera has one too: the panel is the one that is touched directly.
+for input in /sys/class/input/event*; do
+  properties=$(cat "$input/device/properties" 2> /dev/null) || continue
+  [ $((0x${properties##* } & 2)) = 0 ] || ln -sf "/dev/input/${input##*/}" /run/k2-touch
+done
+[ -e /run/k2-touch ] || echo "no touch panel: the screen only shows" >&2
+font=/etc/sysConfig/defData/SourceHanSansCN-Normal.otf  # without it the program ends with a wrong memory access
+[ -r $font ] || { echo "display-server: no font at $(readlink -f $font || echo $font)" >&2; exit 1; }
+# The text of the start has had the picture until now. Both would draw on it
+for console in /sys/class/vtconsole/vtcon*; do
+  ! grep -qs 'frame buffer' "$console/name" || echo 0 > "$console/bind"
+done
+# It gives up when master-server does not name the printer's model within 5 s, so it starts behind the last line of master-server's start
+log=/mnt/UDISK/creality/userdata/log/master-server.log ready='Fault code filter manager initialized' waited=0
+until grep -s -e 'master-server start' -e "$ready" "$log" | tail -n 1 | grep -q "$ready" || [ $waited = 60 ]; do
+  sleep 1
+  waited=$((waited + 1))
+done
+exec env HOME=/root "PATH=/usr/lib/k2/busybox:$PATH" display-server "$@"

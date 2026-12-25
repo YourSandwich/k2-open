@@ -1,0 +1,8 @@
+[Unit]
+Description=The chamber camera's live picture as WebRTC
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/bin/webrtc_local
+Restart=always
+RestartSec=5

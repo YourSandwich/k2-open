@@ -1,0 +1,10 @@
+[Unit]
+Description=Fluidd's way to the live picture
+Wants=k2-webrtc.service
+After=k2-webrtc.service
+
+[Service]
+ExecStart=/usr/lib/k2/live-picture
+DynamicUser=yes
+Restart=always
+RestartSec=5

@@ -1,0 +1,11 @@
+[Unit]
+Description=Pictures of the nozzle camera
+ConditionFileIsExecutable=/usr/bin/cam_sub_app
+BindsTo=dev-k2\x2dnozzle\x2dcamera.device
+After=dev-k2\x2dnozzle\x2dcamera.device
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/bin/cam_sub_app -i /dev/k2-nozzle-camera -t 1 -w 1600 -h 1200 -f 5
+Restart=always
+RestartSec=5
