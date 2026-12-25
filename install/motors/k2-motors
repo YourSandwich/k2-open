@@ -1,0 +1,270 @@
+#!/bin/sh
+# The motor program built here stays on the four motors, or goes. On the printer /usr/bin/k2-motors; motors.sh calls it.
+#   state     whose program is on the motors, and whose the next start brings; read only
+#   look      whether the one from here may go in; read only
+#   put DIR   the same checks, then its files into a folder of their own; the link that makes a start use them is last
+#   keep DIR  once Klipper has heard it on all four: its file goes into the updater's own folder in place of Creality's,
+#             the links and the folder of put go. No start runs anything from here then, and nothing takes it back by itself
+#   stock     the link, or what keep did, goes: the next start writes Creality's. Whole or not at all, also during a print
+#   settle    called by start.sh behind each start until it exits 0: Klipper hears the program from here, the mark goes;
+#             Creality's is back on all four, one long beep, and all files from here go
+# One line per check; the first that fails ends it; "end 0" is the last line of a call that went through. HUP and PIPE
+# are ignored: a call whose connection breaks goes on to its end. K2_ROOT is the offline test's prefix.
+trap '' HUP PIPE
+r=${K2_ROOT:-}
+init=$r/etc/init.d/k2-motors link=$r/etc/rc.d/S12k2-motors after=$r/etc/rc.d/S99k2-motors
+tool=$r/usr/bin/k2-motors stick=$r/etc/hotplug.d/block/91-k2-motors kit=$r/usr/share/k2-motors
+fw=/usr/share/klipper/fw/F008/motor log=$r/tmp/mcu_update.log
+upper=$r/overlay/upper$fw new=$r/etc/k2-motors.new
+others='mot0_021_C30-mot2_002_081.bin mot0_023_C30-mot2_002_081.bin mot1_023_C30-mot2_002_081.bin'
+theirs=mot2_023_C30-mot2_002_081
+ours=mot2_023_C30-mot2_900_081
+ours_sum=0f12a6bdb89a8654723e73710f87b0fdfedaddd589c988315d7134c73b035f04
+made='' disk=''
+away() {
+  rm -f "$link" "$after"
+  sync
+  rm -f "$stick" "$init" "$new"
+  for f in $others $ours.bin; do rm -f "$kit/motor/$f"; done
+  [ ! -d "$kit/motor" ] || rmdir "$kit/motor"
+  for f in trying log log.1 "$ours.new"; do rm -f "$kit/$f"; done
+  [ ! -d "$kit" ] || rmdir "$kit"
+  rm -f "$tool"
+  sync
+}
+end() {
+  if [ "$1" != 0 ] && [ -n "$made" ]; then
+    away
+    echo "taken away again: $(there)"
+  fi
+  if [ -n "$disk" ]; then
+    # both there: Creality's stays, as before
+    [ "$1" = 0 ] || [ ! -e "$disk$fw/$theirs.bin" ] || rm -f "$disk$fw/$ours.bin"
+    sync
+    umount "$disk" || umount -l "$disk"
+    rmdir "$disk"
+  fi
+  echo "end $1"
+  exit "$1"
+}
+need() {
+  what=$1
+  shift
+  if "$@" > /dev/null 2>&1; then echo "ok   $what"; else echo "NOT  $what"; end 1; fi
+}
+same() { [ "$1" = "$2" ]; }
+names() { ls -A "$1" | tr '\n' ' '; }
+sum() { sha256sum "$1" | cut -c1-64; }
+# what keep did, on the disk below what is laid over: its file, and the mark by which the overlay hides Creality's
+kept() { [ -e "$upper/$ours.bin" ]; }
+hidden() { [ -c "$upper/$theirs.bin" ]; }
+in_place() { [ -L "$link" ] || kept || hidden; }
+# with more than one file for this kind of board the updater writes none
+two_files() { set -- "$r$fw/${theirs%%-*}"*; [ $# -gt 1 ]; }
+there() {
+  for f in "$link" "$after" "$stick" "$init" "$new" "$kit" "$tool"; do
+    if [ -e "$f" ] || [ -L "$f" ]; then printf '%s ' "${f#"$r"}"; fi
+  done
+}
+# a copy counts only when it reads the same: on a full disk cp may leave an empty file
+copy() { cp "$1" "$2" && cmp "$1" "$2"; }
+laid() { awk -v r="$r" 'index($2, r "/etc/init.d/") == 1 || $2 == r "/usr/bin/mcu_util_485" ||
+  index($2, r "/usr/share/klipper/fw/") == 1 {print substr($2, length(r) + 1)}' "$r/proc/mounts" | tr '\n' ' '; }
+# "address version update" of each motor as this start's updater left it: the version it read, or the one it wrote
+motors() {
+  awk '/slave \[8[5-8]\], fw\.cur_ver: / {at = index($0, "slave ["); v[substr($0, at + 7, 2)] = $NF}
+    /slave \[8[5-8]\] old version: / {at = index($0, "slave ["); w[substr($0, at + 7, 2)] = $NF}
+    /addr \[8[5-8]\] dev \[motor\], update: / {a = substr($0, index($0, "addr [") + 6, 2); u[a] = $NF
+      if ($NF == "ok" && a in w) v[a] = w[a]}
+    END {for (a = 85; a <= 88; a++) print a, (a in v ? v[a] : "unread"), (a in u ? u[a] : "unread")}' "$log"
+}
+carry() { [ "$(motors | grep -c " $1 \(ok\|done\)\$")" = 4 ]; }
+# Klipper in this start, from the end of its log: its socket is in /tmp, which is new with every start; its clock is the
+# uptime, told every few seconds. The socket is there a moment before the log's first line: a clock ahead of the uptime
+# is the start before
+klipper() {
+  [ -e "$r/tmp/klippy_uds" ] || { echo 'has not run'; return; }
+  # the uptime is read behind the log: that one takes this processor its time, and Klipper goes on writing meanwhile
+  # shellcheck disable=SC2046  # two numbers
+  set -- $(tail -c 2097152 "$r/mnt/UDISK/printer_data/logs/klippy.log" | awk '
+    /Start printer at / {at = $NF; sub(/\)$/, "", at); last = at + 0; heard = 0}
+    / Stats [0-9.]+:/ {for (i = 1; i < NF; i++) if ($i == "Stats") {last = $(i + 1) + 0; break}}
+    /All motors are normal/ {heard = 1}
+    END {printf "%.2f %d", last, heard}') "$(cut -d ' ' -f 1 "$r/proc/uptime")"
+  awk -v last="$1" -v heard="$2" -v up="$3" 'BEGIN {
+    print (last + 0 < up - 30 || last + 0 > up + 1 ? "silent" : heard + 0 ? "has heard all motors" : "has not heard all motors")}'
+}
+idle='import json, urllib.request as u
+s = json.loads(u.urlopen("http://127.0.0.1:7125/printer/objects/query?webhooks=state&print_stats=state&extruder=target&heater_bed=target", timeout=5).read(65536))["result"]["status"]
+raise SystemExit(0 if s["webhooks"]["state"] == "ready" and s["print_stats"]["state"] in ("standby", "complete", "cancelled", "error") and s["extruder"]["target"] == s["heater_bed"]["target"] == 0 else 1)'
+state() {
+  if in_place && two_files; then
+    echo 'the next start writes no motor: two files for them lie there, after a cut or an update. Go back, or keep once more'
+  elif kept && hidden; then
+    echo 'the next start brings: the program from here, and nothing takes it back by itself'
+  elif kept || hidden; then
+    echo 'the next start writes no motor: keep or the way back was cut off. Run it once more'
+  elif [ ! -L "$link" ]; then
+    echo "the next start brings: Creality's program"
+  elif [ -e "$kit/trying" ]; then
+    echo "the next start brings: Creality's program, unless Klipper hears all four motors in this one first"
+  else
+    echo 'the next start brings: the program from here'
+  fi
+  if carry "$ours"; then
+    echo 'on the motors now: the program from here, on all four'
+  elif carry "$theirs"; then
+    echo "on the motors now: Creality's program, on all four"
+  else
+    echo 'on the motors now: not the same on all four:'
+    motors
+  fi
+  echo "files from here on the printer: $(there)"
+  for f in "$kit/log.1" "$kit/log"; do [ ! -f "$f" ] || sed "s/^/  ${f##*/}: /" "$f"; done
+}
+system() {
+  need 'the system is the 1.1.8.0 this was made for' sha256sum -c - << S
+c1edec18d004e6f6810c4f9caa1ca8e79b662050efaef731b913203be42410d5  $r/etc/openwrt_release
+fe2b542886c22d345e5f83dfcb9248749415647b4dfdf2fa57deae0fc9a2501e  $r/etc/init.d/mcu_update
+04877d0f249f1a26d219f444ac5f34f8532c87db8cfc859fa7dc792cac39fb69  $r/sbin/procd
+1b85c732a594729b68cfd569d990661979a29d4d84820de0e9622ca92d6bb9ef  $r/usr/bin/mcu_util_485
+$(for f in $others $theirs.bin; do echo "92ff31301827406519ccad899125aa7895eeaefef240713b5543011bb7675826  $r/rom$fw/$f"; done)
+S
+}
+rests() { need 'Klipper is ready, no print, nothing heated' "$r/usr/share/klippy-env/bin/python" -I -c "$idle"; }
+look() {
+  if in_place; then need 'it is not in yet' false; fi
+  system
+  need "nobody has put a file into Creality's motor folder" same "$(names "$r/overlay/upper$fw" 2> /dev/null)" ''
+  # the same program may lie there for this start alone, gone with the power
+  over=$(laid)
+  if [ "$over" = "$fw " ]; then
+    need 'what is laid over is the program from here' same "$(names "$r$fw") $(sum "$r$fw/$ours.bin")" "$others $ours.bin  $ours_sum"
+  else
+    need 'nothing is laid over' same "$over" ''
+  fi
+  need 'no other motor program waits for the next start' test ! -L "$r/etc/rc.d/S12motorkit"
+  if ! carry "$ours"; then need "all four motors on Creality's program or all four on the one from here" carry "$theirs"; fi
+  need 'four MB free on /overlay' test "$(df -kP "$r/overlay" | awk 'NR == 2 {print $4}')" -ge 4096
+  rests
+}
+# whole under another name first: a start runs what lies in these places
+exchange() { copy "$1" "$new" && chmod 755 "$new" && sync && mv -f "$new" "$2"; }
+keep() {
+  need 'the sent files have their sums' sh -c "cd '$dir' && sha256sum -c SHA256SUMS"
+  system
+  if ! kept && ! hidden; then
+    need 'the program from here is in' test -L "$link"
+    need 'Klipper has heard all four motors with it in this start' sh -c "test -f '$kit/log' && test ! -e '$kit/trying'"
+    need "nobody has put a file into Creality's motor folder" same "$(names "$upper" 2> /dev/null)" ''
+  fi
+  need 'it is on all four motors' carry "$ours"
+  rests
+  # the way back first: these know what keep does
+  need 'the way back: k2-motors' exchange "$dir/k2-motors" "$tool"
+  need 'the way back: the start file, for the long beep' exchange "$dir/start.sh" "$init"
+  need 'the way back: the stick' exchange "$dir/stick.sh" "$stick"
+  sync
+  # the root of the disk once more beside the running one: there the updater's own folder is not laid over
+  disk=$(mktemp -d "$r/tmp/k2-motors.disk.XXXXXX")
+  need "the disk without what is laid over it" mount -o bind "$r/" "$disk"
+  own=$disk$fw
+  if [ "$(sum "$own/$ours.bin" 2> /dev/null)" != "$ours_sum" ]; then
+    # beside the folder, not in it: start.sh counts what lies there, and the updater sends what has the name unchecked
+    beside=$disk/usr/share/k2-motors/$ours.new
+    need "copy $ours.bin" copy "$kit/motor/$ours.bin" "$beside"
+    sync
+    echo 3 2> /dev/null > "$r/proc/sys/vm/drop_caches"
+    need "$ours.bin reads back" same "$(sum "$beside")" "$ours_sum"
+    need 'it takes its place' mv -f "$beside" "$own/$ours.bin"
+    sync
+    need 'it lies there whole' same "$(sum "$own/$ours.bin")" "$ours_sum"
+  fi
+  # with both there the updater writes no motor, and with one of them that one
+  need "Creality's goes out of sight" rm -f "$own/$theirs.bin"
+  sync
+  need "the updater's folder holds four files" same "$(names "$own")" "$others $ours.bin "
+  rm -f "$link"
+  sync
+  rm -f "$after"
+  # what is laid over in this start is the same program; it goes now or with the power
+  [ "$(laid)" != "$fw " ] || umount "$r$fw" 2> /dev/null
+  for f in $others $ours.bin; do rm -f "$kit/motor/$f"; done
+  for f in trying log log.1 "$ours.new"; do rm -f "$kit/$f"; done
+  rmdir "$kit/motor" "$kit" 2> /dev/null
+  sync
+  echo 'it stays: every start brings the program from here, and nothing takes it back by itself'
+}
+# start.sh behind Klipper: it says with the beep when Creality's is back, and takes all of this away
+bell() { [ -L "$after" ] || ln -s ../init.d/k2-motors "$after" 2> /dev/null; }
+stock() {
+  if in_place; then echo 'the program from here was in'; else echo 'the program from here was not in'; fi
+  if kept || hidden; then
+    bell
+    sync
+    # in the layer below, as Creality's own reset does it: there the file from here and the mark are all there is. The mark
+    # first: a cut behind it leaves two files, so no motor is written, and this can be done once more
+    ! hidden || rm -f "$upper/$theirs.bin"
+    sync
+    rm -f "$upper/$ours.bin"
+    # on a full disk there is room for it only now. The way back does not hang on it
+    bell || echo 'no beep will come when it is through: ask with state'
+  fi
+  rm -f "$link"
+  sync
+  if in_place; then need "the next start brings Creality's program" false; fi
+  echo "ok   the next start brings Creality's program"
+}
+put() {
+  need 'the sent files have their sums' sh -c "cd '$dir' && sha256sum -c SHA256SUMS"
+  look
+  [ -z "$(there)" ] || { echo "what is left of an earlier put goes first: $(there)"; away; }
+  need 'nothing from here is there' same "$(there)" ''
+  made=1
+  need 'the folder' mkdir "$kit"
+  need 'the folder for the motor files' mkdir "$kit/motor"
+  need 'it is on the overlay' same "$(df -kP "$kit" | awk 'NR == 2 {print $6}')" "${K2_MOUNT:-/}"
+  for f in $others; do need "copy $f" copy "$r/rom$fw/$f" "$kit/motor/$f"; done
+  need "copy $ours.bin" copy "$dir/$ours.bin" "$kit/motor/$ours.bin"
+  need 'copy k2-motors' copy "$dir/k2-motors" "$tool"
+  need 'copy the start file' copy "$dir/start.sh" "$init"
+  need "copy the stick's script" copy "$dir/stick.sh" "$stick"
+  need 'they may run' chmod 755 "$tool" "$init" "$stick"
+  sync
+  # the next reads are of the disk, not of what was just written
+  echo 3 2> /dev/null > "$r/proc/sys/vm/drop_caches"
+  need 'the folder holds four files' same "$(names "$kit/motor")" "$others $ours.bin "
+  for f in $others; do need "$f reads back" cmp "$r/rom$fw/$f" "$kit/motor/$f"; done
+  need "$ours.bin reads back" same "$(sum "$kit/motor/$ours.bin")" "$ours_sum"
+  need 'the scripts read back' sh -c "cmp '$dir/k2-motors' '$tool' && cmp '$dir/start.sh' '$init' && cmp '$dir/stick.sh' '$stick'"
+  need 'the link behind Klipper' ln -s ../init.d/k2-motors "$after"
+  sync
+  need 'the link before the updater' ln -s ../init.d/k2-motors "$link"
+  sync
+  need 'both links lead to the start file' sh -c "cmp '$link' '$init' && cmp '$after' '$init'"
+  echo 'it is in: every start from the next one on brings the program from here'
+}
+verb=${1:-} dir=${2:-}
+case $verb in
+  state) state ;;
+  look) look ;;
+  put) put ;;
+  keep) keep ;;
+  stock) stock ;;
+  settle)
+    [ "$(klipper)" = 'has heard all motors' ] || exit 1
+    if [ -L "$link" ]; then
+      ! carry "$ours" || rm -f "$kit/trying"
+      sync
+    else
+      # Creality's by the one file that lies there: an update may have brought another version
+      set -- "$r$fw/${theirs%%-*}"-*.bin
+      if [ $# = 1 ] && [ "${1##*/}" != "$ours.bin" ] && carry "$(basename "$1" .bin)"; then
+        "$r/usr/bin/beep.sh" 3
+        away
+      fi
+    fi
+    exit 0 ;;
+  *) echo 'usage: k2-motors state|look|put DIR|keep DIR|stock'; end 2 ;;
+esac
+end 0
