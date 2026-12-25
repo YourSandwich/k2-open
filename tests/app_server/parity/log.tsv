@@ -1,0 +1,55 @@
+# programs/app_server/Function/log.cpp against stock app-server 1.1.8.0, 0x2dab8-0x2ea00.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/log.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/log.cpp
+bss	0xb95f8
+func	0x2dab8	0x2db00	OnCompress(int)
+func	0x2db00	0x2dda8	PackLogs()
+func	0x2dda8	0x2df9c	SendExportState(int, int)
+func	0x2df9c	0x2e2f8	OnLocalUploadState(FileUploadState_t, int, void*)
+func	0x2e2f8	0x2e41c	UpdateAppLogState(FileUploadState_t)
+func	0x2e41c	0x2e4e0	OnAppUploadState(FileUploadState_t, int, void*)
+func	0x2e4e0	0x2e664	UploadThread()
+func	0x2e664	0x2e734	Log_Upload_App()
+func	0x2e734	0x2e804	Log_Upload_Local()
+func	0x2e804	0x2e8ac	Log_Upload_Stop()
+func	0x2e8ac	0x2e95c	Log_Upload_Init()
+func	0x2e95c	0x2e9e8	__static_initialization_and_destruction_0(int, int)
+func	0x2e9e8	0x2ea00	_GLOBAL__sub_I_upload
+func	0x2ebe0	0x2ec14	std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)())
+func	0x2edd0	0x2ee04	void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)())
+func	0x2efec	0x2f028	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::~_State_impl()
+func	0x2f028	0x2f05c	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::~_State_impl() [deleting]
+func	0x2f09c	0x2f0c8	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_M_run()
+func	0x2f0c8	0x2f0ec	std::thread::_Invoker<std::tuple<void (*)()> >::operator()()
+func	0x2f0ec	0x2f130	decltype (__invoke((_S_declval<0u>)())) std::thread::_Invoker<std::tuple<void (*)()> >::_M_invoke<0u>(std::_Index_tuple<0u>)
+func	0x2f130	0x2f154	std::remove_reference<std::tuple<void (*)()>&>::type&& std::move<std::tuple<void (*)()>&>(std::tuple<void (*)()>&)
+func	0x2f154	0x2f180	std::tuple_element<0u, std::tuple<void (*)()> >::type& std::get<0u, void (*)()>(std::tuple<void (*)()>&)
+func	0x2f180	0x2f1a8	void (*&std::__get_helper<0u, void (*)()>(std::_Tuple_impl<0u, void (*)()>&))()
+func	0x2f1a8	0x2f1dc	std::tuple_element<0u, std::tuple<void (*)()> >::type&& std::get<0u, void (*)()>(std::tuple<void (*)()>&&)
+func	0x2f1dc	0x2f200	void (*&&std::forward<void (*&&)()>(std::remove_reference<void (*&&)()>::type&))()
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x78d04	CompressFile
+extern	0x7ade8	FileManagerGetVarLogMessagesPath
+extern	0x7ae78	FileManagerGetHistoryPath
+extern	0x7aea8	FileManagerGetConfigPath
+extern	0x7aecc	FileManagerGetLogPath
+extern	0x7aee4	FileManagerGetPrinterDataLogsPath
+extern	0x7af8c	FileManagerGetFaultCodePath
+extern	0x7b070	FileManagerGetTmpReadmeSystemInfoPath
+extern	0x7b1c0	FileManagerGetPrinterCfgPath
+extern	0x7b508	FileManagerGetZipLogsCmd
+extern	0x7b610	FileManagerGetSwupdateLogPath
+extern	0x7de80	SystemCmdWriteDeviceInfo
+extern	0x813b8	mutable_type_data__pack
+extern	0x824a8	export_log_state__pack
+extern	0x84e1c	typeinfo for int (*)(FileUploadState_t, int, void*)
+extern	0x85fa4	vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >
+extern	0x908f8	mutable_type_data__descriptor
+extern	0x91534	export_log_state__descriptor
+extern	0xb88b4	vtable for __cxxabiv1::__pointer_type_info
+extern	0xb88d8	vtable for std::thread::_State
+extern	0xb8918	vtable for __cxxabiv1::__function_type_info
+extern	0xb8938	vtable for __cxxabiv1::__si_class_type_info
+extern	0xb8964	typeinfo for std::thread::_State
+extern	0xb9004	__dso_handle

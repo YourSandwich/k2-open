@@ -1,0 +1,209 @@
+# programs/app_server/Function/aiSetting.cpp against stock app-server 1.1.8.0, 0x18a08-0x1e3a8.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/aiSetting.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/aiSetting.cpp
+bss	0xb929c
+func	0x18a08	0x18be8	ToLanguage(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x18be8	0x18df0	get_aiSetting(int, json_object*, void*)
+func	0x18df0	0x1909c	set_aiTest(int, json_object*, void*)
+func	0x1909c	0x19348	set_firstLayer(int, json_object*, void*)
+func	0x19348	0x195f4	set_flowCalibration(int, json_object*, void*)
+func	0x195f4	0x198a0	set_flowRateCalibration(int, json_object*, void*)
+func	0x198a0	0x19bd0	set_sensitivity(int, json_object*, void*)
+func	0x19bd0	0x19e7c	set_enableFaultStop(int, json_object*, void*)
+func	0x19e7c	0x19ebc	set_normal(int, json_object*, void*)
+func	0x19ebc	0x19efc	set_vocational(int, json_object*, void*)
+func	0x19efc	0x19fd0	GetText(char const**)
+func	0x19fd0	0x1a0e4	GetText(char const**, int)
+func	0x1a0e4	0x1a118	aiSetting_Init()::{lambda()#1}::operator()() const
+func	0x1a118	0x1a14c	aiSetting_Init()::{lambda()#2}::operator()() const
+func	0x1a14c	0x1a180	aiSetting_Init()::{lambda()#3}::operator()() const
+func	0x1a180	0x1a1b4	aiSetting_Init()::{lambda()#4}::operator()() const
+func	0x1a1b4	0x1a1ec	aiSetting_Init()::{lambda()#5}::operator()() const
+func	0x1a1ec	0x1a220	aiSetting_Init()::{lambda()#6}::operator()() const
+func	0x1a220	0x1a254	aiSetting_Init()::{lambda()#7}::operator()() const
+func	0x1a254	0x1a288	aiSetting_Init()::{lambda()#8}::operator()() const
+func	0x1a288	0x1a2bc	aiSetting_Init()::{lambda()#9}::operator()() const
+func	0x1a2bc	0x1a2f0	aiSetting_Init()::{lambda()#10}::operator()() const
+func	0x1a2f0	0x1a324	aiSetting_Init()::{lambda()#11}::operator()() const
+func	0x1a324	0x1b688	aiSetting_Init()
+func	0x1b688	0x1b9ec	aiSetting_Test()
+func	0x1b9ec	0x1ba10	std::remove_reference<aiSetting_Init()::{lambda()#1}&>::type&& std::move<aiSetting_Init()::{lambda()#1}&>(aiSetting_Init()::{lambda()#1}&)
+func	0x1ba10	0x1baac	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#1}, void, void>(aiSetting_Init()::{lambda()#1})
+func	0x1baac	0x1bad0	std::remove_reference<aiSetting_Init()::{lambda()#2}&>::type&& std::move<aiSetting_Init()::{lambda()#2}&>(aiSetting_Init()::{lambda()#2}&)
+func	0x1bad0	0x1bb6c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#2}, void, void>(aiSetting_Init()::{lambda()#2})
+func	0x1bb6c	0x1bb90	std::remove_reference<aiSetting_Init()::{lambda()#3}&>::type&& std::move<aiSetting_Init()::{lambda()#3}&>(aiSetting_Init()::{lambda()#3}&)
+func	0x1bb90	0x1bc2c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#3}, void, void>(aiSetting_Init()::{lambda()#3})
+func	0x1bc2c	0x1bc50	std::remove_reference<aiSetting_Init()::{lambda()#4}&>::type&& std::move<aiSetting_Init()::{lambda()#4}&>(aiSetting_Init()::{lambda()#4}&)
+func	0x1bc50	0x1bcec	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#4}, void, void>(aiSetting_Init()::{lambda()#4})
+func	0x1bcec	0x1bd10	std::remove_reference<aiSetting_Init()::{lambda()#5}&>::type&& std::move<aiSetting_Init()::{lambda()#5}&>(aiSetting_Init()::{lambda()#5}&)
+func	0x1bd10	0x1bdac	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#5}, void, void>(aiSetting_Init()::{lambda()#5})
+func	0x1bdac	0x1bdd0	std::remove_reference<aiSetting_Init()::{lambda()#6}&>::type&& std::move<aiSetting_Init()::{lambda()#6}&>(aiSetting_Init()::{lambda()#6}&)
+func	0x1bdd0	0x1be6c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#6}, void, void>(aiSetting_Init()::{lambda()#6})
+func	0x1be6c	0x1be90	std::remove_reference<aiSetting_Init()::{lambda()#7}&>::type&& std::move<aiSetting_Init()::{lambda()#7}&>(aiSetting_Init()::{lambda()#7}&)
+func	0x1be90	0x1bf2c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#7}, void, void>(aiSetting_Init()::{lambda()#7})
+func	0x1bf2c	0x1bf50	std::remove_reference<aiSetting_Init()::{lambda()#8}&>::type&& std::move<aiSetting_Init()::{lambda()#8}&>(aiSetting_Init()::{lambda()#8}&)
+func	0x1bf50	0x1bfec	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#8}, void, void>(aiSetting_Init()::{lambda()#8})
+func	0x1bfec	0x1c010	std::remove_reference<aiSetting_Init()::{lambda()#9}&>::type&& std::move<aiSetting_Init()::{lambda()#9}&>(aiSetting_Init()::{lambda()#9}&)
+func	0x1c010	0x1c0ac	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#9}, void, void>(aiSetting_Init()::{lambda()#9})
+func	0x1c0ac	0x1c0d0	std::remove_reference<aiSetting_Init()::{lambda()#10}&>::type&& std::move<aiSetting_Init()::{lambda()#10}&>(aiSetting_Init()::{lambda()#10}&)
+func	0x1c0d0	0x1c16c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#10}, void, void>(aiSetting_Init()::{lambda()#10})
+func	0x1c16c	0x1c190	std::remove_reference<aiSetting_Init()::{lambda()#11}&>::type&& std::move<aiSetting_Init()::{lambda()#11}&>(aiSetting_Init()::{lambda()#11}&)
+func	0x1c190	0x1c22c	std::function<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ()>::function<aiSetting_Init()::{lambda()#11}, void, void>(aiSetting_Init()::{lambda()#11})
+func	0x1c22c	0x1c250	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_not_empty_function<aiSetting_Init()::{lambda()#1}>(aiSetting_Init()::{lambda()#1} const&)
+func	0x1c250	0x1c28c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#1}&&)
+func	0x1c28c	0x1c2c8	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#1}>::_M_invoke(std::_Any_data const&)
+func	0x1c2c8	0x1c370	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c370	0x1c394	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_not_empty_function<aiSetting_Init()::{lambda()#2}>(aiSetting_Init()::{lambda()#2} const&)
+func	0x1c394	0x1c3d0	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#2}&&)
+func	0x1c3d0	0x1c40c	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#2}>::_M_invoke(std::_Any_data const&)
+func	0x1c40c	0x1c4b4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c4b4	0x1c4d8	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_not_empty_function<aiSetting_Init()::{lambda()#3}>(aiSetting_Init()::{lambda()#3} const&)
+func	0x1c4d8	0x1c514	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#3}&&)
+func	0x1c514	0x1c550	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#3}>::_M_invoke(std::_Any_data const&)
+func	0x1c550	0x1c5f8	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c5f8	0x1c61c	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_not_empty_function<aiSetting_Init()::{lambda()#4}>(aiSetting_Init()::{lambda()#4} const&)
+func	0x1c61c	0x1c658	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#4}&&)
+func	0x1c658	0x1c694	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#4}>::_M_invoke(std::_Any_data const&)
+func	0x1c694	0x1c73c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c73c	0x1c760	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_not_empty_function<aiSetting_Init()::{lambda()#5}>(aiSetting_Init()::{lambda()#5} const&)
+func	0x1c760	0x1c79c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#5}&&)
+func	0x1c79c	0x1c7d8	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#5}>::_M_invoke(std::_Any_data const&)
+func	0x1c7d8	0x1c880	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c880	0x1c8a4	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_not_empty_function<aiSetting_Init()::{lambda()#6}>(aiSetting_Init()::{lambda()#6} const&)
+func	0x1c8a4	0x1c8e0	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#6}&&)
+func	0x1c8e0	0x1c91c	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#6}>::_M_invoke(std::_Any_data const&)
+func	0x1c91c	0x1c9c4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1c9c4	0x1c9e8	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_not_empty_function<aiSetting_Init()::{lambda()#7}>(aiSetting_Init()::{lambda()#7} const&)
+func	0x1c9e8	0x1ca24	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#7}&&)
+func	0x1ca24	0x1ca60	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#7}>::_M_invoke(std::_Any_data const&)
+func	0x1ca60	0x1cb08	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1cb08	0x1cb2c	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_not_empty_function<aiSetting_Init()::{lambda()#8}>(aiSetting_Init()::{lambda()#8} const&)
+func	0x1cb2c	0x1cb68	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#8}&&)
+func	0x1cb68	0x1cba4	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#8}>::_M_invoke(std::_Any_data const&)
+func	0x1cba4	0x1cc4c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1cc4c	0x1cc70	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_not_empty_function<aiSetting_Init()::{lambda()#9}>(aiSetting_Init()::{lambda()#9} const&)
+func	0x1cc70	0x1ccac	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#9}&&)
+func	0x1ccac	0x1cce8	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#9}>::_M_invoke(std::_Any_data const&)
+func	0x1cce8	0x1cd90	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1cd90	0x1cdb4	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_not_empty_function<aiSetting_Init()::{lambda()#10}>(aiSetting_Init()::{lambda()#10} const&)
+func	0x1cdb4	0x1cdf0	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#10}&&)
+func	0x1cdf0	0x1ce2c	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#10}>::_M_invoke(std::_Any_data const&)
+func	0x1ce2c	0x1ced4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1ced4	0x1cef8	bool std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_not_empty_function<aiSetting_Init()::{lambda()#11}>(aiSetting_Init()::{lambda()#11} const&)
+func	0x1cef8	0x1cf34	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#11}&&)
+func	0x1cf34	0x1cf70	std::_Function_handler<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (), aiSetting_Init()::{lambda()#11}>::_M_invoke(std::_Any_data const&)
+func	0x1cf70	0x1d018	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x1d018	0x1d05c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#1}&&, std::integral_constant<bool, true>)
+func	0x1d05c	0x1d094	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d094	0x1d0bc	aiSetting_Init()::{lambda()#1}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#1}*>()
+func	0x1d0bc	0x1d100	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d100	0x1d128	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d128	0x1d16c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#2}&&, std::integral_constant<bool, true>)
+func	0x1d16c	0x1d1a4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d1a4	0x1d1cc	aiSetting_Init()::{lambda()#2}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#2}*>()
+func	0x1d1cc	0x1d210	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d210	0x1d238	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#2}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d238	0x1d27c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#3}&&, std::integral_constant<bool, true>)
+func	0x1d27c	0x1d2b4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d2b4	0x1d2dc	aiSetting_Init()::{lambda()#3}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#3}*>()
+func	0x1d2dc	0x1d320	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d320	0x1d348	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#3}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d348	0x1d38c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#4}&&, std::integral_constant<bool, true>)
+func	0x1d38c	0x1d3c4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d3c4	0x1d3ec	aiSetting_Init()::{lambda()#4}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#4}*>()
+func	0x1d3ec	0x1d430	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d430	0x1d458	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#4}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d458	0x1d49c	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#5}&&, std::integral_constant<bool, true>)
+func	0x1d49c	0x1d4d4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d4d4	0x1d4fc	aiSetting_Init()::{lambda()#5}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#5}*>()
+func	0x1d4fc	0x1d540	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d540	0x1d568	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#5}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d568	0x1d5ac	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#6}&&, std::integral_constant<bool, true>)
+func	0x1d5ac	0x1d5e4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d5e4	0x1d60c	aiSetting_Init()::{lambda()#6}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#6}*>()
+func	0x1d60c	0x1d650	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d650	0x1d678	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#6}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d678	0x1d6bc	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#7}&&, std::integral_constant<bool, true>)
+func	0x1d6bc	0x1d6f4	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d6f4	0x1d71c	aiSetting_Init()::{lambda()#7}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#7}*>()
+func	0x1d71c	0x1d760	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d760	0x1d788	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#7}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d788	0x1d7cc	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#8}&&, std::integral_constant<bool, true>)
+func	0x1d7cc	0x1d804	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d804	0x1d82c	aiSetting_Init()::{lambda()#8}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#8}*>()
+func	0x1d82c	0x1d870	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d870	0x1d898	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#8}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d898	0x1d8dc	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#9}&&, std::integral_constant<bool, true>)
+func	0x1d8dc	0x1d914	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_get_pointer(std::_Any_data const&)
+func	0x1d914	0x1d93c	aiSetting_Init()::{lambda()#9}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#9}*>()
+func	0x1d93c	0x1d980	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1d980	0x1d9a8	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#9}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1d9a8	0x1d9ec	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#10}&&, std::integral_constant<bool, true>)
+func	0x1d9ec	0x1da24	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_get_pointer(std::_Any_data const&)
+func	0x1da24	0x1da4c	aiSetting_Init()::{lambda()#10}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#10}*>()
+func	0x1da4c	0x1da90	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1da90	0x1dab8	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#10}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1dab8	0x1dafc	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_init_functor(std::_Any_data&, aiSetting_Init()::{lambda()#11}&&, std::integral_constant<bool, true>)
+func	0x1dafc	0x1db34	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_get_pointer(std::_Any_data const&)
+func	0x1db34	0x1db5c	aiSetting_Init()::{lambda()#11}*& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#11}*>()
+func	0x1db5c	0x1dba0	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x1dba0	0x1dbc8	std::_Function_base::_Base_manager<aiSetting_Init()::{lambda()#11}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x1dbc8	0x1dbf0	aiSetting_Init()::{lambda()#1} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#1}>() const
+func	0x1dbf0	0x1dc14	aiSetting_Init()::{lambda()#1} const* std::__addressof<aiSetting_Init()::{lambda()#1} const>(aiSetting_Init()::{lambda()#1} const&)
+func	0x1dc14	0x1dc3c	aiSetting_Init()::{lambda()#1}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#1}>()
+func	0x1dc3c	0x1dc64	aiSetting_Init()::{lambda()#2} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#2}>() const
+func	0x1dc64	0x1dc88	aiSetting_Init()::{lambda()#2} const* std::__addressof<aiSetting_Init()::{lambda()#2} const>(aiSetting_Init()::{lambda()#2} const&)
+func	0x1dc88	0x1dcb0	aiSetting_Init()::{lambda()#2}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#2}>()
+func	0x1dcb0	0x1dcd8	aiSetting_Init()::{lambda()#3} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#3}>() const
+func	0x1dcd8	0x1dcfc	aiSetting_Init()::{lambda()#3} const* std::__addressof<aiSetting_Init()::{lambda()#3} const>(aiSetting_Init()::{lambda()#3} const&)
+func	0x1dcfc	0x1dd24	aiSetting_Init()::{lambda()#3}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#3}>()
+func	0x1dd24	0x1dd4c	aiSetting_Init()::{lambda()#4} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#4}>() const
+func	0x1dd4c	0x1dd70	aiSetting_Init()::{lambda()#4} const* std::__addressof<aiSetting_Init()::{lambda()#4} const>(aiSetting_Init()::{lambda()#4} const&)
+func	0x1dd70	0x1dd98	aiSetting_Init()::{lambda()#4}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#4}>()
+func	0x1dd98	0x1ddc0	aiSetting_Init()::{lambda()#5} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#5}>() const
+func	0x1ddc0	0x1dde4	aiSetting_Init()::{lambda()#5} const* std::__addressof<aiSetting_Init()::{lambda()#5} const>(aiSetting_Init()::{lambda()#5} const&)
+func	0x1dde4	0x1de0c	aiSetting_Init()::{lambda()#5}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#5}>()
+func	0x1de0c	0x1de34	aiSetting_Init()::{lambda()#6} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#6}>() const
+func	0x1de34	0x1de58	aiSetting_Init()::{lambda()#6} const* std::__addressof<aiSetting_Init()::{lambda()#6} const>(aiSetting_Init()::{lambda()#6} const&)
+func	0x1de58	0x1de80	aiSetting_Init()::{lambda()#6}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#6}>()
+func	0x1de80	0x1dea8	aiSetting_Init()::{lambda()#7} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#7}>() const
+func	0x1dea8	0x1decc	aiSetting_Init()::{lambda()#7} const* std::__addressof<aiSetting_Init()::{lambda()#7} const>(aiSetting_Init()::{lambda()#7} const&)
+func	0x1decc	0x1def4	aiSetting_Init()::{lambda()#7}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#7}>()
+func	0x1def4	0x1df1c	aiSetting_Init()::{lambda()#8} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#8}>() const
+func	0x1df1c	0x1df40	aiSetting_Init()::{lambda()#8} const* std::__addressof<aiSetting_Init()::{lambda()#8} const>(aiSetting_Init()::{lambda()#8} const&)
+func	0x1df40	0x1df68	aiSetting_Init()::{lambda()#8}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#8}>()
+func	0x1df68	0x1df90	aiSetting_Init()::{lambda()#9} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#9}>() const
+func	0x1df90	0x1dfb4	aiSetting_Init()::{lambda()#9} const* std::__addressof<aiSetting_Init()::{lambda()#9} const>(aiSetting_Init()::{lambda()#9} const&)
+func	0x1dfb4	0x1dfdc	aiSetting_Init()::{lambda()#9}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#9}>()
+func	0x1dfdc	0x1e004	aiSetting_Init()::{lambda()#10} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#10}>() const
+func	0x1e004	0x1e028	aiSetting_Init()::{lambda()#10} const* std::__addressof<aiSetting_Init()::{lambda()#10} const>(aiSetting_Init()::{lambda()#10} const&)
+func	0x1e028	0x1e050	aiSetting_Init()::{lambda()#10}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#10}>()
+func	0x1e050	0x1e078	aiSetting_Init()::{lambda()#11} const& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#11}>() const
+func	0x1e078	0x1e09c	aiSetting_Init()::{lambda()#11} const* std::__addressof<aiSetting_Init()::{lambda()#11} const>(aiSetting_Init()::{lambda()#11} const&)
+func	0x1e09c	0x1e0c4	aiSetting_Init()::{lambda()#11}& std::_Any_data::_M_access<aiSetting_Init()::{lambda()#11}>()
+func	0x1e0c4	0x1e390	__static_initialization_and_destruction_0(int, int)
+func	0x1e390	0x1e3a8	_GLOBAL__sub_I_textAiDetection
+extern	0x5b270	GetModel()
+extern	0x5b7dc	GetLanguage()
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x80628	app_control_print__pack
+extern	0x84764	typeinfo for int (*)(int, json_object*, void*)
+extern	0x8478c	typeinfo for std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > (*)()
+extern	0x8f6d0	ai_control_prefer__descriptor
+extern	0x8feb8	app_control_print__descriptor
+extern	0xb88b4	vtable for __cxxabiv1::__pointer_type_info
+extern	0xb88ec	vtable for __cxxabiv1::__class_type_info
+extern	0xb8918	vtable for __cxxabiv1::__function_type_info
+extern	0xb9004	__dso_handle
+extern	0xb9050	textAiDetection
+extern	0xb907c	textSensitivity
+extern	0xb90a8	textConventional
+extern	0xb90d4	textDetectEverySeconds
+extern	0xb9100	textProfessional
+extern	0xb912c	textIncreasingTheFrequency
+extern	0xb9158	textFirstLayerDetection
+extern	0xb9184	textMotionAdvance
+extern	0xb91dc	textAbnormalitiesInPrinting
+extern	0xb9208	textPrintingPausedDueToFaults
+extern	0xb9234	textFlowRatioCalibration

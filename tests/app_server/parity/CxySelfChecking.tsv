@@ -1,0 +1,29 @@
+# programs/app_server/Function/CxySelfChecking.cpp against stock app-server 1.1.8.0, 0x2b654-0x2bd08.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/CxySelfChecking.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/CxySelfChecking.cpp
+bss	0xb95ec
+func	0x2b654	0x2b688	__gthread_active_p()
+func	0x2b688	0x2b870	SelfChecking::start(CheckingType)
+func	0x2b870	0x2ba50	SelfChecking::setChecking(CheckingType)
+func	0x2ba50	0x2bc48	SelfChecking::endChecking(CheckingType)
+func	0x2bc48	0x2bcf0	__static_initialization_and_destruction_0(int, int)
+func	0x2bcf0	0x2bd08	_GLOBAL__sub_I__ZN12SelfChecking8instanceE
+func	0x2c9fc	0x2ca3c	std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x2d0dc	0x2d110	std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::~_Sp_counted_base()
+func	0x2d110	0x2d144	std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::~_Sp_counted_base() [deleting]
+func	0x2d984	0x2d9c0	std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x2d9c0	0x2d9f4	std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x2da20	0x2da60	std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x2da60	0x2da90	std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x2da90	0x2dab8	std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+extern	0x58f44	SetAutoLeveling(int)
+extern	0x58fe0	SetChatteringOpt(int)
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x80628	app_control_print__pack
+extern	0x85b3c	vtable for std::_Sp_counted_ptr<SelfChecking*, (__gnu_cxx::_Lock_policy)2>
+extern	0x85b58	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0x8feb8	app_control_print__descriptor
+extern	0xb88ec	vtable for __cxxabiv1::__class_type_info
+extern	0xb8938	vtable for __cxxabiv1::__si_class_type_info
+extern	0xb9004	__dso_handle

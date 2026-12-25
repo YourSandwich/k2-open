@@ -1,0 +1,9 @@
+# programs/app_server/Function/CxyQrCode.cpp against stock app-server 1.1.8.0, 0x228cc-0x23144.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/CxyQrCode.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/CxyQrCode.cpp
+func	0x228cc	0x22950	CxyQrCode::CxyQrCode()
+func	0x22950	0x22974	CxyQrCode::~CxyQrCode()
+func	0x22974	0x229c8	CxyQrCode::Encode(char const*, int)
+func	0x229c8	0x23054	CxyQrCode::WritePng(QRcode const*, char const*, int)
+func	0x23054	0x23144	CxyQrCode::Create(char const*, char const*, int)

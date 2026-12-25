@@ -1,0 +1,28 @@
+# programs/app_server/Function/video.cpp against stock app-server 1.1.8.0, 0x23144-0x24b88.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/video.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/video.cpp
+bss	0xb9398
+func	0x23144	0x23424	GetPrintidByFilePath(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x23424	0x2364c	ProcVideoUploadState(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2364c	0x23904	OnLocalUploadState(FileUploadState_t, int, void*)
+func	0x23904	0x23b2c	OnAppUploadState(FileUploadState_t, int, void*)
+func	0x23b2c	0x23cf4	Video_Upload_Local(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x23cf4	0x23f98	Video_Upload_App(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x23f98	0x241d8	ProcVideoAddPrintid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x241d8	0x24410	ProcVideoRemove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x24410	0x246a8	ProcVideoRename(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x246a8	0x24b0c	ProcVideoUpload(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x24b0c	0x24b70	__static_initialization_and_destruction_0(int, int)
+func	0x24b70	0x24b88	_GLOBAL__sub_I__Z18Video_Upload_LocalRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x7af68	FileManagerGetDelayImageInfoPath
+extern	0x7f170	general_res__pack
+extern	0x8219c	file_control__pack
+extern	0x84e1c	typeinfo for int (*)(FileUploadState_t, int, void*)
+extern	0x8f03c	general_res__descriptor
+extern	0x91318	file_control__descriptor
+extern	0xb88b4	vtable for __cxxabiv1::__pointer_type_info
+extern	0xb8918	vtable for __cxxabiv1::__function_type_info
+extern	0xb9004	__dso_handle
+extern	0xb9824	printIdProc::printId[abi:cxx11]

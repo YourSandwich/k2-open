@@ -1,0 +1,120 @@
+# programs/app_server/Function/upgrade.cpp against stock app-server 1.1.8.0, 0x2536c-0x28538.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/upgrade.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Function/upgrade.cpp
+bss	0xb93a0
+func	0x2536c	0x253a0	__gthread_active_p()
+func	0x253a0	0x253d8	GetUptime()
+func	0x253d8	0x2562c	timedCheckUpgrade()::{lambda()#1}::operator()() const
+func	0x2562c	0x25698	timedCheckUpgrade()
+func	0x25698	0x25734	Upgrade_Init()::{lambda(int, json_object*, void*)#1}::operator()(int, json_object*, void*) const
+func	0x25734	0x2585c	Upgrade_Init()
+func	0x2585c	0x260e4	HandleUpgradeCheck(MsgHeadBuf_t*, bool)
+func	0x260e4	0x2632c	UpdateUpgradeState(UpgradeState, int, UpgradeTarget_t)
+func	0x2632c	0x266b0	StartInstall(UpgradeTarget_t, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x266b0	0x26a88	OnDownloadState(CloudDownloadState_t, int, UpgradeTarget_t, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x26a88	0x26ebc	HandleUpgradeStart(MsgHeadBuf_t*)
+func	0x26ebc	0x27030	HandleUpgradeStop(MsgHeadBuf_t*)
+func	0x27030	0x271e4	HandleUpgradeState(MsgHeadBuf_t*)
+func	0x271e4	0x27430	HandleUpgradeReboot(MsgHeadBuf_t*)
+func	0x27430	0x27618	AppUpgradeCmd(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x27618	0x27654	StartDarkUpgrade()
+func	0x27654	0x27670	StopDarkUpgrade()
+func	0x27670	0x27b20	CheckVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x27b20	0x27b44	timedCheckUpgrade()::{lambda()#1}&& std::forward<timedCheckUpgrade()::{lambda()#1}>(std::remove_reference<timedCheckUpgrade()::{lambda()#1}>::type&)
+func	0x27b44	0x27b78	std::__invoke_result<timedCheckUpgrade()::{lambda()#1}>::type std::__invoke<timedCheckUpgrade()::{lambda()#1}>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27b78	0x27c18	std::thread::thread<timedCheckUpgrade()::{lambda()#1}, , void>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27c18	0x27c3c	std::remove_reference<Upgrade_Init()::{lambda(int, json_object*, void*)#1}&>::type&& std::move<Upgrade_Init()::{lambda(int, json_object*, void*)#1}&>(Upgrade_Init()::{lambda(int, json_object*, void*)#1}&)
+func	0x27c3c	0x27cd8	std::function<int (int, json_object*, void*)>::function<Upgrade_Init()::{lambda(int, json_object*, void*)#1}, void, void>(Upgrade_Init()::{lambda(int, json_object*, void*)#1})
+func	0x27cd8	0x27d08	std::tuple<timedCheckUpgrade()::{lambda()#1}>::tuple(std::tuple<timedCheckUpgrade()::{lambda()#1}>&&)
+func	0x27d08	0x27d44	std::tuple<timedCheckUpgrade()::{lambda()#1}>::tuple<timedCheckUpgrade()::{lambda()#1}, true>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27d44	0x27d80	std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>::_Tuple_impl<timedCheckUpgrade()::{lambda()#1}>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27d80	0x27dac	std::_Head_base<0u, timedCheckUpgrade()::{lambda()#1}, true>::_Head_base<timedCheckUpgrade()::{lambda()#1}>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27dac	0x27de8	std::thread::_Invoker<std::tuple<std::decay<timedCheckUpgrade()::{lambda()#1}>::type> > std::thread::__make_invoker<timedCheckUpgrade()::{lambda()#1}>(timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27de8	0x27e1c	void std::__invoke_impl<void, timedCheckUpgrade()::{lambda()#1}>(std::__invoke_other, timedCheckUpgrade()::{lambda()#1}&&)
+func	0x27e1c	0x27e40	std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >&& std::forward<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >(std::remove_reference<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >::type&)
+func	0x27e40	0x27e94	std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> > std::thread::_S_make_state<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >(std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >&&)
+func	0x27e94	0x27eb8	bool std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_not_empty_function<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>(Upgrade_Init()::{lambda(int, json_object*, void*)#1} const&)
+func	0x27eb8	0x27ef4	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_init_functor(std::_Any_data&, Upgrade_Init()::{lambda(int, json_object*, void*)#1}&&)
+func	0x27ef4	0x27f6c	std::_Function_handler<int (int, json_object*, void*), Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x27f6c	0x28014	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x28014	0x2803c	std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>::_M_head(std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>&)
+func	0x2803c	0x28060	std::_Head_base<0u, timedCheckUpgrade()::{lambda()#1}, true>::_M_head(std::_Head_base<0u, timedCheckUpgrade()::{lambda()#1}, true>&)
+func	0x28060	0x280a8	std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>::_Tuple_impl(std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>&&)
+func	0x280a8	0x280e0	std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >::_Invoker(std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >&&)
+func	0x280e0	0x28140	std::thread::_State_impl<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >::_State_impl(std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >&&)
+func	0x28140	0x28184	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_init_functor(std::_Any_data&, Upgrade_Init()::{lambda(int, json_object*, void*)#1}&&, std::integral_constant<bool, true>)
+func	0x28184	0x281bc	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0x281bc	0x281e4	Upgrade_Init()::{lambda(int, json_object*, void*)#1}*& std::_Any_data::_M_access<Upgrade_Init()::{lambda(int, json_object*, void*)#1}*>()
+func	0x281e4	0x28228	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x28228	0x28250	std::_Function_base::_Base_manager<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x28250	0x28278	Upgrade_Init()::{lambda(int, json_object*, void*)#1} const& std::_Any_data::_M_access<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>() const
+func	0x28278	0x2829c	Upgrade_Init()::{lambda(int, json_object*, void*)#1} const* std::__addressof<Upgrade_Init()::{lambda(int, json_object*, void*)#1} const>(Upgrade_Init()::{lambda(int, json_object*, void*)#1} const&)
+func	0x2829c	0x282c4	Upgrade_Init()::{lambda(int, json_object*, void*)#1}& std::_Any_data::_M_access<Upgrade_Init()::{lambda(int, json_object*, void*)#1}>()
+func	0x282c4	0x28300	std::thread::_State_impl<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >::~_State_impl()
+func	0x28300	0x28334	std::thread::_State_impl<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >::~_State_impl() [deleting]
+func	0x28334	0x283c0	__static_initialization_and_destruction_0(int, int)
+func	0x283c0	0x283ec	std::thread::_State_impl<std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> > >::_M_run()
+func	0x283ec	0x28410	std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >::operator()()
+func	0x28410	0x28454	decltype (__invoke((_S_declval<0u>)())) std::thread::_Invoker<std::tuple<timedCheckUpgrade()::{lambda()#1}> >::_M_invoke<0u>(std::_Index_tuple<0u>)
+func	0x28454	0x28478	std::remove_reference<std::tuple<timedCheckUpgrade()::{lambda()#1}>&>::type&& std::move<std::tuple<timedCheckUpgrade()::{lambda()#1}>&>(std::tuple<timedCheckUpgrade()::{lambda()#1}>&)
+func	0x28478	0x284a0	std::tuple_element<0u, std::tuple<timedCheckUpgrade()::{lambda()#1}> >::type& std::get<0u, timedCheckUpgrade()::{lambda()#1}>(std::tuple<timedCheckUpgrade()::{lambda()#1}>&)
+func	0x284a0	0x284c8	timedCheckUpgrade()::{lambda()#1}& std::__get_helper<0u, timedCheckUpgrade()::{lambda()#1}>(std::_Tuple_impl<0u, timedCheckUpgrade()::{lambda()#1}>&)
+func	0x284c8	0x284fc	std::tuple_element<0u, std::tuple<timedCheckUpgrade()::{lambda()#1}> >::type&& std::get<0u, timedCheckUpgrade()::{lambda()#1}>(std::tuple<timedCheckUpgrade()::{lambda()#1}>&&)
+func	0x284fc	0x28520	timedCheckUpgrade()::{lambda()#1}&& std::forward<timedCheckUpgrade()::{lambda()#1}&&>(std::remove_reference<timedCheckUpgrade()::{lambda()#1}&&>::type&)
+func	0x28520	0x28538	_GLOBAL__sub_I__Z12Upgrade_Initv
+func	0x28d88	0x28dbc	condTask::~condTask() [deleting]
+func	0x28dbc	0x28de0	condTask::taskRun()
+func	0x28de0	0x28e04	condTask::preHook()
+func	0x28e04	0x28e28	condTask::afterHook()
+func	0x290a8	0x290dc	condTask::setRunning(bool)
+func	0x29340	0x29374	darkUpgrade::~darkUpgrade() [deleting]
+func	0x295d0	0x29634	darkUpgrade::getNowHour()
+func	0x29634	0x2995c	darkUpgrade::taskRun()
+func	0x29ca8	0x29cf0	std::__invoke_result<void (condTask::*)(), condTask*>::type std::__invoke<void (condTask::*)(), condTask*>(void (condTask::*&&)(), condTask*&&)
+func	0x2a340	0x2a3d0	void std::__invoke_impl<void, void (condTask::*)(), condTask*>(std::__invoke_memfun_deref, void (condTask::*&&)(), condTask*&&)
+func	0x2b3b4	0x2b3f0	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >::~_State_impl()
+func	0x2b3f0	0x2b424	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >::~_State_impl() [deleting]
+func	0x2b424	0x2b450	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >::_M_run()
+func	0x2b450	0x2b474	std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> >::operator()()
+func	0x2b474	0x2b4d8	decltype (__invoke((_S_declval<0u>)(), (_S_declval<1u>)())) std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> >::_M_invoke<0u, 1u>(std::_Index_tuple<0u, 1u>)
+func	0x2b4d8	0x2b4fc	std::remove_reference<std::tuple<void (condTask::*)(), condTask*>&>::type&& std::move<std::tuple<void (condTask::*)(), condTask*>&>(std::tuple<void (condTask::*)(), condTask*>&)
+func	0x2b4fc	0x2b528	std::tuple_element<0u, std::tuple<void (condTask::*)(), condTask*> >::type& std::get<0u, void (condTask::*)(), condTask*>(std::tuple<void (condTask::*)(), condTask*>&)
+func	0x2b528	0x2b550	void (condTask::*&std::__get_helper<0u, void (condTask::*)(), condTask*>(std::_Tuple_impl<0u, void (condTask::*)(), condTask*>&))()
+func	0x2b550	0x2b584	std::tuple_element<0u, std::tuple<void (condTask::*)(), condTask*> >::type&& std::get<0u, void (condTask::*)(), condTask*>(std::tuple<void (condTask::*)(), condTask*>&&)
+func	0x2b584	0x2b5b0	std::tuple_element<1u, std::tuple<void (condTask::*)(), condTask*> >::type& std::get<1u, void (condTask::*)(), condTask*>(std::tuple<void (condTask::*)(), condTask*>&)
+func	0x2b5b0	0x2b5d8	condTask*& std::__get_helper<1u, condTask*>(std::_Tuple_impl<1u, condTask*>&)
+func	0x2b5d8	0x2b60c	std::tuple_element<1u, std::tuple<void (condTask::*)(), condTask*> >::type&& std::get<1u, void (condTask::*)(), condTask*>(std::tuple<void (condTask::*)(), condTask*>&&)
+func	0x2b60c	0x2b630	void (condTask::*&&std::forward<void (condTask::*&&)()>(std::remove_reference<void (condTask::*&&)()>::type&))()
+func	0x2b630	0x2b654	condTask*&& std::forward<condTask*&&>(std::remove_reference<condTask*&&>::type&)
+extern	0x36900	GetBoxVersion[abi:cxx11](unsigned int)
+extern	0x5906c	GetDeviceState()
+extern	0x5b270	GetModel()
+extern	0x5b294	GetModelName[abi:cxx11]()
+extern	0x5b318	GetSystemVersion[abi:cxx11]()
+extern	0x5b344	GetStVersion[abi:cxx11]()
+extern	0x5be1c	GetDarkUpgradeSw()
+extern	0x5be40	GetCloudState()
+extern	0x5f54c	SendToManager(void*, unsigned int)
+extern	0x7af38	FileManagerGetUpgradePath
+extern	0x7e444	SystemCmdVersionNewer
+extern	0x7ec8c	upgrade_info__init
+extern	0x7f170	general_res__pack
+extern	0x80ee0	upgrade_info_list__pack
+extern	0x80f50	upgrade_info_list__unpack
+extern	0x80f68	upgrade_info_list__free_unpacked
+extern	0x82418	upgrade_reboot_sync__unpack
+extern	0x82430	upgrade_reboot_sync__free_unpacked
+extern	0x85664	vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >
+extern	0x85678	vtable for darkUpgrade
+extern	0x85694	vtable for condTask
+extern	0x856b0	typeinfo for int (*)(CloudDownloadState_t, int, UpgradeTarget_t, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x8f03c	general_res__descriptor
+extern	0x90544	upgrade_info_list__descriptor
+extern	0xb88b4	vtable for __cxxabiv1::__pointer_type_info
+extern	0xb88d8	vtable for std::thread::_State
+extern	0xb88ec	vtable for __cxxabiv1::__class_type_info
+extern	0xb8918	vtable for __cxxabiv1::__function_type_info
+extern	0xb8938	vtable for __cxxabiv1::__si_class_type_info
+extern	0xb8964	typeinfo for std::thread::_State
+extern	0xb9004	__dso_handle
