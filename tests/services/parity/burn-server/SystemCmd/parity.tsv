@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock burn-server 1.1.8.0, 0x15350-0x178b0.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/burn-server/SystemCmd/parity.tsv
+stock	usr/bin/burn-server	cdf8e733cbd84142de041c74acd6209a12ea3bc460d2fcaa519062136bad61c2
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x15350	0x15424	SystemCmdAesEncrypt
+func	0x15424	0x154f8	SystemCmdAesDecrypt
+func	0x154f8	0x15530	CompareFileTime
+func	0x15530	0x15544	SystemCmdJpegErrorExit
+func	0x15544	0x15750	LoadJPG
+func	0x15750	0x15a5c	PutPNG
+func	0x15a5c	0x15db4	CountProtobufMessageFieldsRecursive
+func	0x15db4	0x15f54	SystemCmdGetOutputTimeout.part.1
+func	0x15f54	0x15f80	SystemCmdGetClock
+func	0x15f80	0x1601c	SystemCmdEncryptEncode
+func	0x1601c	0x160a8	SystemCmdDecodeDecrypt
+func	0x160a8	0x160f0	SystemCmdWriteEncryptedFile
+func	0x160f0	0x16188	SystemCmdReadEncryptedFile
+func	0x16188	0x162ac	SystemCmdRegexMatch
+func	0x162ac	0x16328	SystemCmdCopyMatch
+func	0x16328	0x1638c	SystemCmdEndsWith
+func	0x1638c	0x16458	SystemCmdLogMatches
+func	0x16458	0x165c0	SystemCmdGetLastFileNumber
+func	0x165c0	0x165f4	SystemCmdReverseText
+func	0x165f4	0x16644	SystemCmdGetOutputTimeout
+func	0x16644	0x1664c	SystemCmdGetOutput
+func	0x1664c	0x166f0	SystemCmdGetFileMd5
+func	0x166f0	0x169a0	SystemCmdGetNetInfo
+func	0x169a0	0x169d0	SystemCmdJsonGet
+func	0x169d0	0x16ae4	SystemCmdJsonRead
+func	0x16ae4	0x16b1c	SystemCmdFormatTime
+func	0x16b1c	0x16cbc	SystemCmdShmOpen
+func	0x16cbc	0x16d5c	SystemCmdShmClose
+func	0x16d5c	0x16dec	SystemCmdShmWrite
+func	0x16dec	0x16e60	SystemCmdShmRead
+func	0x16e60	0x16eb8	SystemCmdShmRelease
+func	0x16eb8	0x171d4	SystemCmdWriteDeviceInfo
+func	0x171d4	0x17270	SystemCmdRemoveLogArchives
+func	0x17270	0x17340	SystemCmdJpgToPng
+func	0x17340	0x1747c	SystemCmdVersionToNumber
+func	0x1747c	0x174b0	SystemCmdVersionNewer
+func	0x174b0	0x17528	SystemCmdFileContains
+func	0x17528	0x17650	SystemCmdKeepNewestJpg
+func	0x17650	0x17764	ActiveRestartAppServer
+func	0x17764	0x177dc	ActiveRestartDisplayServer
+func	0x177dc	0x17854	ActiveRestartMasterServer
+func	0x17854	0x1788c	SystemCmdCountText
+func	0x1788c	0x178b0	CountProtobufMessageFields
+extern	0x1b8b0	Base64_decode
+extern	0x1b9ac	Base64_encode
+extern	0x14894	FileManagerWriteFile
+extern	0x14964	FileManagerReadFile
+extern	0x14a54	FileManagerGetFileSize
+extern	0x14b10	FileManagerGetSystemConfigPath
+extern	0x14b1c	FileManagerGetSystemVersionPath
+extern	0x14b40	FileManagerGetTbInfoPath
+extern	0x14b58	FileManagerGetUserInfoPath
+extern	0x14bdc	FileManagerGetLogPath
+extern	0x14d50	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x14f9c	FileManagerGetMachineProductionInfoPath
+extern	0x1bb84	stat
+extern	0x1bb94	fstat

@@ -1,0 +1,11 @@
+# programs/services/burn-server/UserMain/Main.c against stock burn-server 1.1.8.0, 0x12350-0x12488 and 0x12b34-0x12bd8.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/burn-server/Main/parity.tsv
+stock	usr/bin/burn-server	cdf8e733cbd84142de041c74acd6209a12ea3bc460d2fcaa519062136bad61c2
+source	programs/services/burn-server/UserMain/Main.c
+func	0x12350	0x12488	main
+func	0x12b34	0x12bd8	blackbox_handler
+extern	0x126e4	ServerMessageInit
+extern	0x12b2c	ServerMessageRelease
+extern	0x12bd8	FileManagerInit
+extern	0x146cc	FileManagerMakeWorkDirs
+extern	0x14bdc	FileManagerGetLogPath

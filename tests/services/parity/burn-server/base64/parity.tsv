@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock burn-server 1.1.8.0, 0x1b8b0-0x1bb24.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/burn-server/base64/parity.tsv
+stock	usr/bin/burn-server	cdf8e733cbd84142de041c74acd6209a12ea3bc460d2fcaa519062136bad61c2
+source	programs/master_server/utils/base64.c
+func	0x1b8b0	0x1b9ac	Base64_decode
+func	0x1b9ac	0x1baa4	Base64_encode
+func	0x1baa4	0x1bb0c	Base64_decodeLength
+func	0x1bb0c	0x1bb24	Base64_encodeLength

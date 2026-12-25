@@ -1,0 +1,20 @@
+# programs/services/burn-server/Message/ServerMessage.c against stock burn-server 1.1.8.0, 0x12688-0x12b34.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/burn-server/ServerMessage/parity.tsv
+stock	usr/bin/burn-server	cdf8e733cbd84142de041c74acd6209a12ea3bc460d2fcaa519062136bad61c2
+source	programs/services/burn-server/Message/ServerMessage.c
+func	0x12688	0x126e4	EmptyQueue
+func	0x126e4	0x12750	ServerMessageInit
+func	0x12750	0x127d4	ServerMessageSend
+func	0x127d4	0x12858	SendToManager
+func	0x12858	0x12a58	HandleMessage
+func	0x12a58	0x12b2c	MessageThread
+func	0x12b2c	0x12b34	ServerMessageRelease
+extern	0x12638	manager_test__unpack
+extern	0x12650	manager_test__free_unpacked
+extern	0x180a4	server_test__pack
+extern	0x1811c	server_test__unpack
+extern	0x18134	server_test__free_unpacked
+extern	0x1f390	server_test__descriptor
+extern	0x3b008	queueIn
+extern	0x3b00c	queueOut
+extern	0x3b014	messageThread
