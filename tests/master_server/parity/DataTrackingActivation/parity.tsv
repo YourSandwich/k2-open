@@ -1,0 +1,33 @@
+# programs/master_server/Control/DataTrackingActivation.c against stock master-server 1.1.8.0, 0x52f04-0x53bc4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingActivation/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingActivation.c
+bss	0x24d960
+func	0x52f04	0x52f88	IsActivationPhase
+func	0x52f88	0x53070	LanguageText
+func	0x53070	0x532ec	ReadCloudUserId
+func	0x532ec	0x533ac	DataTrackingActivationFirstStart
+func	0x533ac	0x53478	DataTrackingActivationLanguage
+func	0x53478	0x534d4	DataTrackingActivationPrivacyAgreed
+func	0x534d4	0x5354c	DataTrackingActivationNetworkStart
+func	0x5354c	0x53760	DataTrackingActivationNetworkResult
+func	0x53760	0x53838	DataTrackingActivationNetworkIp
+func	0x53838	0x539e8	DataTrackingActivationUser
+func	0x539e8	0x53a88	DataTrackingActivationUpdateStart
+func	0x53a88	0x53bc4	DataTrackingActivationUpdateResult
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31188	SaveFileSetFirstBootTracked
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0xaf7c4	DataTrackingNowMs
+extern	0x12f780	DataTrackingKey500
+extern	0x12f804	DataTrackingKey501
+extern	0x12f89c	DataTrackingKey502
+extern	0x12f8f4	DataTrackingNetworkText
+extern	0x12f958	DataTrackingKey503
+extern	0x12f9d8	DataTrackingKey504
+extern	0x12fa54	DataTrackingKey505
+extern	0x12faec	DataTrackingKey506
+extern	0x12fbc8	DataTrackingKey507
+extern	0x1a4ec4	FileManagerGetTbInfoPath
+extern	0x1a4edc	FileManagerGetUserInfoPath
+extern	0x1a7a58	SystemCmdReadEncryptedFile

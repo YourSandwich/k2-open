@@ -1,0 +1,21 @@
+# programs/master_server/Control/DataTrackingFirmware.c against stock master-server 1.1.8.0, 0xae4f8-0xaf7c4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingFirmware/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingFirmware.c
+bss	0x454fa8
+func	0xae4f8	0xae51c	ClearSession
+func	0xae51c	0xae5a0	CopyText
+func	0xae5a0	0xae6ac	SessionPath
+func	0xae6ac	0xae71c	RemoveSession
+func	0xae71c	0xaea00	SaveSession
+func	0xaea00	0xaece8	LoadSession
+func	0xaece8	0xaee74	Report
+func	0xaee74	0xaefec	DataTrackingFirmwareStart
+func	0xaefec	0xaf17c	DataTrackingFirmwareAddFields
+func	0xaf17c	0xaf2e0	DataTrackingFirmwareResult
+func	0xaf2e0	0xaf7c4	DataTrackingFirmwareAfterReboot
+extern	0x31120	SaveFileGetSystemConfig
+extern	0xaf7c4	DataTrackingNowMs
+extern	0x1330b4	DataTrackingKey553
+extern	0x1a4fd8	FileManagerGetUpgradeInfoPath
+extern	0x1a7fac	SystemCmdGetOutput

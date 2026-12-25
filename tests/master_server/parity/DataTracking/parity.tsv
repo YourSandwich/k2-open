@@ -1,0 +1,81 @@
+# Static parity table of programs/master_server/Control/DataTracking.c against stock master-server 1.1.8.0 (0xe1528-0xe5bf8).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTracking/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTracking.c
+func	0xe1528	0xe1620	DataTrackingStrToLower
+func	0xe1620	0xe16b8	ClearMotorMergeCache
+func	0xe16b8	0xe1880	BuildUuidHexFromIntArray
+func	0xe1880	0xe1d60	MergeMotorDataAndUpload
+func	0xe1d60	0xe1dd0	DataTrackingCapturePrefix
+func	0xe1dd0	0xe1e80	DataTrackingUpdateLayer
+func	0xe1e80	0xe1f48	DataTrackingCaptureLayer
+func	0xe1f48	0xe1fd4	DataTrackingCaptureStage
+func	0xe1fd4	0xe23c4	DataTrackingKey610Data
+func	0xe23c4	0xe24e4	DataTrackingCaptureThread
+func	0xe24e4	0xe261c	getUsed
+func	0xe261c	0xe27bc	getColorId
+func	0xe27bc	0xe2c48	DataTrackingBoxMaterials
+func	0xe2c48	0xe2d60	DataTrackingRackMaterials
+func	0xe2d60	0xe2e98	getTnnMap
+func	0xe2e98	0xe3044	DataTrackingMaterials
+func	0xe3044	0xe313c	DataTrackingStartWay
+func	0xe313c	0xe31d4	DataTrackingKey608Data
+func	0xe31d4	0xe387c	DataTrackingKey701Data
+func	0xe387c	0xe38f4	DataTrackingBoxEnv
+func	0xe38f4	0xe3930	DataTrackingPercent
+func	0xe3930	0xe4080	DataTrackingKey706Data
+func	0xe4080	0xe4140	DataTrackingKey705Data
+func	0xe4140	0xe4244	DataTrackingKey703Data
+func	0xe4244	0xe46d0	DataTrackingBoxStatus
+func	0xe46d0	0xe48c0	DataTrackingKey707Data
+func	0xe48c0	0xe4930	DataTrackingTakeKey701Job
+func	0xe4930	0xe49d8	DataTrackingKey608
+func	0xe49d8	0xe4a74	DataTrackingKey701Proc
+func	0xe4a74	0xe4b1c	DataTrackingPrintEnd
+func	0xe4b1c	0xe4c2c	DataTrackingSetErrorCode
+func	0xe4c2c	0xe4cbc	DataTrackingPrintStart
+func	0xe4cbc	0xe4e50	DataTrackingEnvSnapshot
+func	0xe4e50	0xe4ed0	DataTrackingKey705
+func	0xe4ed0	0xe4f68	DataTrackingKey709
+func	0xe4f68	0xe5094	DataTrackingKey710
+func	0xe5094	0xe52e4	DataTrackingMotorError
+func	0xe52e4	0xe5310	DataTrackingClearMotorCache
+func	0xe5310	0xe5360	DataTrackingRequestMotorParam
+func	0xe5360	0xe53b0	DataTrackingRequestMotorUuid
+func	0xe53b0	0xe56a4	DataTrackingUpdataKey713
+func	0xe56a4	0xe57bc	DataTrackingUpdataKey703
+func	0xe57bc	0xe584c	DataTrackingPrintFinish
+func	0xe584c	0xe59d4	DataTrackingCapture
+func	0xe59d4	0xe5a60	DataTrackingFromTestFile
+func	0xe5a60	0xe5ac4	DataTrackingFromFile
+func	0xe5ac4	0xe5bac	DataTrackingKey714Data
+func	0xe5bac	0xe5bf8	DataTrackingSendKey714
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x4ee00	DataTrackingPrintControlStart
+extern	0x9eb80	MaterialDetectGetBoxEnable
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xaf888	DataTrackingFieldOrZero
+extern	0xaf8ec	DataTrackingFieldOrEmpty
+extern	0xaf954	DataTrackingPrintId
+extern	0xafa34	DataTrackingNewRecord
+extern	0xafcbc	DataTrackingPutFile
+extern	0xafde0	DataTrackingPut
+extern	0x1a5074	FileManagerGetMaterialBoxInfoPath
+extern	0x1a5224	FileManagerGetConfigPrinterInfoPath
+extern	0x1a5230	FileManagerGetGuiConfigPath
+extern	0x1ad730	CommonCameraCapture
+extern	0x455248	dataTrackingMutex
+extern	0x455260	key701Job
+extern	0x455264	errorCodes
+extern	0x455268	tnnMap
+extern	0x45526c	uuidMap
+extern	0x455270	modifyData
+extern	0x455274	captureMutex
+extern	0x45528c	captureRunning
+extern	0x455290	lastCaptureTime
+extern	0x455294	printLayer
+extern	0x455298	printNumber
+extern	0x4552a0	lastEnvTime

@@ -1,0 +1,17 @@
+# programs/master_server/Control/DataTrackingSelfTest.c against stock master-server 1.1.8.0, 0x9eba4-0x9f21c.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingSelfTest/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingSelfTest.c
+bss	0x250320
+func	0x9eba4	0x9ebfc	DataTrackingSelfTestReset
+func	0x9ebfc	0x9ecf0	DataTrackingSelfTestBegin
+func	0x9ecf0	0x9ed74	DataTrackingSelfTestMarkFailed
+func	0x9ed74	0x9ef70	DataTrackingSelfTestEnd
+func	0x9ef70	0x9f010	DataTrackingSelfTestBootBegin
+func	0x9f010	0x9f21c	DataTrackingSelfTestBootEnd
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x4089c	ShareStateGetPrepareStepCount
+extern	0x41168	ShareStateGetPrepareStepIndex
+extern	0xaf7c4	DataTrackingNowMs
+extern	0x12fd1c	DataTrackingKey509

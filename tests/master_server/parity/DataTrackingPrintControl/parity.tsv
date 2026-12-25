@@ -1,0 +1,33 @@
+# Static parity table of programs/master_server/Control/DataTrackingPrintControl.c against stock master-server 1.1.8.0 (0x4ee00-0x4fff4).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingPrintControl/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingPrintControl.c
+func	0x4ee00	0x4ee48	DataTrackingPrintControlStart
+func	0x4ee48	0x4ee70	DataTrackingPrintControlSetUserStop
+func	0x4ee70	0x4ee94	DataTrackingPrintControlGetUserStop
+func	0x4ee94	0x4eeb8	DataTrackingPrintControlEndReported
+func	0x4eeb8	0x4eef0	DataTrackingPrintControlMarkEnd
+func	0x4eef0	0x4ef18	DataTrackingPrintControlResumed
+func	0x4ef18	0x4f058	DataTrackingPrintControlPrinting
+func	0x4f058	0x4f208	DataTrackingHasLoneE
+func	0x4f208	0x4f270	DataTrackingRunoutDetected
+func	0x4f270	0x4f470	DataTrackingPauseReason
+func	0x4f470	0x4f544	DataTrackingErrorReason
+func	0x4f544	0x4f670	DataTrackingSumNumbers
+func	0x4f670	0x4fb34	DataTrackingPrintStats
+func	0x4fb34	0x4fca0	DataTrackingPrintControlPause
+func	0x4fca0	0x4fe00	DataTrackingPrintControlCancel
+func	0x4fe00	0x4ff64	DataTrackingPrintControlError
+func	0x4ff64	0x4fff4	DataTrackingPrintControlKlipperLost
+extern	0x24d8f8	pauseReported
+extern	0x24d8f9	endReported
+extern	0x24d8fa	userStop
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0xaf7c4	DataTrackingNowMs
+extern	0xaf9b4	DataTrackingIsMultiColor
+extern	0xf1d18	DataTrackingPrintLifecycleStartMs
+extern	0xf1d40	DataTrackingPrintLifecycleActive
+extern	0x130fe8	DataTrackingKey523
+extern	0x131328	DataTrackingKey527
+extern	0x131440	DataTrackingKey528

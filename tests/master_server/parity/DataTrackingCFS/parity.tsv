@@ -1,0 +1,87 @@
+# programs/master_server/Control/DataTrackingCFS.c against stock master-server 1.1.8.0, 0x42178-0x47a14.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingCFS/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingCFS.c
+bss	0x24ba08
+func	0x42178	0x421c4	ReadPercent
+func	0x421c4	0x42238	QuarterAbove
+func	0x42238	0x423f0	ReadColor
+func	0x423f0	0x42744	ColorName
+func	0x42744	0x4281c	ColorCode
+func	0x4281c	0x42ba0	TypeName
+func	0x42ba0	0x42cf4	IsSn
+func	0x42cf4	0x42d98	IsUuid
+func	0x42d98	0x42ea0	SetFallbackSn
+func	0x42ea0	0x43044	UuidText
+func	0x43044	0x430b8	StatusName
+func	0x430b8	0x4315c	BoxType
+func	0x4315c	0x43338	UpdateBox
+func	0x43338	0x43398	BoxAt
+func	0x43398	0x43430	BoxId
+func	0x43430	0x4346c	DataTrackingCfsBoxSn
+func	0x4346c	0x43548	IsRepeated
+func	0x43548	0x435b8	KeepStatus
+func	0x435b8	0x435f8	ChannelOf
+func	0x435f8	0x4361c	SpoolWeight
+func	0x4361c	0x43688	WeightOf
+func	0x43688	0x436f0	IdentifiedBy
+func	0x436f0	0x43724	ResultOfProgress
+func	0x43724	0x43848	ReadSlotName
+func	0x43848	0x438d4	SlotAt
+func	0x438d4	0x43b3c	PublishSlot
+func	0x43b3c	0x43d8c	ReportFeed
+func	0x43d8c	0x43fe4	ReportUsed
+func	0x43fe4	0x44134	ReportLow
+func	0x44134	0x44450	FollowRemain
+func	0x44450	0x444bc	cfs_box_info_set
+func	0x444bc	0x44544	DataTrackingCfsIsConnected
+func	0x44544	0x44a50	cfs_box_status_changed
+func	0x44a50	0x44bb0	cfs_slot_changed
+func	0x44bb0	0x44d04	cfs_slots_report_all
+func	0x44d04	0x44da8	BoxObject
+func	0x44da8	0x45044	RefreshBox
+func	0x45044	0x450c4	HasFilament
+func	0x450c4	0x45264	LoadedSlot
+func	0x45264	0x45340	DataTrackingCfsActionStart
+func	0x45340	0x455d0	DataTrackingCfsActionStartSelected
+func	0x455d0	0x45650	DataTrackingCfsMarkFeedFailed
+func	0x45650	0x45774	RefreshSlot
+func	0x45774	0x45910	DataTrackingCfsActionEnd
+func	0x45910	0x45c64	DataTrackingCfsPrintEnd
+func	0x45c64	0x45c8c	DryInterval
+func	0x45c8c	0x45cdc	DryIntervalMin
+func	0x45cdc	0x45d28	CabinIndex
+func	0x45d28	0x45d74	CompartmentOf
+func	0x45d74	0x45e34	DryingBox
+func	0x45e34	0x45edc	DryModeOf
+func	0x45edc	0x45f24	TargetHumidityOf
+func	0x45f24	0x46094	KeepDryMode
+func	0x46094	0x46198	KeptDryMode
+func	0x46198	0x46268	IsDrying
+func	0x46268	0x46390	DryPhaseOf
+func	0x46390	0x463f8	DryResultOf
+func	0x463f8	0x465b8	ReportDrySet
+func	0x465b8	0x46974	ReportDryProgress
+func	0x46974	0x46da8	ReportDryEnd
+func	0x46da8	0x46f1c	StartDrySession
+func	0x46f1c	0x47078	FollowDrySession
+func	0x47078	0x471d8	EndDrySession
+func	0x471d8	0x47570	DataTrackingCfsDryMode
+func	0x47570	0x47924	FollowCabin
+func	0x47924	0x47a14	cfs_drying_report
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x9eb80	MaterialDetectGetBoxEnable
+extern	0xaf7c4	DataTrackingNowMs
+extern	0xaf954	DataTrackingPrintId
+extern	0x133468	DataTrackingKey557
+extern	0x133674	DataTrackingKey558
+extern	0x133870	DataTrackingKey559
+extern	0x133acc	DataTrackingKey560
+extern	0x133d60	DataTrackingKey561
+extern	0x133f54	DataTrackingKey562
+extern	0x134168	DataTrackingKey563
+extern	0x1a0264	multicolor_get_slot_info
+extern	0x4553c0	lastState

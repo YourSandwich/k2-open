@@ -1,0 +1,27 @@
+# programs/master_server/Control/DataTrackingHeartbeat.c against stock master-server 1.1.8.0, 0x4dae8-0x4eb68.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingHeartbeat/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingHeartbeat.c
+func	0x4dae8	0x4dbb0	AiModeName
+func	0x4dbb0	0x4dd14	AiModeFromName
+func	0x4dd14	0x4dd88	StatePath
+func	0x4dd88	0x4dde4	Today
+func	0x4dde4	0x4dec8	IsDate
+func	0x4dec8	0x4df18	DateOf
+func	0x4df18	0x4df54	Uptime
+func	0x4df54	0x4e00c	IsPrintState
+func	0x4e00c	0x4e0ac	IsPrinting
+func	0x4e0ac	0x4e250	LoadState
+func	0x4e250	0x4e370	SaveState
+func	0x4e370	0x4e480	AddRuntime
+func	0x4e480	0x4e848	ReadHistory
+func	0x4e848	0x4e904	IsCfsConnected
+func	0x4e904	0x4eb68	DataTrackingHeartbeatTick
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x444bc	DataTrackingCfsIsConnected
+extern	0xf2400	AppPrintGetDevState
+extern	0x130ea4	DataTrackingKey522
+extern	0x1a4f18	FileManagerGetPrintHistoryRecordPath
+extern	0x1a5230	FileManagerGetGuiConfigPath

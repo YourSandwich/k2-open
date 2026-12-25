@@ -1,0 +1,75 @@
+# programs/master_server/Control/DataTrackingPrintLifecycle.c against stock master-server 1.1.8.0, 0xeea80-0xf2004.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingPrintLifecycle/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingPrintLifecycle.c
+bss	0x455308
+func	0xeea80	0xeeb48	AiModeName
+func	0xeeb48	0xeecac	AiModeFromName
+func	0xeecac	0xeed10	ResetSession
+func	0xeed10	0xeed58	SlotOf
+func	0xeed58	0xeeda8	BoxOf
+func	0xeeda8	0xeee3c	CopyBoxSn
+func	0xeee3c	0xeee94	ReadNozzleTemps
+func	0xeee94	0xeefd4	NozzleTemp
+func	0xeefd4	0xef0b4	BedTemp
+func	0xef0b4	0xef18c	NozzleTarget
+func	0xef18c	0xef220	BedTarget
+func	0xef220	0xef25c	NeedsBedTemp
+func	0xef25c	0xef42c	AddStageTime
+func	0xef42c	0xef724	StageName
+func	0xef724	0xef7b4	ChannelOf
+func	0xef7b4	0xef84c	IsSlot
+func	0xef84c	0xef8d0	IsNone
+func	0xef8d0	0xef928	IsPrinting
+func	0xef928	0xef964	SwitchReason
+func	0xef964	0xef9f0	EndSwitch
+func	0xef9f0	0xefba8	ReadChannel
+func	0xefba8	0xefcd4	ReadBoxAndSlot
+func	0xefcd4	0xefd90	FindChannel
+func	0xefd90	0xefdcc	SetTarget
+func	0xefdcc	0xf00b8	ReportSwitch
+func	0xf00b8	0xf0150	BoxFaultTarget
+func	0xf0150	0xf0270	ReadSlotNumber
+func	0xf0270	0xf0310	ToolheadFaultTarget
+func	0xf0310	0xf03bc	IsSwitching
+func	0xf03bc	0xf041c	FailSwitch
+func	0xf041c	0xf0548	SumWeights
+func	0xf0548	0xf099c	CollectEnd
+func	0xf099c	0xf0c64	DataTrackingPrintLifecycleTaskStarted
+func	0xf0c64	0xf0dc8	DataTrackingPrintLifecyclePreparationStarted
+func	0xf0dc8	0xf0e80	DataTrackingPrintLifecycleStage
+func	0xf0e80	0xf1168	DataTrackingPrintLifecyclePreparationCompleted
+func	0xf1168	0xf133c	ReportPrintStarted
+func	0xf133c	0xf1424	DataTrackingPrintLifecyclePrintStarted
+func	0xf1424	0xf15dc	ReportFirstLayer
+func	0xf15dc	0xf1630	ReachLayer
+func	0xf1630	0xf168c	LeaveFirstLayer
+func	0xf168c	0xf1814	DataTrackingPrintLifecycleLayer
+func	0xf1814	0xf1bc0	DataTrackingPrintLifecycleSlot
+func	0xf1bc0	0xf1c6c	DataTrackingPrintLifecycleBoxFault
+func	0xf1c6c	0xf1d18	DataTrackingPrintLifecycleToolheadFault
+func	0xf1d18	0xf1d40	DataTrackingPrintLifecycleStartMs
+func	0xf1d40	0xf1d94	DataTrackingPrintLifecycleActive
+func	0xf1d94	0xf2004	DataTrackingPrintLifecycleCompleted
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x4089c	ShareStateGetPrepareStepCount
+extern	0x43430	DataTrackingCfsBoxSn
+extern	0x4ee00	DataTrackingPrintControlStart
+extern	0x4ee70	DataTrackingPrintControlGetUserStop
+extern	0x4ee94	DataTrackingPrintControlEndReported
+extern	0x4eeb8	DataTrackingPrintControlMarkEnd
+extern	0x4fca0	DataTrackingPrintControlCancel
+extern	0xaf7c4	DataTrackingNowMs
+extern	0xaf954	DataTrackingPrintId
+extern	0xaf9b4	DataTrackingIsMultiColor
+extern	0xe584c	DataTrackingCapture
+extern	0xf2400	AppPrintGetDevState
+extern	0x13006c	DataTrackingKey512OfJob
+extern	0x130384	DataTrackingKey513
+extern	0x130444	DataTrackingKey514
+extern	0x130568	DataTrackingKey515
+extern	0x130670	DataTrackingKey516
+extern	0x130908	DataTrackingKey518
+extern	0x130c30	DataTrackingKey520

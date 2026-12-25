@@ -1,0 +1,96 @@
+# programs/master_server/Control/DataTrackingKeys.cpp against stock master-server 1.1.8.0, 0x12f5b8-0x134b04.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DataTrackingKeys/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/DataTrackingKeys.cpp
+bss	0x458600
+func	0x12f5b8	0x12f5fc	to_json(char const*)
+func	0x12f5fc	0x12f624	to_json(int)
+func	0x12f624	0x12f64c	to_json(long long)
+func	0x12f64c	0x12f674	to_json(double)
+func	0x12f674	0x12f6a4	to_json(bool)
+func	0x12f6a4	0x12f738	ResultText(TrackingResult)
+func	0x12f738	0x12f780	NowText()
+func	0x12f780	0x12f804	DataTrackingKey500
+func	0x12f804	0x12f89c	DataTrackingKey501
+func	0x12f89c	0x12f8f4	DataTrackingKey502
+func	0x12f8f4	0x12f958	DataTrackingNetworkText
+func	0x12f958	0x12f9d8	DataTrackingKey503
+func	0x12f9d8	0x12fa54	DataTrackingKey504
+func	0x12fa54	0x12faec	DataTrackingKey505
+func	0x12faec	0x12fbc8	DataTrackingKey506
+func	0x12fbc8	0x12fca8	DataTrackingKey507
+func	0x12fca8	0x12fd1c	DataTrackingKey508
+func	0x12fd1c	0x12fe1c	DataTrackingKey509
+func	0x12fe1c	0x12fef0	DataTrackingKey510
+func	0x12fef0	0x12ffe8	DataTrackingKey511
+func	0x12ffe8	0x13006c	SourceText(TrackingSource)
+func	0x13006c	0x1301e8	DataTrackingKey512OfJob
+func	0x1301e8	0x130384	DataTrackingKey512
+func	0x130384	0x130444	DataTrackingKey513
+func	0x130444	0x130568	DataTrackingKey514
+func	0x130568	0x130670	DataTrackingKey515
+func	0x130670	0x130764	DataTrackingKey516
+func	0x130764	0x130908	DataTrackingKey517
+func	0x130908	0x130ab4	DataTrackingKey518
+func	0x130ab4	0x130c30	DataTrackingKey519
+func	0x130c30	0x130da4	DataTrackingKey520
+func	0x130da4	0x130ea4	DataTrackingKey521
+func	0x130ea4	0x130fe8	DataTrackingKey522
+func	0x130fe8	0x1310c8	DataTrackingKey523
+func	0x1310c8	0x131184	DataTrackingKey524
+func	0x131184	0x13122c	DataTrackingKey525
+func	0x13122c	0x131328	DataTrackingKey526
+func	0x131328	0x131440	DataTrackingKey527
+func	0x131440	0x131580	DataTrackingKey528
+func	0x131580	0x131674	DataTrackingKey529
+func	0x131674	0x131770	DataTrackingKey530
+func	0x131770	0x1318a0	DataTrackingKey531
+func	0x1318a0	0x1319b0	DataTrackingKey532
+func	0x1319b0	0x131ad0	DataTrackingKey533
+func	0x131ad0	0x131be0	DataTrackingKey534
+func	0x131be0	0x131ce0	DataTrackingKey535
+func	0x131ce0	0x131dc0	DataTrackingKey536
+func	0x131dc0	0x131f40	DataTrackingKey537
+func	0x131f40	0x1320c0	DataTrackingKey538
+func	0x1320c0	0x13218c	DataTrackingKey539
+func	0x13218c	0x13226c	DataTrackingKey540
+func	0x13226c	0x1323bc	DataTrackingKey541
+func	0x1323bc	0x1324c4	DataTrackingKey542
+func	0x1324c4	0x132670	DataTrackingKey543
+func	0x132670	0x1327cc	DataTrackingKey544
+func	0x1327cc	0x1328d4	DataTrackingKey545
+func	0x1328d4	0x1329f8	DataTrackingKey546
+func	0x1329f8	0x132af0	DataTrackingKey547
+func	0x132af0	0x132c48	DataTrackingKey548
+func	0x132c48	0x132de0	DataTrackingKey549
+func	0x132de0	0x132f08	DataTrackingKey550
+func	0x132f08	0x132ffc	DataTrackingKey551
+func	0x132ffc	0x1330b4	DataTrackingKey552
+func	0x1330b4	0x133200	DataTrackingKey553
+func	0x133200	0x133308	DataTrackingKey554
+func	0x133308	0x133368	DataTrackingKey555
+func	0x133368	0x1333f4	DataTrackingKey556
+func	0x1333f4	0x133468	ConnectionText(TrackingConnection)
+func	0x133468	0x133610	DataTrackingKey557
+func	0x133610	0x133674	ActionText(TrackingAction)
+func	0x133674	0x133870	DataTrackingKey558
+func	0x133870	0x133acc	DataTrackingKey559
+func	0x133acc	0x133c14	DataTrackingKey560
+func	0x133c14	0x133c78	CompartmentText(TrackingCompartment)
+func	0x133c78	0x133cec	DryModeText(TrackingDryMode)
+func	0x133cec	0x133d60	DryPhaseText(TrackingDryPhase)
+func	0x133d60	0x133f54	DataTrackingKey561
+func	0x133f54	0x134168	DataTrackingKey562
+func	0x134168	0x1343d4	DataTrackingKey563
+func	0x1343d4	0x1344d8	DataTrackingKey564
+func	0x1344d8	0x1346ac	DataTrackingKey565
+func	0x1346ac	0x134884	DataTrackingKey566
+func	0x134884	0x134938	DataTrackingKey581
+func	0x134938	0x134a38	DataTrackingKey582
+func	0x134a38	0x134b04	DataTrackingKey583
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0xaf7c4	DataTrackingNowMs
+extern	0xaf954	DataTrackingPrintId
+extern	0xafde0	DataTrackingPut
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
