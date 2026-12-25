@@ -1,0 +1,11 @@
+# programs/services/wifi-server/UserMain/Main.c against stock wifi-server 1.1.8.0, 0x12880-0x129b8 and 0x12aa8-0x12b4c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wifi-server/Main/parity.tsv
+stock	usr/bin/wifi-server	15a9a6143cdbb9c763306782ec24a4f9fd2516a2945c0d8b6b803041a9f382c9
+source	programs/services/wifi-server/UserMain/Main.c
+func	0x12880	0x129b8	main
+func	0x12aa8	0x12b4c	blackbox_handler
+extern	0x12db8	ServerMessageInit
+extern	0x13468	ServerMessageRelease
+extern	0x1523c	FileManagerInit
+extern	0x16d30	FileManagerMakeWorkDirs
+extern	0x17240	FileManagerGetLogPath

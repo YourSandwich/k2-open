@@ -1,0 +1,38 @@
+# programs/services/wifi-server/Message/wifiServerWpa_T113.c against stock wifi-server 1.1.8.0, 0x13588-0x1523c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wifi-server/wifiServerWpa_T113/parity.tsv
+# ScanNetworks 0x13b34 is compared by same_steps.py: one comparison, in the first loop of SortByUsage, has its two sides swapped, for every
+# form tried. All other instructions are the same.
+# UserDisconnectNetworks 0x14684 is compared by same_steps.py: stock's block for a failure stands behind the function's end and jumps back,
+# here it stands in its place, for every form tried.
+stock	usr/bin/wifi-server	15a9a6143cdbb9c763306782ec24a4f9fd2516a2945c0d8b6b803041a9f382c9
+source	programs/services/wifi-server/Message/wifiServerWpa_T113.c
+func	0x13588	0x13734	UpdataDeviceWifiInfo
+func	0x13734	0x137f4	ConnectReply.part.0
+func	0x137f4	0x1384c	ConnectReply
+func	0x1384c	0x138b4	GetWifiStatus
+func	0x138b4	0x13a88	wifi_msg_cb
+func	0x13a88	0x13b34	FreeScanNetworks
+extern	0x13b34	ScanNetworks
+steps	0x13b34	0x14470
+func	0x14470	0x145dc	FindProcess.constprop.6
+func	0x145dc	0x14684	ResetWifi
+extern	0x14684	UserDisconnectNetworks
+steps	0x14684	0x14784
+func	0x14784	0x148d8	UserRemoveNetworks
+func	0x148d8	0x14944	UserGetDeviceWifiInfo
+func	0x14944	0x14968	WifiOpen
+func	0x14968	0x1498c	WifiClose
+func	0x1498c	0x14b38	UserConnectSavedNetworks
+func	0x14b38	0x14d40	UserConnectNetworks
+func	0x14d40	0x15028	UserScanNetworks
+func	0x15028	0x1506c	CheckOnline
+func	0x1506c	0x1522c	CheckWifiStateThread
+func	0x1522c	0x1523c	WifiRelease
+extern	0x12ba8	PingCloud
+extern	0x12edc	SendToManager
+extern	0x1a09c	wifi_info__init
+extern	0x1a80c	general_res__pack
+extern	0x1b310	networks_info__pack
+extern	0x22ca4	general_res__descriptor
+extern	0x23490	networks_info__descriptor
+extern	0x4aa30	wifiState

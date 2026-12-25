@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock wifi-server 1.1.8.0, 0x179b4-0x19f14.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wifi-server/SystemCmd/parity.tsv
+stock	usr/bin/wifi-server	15a9a6143cdbb9c763306782ec24a4f9fd2516a2945c0d8b6b803041a9f382c9
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x179b4	0x17a88	SystemCmdAesEncrypt
+func	0x17a88	0x17b5c	SystemCmdAesDecrypt
+func	0x17b5c	0x17b94	CompareFileTime
+func	0x17b94	0x17ba8	SystemCmdJpegErrorExit
+func	0x17ba8	0x17db4	LoadJPG
+func	0x17db4	0x180c0	PutPNG
+func	0x180c0	0x18418	CountProtobufMessageFieldsRecursive
+func	0x18418	0x185b8	SystemCmdGetOutputTimeout.part.1
+func	0x185b8	0x185e4	SystemCmdGetClock
+func	0x185e4	0x18680	SystemCmdEncryptEncode
+func	0x18680	0x1870c	SystemCmdDecodeDecrypt
+func	0x1870c	0x18754	SystemCmdWriteEncryptedFile
+func	0x18754	0x187ec	SystemCmdReadEncryptedFile
+func	0x187ec	0x18910	SystemCmdRegexMatch
+func	0x18910	0x1898c	SystemCmdCopyMatch
+func	0x1898c	0x189f0	SystemCmdEndsWith
+func	0x189f0	0x18abc	SystemCmdLogMatches
+func	0x18abc	0x18c24	SystemCmdGetLastFileNumber
+func	0x18c24	0x18c58	SystemCmdReverseText
+func	0x18c58	0x18ca8	SystemCmdGetOutputTimeout
+func	0x18ca8	0x18cb0	SystemCmdGetOutput
+func	0x18cb0	0x18d54	SystemCmdGetFileMd5
+func	0x18d54	0x19004	SystemCmdGetNetInfo
+func	0x19004	0x19034	SystemCmdJsonGet
+func	0x19034	0x19148	SystemCmdJsonRead
+func	0x19148	0x19180	SystemCmdFormatTime
+func	0x19180	0x19320	SystemCmdShmOpen
+func	0x19320	0x193c0	SystemCmdShmClose
+func	0x193c0	0x19450	SystemCmdShmWrite
+func	0x19450	0x194c4	SystemCmdShmRead
+func	0x194c4	0x1951c	SystemCmdShmRelease
+func	0x1951c	0x19838	SystemCmdWriteDeviceInfo
+func	0x19838	0x198d4	SystemCmdRemoveLogArchives
+func	0x198d4	0x199a4	SystemCmdJpgToPng
+func	0x199a4	0x19ae0	SystemCmdVersionToNumber
+func	0x19ae0	0x19b14	SystemCmdVersionNewer
+func	0x19b14	0x19b8c	SystemCmdFileContains
+func	0x19b8c	0x19cb4	SystemCmdKeepNewestJpg
+func	0x19cb4	0x19dc8	ActiveRestartAppServer
+func	0x19dc8	0x19e40	ActiveRestartDisplayServer
+func	0x19e40	0x19eb8	ActiveRestartMasterServer
+func	0x19eb8	0x19ef0	SystemCmdCountText
+func	0x19ef0	0x19f14	CountProtobufMessageFields
+extern	0x1df14	Base64_decode
+extern	0x1e010	Base64_encode
+extern	0x16ef8	FileManagerWriteFile
+extern	0x16fc8	FileManagerReadFile
+extern	0x170b8	FileManagerGetFileSize
+extern	0x17174	FileManagerGetSystemConfigPath
+extern	0x17180	FileManagerGetSystemVersionPath
+extern	0x171a4	FileManagerGetTbInfoPath
+extern	0x171bc	FileManagerGetUserInfoPath
+extern	0x17240	FileManagerGetLogPath
+extern	0x173b4	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x17600	FileManagerGetMachineProductionInfoPath
+extern	0x1e1e8	stat
+extern	0x1e1f8	fstat

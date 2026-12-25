@@ -1,0 +1,35 @@
+# programs/services/wifi-server/Message/ServerMessage.c against stock wifi-server 1.1.8.0, 0x12b4c-0x13478.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wifi-server/ServerMessage/parity.tsv
+# PingCloud 0x12ba8 is compared by same_steps.py: gcc lets the return of -1 fall into the common end, and
+# stock's jumps there, for every form tried.
+stock	usr/bin/wifi-server	15a9a6143cdbb9c763306782ec24a4f9fd2516a2945c0d8b6b803041a9f382c9
+source	programs/services/wifi-server/Message/ServerMessage.c
+func	0x12b4c	0x12ba8	EmptyQueue
+extern	0x12ba8	PingCloud
+steps	0x12ba8	0x12db8
+func	0x12db8	0x12e58	ServerMessageInit
+func	0x12e58	0x12edc	ServerMessageSend
+func	0x12edc	0x12f60	SendToManager
+func	0x12f60	0x13394	HandleMessage
+func	0x13394	0x13468	MessageThread
+func	0x13468	0x13478	ServerMessageRelease
+extern	0x13538	manager_test__unpack
+extern	0x13550	manager_test__free_unpacked
+extern	0x14684	UserDisconnectNetworks
+extern	0x14784	UserRemoveNetworks
+extern	0x148d8	UserGetDeviceWifiInfo
+extern	0x1498c	UserConnectSavedNetworks
+extern	0x14b38	UserConnectNetworks
+extern	0x14d40	UserScanNetworks
+extern	0x1506c	CheckWifiStateThread
+extern	0x1522c	WifiRelease
+extern	0x17174	FileManagerGetSystemConfigPath
+extern	0x1a708	server_test__pack
+extern	0x1a780	server_test__unpack
+extern	0x1a798	server_test__free_unpacked
+extern	0x1b380	networks_info__unpack
+extern	0x1b398	networks_info__free_unpacked
+extern	0x22c00	server_test__descriptor
+extern	0x3f008	queueIn
+extern	0x3f00c	queueOut
+extern	0x3f014	messageThread

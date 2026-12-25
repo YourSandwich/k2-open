@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock wifi-server 1.1.8.0, 0x1df14-0x1e188.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wifi-server/base64/parity.tsv
+stock	usr/bin/wifi-server	15a9a6143cdbb9c763306782ec24a4f9fd2516a2945c0d8b6b803041a9f382c9
+source	programs/master_server/utils/base64.c
+func	0x1df14	0x1e010	Base64_decode
+func	0x1e010	0x1e108	Base64_encode
+func	0x1e108	0x1e170	Base64_decodeLength
+func	0x1e170	0x1e188	Base64_encodeLength
