@@ -1,0 +1,30 @@
+# programs/camera/webrtc/signaling_websockets.c against stock webrtc 1.1.8.0, 0x20c34-0x23da8. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc/signaling_websockets.tsv
+stock	usr/bin/webrtc	a02da3803e58a15fa45641b892c718aac081149a4c45e8a2e9dec4f7beac6011
+source	programs/camera/webrtc/signaling_websockets.c
+func	0x20c34	0x20d44	update_ice_state
+func	0x20d44	0x20de0	log_line
+func	0x20de0	0x20f9c	set_ice_server
+func	0x20f9c	0x21078	write_file
+func	0x21078	0x21220	get_file
+func	0x21220	0x216a0	GetRegisterInfoFromFile
+func	0x216a0	0x217a0	get_session_count
+func	0x217a0	0x21818	start_service
+func	0x21818	0x21a14	get_version
+func	0x21a14	0x21f70	keep_connected
+func	0x21f70	0x2203c	create_service
+func	0x2203c	0x228d8	take_text
+func	0x228d8	0x229fc	signaling_websockets_create
+func	0x229fc	0x22aec	signaling_websockets_destroy
+func	0x22aec	0x22af4	signaling_websockets_dispatch
+func	0x22af4	0x22af8	signaling_websockets_shutdown
+func	0x22af8	0x22c70	make_message
+func	0x22c70	0x22cb4	signaling_message_free
+func	0x22cb4	0x23a04	callback
+func	0x23a04	0x23a44	queue_message
+func	0x23a44	0x23da8	signaling_websockets_send_answer
+extern	0x14bbc	get_pc_manager
+extern	0x16860	destroy_connection
+extern	0x1b8ac	peer_connection_set_ice_server
+extern	0x20c00	signaling_observer_notify_event
+bss	0x434c0

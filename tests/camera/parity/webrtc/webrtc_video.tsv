@@ -1,0 +1,60 @@
+# programs/camera/webrtc/webrtc_video.cpp against stock webrtc 1.1.8.0, 0x14ab4-0x17db0. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc/webrtc_video.tsv
+stock	usr/bin/webrtc	a02da3803e58a15fa45641b892c718aac081149a4c45e8a2e9dec4f7beac6011
+source	programs/camera/webrtc/webrtc_video.cpp
+func	0x14ab4	0x14aec	ring_clear
+func	0x14aec	0x14b28	ring_close_gap
+func	0x14b28	0x14b80	ring_take_marked
+func	0x14b80	0x14bbc	ring_is_empty
+func	0x14bbc	0x14be0	get_pc_manager
+func	0x14be0	0x14c2c	get_time_us()
+func	0x14c2c	0x14ce8	h264_is_start_code(unsigned char const*, unsigned int)
+func	0x14ce8	0x14e3c	send_h264_thread(void*)::{lambda(unsigned int, char const*, int, std::shared_ptr<replyChannel> const&)#1}::operator()(unsigned int, char const*, int, std::shared_ptr<replyChannel> const&) const
+func	0x14e3c	0x15258	send_h264_thread(void*)
+func	0x15258	0x15784	on_iceconnectionstatechange(IceConnectionState, void*)
+func	0x15784	0x15810	on_icecandidate(char*, void*)
+func	0x15810	0x159d0	on_connected(void*)
+func	0x159d0	0x15dd0	on_call_event(SignalingEvent, char*, char*, SignalingProtocol)
+func	0x15dd0	0x15e08	on_call_event_mqtt(SignalingEvent, char*, void*)
+func	0x15e08	0x15e40	on_call_event_websocket(SignalingEvent, char*, void*)
+func	0x15e40	0x160dc	signaling_mqtt(void*)
+func	0x160dc	0x16378	signaling_websockets(void*)
+func	0x16378	0x16428	start_services(_GMainLoop*)
+func	0x16428	0x16514	signal_handler(int)
+func	0x16514	0x16730	main
+func	0x16730	0x16860	stop_connection(PeerConnection*)
+func	0x16860	0x16d38	destroy_connection
+func	0x16d38	0x16e90	close_connections(char const*)
+func	0x16e90	0x17684	handle_livestream(char const*)
+func	0x17684	0x177a4	parse_command(char*)
+func	0x177a4	0x177d0	handle_command(char*)
+func	0x177d0	0x17c78	_com_process(void*)
+func	0x17c78	0x17db0	start_command_thread()
+extern	0x199e0	h264_packetizer_create
+extern	0x19bb8	h264_packetizer_destroy
+extern	0x19c30	h264_packetizer_send
+extern	0x19c84	h264_frame_new
+extern	0x19d14	h264_frame_free
+extern	0x1b120	media_stream_new
+extern	0x1b14c	media_stream_add_track
+extern	0x1bc9c	peer_connection_destroy
+extern	0x1be18	peer_connection_add_stream
+extern	0x1be20	peer_connection_create_answer
+extern	0x1bec8	peer_connection_set_remote_description
+extern	0x1c15c	peer_connection_add_ice_candidate
+extern	0x1c3f4	peer_connection_on_connected
+extern	0x1c40c	peer_connection_onicecandidate
+extern	0x1c418	peer_connection_oniceconnectionstatechange
+extern	0x1c4d8	peer_connection_get
+extern	0x1c5e0	pc_management
+extern	0x1cebc	signaling_create
+extern	0x1cfe4	signaling_dispatch
+extern	0x1d018	signaling_shutdown
+extern	0x1d04c	signaling_on_call_event
+extern	0x1d058	signaling_send_answer_to_call
+extern	0x22c70	signaling_message_free
+extern	0x3e980	vtable for __cxxabiv1::__class_type_info
+extern	0x3e9d8	vtable for std::_Sp_counted_ptr_inplace<deliveryStation, std::allocator<deliveryStation>, (__gnu_cxx::_Lock_policy)2>
+extern	0x3e9f4	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0x3f260	g_ice_close_state_
+bss	0x403a0

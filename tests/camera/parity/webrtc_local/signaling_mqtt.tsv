@@ -1,0 +1,19 @@
+# programs/camera/webrtc/signaling_mqtt.c against stock webrtc_local 1.1.8.0, 0x1e378-0x1f9cc. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc_local/signaling_mqtt.tsv
+stock	usr/bin/webrtc_local	1d0f55f03e8ef8ce1ba868a0a700a07dc195a2b5b473480cb53e3938c82de8b3
+source	programs/camera/webrtc/signaling_mqtt.c
+func	0x1e378	0x1e688	watch_connections
+func	0x1e688	0x1e748	empty_queue
+func	0x1e748	0x1e85c	put_message
+func	0x1e85c	0x1e88c	get_string
+func	0x1e88c	0x1ef10	take_message
+func	0x1ef10	0x1f260	signaling_mqtt_create
+func	0x1f260	0x1f26c	signaling_mqtt_destroy
+func	0x1f26c	0x1f4a8	signaling_mqtt_dispatch
+func	0x1f4a8	0x1f4b8	signaling_mqtt_shutdown
+func	0x1f4b8	0x1f9cc	signaling_mqtt_send_answer
+extern	0x14938	get_pc_manager
+extern	0x166f8	destroy_connection
+extern	0x1a678	peer_connection_set_ice_server
+extern	0x1f9cc	signaling_observer_notify_event
+bss	0x41b10

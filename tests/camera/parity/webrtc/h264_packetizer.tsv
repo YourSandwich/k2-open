@@ -1,0 +1,15 @@
+# programs/camera/webrtc/h264_packetizer.c against stock webrtc 1.1.8.0, 0x197a8-0x19c84. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc/h264_packetizer.tsv
+stock	usr/bin/webrtc	a02da3803e58a15fa45641b892c718aac081149a4c45e8a2e9dec4f7beac6011
+source	programs/camera/webrtc/h264_packetizer.c
+func	0x197a8	0x19970	h264_packetizer_alloc
+func	0x19970	0x19994	h264_packetizer_free
+func	0x19994	0x199e0	h264_packetizer_packet
+func	0x199e0	0x19bb8	h264_packetizer_create
+func	0x19bb8	0x19c30	h264_packetizer_destroy
+func	0x19c30	0x19c84	h264_packetizer_send
+extern	0x1c3a0	peer_connection_send_rtp_packet
+extern	0x25aac	rtp_payload_encode_create
+extern	0x25b4c	rtp_payload_encode_destroy
+extern	0x25b80	rtp_payload_encode_input
+bss	0x40c60

@@ -1,0 +1,51 @@
+# programs/camera/webrtc/webrtc_video_local.cpp against stock webrtc_local 1.1.8.0, 0x14830-0x16b7c. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc_local/webrtc_video_local.tsv
+stock	usr/bin/webrtc_local	1d0f55f03e8ef8ce1ba868a0a700a07dc195a2b5b473480cb53e3938c82de8b3
+source	programs/camera/webrtc/webrtc_video_local.cpp
+func	0x14830	0x14868	ring_clear
+func	0x14868	0x148a4	ring_close_gap
+func	0x148a4	0x148fc	ring_take_marked
+func	0x148fc	0x14938	ring_is_empty
+func	0x14938	0x1495c	get_pc_manager
+func	0x1495c	0x149bc	new_client_id(char*, int)
+func	0x149bc	0x14a08	get_time_us()
+func	0x14a08	0x14ac4	h264_is_start_code(unsigned char const*, unsigned int)
+func	0x14ac4	0x14c18	send_h264_thread(void*)::{lambda(unsigned int, char const*, int, std::shared_ptr<replyChannel> const&)#1}::operator()(unsigned int, char const*, int, std::shared_ptr<replyChannel> const&) const
+func	0x14c18	0x15034	send_h264_thread(void*)
+func	0x15034	0x15680	on_iceconnectionstatechange(IceConnectionState, void*)
+func	0x15680	0x15790	on_icecandidate(char*, void*)
+func	0x15790	0x15910	on_connected(void*)
+func	0x15910	0x15e8c	on_call_event(SignalingEvent, char*, void*)
+func	0x15e8c	0x16180	recycle_connections(void*)
+func	0x16180	0x16328	signaling_http(void*)
+func	0x16328	0x16454	start_service(_GMainLoop*)
+func	0x16454	0x16540	signal_handler(int)
+func	0x16540	0x1663c	main
+func	0x1663c	0x166f8	stop_connection(PeerConnection*)
+func	0x166f8	0x16a24	destroy_connection
+func	0x16a24	0x16b7c	close_connections(char const*)
+extern	0x187ac	h264_packetizer_create
+extern	0x18984	h264_packetizer_destroy
+extern	0x189fc	h264_packetizer_send
+extern	0x18a50	h264_frame_new
+extern	0x18ae0	h264_frame_free
+extern	0x19eec	media_stream_new
+extern	0x19f18	media_stream_add_track
+extern	0x1aa68	peer_connection_destroy
+extern	0x1aad0	peer_connection_create
+extern	0x1abe4	peer_connection_add_stream
+extern	0x1abec	peer_connection_create_answer
+extern	0x1ac94	peer_connection_set_remote_description
+extern	0x1b1c0	peer_connection_on_connected
+extern	0x1b1d8	peer_connection_onicecandidate
+extern	0x1b1e4	peer_connection_oniceconnectionstatechange
+extern	0x1b5d0	session_description_set_newline
+extern	0x1bc88	signaling_create
+extern	0x1bdb0	signaling_dispatch
+extern	0x1be18	signaling_on_call_event
+extern	0x1be24	signaling_send_answer_to_call
+extern	0x3d9b8	vtable for __cxxabiv1::__class_type_info
+extern	0x3da10	vtable for std::_Sp_counted_ptr_inplace<deliveryStation, std::allocator<deliveryStation>, (__gnu_cxx::_Lock_policy)2>
+extern	0x3da2c	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0x3e13c	g_ice_close_state_
+bss	0x3f27c
