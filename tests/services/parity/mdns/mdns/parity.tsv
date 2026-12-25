@@ -1,0 +1,36 @@
+# programs/services/mdns/mdns.c, with the functions of mdns.h that it uses, against stock mdns 1.1.8.0, 0x10db4-0x12614 and 0x12704-0x15208.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/mdns/mdns/parity.tsv
+stock	usr/bin/mdns	0d97654b251ff93fc0b029d8a642212c30a6e4e4f55658d0450d17c7befe4986
+source	programs/services/mdns/mdns.c
+bss	0x26010
+func	0x10db4	0x12614	main
+func	0x12704	0x12744	mdns_record_update_rclass_ttl
+func	0x12744	0x12784	mdns_answer_get_record_count
+func	0x12784	0x12798	signal_handler
+func	0x12798	0x127a4	mdns_htons
+func	0x127a4	0x12888	ipv4_address_to_string
+func	0x12888	0x1296c	ipv6_address_to_string
+func	0x1296c	0x12a28	mdns_get_next_substring
+func	0x12a28	0x12ab4	mdns_string_skip
+func	0x12ab4	0x12bc8	mdns_records_parse
+func	0x12bc8	0x12c98	mdns_multicast_send
+func	0x12c98	0x12e34	mdns_socket_open_ipv4
+func	0x12e34	0x12ff4	mdns_socket_open_ipv6
+func	0x12ff4	0x1315c	mdns_string_equal.constprop.15
+func	0x1315c	0x13404	mdns_socket_listen.constprop.13
+func	0x13404	0x1350c	mdns_string_extract.constprop.21
+func	0x1350c	0x1354c	ip_address_to_string.constprop.22
+func	0x1354c	0x13a30	query_callback
+func	0x13a30	0x13b5c	dump_callback
+func	0x13b5c	0x13e1c	mdns_string_make
+func	0x13e1c	0x13e94	mdns_answer_add_record_header.isra.2
+func	0x13e94	0x14000	mdns_answer_add_txt_record
+func	0x14000	0x14170	mdns_answer_add_record
+func	0x14170	0x14360	mdns_answer_multicast_rclass_ttl.constprop.17
+func	0x14360	0x145b4	mdns_query_answer_unicast.constprop.18
+func	0x145b4	0x14e24	service_callback.part.3
+func	0x14e24	0x14e74	service_callback
+func	0x14e74	0x15088	open_client_sockets.constprop.5
+func	0x15088	0x15120	open_service_sockets.constprop.4
+func	0x15120	0x15208	checking_network_ready
+extern	0x25e38	in6addr_any

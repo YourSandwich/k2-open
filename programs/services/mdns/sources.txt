@@ -1,0 +1,7 @@
+# What stock linked mdns from, in its order; programs/services/build.sh reads this list. A name with .so is a library of the stock image,
+# one that begins with - an option of the link: this program exports its own names.
+-rdynamic
+lib/librt.so.1
+lib/libpthread.so.0
+programs/services/mdns/mdns.c
+lib/libc.so.6
