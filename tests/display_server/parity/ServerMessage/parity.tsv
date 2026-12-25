@@ -1,0 +1,468 @@
+# programs/display_server/Message/ServerMessage.c against stock display-server 1.1.8.0, 0x13a98-0x34578.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ServerMessage/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/Message/ServerMessage.c
+func	0x13a98	0x13ab4	ServerMessageLock
+func	0x13ab4	0x13ad0	ServerMessageUnlock
+func	0x13ad0	0x13b70	EndBootAnimation
+func	0x13b70	0x13bac	GetSystemConfig
+func	0x13bac	0x13be8	GetUpdataPara
+func	0x13be8	0x13c24	GetDeviceState
+func	0x13c24	0x13c44	GetOnlineUpgrades
+func	0x13c44	0x13c64	GetUsbUpgrades
+func	0x13c64	0x13ca0	GetPrintRecord
+func	0x13ca0	0x13d80	GetUnknownErrorCode
+func	0x13d80	0x13f58	ReadConfigSection
+func	0x13f58	0x14194	FindFileInfo
+func	0x14194	0x1423c	DisGetPowerLossFile
+func	0x1423c	0x14330	DisInitiativeSyncUpgradeReboot
+func	0x14330	0x1438c	ServerMessageStart
+func	0x1438c	0x143c8	ShowResult
+func	0x143c8	0x14528	ShowState
+func	0x14528	0x1459c	ShowAutoPowerOff
+func	0x1459c	0x14610	ShowScreenValue
+func	0x14610	0x14684	ShowFullScreen
+func	0x14684	0x146f8	ShowScreensaver
+func	0x146f8	0x1476c	ShowSoundSize
+func	0x1476c	0x147e0	ShowSoundSwitch
+func	0x147e0	0x14854	ShowSoundEffect
+func	0x14854	0x148c8	ShowSelfTestSwitch
+func	0x148c8	0x1493c	ShowThemeMode
+func	0x1493c	0x149b0	ShowWifiSwitch
+func	0x149b0	0x14a24	ShowLightSwitch
+func	0x14a24	0x14a98	ShowLightValue
+func	0x14a98	0x14b0c	ShowSystemLanguage
+func	0x14b0c	0x14ba4	ShowBedSize
+func	0x14ba4	0x14f04	ShowDeviceInfo
+func	0x14f04	0x14f74	ShowTimeZone
+func	0x14f74	0x14fe8	ShowServerConfig
+func	0x14fe8	0x1505c	ShowFactoryTestType
+func	0x1505c	0x150d0	ShowUpgradeRemind
+func	0x150d0	0x15144	ShowServerLocal
+func	0x15144	0x151b8	ShowAgreePrivacy
+func	0x151b8	0x1522c	ShowDataCollect
+func	0x1522c	0x1530c	ShowBindQrcode
+func	0x1530c	0x153ec	ShowUserServiceQrcode
+func	0x153ec	0x15428	GetConfig
+func	0x15428	0x154c8	WaitForDeviceModel
+func	0x154c8	0x1553c	ShowPowerLossSwitch
+func	0x1553c	0x15620	ShowHomingOrigin
+func	0x15620	0x15958	ShowBedMesh
+func	0x15958	0x159f0	ShowZAxisOffset
+func	0x159f0	0x15c98	ShowMotionPara
+func	0x15c98	0x15dd0	ShowPidPara
+func	0x15dd0	0x15e74	ShowLevelPoints
+func	0x15e74	0x15eec	ShowFanFeedback
+func	0x15eec	0x15f60	ShowDevicePrintState
+func	0x15f60	0x16298	ShowTemps
+func	0x16298	0x1637c	ShowPrintProgress
+func	0x1637c	0x16414	ShowFanSpeeds
+func	0x16414	0x16488	ShowUdiskState
+func	0x16488	0x16530	ShowFanStates
+func	0x16530	0x165b8	ShowCameraState
+func	0x165b8	0x16630	ShowQuietMode
+func	0x16630	0x166a8	ShowPrepareStage
+func	0x166a8	0x16778	ShowPrepareStepCount
+func	0x16778	0x16864	ShowPrepareStepIndex
+func	0x16864	0x16904	ShowLoadMaterialState
+func	0x16904	0x169a4	ShowQuitMaterialState
+func	0x169a4	0x16a44	ShowPowerLossState
+func	0x16a44	0x16ab8	ShowKlipperState
+func	0x16ab8	0x16b2c	ShowLaserState
+func	0x16b2c	0x16bd4	DisSend366
+func	0x16bd4	0x16c78	ShowLaserCalibration
+func	0x16c78	0x16d48	ShowScanProgress
+func	0x16d48	0x16e28	ShowBeltTension
+func	0x16e28	0x16ec8	ShowCutState
+func	0x16ec8	0x16f78	ShowCutPosition
+func	0x16f78	0x16fbc	LogMaterialDetect
+func	0x16fbc	0x17034	ShowPresState
+func	0x17034	0x170b8	ShowPresData
+func	0x170b8	0x17170	ShowAxisRange
+func	0x17170	0x172bc	ShowCfsSwitch
+func	0x172bc	0x173c4	ShowBedMeshInfo
+func	0x173c4	0x17444	ShowLastZResult
+func	0x17444	0x174e0	ShowNozzleSize
+func	0x174e0	0x17550	LogCutRange
+func	0x17550	0x175c4	ShowMotorLock
+func	0x175c4	0x17638	ShowAutoLevelResult
+func	0x17638	0x176ac	ShowAutoPidResult
+func	0x176ac	0x177d8	ShowPauseState
+func	0x177d8	0x17988	ShowFilamentSensorState
+func	0x17988	0x17a20	IsFilamentMissing
+func	0x17a20	0x17a94	ShowCrTouchState
+func	0x17a94	0x17b78	ShowNozzlePosition
+func	0x17b78	0x17c38	FormatPosition
+func	0x17c38	0x17cdc	ShowHomed
+func	0x17cdc	0x17d50	ShowSpeed
+func	0x17d50	0x17dc4	ShowFlow
+func	0x17dc4	0x17e18	FormatKlipperStatus
+func	0x17e18	0x17e5c	LogKlipperPrint
+func	0x17e5c	0x17f38	ShowFault
+func	0x17f38	0x17fa4	StartFullScreen
+func	0x17fa4	0x18010	StartScreensaver
+func	0x18010	0x1817c	ShowPrintRecord
+func	0x1817c	0x18214	ShowFileListChange
+func	0x18214	0x184b8	OnPowerLossFile
+func	0x184b8	0x18748	OnUpgradeReboot
+func	0x18748	0x188a4	OnPrintObjects
+func	0x188a4	0x18a00	OnMaterialBox
+func	0x18a00	0x18b5c	OnMaintain
+func	0x18b5c	0x18ca0	OnMaterialInfo
+func	0x18ca0	0x18d0c	ShowLogPacking
+func	0x18d0c	0x18df0	ShowLogCopying
+func	0x18df0	0x18ef0	ShowLogUploading
+func	0x18ef0	0x19078	OnPidResult
+func	0x19078	0x191b0	OnAutoLevelPoint
+func	0x191b0	0x193d8	ShowLinuxUpgradeProgress
+func	0x193d8	0x19600	ShowMcuUpgradeProgress
+func	0x19600	0x19858	ShowBoxUpgradeProgress
+func	0x19858	0x198f4	OnUpgradeProgress
+func	0x198f4	0x19a38	ShowLogState
+func	0x19a38	0x19c10	OnServerTest
+func	0x19c10	0x1a1d0	OnSystemConfig
+func	0x1a1d0	0x1a228	IsNozzleDiameterChanged
+func	0x1a228	0x1a2dc	IsCutRangeChanged
+func	0x1a2dc	0x1abbc	OnUpdataPara
+func	0x1abbc	0x1ae28	LogTemps
+func	0x1ae28	0x1b094	LogHeaterPower
+func	0x1b094	0x1b12c	IsFanSpeedChanged
+func	0x1b12c	0x1b1c4	IsUdiskChanged
+func	0x1b1c4	0x1b25c	IsFanStateChanged
+func	0x1b25c	0x1b2f8	IsCameraChanged
+func	0x1b2f8	0x1b3d0	IsFaultChanged
+func	0x1b3d0	0x1b468	IsMaterialDetectorChanged
+func	0x1b468	0x1b50c	IsScanProgressChanged
+func	0x1b50c	0x1b5a4	IsBeltTensionChanged
+func	0x1b5a4	0x1b63c	Is145cChanged
+func	0x1b63c	0x1b6dc	IsGcodeButtonChanged
+func	0x1b6dc	0x1c3dc	OnDeviceState
+func	0x1c3dc	0x1c90c	OnPrintWork
+func	0x1c90c	0x1ca00	OnFileCopyProgress
+func	0x1ca00	0x1cb0c	OnGcodeList
+func	0x1cb0c	0x1dcac	OnGcodeImage
+func	0x1dcac	0x1de58	OnGcodePhoto
+func	0x1de58	0x1df70	OnNozzlePosition
+func	0x1df70	0x1e0b8	OnMaterialPrefer
+func	0x1e0b8	0x1e200	OnAutoPidPrefer
+func	0x1e200	0x1e334	ShowHistoryCount
+func	0x1e334	0x1e928	ShowHistory
+func	0x1e928	0x1ea5c	ShowDelayImageCount
+func	0x1ea5c	0x1f098	ShowDelayImages
+func	0x1f098	0x1f338	OnWifiInfo
+func	0x1f338	0x1f708	OnWifiScan
+func	0x1f708	0x1fa78	KeepUpgradeInfo
+func	0x1fa78	0x1fdd4	ShowLinuxUpgrade
+func	0x1fdd4	0x20130	ShowMcuUpgrade
+func	0x20130	0x204a4	ShowBoxUpgrade
+func	0x204a4	0x20560	OnUpgradeInfo
+func	0x20560	0x20aa0	OnUserCxyInfo
+func	0x20aa0	0x20d2c	OnDelayImagePrefer
+func	0x20d2c	0x20e10	OnPowerLossPrefer
+func	0x20e10	0x20fe0	OnAiControlPrefer
+func	0x20fe0	0x21b38	OnControlPrintAns
+func	0x21b38	0x21bd0	OnReport365
+func	0x21bd0	0x21d0c	OnUploadLogAns
+func	0x21d0c	0x21e38	OnGsensorExist
+func	0x21e38	0x2215c	OnBoxSensors
+func	0x2215c	0x22248	GetFolderFilePath
+func	0x22248	0x223a0	SumFilamentWeights
+func	0x223a0	0x22498	FilamentGrams
+func	0x22498	0x23410	ShowFolderFiles
+func	0x23410	0x236f8	ShowFolderFilePhoto
+func	0x236f8	0x23784	OnManagerTest
+func	0x23784	0x239f0	OnLaserTestImage
+func	0x239f0	0x23aac	OnAiDetectTestImage
+func	0x23aac	0x23c1c	UserGetMaterialBoxConfigAns
+func	0x23c1c	0x23e4c	ReadFolder
+func	0x23e4c	0x23ed8	OnFolderFilesReq
+func	0x23ed8	0x23fd8	OnFolderFilePhotoReq
+func	0x23fd8	0x24120	OnGcodeDownload
+func	0x24120	0x242d8	OnMesError
+func	0x242d8	0x24a28	ReceiveMessage
+func	0x24a28	0x24a9c	EmptyMessageQueue
+func	0x24a9c	0x24b44	DisInitiativeSyncSystemConfig
+func	0x24b44	0x24bec	DisInitiativeSyncUpdataPara
+func	0x24bec	0x24c94	DisInitiativeSyncDeviceState
+func	0x24c94	0x24d3c	DisInitiativeSyncPrintWork
+func	0x24d3c	0x24de4	DisInitiativeSyncPrintObjects
+func	0x24de4	0x24e8c	DisInitiativeSyncMaterialBox
+func	0x24e8c	0x24f54	DisInitiativeSyncMaterialBoxConfig
+func	0x24f54	0x24ffc	DisInitiativeSyncMaintain
+func	0x24ffc	0x250d8	MessageThread
+func	0x250d8	0x25190	SetScreenOn
+func	0x25190	0x2524c	CountFullScreen
+func	0x2524c	0x25334	CountScreensaver
+func	0x25334	0x25358	ScreensaverThread
+func	0x25358	0x2541c	WatchUdiskThread
+func	0x2541c	0x254bc	WatchUdisk
+func	0x254bc	0x2572c	WatchFilesThread
+func	0x2572c	0x25844	ServerMessageInit
+func	0x25844	0x258f8	SendMessageToSelf
+func	0x258f8	0x259ac	SendMessageToServer
+func	0x259ac	0x259f0	ServerMessageRelease
+func	0x259f0	0x26578	GetGcodeFiles
+func	0x26578	0x2669c	FindSubFile
+func	0x2669c	0x27574	GetHistory
+func	0x27574	0x2771c	GetDelayImages
+func	0x2771c	0x29214	GetPrinter
+func	0x29214	0x292cc	SetMaterialPrefer
+func	0x292cc	0x2944c	DisExportLogState
+func	0x2944c	0x29494	OnLogCopied
+func	0x29494	0x294e8	StopLogPacking
+func	0x294e8	0x29574	CancelLogExport
+func	0x29574	0x2959c	OnLogPacked
+func	0x2959c	0x2994c	ExportLogThread
+func	0x2994c	0x29a70	ExportLog
+func	0x29a70	0x29b90	GetFilePathById
+func	0x29b90	0x29c68	OnGcodeCopied
+func	0x29c68	0x29fc8	CopyGcodeThread
+func	0x29fc8	0x2a1bc	DeleteGcodeThread
+func	0x2a1bc	0x2a818	SetGcodeFiles
+func	0x2a818	0x2ab08	SetHistory
+func	0x2ab08	0x2abc8	GetDelayImagePath
+func	0x2abc8	0x2aca0	OnDelayImageCopied
+func	0x2aca0	0x2b000	CopyDelayImageThread
+func	0x2b000	0x2b2d4	SetDelayImages
+func	0x2b2d4	0x2b3a8	FreeTexts
+func	0x2b3a8	0x2b5b4	ParseRfid
+func	0x2b5b4	0x2bb84	ReadCfsSlot
+func	0x2bb84	0x2c614	ReadCfsBox
+func	0x2c614	0x2cb18	ReadSameMaterial
+func	0x2cb18	0x2cdd0	ReadPrintSlots
+func	0x2cdd0	0x2cea8	RefreshMaterialBox
+func	0x2cea8	0x2cf78	ReadMaterialBox
+func	0x2cf78	0x2d330	ReadAllMaterialInfo
+func	0x2d330	0x33470	SetPrinter
+func	0x33470	0x334b0	SetPrinterRefresh
+func	0x334b0	0x3364c	SetPrinterBuzzer
+func	0x3364c	0x337e4	SendFaultText
+func	0x337e4	0x33944	DisStartLaserTest
+func	0x33944	0x33aa4	DisStartAiDetectTest
+func	0x33aa4	0x33e34	FactoryTestControl
+func	0x33e34	0x340b4	SaveAiImages
+func	0x340b4	0x34334	SavePointClouds
+func	0x34334	0x34398	SaveDataCollection
+func	0x34398	0x34424	GetSortedFolder
+func	0x34424	0x34494	ShowHotbedWait
+func	0x34494	0x34504	ShowSmartLightSwitch
+func	0x34504	0x34574	ShowDarkUpgradeSwitch
+extern	0x139f0	manager_test__unpack
+extern	0x13a30	manager_test__free_unpacked
+extern	0x34658	ShowPrinterState
+extern	0x3dd44	ShowPrinterResult
+extern	0x446cc	IsPrintIdle
+extern	0x473c0	CmdGetCfsAutoRefill
+extern	0x4b1b4	NowMs
+extern	0x4dcac	NowMs
+extern	0x88edc	LaserPressureTestShowResult
+extern	0x89d1c	LaserTestSetHeightPicture
+extern	0x89d84	LaserTestSetPicture
+extern	0x89dec	LaserTestShowHeight
+extern	0x89f90	LaserTestShowOffset
+extern	0x97550	MachineCameraFlowDetectShowResult
+extern	0xa4074	MachineMcuVersionShowLaser
+extern	0x10f654	TipsUserGoToLevel
+extern	0x10f6f8	ShowNewPrivacyPolicy
+extern	0x19c804	ColorBoxStopTagRead
+extern	0x1a4da4	ColorBoxRefresh
+extern	0x1bd814	ClearRefillItem
+extern	0x1bda28	SetAutoRefillItems
+extern	0x1be968	SetFilamentLoaded
+extern	0x1bea0c	SetCfsEnabled
+extern	0x1bea88	GetRackSlot
+extern	0x1bebd4	GetCfsBox
+extern	0x1bed40	CountCfsBoxes
+extern	0x1bedc0	CfsPosition
+extern	0x1bf944	ClearCfsBox
+extern	0x1bfa98	ForgetCfsBoxes
+extern	0x1bfb44	ClearCfsSlotsInPrint
+extern	0x1bfc14	SetRackInPrint
+extern	0x1bfc48	SetCfsBoxMaterUsingInPrint
+extern	0x1c0354	InitCfsSlot
+extern	0x1c0aa8	HexToInt
+extern	0x1c0b5c	TextToUshort
+extern	0x1c2b00	ParseCfsSlot
+extern	0x1c30f8	ParseMaterialChange
+extern	0x1c3f70	ParseFileColors
+extern	0x28900c	NowMs
+extern	0x2896c8	CompressFile
+extern	0x28b794	FileManagerGetDefaultErrorCodeMapPath
+extern	0x28b7ac	FileManagerGetVarLogMessagesPath
+extern	0x28b80c	FileManagerGetUserInfoPath
+extern	0x28b83c	FileManagerGetHistoryPath
+extern	0x28b848	FileManagerGetPrintHistoryRecordPath
+extern	0x28b86c	FileManagerGetConfigPath
+extern	0x28b890	FileManagerGetLogPath
+extern	0x28b8a8	FileManagerGetPrinterDataLogsPath
+extern	0x28b8b4	FileManagerGetAiImagePath
+extern	0x28b92c	FileManagerGetDelayImageInfoPath
+extern	0x28b950	FileManagerGetFaultCodePath
+extern	0x28ba10	FileManagerGetTmpGcodeFileInfoPath
+extern	0x28ba34	FileManagerGetTmpReadmeSystemInfoPath
+extern	0x28ba58	FileManagerGetLocalGcodePath
+extern	0x28ba64	FileManagerGetLocalGcodeFileInfoPath
+extern	0x28ba88	FileManagerGetUdiskGcodePath
+extern	0x28ba94	FileManagerGetUdiskGcodeFileInfoPath
+extern	0x28badc	FileManagerGetTmpBindQrcodePath
+extern	0x28bae8	FileManagerGetTmpUserServiceQrcodePath
+extern	0x28bb18	FileManagerGetStopErrorPath
+extern	0x28bb30	FileManagerGetTmpFactoryTestPath
+extern	0x28bb3c	FileManagerGetTmpMachineTestPath
+extern	0x28bb48	FileManagerGetTmpMachineBeltTestPath
+extern	0x28bb84	FileManagerGetPrinterCfgPath
+extern	0x28bb90	FileManagerGetFactoryPrinterCfgPath
+extern	0x28bc44	FileManagerGetMntUDISKPath
+extern	0x28bd40	FileManagerGetExportLog7zPath
+extern	0x28bd58	FileManagerGetCrealityTmpPointCloudPath
+extern	0x28bec0	FileManagerGetZipLogsPasswordCmd
+extern	0x28bf98	FileManagerGetScreenOffCmd
+extern	0x28bfa4	FileManagerGetScreenOnCmd
+extern	0x28bfd4	FileManagerGetSwupdateLogPath
+extern	0x28c670	DiskInfoGetFreeSize
+extern	0x28c7f0	DiskInfoGetUserData
+extern	0x28cb28	DiskInfoGetSortedFolder
+extern	0x28d470	CopyFileWithProgress
+extern	0x28d5d4	CopyFileCancel
+extern	0x28e388	SystemCmdReadEncryptedFile
+extern	0x28e420	SystemCmdRegexMatch
+extern	0x28e8dc	SystemCmdGetOutput
+extern	0x28e8e4	SystemCmdGetFileMd5
+extern	0x28e988	SystemCmdGetNetInfo
+extern	0x28ec38	SystemCmdJsonGet
+extern	0x28edb4	SystemCmdShmOpen
+extern	0x28f084	SystemCmdShmRead
+extern	0x28f0f8	SystemCmdShmRelease
+extern	0x28f150	SystemCmdWriteDeviceInfo
+extern	0x28f46c	SystemCmdRemoveLogArchives
+extern	0x28f508	SystemCmdJpgToPng
+extern	0x28f9fc	ActiveRestartDisplayServer
+extern	0x28fa74	ActiveRestartMasterServer
+extern	0x28fbc0	material_prefer__init
+extern	0x28fc10	temp_auto_pid_prefer__init
+extern	0x28ff5c	upgrade_info__init
+extern	0x29033c	server_test__pack
+extern	0x2903b4	server_test__unpack
+extern	0x2903cc	server_test__free_unpacked
+extern	0x2904b8	general_res__unpack
+extern	0x2904d0	general_res__free_unpacked
+extern	0x290544	send_string__pack
+extern	0x2905b4	send_string__unpack
+extern	0x2905cc	send_string__free_unpacked
+extern	0x290844	material_prefer_list__pack
+extern	0x2908bc	material_prefer_list__unpack
+extern	0x2908d4	material_prefer_list__free_unpacked
+extern	0x290a44	temp_auto_pid_prefer_list__pack
+extern	0x290ab4	temp_auto_pid_prefer_list__unpack
+extern	0x290acc	temp_auto_pid_prefer_list__free_unpacked
+extern	0x290bb8	delay_image_prefer__unpack
+extern	0x290bd0	delay_image_prefer__free_unpacked
+extern	0x290cb8	power_loss_prefer__unpack
+extern	0x290cd0	power_loss_prefer__free_unpacked
+extern	0x290db4	ai_control_prefer__unpack
+extern	0x290dcc	ai_control_prefer__free_unpacked
+extern	0x290fb4	networks_info__unpack
+extern	0x290fcc	networks_info__free_unpacked
+extern	0x2911a8	axis_position_info__unpack
+extern	0x2911c0	axis_position_info__free_unpacked
+extern	0x291708	multi_gsensor__pack
+extern	0x291778	multi_gsensor__unpack
+extern	0x291790	multi_gsensor__free_unpacked
+extern	0x291870	print_work_info__unpack
+extern	0x291888	print_work_info__free_unpacked
+extern	0x2919f0	get_gcode_file_list__pack
+extern	0x291a60	get_gcode_file_list__unpack
+extern	0x291a78	get_gcode_file_list__free_unpacked
+extern	0x291ae8	local_gcode_info__pack
+extern	0x291b58	local_gcode_info__unpack
+extern	0x291b70	local_gcode_info__free_unpacked
+extern	0x291dd0	dis_control_print__pack
+extern	0x291e40	dis_control_print__unpack
+extern	0x291e58	dis_control_print__free_unpacked
+extern	0x291f38	auto_pid_result__unpack
+extern	0x291f50	auto_pid_result__free_unpacked
+extern	0x292030	report_auto_level_res__unpack
+extern	0x292048	report_auto_level_res__free_unpacked
+extern	0x2921b0	upgrade_info_list__pack
+extern	0x292220	upgrade_info_list__unpack
+extern	0x292238	upgrade_info_list__free_unpacked
+extern	0x292688	mutable_type_data__pack
+extern	0x2926f8	mutable_type_data__unpack
+extern	0x292710	mutable_type_data__free_unpacked
+extern	0x292fe0	material_box_config__unpack
+extern	0x292ff8	material_box_config__free_unpacked
+extern	0x2935e0	download_gcode__unpack
+extern	0x2935f8	download_gcode__free_unpacked
+extern	0x2936e8	upgrade_reboot_sync__unpack
+extern	0x293700	upgrade_reboot_sync__free_unpacked
+extern	0x293778	export_log_state__pack
+extern	0x2947b4	__aeabi_ul2d
+extern	0x12af2a0	server_test__descriptor
+extern	0x12af3e8	send_string__descriptor
+extern	0x12af53c	material_prefer__descriptor
+extern	0x12af5f0	material_prefer_list__descriptor
+extern	0x12af6b8	temp_auto_pid_prefer__descriptor
+extern	0x12af780	temp_auto_pid_prefer_list__descriptor
+extern	0x12af85c	delay_image_prefer__descriptor
+extern	0x12af91c	power_loss_prefer__descriptor
+extern	0x12af9d8	ai_control_prefer__descriptor
+extern	0x12afb30	networks_info__descriptor
+extern	0x12afdf8	extruder__descriptor
+extern	0x12afe90	chamber__descriptor
+extern	0x12aff24	heater_bed__descriptor
+extern	0x12affc4	multi_fan__descriptor
+extern	0x12b0060	multi_gsensor__descriptor
+extern	0x12b027c	get_gcode_file_list__descriptor
+extern	0x12b0340	local_gcode_info__descriptor
+extern	0x12b03f8	system_setting__descriptor
+extern	0x12b04a8	load_quit_material__descriptor
+extern	0x12b0568	dis_control_print__descriptor
+extern	0x12b07a4	upgrade_info__descriptor
+extern	0x12b084c	upgrade_info_list__descriptor
+extern	0x12b0c00	mutable_type_data__descriptor
+extern	0x12b10e4	refresh_rfid_material__descriptor
+extern	0x12b126c	material_box_config__descriptor
+extern	0x12b183c	export_log_state__descriptor
+extern	0x12b18f4	set_maintain_item__descriptor
+extern	0x12b19b0	modify_hw_config__descriptor
+extern	0x12b1a68	dry_box__descriptor
+extern	0x12e3018	toServer
+extern	0x12e301c	fromServer
+extern	0x12e3020	askAutoRefill
+extern	0x12eca48	pagesReady
+extern	0x12eca4c	printObjectShm
+extern	0x12eca64	materialBoxShm
+extern	0x12eca7c	deviceStateShm
+extern	0x12eca94	maintainShm
+extern	0x12ecaac	systemConfig
+extern	0x12ecde4	lastSystemConfig
+extern	0x12ed120	updataPara
+extern	0x12f2528	lastUpdataPara
+extern	0x12f7930	deviceState
+extern	0x12f91a8	lastDeviceState
+extern	0x12faa20	folderPath
+extern	0x12fab4c	onlineUpgrades
+extern	0x1307c8c	usbUpgrades
+extern	0x1314dcc	printRecord
+extern	0x13162f8	cfsSwitches
+extern	0x13162fc	fullScreenTicks
+extern	0x1316300	screenSaverTicks
+extern	0x1316308	lock
+extern	0x1316320	exportLogFolder
+extern	0x1316420	logExporting
+extern	0x1316421	logExportCancelled
+extern	0x1316422	bootAnimationOff
+extern	0x1316423	upgradeRebootSynced
+extern	0x1316424	logUploading
+extern	0x1316428	copyIndex
+extern	0x131642c	copyCount
+extern	0x1316430	copyPaths
+extern	0x137a430	copyTarget
+extern	0x137a434	folderFiles
+extern	0x137a438	setItem
+extern	0x137a43c	setLength
+extern	0x137a440	setText
+extern	0x137a508	getItem
+extern	0x137a50c	getLength
+extern	0x137a510	getText
+extern	0x137a5d8	lastTempLogMs
