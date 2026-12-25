@@ -1,0 +1,38 @@
+import builtins as __builtins__
+import logging as logging
+import threading as threading
+import copy as copy
+import time as time
+import os as os
+import json as json
+base_dir = '/mnt/UDISK'
+import subprocess as subprocess
+class RemainMaterial(object)
+    def __init__(self, config)
+    def init(self)
+    def save(self, color=None, type=None)
+    def get_velocity(self)
+    def get_status(self)
+class FilamentRackWrapper(object)
+    def __init__(self, config)
+    def find_objs(self)
+    def _button_handler(self, eventtime, state)
+    def enable_get_filament(self)
+    def check_rfid_valid(self, rfid)
+    def send_data(self, eventtime=None)
+    def beep(self)
+    def cmd_filament_rack(self, gcmd)
+    def cmd_set_cool_temp(self, gcmd)
+    def get_status(self, eventtime)
+    def get_material_target_temp(self, type=None, max=False)
+    def get_material_target_speed(self, type=None)
+    def get_material_type(self, type=None)
+    def is_different_type_material(self)
+    def quickly_wait_heating(self, set_temp)
+    def cmd_filament_rack_set_temp(self, gcmd)
+    def cmd_filament_rack_pre_flush(self, gcmd)
+    def blow(self)
+    def cmd_save_fan(self, gcmd)
+    def cmd_restore_fan(self, gcmd)
+    def cmd_filament_rack_flush(self, gcmd)
+    def cmd_filament_rack_modify(self, gcmd)

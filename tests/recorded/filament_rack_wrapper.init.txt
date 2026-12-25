@@ -1,0 +1,82 @@
+== RemainMaterial
+    -> RemainMaterial.__init__(config=<config>)
+    logging.ERROR: [Errno 2] No such file or directory: '/mnt/UDISK/creality/userdata/box/remain_material_data.json'
+    <- RemainMaterial.__init__
+  -- attributes
+    path: str = '/mnt/UDISK/creality/userdata/box/remain_material_data.json'
+    config: Stub = <config>
+    color: NoneType = None
+    type: NoneType = None
+    velocity: NoneType = None
+  -- get_status()
+    remain_material_color: NoneType = None
+    remain_material_type: NoneType = None
+    remain_material_velocity: NoneType = None
+== FilamentRackWrapper
+    -> FilamentRackWrapper.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    printer.get_reactor() -> <reactor>
+    printer.lookup_object('gcode') -> <gcode>
+    config.get('not_pin', None) -> None
+    config.getint('addr', default=17) -> 17
+    config.getint('extrude', default=140, minval=0, maxval=300) -> 140
+    config.getint('temp', default=220, minval=140, maxval=350) -> 220
+    config.getint('velocity', default=360, minval=0, maxval=900) -> 360
+    config.getfloat('max_temp_flush_times', default=370, minval=300, maxval=1000) -> 370
+    config.getint('max_temp_flush_times', default=3, minval=0, maxval=10) -> 3
+    config.getfloatlist('didi', default=()) -> ()
+    config.getint('need_clean_length', default=70, minval=0, maxval=200) -> 70
+    printer.load_object(<config>, 'buttons') -> <printer.load_object()>
+    config.has_section('motor_control') -> False
+    printer.register_event_handler('klippy:ready', <bound method FilamentRackWrapper.enable_get_filament of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:ready', <bound method FilamentRackWrapper.find_objs of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <printer.register_event_handler()>
+    gcode.register_command('FILAMENT_RACK', <bound method FilamentRackWrapper.cmd_filament_rack of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_FLUSH', <bound method FilamentRackWrapper.cmd_filament_rack_flush of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_SAVE_FAN', <bound method FilamentRackWrapper.cmd_save_fan of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_RESTORE_FAN', <bound method FilamentRackWrapper.cmd_restore_fan of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_SET_TEMP', <bound method FilamentRackWrapper.cmd_filament_rack_set_temp of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_PRE_FLUSH', <bound method FilamentRackWrapper.cmd_filament_rack_pre_flush of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('FILAMENT_RACK_MODIFY', <bound method FilamentRackWrapper.cmd_filament_rack_modify of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('SET_COOL_TEMP', <bound method FilamentRackWrapper.cmd_set_cool_temp of <extras.filament_rack_wrapper.FilamentRackWrapper object>>) -> <gcode.register_command()>
+    logging.WARNING: [filament rack] do not define not_pin
+    -> RemainMaterial.__init__(<config>)
+    logging.ERROR: [Errno 2] No such file or directory: '/mnt/UDISK/creality/userdata/box/remain_material_data.json'
+    <- RemainMaterial.__init__
+    <- FilamentRackWrapper.__init__
+  -- attributes
+    printer: Stub = <printer>
+    reactor: Stub = <reactor>
+    gcode: Stub = <gcode>
+    addr: int = 17
+    extrude: int = 140
+    temp: int = 220
+    velocity: int = 360
+    diff_material_type_min_flush_len: int = 370
+    max_temp_flush_times: int = 3
+    beep_didi_param: tuple = ()
+    need_clean_length: int = 70
+    material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+    system_config: str = '/mnt/UDISK/creality/userdata/config/system_config.json'
+    _serial: NoneType = None
+    toolhead: NoneType = None
+    print_stats: NoneType = None
+    output_pin_fan0: NoneType = None
+    fan0_last_value: NoneType = None
+    can_get_filament_rack: bool = False
+    can_get_filament_rack_tmp: bool = False
+    box: NoneType = None
+    filament_rack: NoneType = None
+    filament_rack_data: dict = {'vender': '-1', 'color_value': '-1', 'material_type': '-1'}
+    remain_material: RemainMaterial = <extras.filament_rack_wrapper.RemainMaterial object>
+        path: str = '/mnt/UDISK/creality/userdata/box/remain_material_data.json'
+        config: Stub = <config>
+        color: NoneType = None
+        type: NoneType = None
+        velocity: NoneType = None
+  -- get_status(1000.0)
+    vender: str = '-1'
+    color_value: str = '-1'
+    material_type: str = '-1'
+    remain_material_color: NoneType = None
+    remain_material_type: NoneType = None
+    remain_material_velocity: NoneType = None

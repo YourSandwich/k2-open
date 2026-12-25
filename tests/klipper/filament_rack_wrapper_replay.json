@@ -1,0 +1,885 @@
+{
+ "format": "rack-replay-corpus 1",
+ "note": "sources name run dirs on the host that built the corpus, outside the repository",
+ "stages": [
+  {
+   "stage": "flow6_s1",
+   "seed": "none",
+   "config": {
+    "not_pin": "!PA5"
+   },
+   "sections": {
+    "motor_control": {
+     "overcurrent_switch": "0",
+     "switch": "1",
+     "retries": "4",
+     "cut_pos_offset": "0.4",
+     "motor_closed_loop": "x,y,z,z1,e",
+     "motor_x_dir": "PB9,0",
+     "motor_x_step": "PB10,0",
+     "motor_x_stall": "PB11",
+     "motor_y_dir": "!PB7,0",
+     "motor_y_step": "PB8,0",
+     "motor_y_stall": "PB12",
+     "motor_z_dir": "PB5,0",
+     "motor_z_step": "PB6,1",
+     "motor_z_stall": "PB13",
+     "motor_z1_dir": "PA1,1",
+     "motor_z1_step": "PB15,1",
+     "motor_z1_stall": "PA10",
+     "motor_e_stall": "nozzle_mcu:PB12",
+     "x_controller_pos_loop_pid_param_kp": "100",
+     "x_controller_spd_loop_pid_param_kp": "0.028",
+     "x_controller_spd_loop_pid_param_ki": "6.0",
+     "x_controller_cur_loop_pid_param_kp": "2.5",
+     "x_controller_cur_loop_pid_param_ki": "200.0",
+     "x_controller_leso_param_b0k": "1.0",
+     "x_controller_leso_param_z3k": "0",
+     "x_controller_leso_param_wp": "4000",
+     "x_controller_leso_param_ws": "4000",
+     "x_controller_leso_param_wd": "400",
+     "x_protection_param_prt_track_max_err": "0.3",
+     "x_protection_param_prt_track_err_time": "0.1",
+     "x_stall_pos_err_rad_for_slicer": "0.016375",
+     "y_controller_pos_loop_pid_param_kp": "300",
+     "y_controller_spd_loop_pid_param_kp": "0.028",
+     "y_controller_spd_loop_pid_param_ki": "6.0",
+     "y_controller_cur_loop_pid_param_kp": "2.5",
+     "y_controller_cur_loop_pid_param_ki": "200.0",
+     "y_controller_leso_param_b0k": "1.0",
+     "y_controller_leso_param_z3k": "0",
+     "y_controller_leso_param_wp": "4000",
+     "y_controller_leso_param_ws": "4000",
+     "y_controller_leso_param_wd": "400",
+     "y_protection_param_prt_track_max_err": "0.3",
+     "y_protection_param_prt_track_err_time": "0.1",
+     "y_stall_pos_err_rad_for_slicer": "0.016375",
+     "z_controller_pos_loop_pid_param_kp": "100",
+     "z_controller_spd_loop_pid_param_kp": "0.035",
+     "z_controller_spd_loop_pid_param_ki": "2.0",
+     "z_controller_cur_loop_pid_param_kp": "2.5",
+     "z_controller_cur_loop_pid_param_ki": "200.0",
+     "z_controller_leso_param_b0k": "1.0",
+     "z_controller_leso_param_z3k": "0",
+     "z_controller_leso_param_wp": "4000",
+     "z_controller_leso_param_ws": "4000",
+     "z_controller_leso_param_wd": "400",
+     "z_protection_param_prt_track_max_err": "0.3",
+     "z_protection_param_prt_track_err_time": "0.1",
+     "z1_controller_pos_loop_pid_param_kp": "100",
+     "z1_controller_spd_loop_pid_param_kp": "0.035",
+     "z1_controller_spd_loop_pid_param_ki": "2.0",
+     "z1_controller_cur_loop_pid_param_kp": "2.5",
+     "z1_controller_cur_loop_pid_param_ki": "200.0",
+     "z1_controller_leso_param_b0k": "1.0",
+     "z1_controller_leso_param_z3k": "0",
+     "z1_controller_leso_param_wp": "4000",
+     "z1_controller_leso_param_ws": "4000",
+     "z1_controller_leso_param_wd": "400",
+     "z1_protection_param_prt_track_max_err": "0.3",
+     "z1_protection_param_prt_track_err_time": "0.1"
+    }
+   },
+   "runs": [
+    {
+     "run": "~/.cache/k2-open/boot/runs/flow6_s1-0stock-r0.05-1",
+     "sha256": {
+      "klippy.log": "3e359a75997530abc2a56a9438fb89569ef31aa6df03288e8bf68467e4a9653e",
+      "userdata/box/remain_material_data.json": "7a0f9272c2f96a4d67cc526821ab52cb663e6ae9499b1404721a8206674b9b3b",
+      "status-1-ready.json": "3542b7c1b5e0e14f44c840358159371c58191d81573004eaf70d6592393ca851",
+      "status-2-disconnect.json": "eaf8da5be58539800c622ae0f9dd05b0aa9b450fd3f9b633ee20577cfd93125d",
+      "userland/gcode.jsonl": "4cf0aba2e6c4a1fff3f6904e1ff234550424d025e94d508716f4a14edef83a4c",
+      "rs485.bin": "c02f70bc477c394c5bf84b93d7466add010cbd287925cdbfeef901e0c62a91e4",
+      "rs485.rx": "28b5cd5eabaaf406745869d8d6f736040477357a3157a69825e362bf779cd1be"
+     }
+    },
+    {
+     "run": "~/.cache/k2-open/boot/runs/flow6_s1-1stock-r0.05-1",
+     "sha256": {
+      "klippy.log": "703a7d59d7c690401d27d0d1882b2922f52d5430fe02a4ba0fb4d1faf7920a12",
+      "userdata/box/remain_material_data.json": "7a0f9272c2f96a4d67cc526821ab52cb663e6ae9499b1404721a8206674b9b3b",
+      "status-1-ready.json": "b71d4a6d71643110dee74d36b9eef6b85cab0fa700d10f7ea9d69de70dfb6bc9",
+      "status-2-disconnect.json": "bf4a01c81ff617008798cecff57b6800fdac04261dbf37fef39156c61086322d",
+      "userland/gcode.jsonl": "956ed1b5df0deeb968dc640726bf6dc0077ad2d7dd1d7f2d36097d32325075ab",
+      "rs485.bin": "5b494c64887467edd507bc105b3a7549576c1cd11d2fbd75bfa0b46df8845a7f",
+      "rs485.rx": "2ee3427768c108d2bf0ff1442d33645cb7a6ddacfc682f947e85a390bf1f4631"
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "FilamentRackWrapper.__init__/flow6_s1_1",
+     "kind": "init",
+     "inputs": {
+      "remain": null,
+      "db": null
+     },
+     "expect_status": null,
+     "expect_lines": [
+      [
+       "INFO",
+       "[filament rack] not_pin: !PA5"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s1-0stock-r0.05-1": [
+       2085
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s1-1stock-r0.05-1": [
+       2085
+      ]
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.find_objs/flow6_s1_2",
+     "kind": "find_objs",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": null
+     },
+     "expect_status": {
+      "color_value": "-1",
+      "material_type": "-1",
+      "remain_material_color": null,
+      "remain_material_type": null,
+      "remain_material_velocity": 360,
+      "vender": "-1"
+     },
+     "expect_lines": [
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s1-0stock-r0.05-1": [
+       2221
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s1-1stock-r0.05-1": [
+       2221
+      ]
+     }
+    },
+    {
+     "name": "RemainMaterial.save/flow6_s1_3",
+     "kind": "save",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": null,
+      "args": [
+       "-1",
+       "-1"
+      ]
+     },
+     "expect_status": null,
+     "expect_lines": [
+      [
+       "INFO",
+       "save: color: -1, type: -1"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s1-0stock-r0.05-1": [
+       6291,
+       6292
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s1-1stock-r0.05-1": [
+       6270,
+       6271
+      ]
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.cmd_filament_rack_flush/flow6_s1_4",
+     "kind": "flush",
+     "inputs": {
+      "remain": [
+       "-1",
+       "-1"
+      ],
+      "db": null,
+      "rack_data": {
+       "vender": "-1",
+       "color_value": "-1",
+       "material_type": "-1"
+      },
+      "lengths": [
+       90,
+       70
+      ]
+     },
+     "expect_status": {
+      "color_value": "-1",
+      "material_type": "-1",
+      "remain_material_color": "-1",
+      "remain_material_type": "-1",
+      "remain_material_velocity": 360,
+      "vender": "-1"
+     },
+     "expect_box_calls": [
+      {
+       "length": 90.0,
+       "velocity": 360.0,
+       "first": true
+      },
+      {
+       "length": 70.0,
+       "velocity": 360.0,
+       "first": false
+      }
+     ],
+     "expect_lines": [
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ],
+      [
+       "INFO",
+       "hys: remain_material.color: -1, remain_material.type: -1, filament_rack_data: {'vender': '-1', 'color_value': '-1', 'material_type': '-1'}, remain_max_temp = 220, remain_temp = 220, current_max_temp = 220, current_temp = 220, "
+      ],
+      [
+       "RESPOND",
+       "hys: flush_length: 140, length_list: [90, 70], temp: 220, max_temp: 220"
+      ],
+      [
+       "INFO",
+       "save: color: -1, type: -1"
+      ],
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s1-0stock-r0.05-1": [
+       6906,
+       6907,
+       6908,
+       6909,
+       6910,
+       6911,
+       6912,
+       6913,
+       6914,
+       7246,
+       7247
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s1-1stock-r0.05-1": [
+       6850,
+       6851,
+       6852,
+       6853,
+       6854,
+       6855,
+       6856,
+       6857,
+       6858,
+       7203,
+       7204
+      ]
+     }
+    }
+   ],
+   "mutants": [
+    {
+     "name": "FilamentRackWrapper.__init__/flow6_s1_1_mutant",
+     "of": "FilamentRackWrapper.__init__/flow6_s1_1",
+     "kind": "init",
+     "inputs": {
+      "remain": null,
+      "db": null,
+      "config": {
+       "not_pin": "PA0"
+      }
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.find_objs/flow6_s1_2_mutant",
+     "of": "FilamentRackWrapper.find_objs/flow6_s1_2",
+     "kind": "find_objs",
+     "inputs": {
+      "remain": [
+       null,
+       "006002"
+      ],
+      "db": null
+     }
+    },
+    {
+     "name": "RemainMaterial.save/flow6_s1_3_mutant",
+     "of": "RemainMaterial.save/flow6_s1_3",
+     "kind": "save",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": null,
+      "args": [
+       "-1",
+       "006002"
+      ]
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.cmd_filament_rack_flush/flow6_s1_4_mutant",
+     "of": "FilamentRackWrapper.cmd_filament_rack_flush/flow6_s1_4",
+     "kind": "flush",
+     "inputs": {
+      "remain": [
+       "-1",
+       "006002"
+      ],
+      "db": null,
+      "rack_data": {
+       "vender": "-1",
+       "color_value": "-1",
+       "material_type": "-1"
+      },
+      "lengths": [
+       90,
+       70
+      ]
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.cmd_filament_rack_flush/flow6_s1_4_rack_data_mutant",
+     "of": "FilamentRackWrapper.cmd_filament_rack_flush/flow6_s1_4",
+     "kind": "flush",
+     "inputs": {
+      "remain": [
+       "-1",
+       "-1"
+      ],
+      "db": null,
+      "rack_data": {
+       "vender": "-1",
+       "color_value": "-1",
+       "material_type": "006002"
+      },
+      "lengths": [
+       90,
+       70
+      ]
+     }
+    }
+   ],
+   "counts": [
+    {
+     "kind": "construction",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "find_objs at klippy:ready, with the ready status",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "RemainMaterial.save from box",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "FILAMENT_RACK_FLUSH (1 sent by the client)",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "getter lines outside the rack events",
+     "found": 9,
+     "replayed": 0,
+     "reason": "box's own getters log the same strings (klipper/modules/box_wrapper.py:2336-2473), and the decode's consumer table shows no other blob calls the rack's; the rack's own getter calls are replayed inside its events: get_velocity after each save and at find_objs (py 52, 121) and the getter lines before a FLUSH line"
+    },
+    {
+     "kind": "bus frames to 0x11 (rs485.bin)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "no rack is fitted, and the emulator answers no 0x11 frame"
+    },
+    {
+     "kind": "bus frames from 0x11 (rs485.rx)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "no rack is fitted, and the emulator answers no 0x11 frame"
+    },
+    {
+     "kind": "the bus request or the button (send_data)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_SET_TEMP",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_MODIFY",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_SAVE_FAN sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "FILAMENT_RACK_RESTORE_FAN sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "FILAMENT_RACK_PRE_FLUSH sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "SET_COOL_TEMP sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs only 'unknown action', and only while printing (klipper/modules/filament_rack_wrapper.py:236-237), a string box logs too; so neither a client call nor a macro call has a line of its own to hold stock to"
+    },
+    {
+     "kind": "auto_addr:start (enable_get_filament)",
+     "found": null,
+     "replayed": 0,
+     "reason": "logs nothing; not observable in klippy.log"
+    }
+   ]
+  },
+  {
+   "stage": "flow6_s2",
+   "seed": "rootfs-db",
+   "config": {
+    "not_pin": "!PA5"
+   },
+   "sections": {
+    "motor_control": {
+     "overcurrent_switch": "0",
+     "switch": "1",
+     "retries": "4",
+     "cut_pos_offset": "0.4",
+     "motor_closed_loop": "x,y,z,z1,e",
+     "motor_x_dir": "PB9,0",
+     "motor_x_step": "PB10,0",
+     "motor_x_stall": "PB11",
+     "motor_y_dir": "!PB7,0",
+     "motor_y_step": "PB8,0",
+     "motor_y_stall": "PB12",
+     "motor_z_dir": "PB5,0",
+     "motor_z_step": "PB6,1",
+     "motor_z_stall": "PB13",
+     "motor_z1_dir": "PA1,1",
+     "motor_z1_step": "PB15,1",
+     "motor_z1_stall": "PA10",
+     "motor_e_stall": "nozzle_mcu:PB12",
+     "x_controller_pos_loop_pid_param_kp": "100",
+     "x_controller_spd_loop_pid_param_kp": "0.028",
+     "x_controller_spd_loop_pid_param_ki": "6.0",
+     "x_controller_cur_loop_pid_param_kp": "2.5",
+     "x_controller_cur_loop_pid_param_ki": "200.0",
+     "x_controller_leso_param_b0k": "1.0",
+     "x_controller_leso_param_z3k": "0",
+     "x_controller_leso_param_wp": "4000",
+     "x_controller_leso_param_ws": "4000",
+     "x_controller_leso_param_wd": "400",
+     "x_protection_param_prt_track_max_err": "0.3",
+     "x_protection_param_prt_track_err_time": "0.1",
+     "x_stall_pos_err_rad_for_slicer": "0.016375",
+     "y_controller_pos_loop_pid_param_kp": "300",
+     "y_controller_spd_loop_pid_param_kp": "0.028",
+     "y_controller_spd_loop_pid_param_ki": "6.0",
+     "y_controller_cur_loop_pid_param_kp": "2.5",
+     "y_controller_cur_loop_pid_param_ki": "200.0",
+     "y_controller_leso_param_b0k": "1.0",
+     "y_controller_leso_param_z3k": "0",
+     "y_controller_leso_param_wp": "4000",
+     "y_controller_leso_param_ws": "4000",
+     "y_controller_leso_param_wd": "400",
+     "y_protection_param_prt_track_max_err": "0.3",
+     "y_protection_param_prt_track_err_time": "0.1",
+     "y_stall_pos_err_rad_for_slicer": "0.016375",
+     "z_controller_pos_loop_pid_param_kp": "100",
+     "z_controller_spd_loop_pid_param_kp": "0.035",
+     "z_controller_spd_loop_pid_param_ki": "2.0",
+     "z_controller_cur_loop_pid_param_kp": "2.5",
+     "z_controller_cur_loop_pid_param_ki": "200.0",
+     "z_controller_leso_param_b0k": "1.0",
+     "z_controller_leso_param_z3k": "0",
+     "z_controller_leso_param_wp": "4000",
+     "z_controller_leso_param_ws": "4000",
+     "z_controller_leso_param_wd": "400",
+     "z_protection_param_prt_track_max_err": "0.3",
+     "z_protection_param_prt_track_err_time": "0.1",
+     "z1_controller_pos_loop_pid_param_kp": "100",
+     "z1_controller_spd_loop_pid_param_kp": "0.035",
+     "z1_controller_spd_loop_pid_param_ki": "2.0",
+     "z1_controller_cur_loop_pid_param_kp": "2.5",
+     "z1_controller_cur_loop_pid_param_ki": "200.0",
+     "z1_controller_leso_param_b0k": "1.0",
+     "z1_controller_leso_param_z3k": "0",
+     "z1_controller_leso_param_wp": "4000",
+     "z1_controller_leso_param_ws": "4000",
+     "z1_controller_leso_param_wd": "400",
+     "z1_protection_param_prt_track_max_err": "0.3",
+     "z1_protection_param_prt_track_err_time": "0.1"
+    }
+   },
+   "runs": [
+    {
+     "run": "~/.cache/k2-open/boot/runs/flow6_s2-0stock-r0.06-1",
+     "sha256": {
+      "klippy.log": "892aaf9207d3bd392d46eb9ee2ffd6e5c39944695d875ac7f2aa381ab9d85a74",
+      "userdata/box/material_database.json": "b6b104446cd78d7a02171b8da1e332c3aa347681a46a56cce54a44d1d6900344",
+      "userdata/box/remain_material_data.json": "dc0a65b9b0f88bd568da5e8bd5e5aafedaa97ed1dc525d161bdb8a0809e3a1b0",
+      "status-1-ready.json": "691b300f0602b01cfcc8e429eae2672def1f572c04cc29528c4fdc25fe440a24",
+      "status-2-disconnect.json": "42b4b8b02fbcbdd827818632c9bfdff273ff68b7acf588dda8566fd9b22a7256",
+      "userland/gcode.jsonl": "37d1bf4c9f77debc67cc0d798a22832a92b5ca81ed79dddb8583903844df7773",
+      "rs485.bin": "646da05c5a49ed95a648331778afc6cbd233d5e6b427b840cef668761e952d19",
+      "rs485.rx": "2ce2b7856af712837267ed543bb4db6a83c8354bc827ec5b71367b3bc00d5a18"
+     }
+    },
+    {
+     "run": "~/.cache/k2-open/boot/runs/flow6_s2-1stock-r0.06-1",
+     "sha256": {
+      "klippy.log": "3b327cabfc3bdd53d1ec5355583bcd8b0cf54d595691c4c1294d2850e45bb273",
+      "userdata/box/material_database.json": "b6b104446cd78d7a02171b8da1e332c3aa347681a46a56cce54a44d1d6900344",
+      "userdata/box/remain_material_data.json": "dc0a65b9b0f88bd568da5e8bd5e5aafedaa97ed1dc525d161bdb8a0809e3a1b0",
+      "status-1-ready.json": "9af9e4e16484d646ea41ba6e6e10ed6b28189c9a4047da365010c0fcb2dc9a0e",
+      "status-2-disconnect.json": "a07a401a2fb2d354b9d34cb399c1156bb877de1b37cd9d7a27ca1a169ad747d4",
+      "userland/gcode.jsonl": "7c323c2ec125975db3a1bcb1a465b9d94534bb3f4ff2eaec36c92e922886e43d",
+      "rs485.bin": "3ccbb972153093836fd623a7595f5b9a8eaa982aebb6250b90b3409c0d37be40",
+      "rs485.rx": "fe6224ce60f755b6f7a1091b485483d0daf3b4bea74bd908eb1e1c8679c8907c"
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "FilamentRackWrapper.__init__/flow6_s2_1",
+     "kind": "init",
+     "inputs": {
+      "remain": null,
+      "db": "rootfs"
+     },
+     "expect_status": null,
+     "expect_lines": [
+      [
+       "INFO",
+       "[filament rack] not_pin: !PA5"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s2-0stock-r0.06-1": [
+       2085
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s2-1stock-r0.06-1": [
+       2085
+      ]
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.find_objs/flow6_s2_2",
+     "kind": "find_objs",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": "rootfs"
+     },
+     "expect_status": {
+      "color_value": "-1",
+      "material_type": "-1",
+      "remain_material_color": null,
+      "remain_material_type": null,
+      "remain_material_velocity": 360,
+      "vender": "-1"
+     },
+     "expect_lines": [
+      [
+       "WARNING",
+       "failed to obtain consumable type"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s2-0stock-r0.06-1": [
+       2221
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s2-1stock-r0.06-1": [
+       2222
+      ]
+     }
+    },
+    {
+     "name": "RemainMaterial.save/flow6_s2_3",
+     "kind": "save",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": "rootfs",
+      "args": [
+       "0ff1e1e",
+       "000003"
+      ]
+     },
+     "expect_status": null,
+     "expect_lines": [
+      [
+       "INFO",
+       "save: color: 0ff1e1e, type: 000003"
+      ],
+      [
+       "RESPOND",
+       "max_volumetric_speed: 16"
+      ],
+      [
+       "INFO",
+       "get material extrusion speed: 6"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s2-0stock-r0.06-1": [
+       6161,
+       6162,
+       6163
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s2-1stock-r0.06-1": [
+       6165,
+       6166,
+       6167
+      ]
+     }
+    },
+    {
+     "name": "RemainMaterial.save/flow6_s2_4",
+     "kind": "save",
+     "inputs": {
+      "remain": [
+       "0ff1e1e",
+       "000003"
+      ],
+      "db": "rootfs",
+      "args": [
+       "0000000",
+       "006002"
+      ]
+     },
+     "expect_status": {
+      "color_value": "-1",
+      "material_type": "-1",
+      "remain_material_color": "0000000",
+      "remain_material_type": "006002",
+      "remain_material_velocity": 575.0,
+      "vender": "-1"
+     },
+     "expect_lines": [
+      [
+       "INFO",
+       "save: color: 0000000, type: 006002"
+      ],
+      [
+       "RESPOND",
+       "max_volumetric_speed: 23"
+      ],
+      [
+       "INFO",
+       "get material extrusion speed: 9"
+      ]
+     ],
+     "source": {
+      "~/.cache/k2-open/boot/runs/flow6_s2-0stock-r0.06-1": [
+       7814,
+       7815,
+       7816
+      ],
+      "~/.cache/k2-open/boot/runs/flow6_s2-1stock-r0.06-1": [
+       7804,
+       7805,
+       7806
+      ]
+     }
+    }
+   ],
+   "mutants": [
+    {
+     "name": "FilamentRackWrapper.__init__/flow6_s2_1_mutant",
+     "of": "FilamentRackWrapper.__init__/flow6_s2_1",
+     "kind": "init",
+     "inputs": {
+      "remain": null,
+      "db": "rootfs",
+      "config": {
+       "not_pin": "PA0"
+      }
+     }
+    },
+    {
+     "name": "FilamentRackWrapper.find_objs/flow6_s2_2_mutant",
+     "of": "FilamentRackWrapper.find_objs/flow6_s2_2",
+     "kind": "find_objs",
+     "inputs": {
+      "remain": [
+       null,
+       "006002"
+      ],
+      "db": "rootfs"
+     }
+    },
+    {
+     "name": "RemainMaterial.save/flow6_s2_3_mutant",
+     "of": "RemainMaterial.save/flow6_s2_3",
+     "kind": "save",
+     "inputs": {
+      "remain": [
+       null,
+       null
+      ],
+      "db": "rootfs",
+      "args": [
+       "0ff1e1e",
+       "006002"
+      ]
+     }
+    }
+   ],
+   "counts": [
+    {
+     "kind": "construction",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "find_objs at klippy:ready, with the ready status",
+     "found": 1,
+     "replayed": 1,
+     "reason": ""
+    },
+    {
+     "kind": "RemainMaterial.save from box",
+     "found": 2,
+     "replayed": 2,
+     "reason": ""
+    },
+    {
+     "kind": "FILAMENT_RACK_FLUSH (0 sent by the client)",
+     "found": 0,
+     "replayed": 0,
+     "reason": ""
+    },
+    {
+     "kind": "getter lines outside the rack events",
+     "found": 18,
+     "replayed": 0,
+     "reason": "box's own getters log the same strings (klipper/modules/box_wrapper.py:2336-2473), and the decode's consumer table shows no other blob calls the rack's; the rack's own getter calls are replayed inside its events: get_velocity after each save and at find_objs (py 52, 121) and the getter lines before a FLUSH line"
+    },
+    {
+     "kind": "bus frames to 0x11 (rs485.bin)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "no rack is fitted, and the emulator answers no 0x11 frame"
+    },
+    {
+     "kind": "bus frames from 0x11 (rs485.rx)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "no rack is fitted, and the emulator answers no 0x11 frame"
+    },
+    {
+     "kind": "the bus request or the button (send_data)",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_SET_TEMP",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_MODIFY",
+     "found": 0,
+     "replayed": 0,
+     "reason": "none in the records; a run with one is refused, since this corpus does not build it"
+    },
+    {
+     "kind": "FILAMENT_RACK_SAVE_FAN sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "FILAMENT_RACK_RESTORE_FAN sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "FILAMENT_RACK_PRE_FLUSH sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs nothing, so neither a client call nor a macro call has a line to hold stock to"
+    },
+    {
+     "kind": "SET_COOL_TEMP sent by the client",
+     "found": 0,
+     "replayed": 0,
+     "reason": "logs only 'unknown action', and only while printing (klipper/modules/filament_rack_wrapper.py:236-237), a string box logs too; so neither a client call nor a macro call has a line of its own to hold stock to"
+    },
+    {
+     "kind": "auto_addr:start (enable_get_filament)",
+     "found": null,
+     "replayed": 0,
+     "reason": "logs nothing; not observable in klippy.log"
+    }
+   ]
+  }
+ ]
+}

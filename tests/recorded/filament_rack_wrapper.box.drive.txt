@@ -1,0 +1,173 @@
+== BoxAction.find_objs/binds
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  => True
+  -- attributes
+  -- files
+== BoxAction.get_flush_temp/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_material_target_temp(type='101001') -> 215
+  box_action.get_material_target_temp('T1B') -> 250
+  box.gcode.respond_info('flush_temp: 250') -> <box.gcode.respond_info()>
+  => (215, 250, 250)
+  -- attributes
+  -- files
+== BoxAction.get_flush_max_temp/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_material_target_max_temp(type='101001') -> 240
+  box_action.get_material_target_max_temp('T1B') -> 270
+  box.gcode.respond_info('flush_max_temp: 270') -> <box.gcode.respond_info()>
+  => (240, 270, 270)
+  -- attributes
+  -- files
+== BoxAction.set_temp/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_material_target_temp(tnn='T1A', type='101001') -> <box_action.get_material_target_temp()>
+  box_action.quickly_wait_heating(<box_action.get_material_target_temp()>) !! RuntimeError: stop after the census read
+  !! RuntimeError: stop after the census read
+  -- attributes
+  -- files
+== BoxAction.cut_material/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_save.save_fan() -> <box_save.save_fan()>
+  box_action.get_material_target_temp(tnn='T1A', type='101001') -> 215
+  box.gcode.run_script_from_command('M104 S215.00') !! RuntimeError: stop after the census read
+  !! RuntimeError: stop after the census read
+  -- attributes
+  -- files
+== BoxAction.move_to_cut/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_material_max_extrusion_speed(type='101001') !! RuntimeError: stop after the census read
+  !! RuntimeError: stop after the census read
+  -- attributes
+  -- files
+== MultiColorMeterialBoxWrapper.is_different_type_material/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_material_type('T1A', type='101001') -> 'PLA'
+  box_action.get_material_type('T1B') -> 'PLA'
+  box_action.get_material_target_temp(tnn='T1A', type='101001') -> 215
+  box_action.get_material_target_temp(tnn='T1B') -> 250
+  => True
+  -- attributes
+  -- files
+== MultiColorMeterialBoxWrapper.get_flush_len/color_None
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  logging.INFO: last_tnn is none and save color is none
+  => 50
+  -- attributes
+  -- files
+== MultiColorMeterialBoxWrapper.get_flush_len/color_set
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_state.get_Tnn_content('T1B') -> {'addr': 1, 'num': 0}
+  box_state.get_Tn_data(1, 'color_value', 0) -> '000FF00'
+  logging.WARNING: convert_scv err, cv: [255, 0, 0]
+  logging.WARNING: [warning] do not get flush_len check the color_value of last_tnn(None) and current(T1B)
+  => 50
+  -- attributes
+  -- files
+== MultiColorMeterialBoxWrapper.material_change_flush/calls_save
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box.gcode.run_script_from_command('M106 P0 S50') -> <box.gcode.run_script_from_command()>
+  box.gcode.run_script_from_command('M400') -> <box.gcode.run_script_from_command()>
+  wrapper.get_flush_len('T1A', 'T1B') -> 140
+  box_action.get_flush_velocity('T1A', 'T1B') -> (300, 300)
+  box_action.get_flush_temp('T1A', 'T1B') -> (215, 250, 250)
+  box_action.get_flush_max_temp('T1A', 'T1B') -> (240, 270, 270)
+  box_action.quickly_wait_heating(250) -> <box_action.quickly_wait_heating()>
+  box_action.material_flush(140, 300, 250, 250, 300, 'T1B') -> <box_action.material_flush()>
+  box_state.get_Tnn_content('T1B') -> {'addr': 1, 'num': 0}
+  box_state.get_Tn_data(1, 'color_value', 0) -> '000FF00'
+  box_state.get_Tn_data(1, 'material_type', 0) -> '106002'
+  -> RemainMaterial.save(color='000FF00', type='106002')
+    logging.ERROR: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/UDISK/creality/userdata/box/rm.json'
+    logging.INFO: save: color: 000FF00, type: 106002
+    -> RemainMaterial.get_velocity()
+      config.get_printer() -> <printer>
+      printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+      -> FilamentRackWrapper.get_material_target_speed(type='106002')
+        logging.WARNING: get material extrusion speed fail
+      <- FilamentRackWrapper.get_material_target_speed => 360
+    <- RemainMaterial.get_velocity => None
+  <- RemainMaterial.save => None
+  box.gcode.run_script_from_command('M104 S250') -> <box.gcode.run_script_from_command()>
+  => True
+  -- attributes
+  ~ remain_material.color: '0FF0000' -> '000FF00'
+  ~ remain_material.type: '101001' -> '106002'
+  ~ remain_material.velocity: None -> 360
+  -- files
+  + /mnt/UDISK/creality/userdata/box/rm.json: '{"remain_material": {"color": "000FF00", "type": "106002"}}'
+== MultiColorMeterialBoxWrapper.flush_material/truthy
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.go_to_extrude_pos() -> <box_action.go_to_extrude_pos()>
+  box_action.get_material_max_extrusion_speed(type='101001') !! RuntimeError: stop after the census read
+  !! RuntimeError: stop after the census read
+  -- attributes
+  -- files
+== MultiColorMeterialBoxWrapper.box_end/reads_type
+  printer.lookup_object('toolhead') -> <toolhead>
+  printer.lookup_object('gcode_move', None) -> <gcode_move>
+  printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+  printer.lookup_object('print_stats') -> <print_stats>
+  printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+  printer.lookup_object('filament_rack') -> <extras.filament_rack_wrapper.FilamentRackWrapper object>
+  box_action.get_filament_sensor_detect() -> True
+  box_action.go_to_extrude_pos() -> <box_action.go_to_extrude_pos()>
+  box_action.get_material_target_temp(tnn='T1A', type='101001') !! RuntimeError: stop after the census read
+  !! RuntimeError: stop after the census read
+  -- attributes
+  -- files
