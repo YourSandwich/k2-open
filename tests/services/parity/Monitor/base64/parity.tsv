@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock Monitor 1.1.8.0, 0x16f8c-0x17200.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/Monitor/base64/parity.tsv
+stock	usr/bin/Monitor	559ea8206bde7ff7bbd01e5f1a8b87680453ea9140aed9275f5da6e147d81038
+source	programs/master_server/utils/base64.c
+func	0x16f8c	0x17088	Base64_decode
+func	0x17088	0x17180	Base64_encode
+func	0x17180	0x171e8	Base64_decodeLength
+func	0x171e8	0x17200	Base64_encodeLength

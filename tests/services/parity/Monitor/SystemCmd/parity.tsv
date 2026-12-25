@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock Monitor 1.1.8.0, 0x14a2c-0x16f8c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/Monitor/SystemCmd/parity.tsv
+stock	usr/bin/Monitor	559ea8206bde7ff7bbd01e5f1a8b87680453ea9140aed9275f5da6e147d81038
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x14a2c	0x14b00	SystemCmdAesEncrypt
+func	0x14b00	0x14bd4	SystemCmdAesDecrypt
+func	0x14bd4	0x14c0c	CompareFileTime
+func	0x14c0c	0x14c20	SystemCmdJpegErrorExit
+func	0x14c20	0x14e2c	LoadJPG
+func	0x14e2c	0x15138	PutPNG
+func	0x15138	0x15490	CountProtobufMessageFieldsRecursive
+func	0x15490	0x15630	SystemCmdGetOutputTimeout.part.1
+func	0x15630	0x1565c	SystemCmdGetClock
+func	0x1565c	0x156f8	SystemCmdEncryptEncode
+func	0x156f8	0x15784	SystemCmdDecodeDecrypt
+func	0x15784	0x157cc	SystemCmdWriteEncryptedFile
+func	0x157cc	0x15864	SystemCmdReadEncryptedFile
+func	0x15864	0x15988	SystemCmdRegexMatch
+func	0x15988	0x15a04	SystemCmdCopyMatch
+func	0x15a04	0x15a68	SystemCmdEndsWith
+func	0x15a68	0x15b34	SystemCmdLogMatches
+func	0x15b34	0x15c9c	SystemCmdGetLastFileNumber
+func	0x15c9c	0x15cd0	SystemCmdReverseText
+func	0x15cd0	0x15d20	SystemCmdGetOutputTimeout
+func	0x15d20	0x15d28	SystemCmdGetOutput
+func	0x15d28	0x15dcc	SystemCmdGetFileMd5
+func	0x15dcc	0x1607c	SystemCmdGetNetInfo
+func	0x1607c	0x160ac	SystemCmdJsonGet
+func	0x160ac	0x161c0	SystemCmdJsonRead
+func	0x161c0	0x161f8	SystemCmdFormatTime
+func	0x161f8	0x16398	SystemCmdShmOpen
+func	0x16398	0x16438	SystemCmdShmClose
+func	0x16438	0x164c8	SystemCmdShmWrite
+func	0x164c8	0x1653c	SystemCmdShmRead
+func	0x1653c	0x16594	SystemCmdShmRelease
+func	0x16594	0x168b0	SystemCmdWriteDeviceInfo
+func	0x168b0	0x1694c	SystemCmdRemoveLogArchives
+func	0x1694c	0x16a1c	SystemCmdJpgToPng
+func	0x16a1c	0x16b58	SystemCmdVersionToNumber
+func	0x16b58	0x16b8c	SystemCmdVersionNewer
+func	0x16b8c	0x16c04	SystemCmdFileContains
+func	0x16c04	0x16d2c	SystemCmdKeepNewestJpg
+func	0x16d2c	0x16e40	ActiveRestartAppServer
+func	0x16e40	0x16eb8	ActiveRestartDisplayServer
+func	0x16eb8	0x16f30	ActiveRestartMasterServer
+func	0x16f30	0x16f68	SystemCmdCountText
+func	0x16f68	0x16f8c	CountProtobufMessageFields
+extern	0x16f8c	Base64_decode
+extern	0x17088	Base64_encode
+extern	0x13f70	FileManagerWriteFile
+extern	0x14040	FileManagerReadFile
+extern	0x14130	FileManagerGetFileSize
+extern	0x141ec	FileManagerGetSystemConfigPath
+extern	0x141f8	FileManagerGetSystemVersionPath
+extern	0x1421c	FileManagerGetTbInfoPath
+extern	0x14234	FileManagerGetUserInfoPath
+extern	0x142b8	FileManagerGetLogPath
+extern	0x1442c	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x14678	FileManagerGetMachineProductionInfoPath
+extern	0x17260	stat
+extern	0x17270	fstat

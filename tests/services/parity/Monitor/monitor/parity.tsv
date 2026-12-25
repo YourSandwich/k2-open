@@ -1,0 +1,18 @@
+# programs/services/Monitor/UserMain/monitor.c against stock Monitor 1.1.8.0: main in 0x11f20-0x11fbc, the watch in 0x120ac-0x122b4.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/Monitor/monitor/parity.tsv
+# Monitor 0x120ac is compared by same_steps.py: stock loads the text for report.sh under the condition in front of a jump, gcc puts the
+# load behind the jump for every form tried. The other 116 instructions are the same.
+stock	usr/bin/Monitor	559ea8206bde7ff7bbd01e5f1a8b87680453ea9140aed9275f5da6e147d81038
+source	programs/services/Monitor/UserMain/monitor.c
+func	0x11f20	0x11fbc	main
+extern	0x120ac	Monitor
+steps	0x120ac	0x122b4
+extern	0x122b4	FileManagerInit
+extern	0x13da8	FileManagerMakeWorkDirs
+extern	0x141ec	FileManagerGetSystemConfigPath
+extern	0x142b8	FileManagerGetLogPath
+extern	0x1442c	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x1454c	FileManagerGetUserAgreeRootPath
+extern	0x15d20	SystemCmdGetOutput
+extern	0x2a008	services
+extern	0x2a28c	monitorThread
