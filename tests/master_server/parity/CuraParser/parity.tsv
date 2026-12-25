@@ -1,0 +1,9 @@
+# programs/master_server/Control/GcodeParser/CuraParser.c against stock master-server 1.1.8.0, 0x101b54-0x101db8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/CuraParser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeParser/CuraParser.c
+func	0x101b54	0x101c1c	AiModeName
+func	0x101c1c	0x101d80	AiModeFromName
+func	0x101d80	0x101db4	CuraMatch
+extern	0x101fe4	GcodeFindName
+extern	0x23f498	names

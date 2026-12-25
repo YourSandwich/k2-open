@@ -1,0 +1,11 @@
+# Static parity table of programs/master_server/Control/GcodeParser/GcodeParser.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/GcodeParser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeParser/GcodeParser.c
+func	0x103958	0x103a20	AiModeName
+func	0x103a20	0x103b84	AiModeFromName
+func	0x103b84	0x103d88	GcodeParserGetByGrep
+func	0x103d88	0x103e8c	GcodeParserGetByName
+func	0x103e8c	0x103f3c	GcodeParserGetByLine
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x23f624	gcodeParsers

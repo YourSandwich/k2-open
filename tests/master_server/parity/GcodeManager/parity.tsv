@@ -1,0 +1,91 @@
+# programs/master_server/Control/GcodeManager.c against stock master-server 1.1.8.0, 0xafe98-0xb5bc0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/GcodeManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeManager.c
+func	0xafe98	0xaff60	AiModeName
+func	0xaff60	0xb00c4	AiModeFromName
+func	0xb00c4	0xb00e8	GcodeManagerIsUnpacking
+func	0xb00e8	0xb0244	GcodeManagerIsUnpackedDir
+func	0xb0244	0xb032c	GcodeManagerTo3mfFile
+func	0xb032c	0xb0414	GcodeManagerTo3mfDir
+func	0xb0414	0xb0574	FindFile
+func	0xb0574	0xb060c	GetListedFile
+func	0xb060c	0xb06e8	GetUnchangedFile
+func	0xb06e8	0xb07d0	NeedsUnpacking
+func	0xb07d0	0xb0860	IsGcodeOrPicture
+func	0xb0860	0xb08c4	IsRenamedGcode
+func	0xb08c4	0xb1224	Unpack3mf
+func	0xb1224	0xb12a4	IsFolder
+func	0xb12a4	0xb14a4	RemoveOrphanDirs
+func	0xb14a4	0xb1518	IsGcode
+func	0xb1518	0xb1654	IsListed
+func	0xb1654	0xb1778	CompareTime
+func	0xb1778	0xb189c	CompareSize
+func	0xb189c	0xb19c0	CompareType
+func	0xb19c0	0xb1b0c	ComparePlate
+func	0xb1b0c	0xb1d98	SumFolder
+func	0xb1d98	0xb2b08	AddMetadata
+func	0xb2b08	0xb30dc	DescribePath
+func	0xb30dc	0xb3410	ListFolder
+func	0xb3410	0xb345c	GetList
+func	0xb345c	0xb3758	DiskScanProgressThread
+func	0xb3758	0xb3a54	ScanDisk
+func	0xb3a54	0xb3bc0	FindFolder
+func	0xb3bc0	0xb3d1c	GetFolderList
+func	0xb3d1c	0xb3e18	InsertFirst
+func	0xb3e18	0xb3ec8	AddFile
+func	0xb3ec8	0xb3f3c	AddFolder
+func	0xb3f3c	0xb408c	FindPath
+func	0xb408c	0xb419c	IsListedPath
+func	0xb419c	0xb44f4	RemoveFromList
+func	0xb44f4	0xb4598	RemoveFile
+func	0xb4598	0xb4608	RemoveFolder
+func	0xb4608	0xb46c4	ReplaceFile
+func	0xb46c4	0xb46ec	Add3mf
+func	0xb46ec	0xb47d4	Remove3mf
+func	0xb47d4	0xb48bc	Replace3mf
+func	0xb48bc	0xb4ae0	DropMissing
+func	0xb4ae0	0xb4b60	CleanList
+func	0xb4b60	0xb4d0c	UdiskGcodeThread
+func	0xb4d0c	0xb4e58	GcodeManagerSetUdisk
+func	0xb4e58	0xb54ac	GetGcodeThread
+func	0xb54ac	0xb54d4	GcodeManagerRecheckNozzle
+func	0xb54d4	0xb57e8	RecheckFile
+func	0xb57e8	0xb5908	RecheckList
+func	0xb5908	0xb5b40	RecheckNozzle
+func	0xb5b40	0xb5b90	GcodeManagerInit
+func	0xb5b90	0xb5bbc	GcodeManagerStop
+extern	0x197a8	pthread_mutex_lock
+extern	0x1a3e4	alphasort
+extern	0x1a654	pthread_mutex_unlock
+extern	0x1a6e4	pthread_mutex_init
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x40088	ShareStateSetScanFileProgress
+extern	0xdd6a4	GcodEmetadataReadFile
+extern	0xdf4fc	GcodEmetadataSaveImage
+extern	0xf2400	AppPrintGetDevState
+extern	0x1a022c	multicolor_match_file
+extern	0x1a5128	FileManagerGetLocalGcodePath
+extern	0x1a5134	FileManagerGetLocalGcodeFileInfoPath
+extern	0x1a5140	FileManagerGetLocalGcodeHumbnailPath
+extern	0x1a514c	FileManagerGetLocalGcodeOriginalPath
+extern	0x1a5158	FileManagerGetUdiskGcodePath
+extern	0x1a5164	FileManagerGetUdiskGcodeFileInfoPath
+extern	0x1a5170	FileManagerGetUdiskGcodeHumbnailPath
+extern	0x1a517c	FileManagerGetUdiskGcodeOriginalPath
+extern	0x1a5188	FileManagerGetDotUdiskGcodePath
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a541c	FileManagerGetCrealityTmpPath
+extern	0x1a7c90	SystemCmdEndsWith
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1b2cb0	lstat
+extern	0x4550c0	sortDir
+extern	0x4550c4	listLock
+extern	0x4550dc	unpackLock
+extern	0x4550f4	unpacking
+extern	0x4550f8	udiskPath
+extern	0x4551f8	stopped
+extern	0x4551f9	nozzleChanged

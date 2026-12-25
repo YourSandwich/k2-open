@@ -1,0 +1,19 @@
+# programs/master_server/Control/GcodeParser/PrusaParser.c against stock master-server 1.1.8.0, 0x1007a4-0x101350.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PrusaParser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeParser/PrusaParser.c
+func	0x1007a4	0x10086c	AiModeName
+func	0x10086c	0x1009d0	AiModeFromName
+func	0x1009d0	0x100a04	PrusaMatch
+func	0x100a04	0x100c84	PrusaPrintTime
+func	0x100c84	0x100e28	PrusaFilamentLength
+func	0x100e28	0x100e90	PrusaMaterial
+func	0x100e90	0x100fdc	PrusaLayerHeight
+func	0x100fdc	0x101134	PrusaIsSmallThumbnailBegin
+func	0x101134	0x10128c	PrusaIsLargeThumbnailBegin
+func	0x10128c	0x1012d0	PrusaIsThumbnailEnd
+func	0x1012d0	0x10134c	PrusaColours
+extern	0x101fe4	GcodeFindName
+extern	0x102084	GcodeCutLineEnd
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x23f47c	names

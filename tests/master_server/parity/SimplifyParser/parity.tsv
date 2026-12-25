@@ -1,0 +1,16 @@
+# programs/master_server/Control/GcodeParser/SimplifyParser.c against stock master-server 1.1.8.0, 0x101350-0x101b54.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/SimplifyParser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeParser/SimplifyParser.c
+func	0x101350	0x101418	AiModeName
+func	0x101418	0x10157c	AiModeFromName
+func	0x10157c	0x1015b0	SimplifyMatch
+func	0x1015b0	0x1016fc	SimplifyLayerHeight
+func	0x1016fc	0x10190c	SimplifyPrintTime
+func	0x10190c	0x101a70	SimplifyFilamentLength
+func	0x101a70	0x101ad8	SimplifyMaterial
+func	0x101ad8	0x101b54	SimplifyColours
+extern	0x101fe4	GcodeFindName
+extern	0x102084	GcodeCutLineEnd
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x23f494	names

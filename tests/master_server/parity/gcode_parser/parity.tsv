@@ -1,0 +1,55 @@
+# Static parity table of programs/master_server/Control/CppModule/gcode_parser.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/gcode_parser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/gcode_parser.cpp
+func	0x151f0c	0x151f30	GCodeParser::GCodeParser()
+func	0x151f30	0x151f54	GCodeParser::~GCodeParser()
+func	0x151f54	0x1520b0	GCodeParser::match(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int*)
+func	0x1520b0	0x152200	GCodeParser::searchLines(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void*)
+func	0x152200	0x15226c	GCodeParser::searchPattern(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void*)
+func	0x15226c	0x152714	GCodeParser::ReadAndProcessFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, unsigned int, std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void*)>, void*)
+func	0x152714	0x15294c	GCodeParser::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x15294c	0x152974	GCodeParser::method() const
+func	0x152974	0x15299c	GCodeParser::getMulticolorMethod() const
+func	0x15299c	0x152a00	__static_initialization_and_destruction_0(int, int)
+extern	0x1af638	TimeTool::steadyMs()
+extern	0x1fcf1c	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0x1fe35c	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const::__s
+extern	0x1fe360	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_is_word(char) const::__s
+extern	0x1fe364	std::__cxx11::regex_traits<char>::lookup_classname<char const*>(char const*, char const*, bool) const::__classnames
+extern	0x1fe3dc	vtable for std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::__cxx11::regex_traits<char> >, std::allocator<std::__detail::_NFA<std::__cxx11::regex_traits<char> > >, (__gnu_cxx::_Lock_policy)2>
+extern	0x1fe3f8	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0x1fe448	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0x1fe498	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0x1fe4e8	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0x1fe538	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0x1fe584	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0x1fe5d0	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0x1fe61c	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0x1fe668	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, true>
+extern	0x1fe6b8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, false>
+extern	0x1fe708	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, true>
+extern	0x1fe758	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, false>
+extern	0x1fe7a8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>
+extern	0x1fe7f8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>
+extern	0x1fe848	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>
+extern	0x1fe898	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>
+extern	0x1fe968	typeinfo for std::_Bind<void (GCodeParser::*(GCodeParser*, std::_Placeholder<1>, std::_Placeholder<2>))(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void*)>
+extern	0x23e570	std::placeholders::_2
+extern	0x23e5b4	typeinfo for std::ctype<char>
+extern	0x23e5dc	typeinfo for std::regex_error
+extern	0x23e5e8	typeinfo for std::locale::facet
+extern	0x23e5f0	std::placeholders::_1
+extern	0x23e5f4	vtable for std::regex_error
+extern	0x23f004	__dso_handle
+extern	0x23f7b8	std::__cxx11::regex_traits<char>::lookup_collatename<char const*>(char const*, char const*) const::__collatenames
+extern	0x23fa68	std::ctype<char>::id
+extern	0x458630	std::__ioinit
+extern	0x458631	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul
+extern	0x458634	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul
+extern	0x458638	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0x45863c	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0x458640	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0x458644	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0x458648	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul
+extern	0x45864c	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul

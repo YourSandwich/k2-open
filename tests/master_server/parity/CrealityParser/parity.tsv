@@ -1,0 +1,34 @@
+# programs/master_server/Control/GcodeParser/CrealityParser.c against stock master-server 1.1.8.0, 0x101db8-0x103958.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/CrealityParser/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeParser/CrealityParser.c
+func	0x101db8	0x101e80	AiModeName
+func	0x101e80	0x101fe4	AiModeFromName
+func	0x101fe4	0x102084	GcodeFindName
+func	0x102084	0x102124	GcodeCutLineEnd
+func	0x102124	0x102158	CrealityMatch
+func	0x102158	0x1021d4	CrealityIsSmallThumbnailBegin
+func	0x1021d4	0x102234	CrealityIsLargeThumbnailBegin
+func	0x102234	0x102294	CrealityIsThumbnailEnd
+func	0x102294	0x1022c8	CrealityThumbnailData
+func	0x1022c8	0x10253c	CrealityLayerHeight
+func	0x10253c	0x102bb0	CrealityPrintTime
+func	0x102bb0	0x102ed8	CrealityFilamentLengths
+func	0x102ed8	0x102f34	ReadNumberBehind
+func	0x102f34	0x102f90	CrealityMinX
+func	0x102f90	0x102fec	CrealityMinY
+func	0x102fec	0x103048	CrealityMinZ
+func	0x103048	0x1030a4	CrealityMaxX
+func	0x1030a4	0x103100	CrealityMaxY
+func	0x103100	0x10315c	CrealityMaxZ
+func	0x10315c	0x103290	CrealityMaterial
+func	0x103290	0x10330c	CrealityColours
+func	0x10330c	0x103388	CrealityFilamentIds
+func	0x103388	0x103404	CrealityFilamentWeights
+func	0x103404	0x10357c	CrealityMaxPrintTemps
+func	0x10357c	0x1035e4	CrealityPrinterModel
+func	0x1035e4	0x1036ec	CrealityNozzleDiameter
+func	0x1036ec	0x10383c	CrealityPrintableHeight
+func	0x10383c	0x103958	CrealitySoftware
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x23f49c	names

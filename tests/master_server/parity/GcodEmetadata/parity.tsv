@@ -1,0 +1,31 @@
+# programs/master_server/Control/GcodEmetadata.c against stock master-server 1.1.8.0, 0xdc028-0xe10bc.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/GcodEmetadata/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodEmetadata.c
+func	0xdc028	0xdc0f0	AiModeName
+func	0xdc0f0	0xdc254	AiModeFromName
+func	0xdc254	0xdc414	ReadTaskId
+func	0xdc414	0xdc9d4	GcodEmetadataPrintTime
+func	0xdc9d4	0xdcd98	GcodEmetadataFilamentLength
+func	0xdcd98	0xdd00c	GcodEmetadataLayerHeight
+func	0xdd00c	0xdd220	GcodEmetadataMaterial
+func	0xdd220	0xdd354	FindGcodeStart
+func	0xdd354	0xdd520	FindGcodeEnd
+func	0xdd520	0xdd6a4	CutOpacity
+func	0xdd6a4	0xdf4fc	GcodEmetadataReadFile
+func	0xdf4fc	0xe021c	GcodEmetadataSaveImage
+func	0xe021c	0xe10bc	ValidateGcodeCompatibilityIndependent
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ebd0	ShareStateGetNozzleDiameterReady
+extern	0xb00e8	GcodeManagerIsUnpackedDir
+extern	0x103d88	GcodeParserGetByName
+extern	0x1a2ce8	Base64_decode
+extern	0x1a4e34	FileManagerGetDefaultFileIconPath
+extern	0x1a4e40	FileManagerGetDefaultFilePreviewPath
+extern	0x1a4e4c	FileManagerGetDefaultFilePrintPhotoPath
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7f28	SystemCmdReverseText
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1b2cb0	lstat
+extern	0x23f338	materials
