@@ -1,0 +1,141 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_camera_settings.c against stock display-server 1.1.8.0, 0x18cec4-0x190778.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_camera_settings/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_camera_settings.c
+func	0x18cec4	0x18cf08	lv_pct
+func	0x18cf08	0x18cf38	lv_color_hex
+func	0x18cf38	0x18cf9c	lv_obj_set_style_pad_all
+func	0x18cf9c	0x18cfe4	ui_event_buttonBack
+func	0x18cfe4	0x18d02c	ui_event_switchTimeLapse
+func	0x18d02c	0x18d074	ui_event_labelSeconds
+func	0x18d074	0x18d0fc	ui_event_screen_camera_settings
+func	0x18d0fc	0x18d1dc	ui_event_navigation
+func	0x18d1dc	0x18d3f8	ui_event_dropdownFrameRate
+func	0x18d3f8	0x18d610	ui_event_dropdownPosition
+func	0x18d610	0x190078	ui_screen_camera_settings_screen_init
+func	0x190078	0x1900f0	SetInterval
+func	0x1900f0	0x190134	SwitchTimeLapse
+func	0x190134	0x1901c4	EnterInterval
+func	0x1901c4	0x190280	CameraSettingsShowLocation
+func	0x190280	0x1902f4	CameraSettingsShowInterval
+func	0x1902f4	0x190380	CameraSettingsShowSwitch
+func	0x190380	0x190440	CameraSettingsShowFrameRate
+func	0x190440	0x1906e4	CameraSettingsShowLanguage
+func	0x1906e4	0x190730	ui_event_panelVideoList
+func	0x190730	0x190778	ui_event_panelAI
+extern	0x457d8	CmdSetVideoInterval
+extern	0x45844	CmdSetVideoFrameRate
+extern	0x458ac	CmdSetVideoSwitch
+extern	0x45930	CmdSetVideoLocation
+extern	0x46fbc	CmdListVideos
+extern	0x470c0	CmdGetVideoInterval
+extern	0x470f4	CmdGetVideoFrameRate
+extern	0x47128	CmdGetVideoSwitch
+extern	0x4715c	CmdGetVideoLocation
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x124dac	ShowNumberKeys
+extern	0x18244c	PrintHomeTouchTone
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x26ee5c	lv_btn_create
+extern	0x27545c	lv_dropdown_create
+extern	0x275498	lv_dropdown_set_text
+extern	0x2758bc	lv_dropdown_add_option
+extern	0x275d5c	lv_dropdown_clear_options
+extern	0x275e0c	lv_dropdown_set_selected
+extern	0x275f10	lv_dropdown_set_symbol
+extern	0x275fac	lv_dropdown_get_list
+extern	0x276058	lv_dropdown_get_selected
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x2817bc	lv_switch_create
+extern	0xa35d90	ui_img_camera_settings_32x32
+extern	0xd50c3c	ui_img_shared_21x18
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x1076a0c	ui_img_shared_80x96_10
+extern	0x1186f40	ui_img_shared_14x28
+extern	0x1187a8c	ui_img_camera_settings_30x24
+extern	0x12e3ac4	textBack
+extern	0x12e41d0	textCamera
+extern	0x12e4228	textVideoList
+extern	0x12e4254	textTimeLapsePhotography
+extern	0x12e43b4	textCameraPosition
+extern	0x12e5904	textStartPositionOfEachLayer
+extern	0x12e5930	textWhenExtruderMovesAway
+extern	0x12e5988	textAIFunction
+extern	0x12ec214	frameRateNames
+extern	0x12ec21c	frameRates
+extern	0x12ec220	positionNames
+extern	0x12ec228	positions
+extern	0x1abaf9c	panelNavigation
+extern	0x1abafa0	imageHome
+extern	0x1abafa4	imageAxisMove
+extern	0x1abafa8	imageFiles
+extern	0x1abafac	imageSettings
+extern	0x1abafb0	imageService
+extern	0x1abafb4	panelBody
+extern	0x1abafb8	panelContent
+extern	0x1abafbc	panelTitle
+extern	0x1abafc0	labelTitle
+extern	0x1abafc4	buttonBack
+extern	0x1abafc8	labelBack
+extern	0x1abafcc	labelTimeLapse
+extern	0x1abafd0	switchTimeLapse
+extern	0x1abafd4	labelPosition
+extern	0x1abafd8	labelInterval
+extern	0x1abafdc	labelFrameRate
+extern	0x1abafe0	dropdownPosition
+extern	0x1abafe4	labelSeconds
+extern	0x1abafe8	dropdownFrameRate
+extern	0x1abafec	isTimeLapseOn
+extern	0x1abafed	isFrameRateListStyled
+extern	0x1abafee	isPositionListStyled
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207a308	labelAI
+extern	0x207a30c	imageAIArrow
+extern	0x207a310	labelVideoList
+extern	0x207a314	panelAI
+extern	0x207a318	ui_screen_camera_settings
+extern	0x207a31c	imageAI
+extern	0x207a320	imageVideoListArrow
+extern	0x207a324	panelVideoList
+extern	0x207a328	imageVideoList
