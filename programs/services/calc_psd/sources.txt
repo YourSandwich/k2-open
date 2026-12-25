@@ -1,0 +1,10 @@
+# What stock linked calc_psd from, in its order; programs/services/build.sh reads this list. The names with .so are libraries of the stock image,
+# and two of them come before the source.
+lib/librt.so.1
+lib/libpthread.so.0
+programs/services/calc_psd/calc_psd.cpp
+usr/lib/libkissfft-double.so.131
+lib/libstdc++.so.6
+lib/libm.so.6
+lib/libgcc_s.so.1
+lib/libc.so.6

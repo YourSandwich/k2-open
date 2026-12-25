@@ -1,0 +1,81 @@
+# programs/services/calc_psd/calc_psd.cpp against stock calc_psd 1.1.8.0, 0x11838-0x11c28, 0x11d18-0x12d44, 0x12d48-0x1543c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/calc_psd/calc_psd/parity.tsv
+stock	usr/bin/calc_psd	c3d16d663898b5ce5ca515262be6b7e8914da932a3535daf49650dda85fd25a6
+source	programs/services/calc_psd/calc_psd.cpp
+func	0x11838	0x11b80	main
+func	0x11b80	0x11c28	_GLOBAL__sub_I__Z8shm_namei
+func	0x11d18	0x11d64	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned int&, unsigned int) [clone .isra.75]
+func	0x11d64	0x11d7c	shm_name(int)
+func	0x11d7c	0x11f1c	write_shm(int, nc::NdArray<double, std::allocator<double> >&)
+func	0x11f1c	0x11fa0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [clone .constprop.97]
+func	0x11fa0	0x12044	split_into_windows(nc::NdArray<double, std::allocator<double> >&, int, int, int)
+func	0x12044	0x12060	nc::NdArray<double, std::allocator<double> >::begin() [clone .isra.82]
+func	0x12060	0x1207c	nc::NdArray<double, std::allocator<double> >::cbegin() const [clone .isra.83]
+func	0x1207c	0x12148	rfftfreq(int, double)
+func	0x12148	0x12164	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > >::cbegin() const [clone .isra.86]
+func	0x12164	0x126b8	psd(nc::NdArray<double, std::allocator<double> >&, int, double, int)
+func	0x126b8	0x12908	calc_freq_response(nc::NdArray<double, std::allocator<double> >&)
+func	0x12908	0x1290c	std::char_traits<char>::length(char const*)
+func	0x1290c	0x12938	nc::Shape::operator!=(nc::Shape const&) const
+func	0x12938	0x12994	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+func	0x12994	0x129e4	nc::NdArray<double, std::allocator<double> >::NdArray(nc::NdArray<double, std::allocator<double> >&&)
+func	0x129e4	0x129fc	nc::NdArray<double, std::allocator<double> >::operator[](int)
+func	0x129fc	0x12a24	nc::NdArray<double, std::allocator<double> >::operator()(int, int)
+func	0x12a24	0x12a38	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+func	0x12a38	0x12a60	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned int)
+func	0x12a60	0x12b08	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > __gnu_cxx::__to_xstring<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>(int (*)(char*, unsigned int, char const*, std::__va_list), unsigned int, char const*, ...)
+func	0x12b08	0x12b38	std::__cxx11::to_string(unsigned int)
+func	0x12b38	0x12b68	std::__cxx11::to_string(int)
+func	0x12b68	0x12ba0	nc::NdArray<double, std::allocator<double> >::newArray()
+func	0x12ba0	0x12bd0	nc::NdArray<double, std::allocator<double> >::NdArray(unsigned int, unsigned int)
+func	0x12bd0	0x12c08	nc::NdArray<double, std::allocator<double> >::NdArray(nc::Shape const&)
+func	0x12c08	0x12c4c	nc::NdArray<double, std::allocator<double> >::deleteArray()
+func	0x12c4c	0x12c90	nc::NdArray<unsigned int, std::allocator<unsigned int> >::deleteArray()
+func	0x12c90	0x12cc8	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > >::newArray()
+func	0x12cc8	0x12d00	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > >::NdArray(nc::Shape const&)
+func	0x12d00	0x12d44	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > >::deleteArray()
+func	0x12d48	0x13288	void std::__detail::__bessel_ik<double>(double, double, double&, double&, double&, double&)
+func	0x13288	0x133bc	double std::__detail::__cyl_bessel_i<double>(double, double)
+func	0x133bc	0x13474	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned int, unsigned int, char const*, unsigned int)
+func	0x13474	0x134e8	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned int)
+func	0x134e8	0x134f0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x134f0	0x135bc	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x135bc	0x13604	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*)
+func	0x13604	0x1362c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_move(char*, char const*, unsigned int)
+func	0x1362c	0x137b4	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned int, unsigned int, char const*, unsigned int)
+func	0x137b4	0x137f4	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::replace(unsigned int, unsigned int, char const*, unsigned int)
+func	0x137f4	0x1387c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+func	0x1387c	0x13a20	void nc::error::throwError<std::invalid_argument>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x13a20	0x13bc4	void nc::error::throwError<std::runtime_error>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x13bc4	0x13c40	nc::NdArrayConstIterator<double, double*, int>::NdArrayConstIterator(double*)
+func	0x13c40	0x13cb8	nc::NdArray<double, std::allocator<double> >::NdArray(std::initializer_list<double>)
+func	0x13cb8	0x13ee4	nc::NdArray<double, std::allocator<double> > nc::linspace<double>(double, double, unsigned int, bool)
+func	0x13ee4	0x1402c	nc::kaiser(int, double)
+func	0x1402c	0x140a8	nc::NdArrayConstIterator<double, double const*, int>::NdArrayConstIterator(double const*)
+func	0x140a8	0x140c0	nc::NdArray<double, std::allocator<double> >::cend() const
+func	0x140c0	0x1415c	nc::NdArray<double, std::allocator<double> >::cbegin(unsigned int) const
+func	0x1415c	0x141ec	nc::NdArray<double, std::allocator<double> >::cend(unsigned int) const
+func	0x141ec	0x14310	nc::NdArray<double, std::allocator<double> > nc::operator-<double>(nc::NdArray<double, std::allocator<double> > const&, nc::NdArray<double, std::allocator<double> > const&)
+func	0x14310	0x14434	nc::NdArray<double, std::allocator<double> > nc::operator*<double>(nc::NdArray<double, std::allocator<double> > const&, nc::NdArray<double, std::allocator<double> > const&)
+func	0x14434	0x146fc	nc::NdArray<double, std::allocator<double> > nc::mean<double>(nc::NdArray<double, std::allocator<double> > const&, nc::Axis)
+func	0x146fc	0x14778	nc::NdArrayConstIterator<unsigned int, unsigned int*, int>::NdArrayConstIterator(unsigned int*)
+func	0x14778	0x14838	nc::NdArray<unsigned int, std::allocator<unsigned int> >::NdArray<0>(std::vector<unsigned int, std::allocator<unsigned int> >&, bool)
+func	0x14838	0x148b4	nc::NdArrayConstIterator<unsigned int, unsigned int const*, int>::NdArrayConstIterator(unsigned int const*)
+func	0x148b4	0x14930	nc::NdArrayConstIterator<std::complex<double>, std::complex<double> const*, int>::NdArrayConstIterator(std::complex<double> const*)
+func	0x14930	0x14948	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > >::cend() const
+func	0x14948	0x149c4	nc::NdArrayConstIterator<std::complex<double>, std::complex<double>*, int>::NdArrayConstIterator(std::complex<double>*)
+func	0x149c4	0x14af8	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > nc::operator*<std::complex<double> >(nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > const&, nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > const&)
+func	0x14af8	0x14b78	auto nc::conj<double>(nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > const&)
+func	0x14b78	0x14c10	nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > nc::operator*<double>(nc::NdArray<std::complex<double>, std::allocator<std::complex<double> > > const&, double)
+func	0x14c10	0x14c58	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+func	0x14c58	0x15078	nc::NdArray<double, std::allocator<double> >::reshape(int, int)
+func	0x15078	0x151b8	nc::NdArray<double, std::allocator<double> >::at(int)
+func	0x151b8	0x152b0	nc::NdArray<double, std::allocator<double> >::put(nc::NdArray<unsigned int, std::allocator<unsigned int> > const&, nc::NdArray<double, std::allocator<double> > const&)
+func	0x152b0	0x1543c	nc::NdArray<double, std::allocator<double> >::repeat(unsigned int, unsigned int) const
+extern	0x1549c	fstat
+extern	0x27008	std::cout
+extern	0x27098	std::cerr
+extern	0x26de0	typeinfo for std::invalid_argument
+extern	0x26dec	typeinfo for std::runtime_error
+extern	0x27004	__dso_handle
+bss	0x27128
