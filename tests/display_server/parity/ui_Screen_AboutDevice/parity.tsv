@@ -1,0 +1,247 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_AboutDevice.c against stock display-server 1.1.8.0, 0x5036c-0x5a0f8.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_AboutDevice/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_AboutDevice.c
+func	0x5036c	0x503b0	lv_pct
+func	0x503b0	0x503e0	lv_color_hex
+func	0x503e0	0x50444	lv_obj_set_style_pad_all
+func	0x50444	0x50468	lv_scr_act
+func	0x50468	0x50488	GetFactoryPanelMark
+func	0x50488	0x5073c	CreateBubble
+func	0x5073c	0x56668	ui_Screen_AboutDevice_screen_init
+func	0x56668	0x566b8	ui_event_buttonBack
+func	0x566b8	0x5688c	ui_event_buttonFactoryOk
+func	0x5688c	0x568f4	ui_event_buttonBoardTest
+func	0x568f4	0x5695c	ui_event_buttonMachineTest
+func	0x5695c	0x56af4	ui_event_buttonLevelData
+func	0x56af4	0x56b6c	ui_event_buttonSaveAi
+func	0x56b6c	0x56d4c	ui_event_dropdownServer
+func	0x56d4c	0x56f2c	ui_event_dropdownTestType
+func	0x56f2c	0x5713c	ui_event_openFactory
+func	0x5713c	0x57268	ui_event_labelNameValue
+func	0x57268	0x57394	ui_event_labelSnValue
+func	0x57394	0x57820	ui_event_corner
+func	0x57820	0x57878	ui_event_panelFirstBox
+func	0x57878	0x578d0	ui_event_panelSnShade
+func	0x578d0	0x57920	ui_event_imageHome
+func	0x57920	0x5798c	ui_event_imageAxisMove
+func	0x5798c	0x579dc	ui_event_imageFiles
+func	0x579dc	0x57a2c	ui_event_imageSettings
+func	0x57a2c	0x57a7c	ui_event_imageService
+func	0x57a7c	0x57b3c	ui_event_inputPassword
+func	0x57b3c	0x57cec	ui_event_keyboard
+func	0x57cec	0x58964	ui_event_Screen_AboutDevice
+func	0x58964	0x58dd4	AboutDeviceShowInfo
+func	0x58dd4	0x58ea4	AboutDeviceShowServer
+func	0x58ea4	0x58f34	AboutDeviceShowFactoryTestType
+func	0x58f34	0x592dc	AboutDeviceShowLevelData
+func	0x592dc	0x594c0	AboutDeviceShowLanguage
+func	0x594c0	0x59514	ClearBoxSns
+func	0x59514	0x59860	ShowBoxSns
+func	0x59860	0x59bf8	ShowBoxSn
+func	0x59bf8	0x59ef4	PlaceFacts
+func	0x59ef4	0x5a0f8	OpenFactoryPanelFromUsb
+extern	0x13b70	GetSystemConfig
+extern	0x13be8	GetDeviceState
+extern	0x33aa4	FactoryTestControl
+extern	0x34334	SaveDataCollection
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x108d80	KeepSideBarOff
+extern	0x108da8	BlockSideBar
+extern	0x109220	ShowMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x18076c	IsNotPrinting
+extern	0x1a7270	IsFilamentMoving
+extern	0x1bebd4	GetCfsBox
+extern	0x1bed40	CountCfsBoxes
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f027c	lv_obj_set_style_outline_width
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0960	lv_obj_set_style_text_letter_space
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0d3c	lv_obj_set_style_base_dir
+extern	0x1f1808	lv_obj_get_child
+extern	0x24c028	lv_keyboard_create
+extern	0x24c064	lv_keyboard_set_textarea
+extern	0x24c21c	lv_keyboard_get_mode
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x26fa90	lv_btnmatrix_get_selected_btn
+extern	0x27545c	lv_dropdown_create
+extern	0x2754ec	lv_dropdown_set_options
+extern	0x275e0c	lv_dropdown_set_selected
+extern	0x275f10	lv_dropdown_set_symbol
+extern	0x275fac	lv_dropdown_get_list
+extern	0x276058	lv_dropdown_get_selected
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27aec0	lv_label_get_text
+extern	0x282308	lv_table_create
+extern	0x282344	lv_table_set_cell_value
+extern	0x282880	lv_table_set_row_cnt
+extern	0x282b1c	lv_table_set_col_cnt
+extern	0x282e58	lv_table_set_col_width
+extern	0x283424	lv_table_get_row_cnt
+extern	0x283454	lv_table_get_col_cnt
+extern	0x285964	lv_textarea_create
+extern	0x286170	lv_textarea_set_text
+extern	0x286408	lv_textarea_set_placeholder_text
+extern	0x286e98	lv_textarea_get_text
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xa1d940	ui_img_AboutDevice_244x244
+extern	0xd50c3c	ui_img_shared_21x18
+extern	0xe0e0e0	ui_img_AboutDevice_249x256
+extern	0xef9640	ui_img_shared_244x244
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x1076a0c	ui_img_shared_80x96_10
+extern	0x12e3030	deviceModel
+extern	0x12e34ec	textOK_2
+extern	0x12e3ac4	textBack
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12e47a8	textAboutThisPrinter_2
+extern	0x12e5f8c	textDeviceName
+extern	0x12e5fe4	textSN
+extern	0x12e6010	textFirmwareVersion
+extern	0x12e603c	textMac
+extern	0x12e6068	textPrintTime
+extern	0x12e6094	textStorage
+extern	0x12e66c4	textPleaseEnterYourPassword
+extern	0x12eaa24	textExtrusionOfRetractionInProgressUnable
+extern	0x137a620	isModel1008
+extern	0x137a621	isModel1009
+extern	0x137a622	isModel1007
+extern	0x137a644	systemState
+extern	0x137b0c8	isServerListStyled
+extern	0x137b0c9	isTypeListStyled
+extern	0x137b0cc	lastTap
+extern	0x137b0d0	taps
+extern	0x137b0d4	cornerTaps
+extern	0x137b0d8	lastCornerTap
+extern	0x2079498	printTimeText
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x20796ac	lv_font28
+extern	0x20796c0	buttonSaveAi
+extern	0x20796c4	labelLevelData
+extern	0x20796c8	labelFirmwareValue
+extern	0x20796cc	labelBox4
+extern	0x20796d0	aboutDeviceImageService
+extern	0x20796d4	panelFirstBox
+extern	0x20796d8	labelBox2
+extern	0x20796dc	labelSN
+extern	0x20796e0	aboutDevicePanelBody
+extern	0x20796e4	keyboard
+extern	0x20796e8	buttonCorner1
+extern	0x20796ec	labelSaveAi
+extern	0x20796f0	labelPrintTimeValue
+extern	0x20796f4	labelBoxSn1
+extern	0x20796f8	aboutDeviceImageMachine
+extern	0x20796fc	ui_Screen_AboutDevice
+extern	0x2079700	labelBox1
+extern	0x2079704	labelFirstBox
+extern	0x2079708	labelFirmwareVersion
+extern	0x207970c	aboutDevicePanelContent
+extern	0x2079710	labelSnValue
+extern	0x2079714	inputPassword
+extern	0x2079718	buttonCorner2
+extern	0x207971c	buttonCorner4
+extern	0x2079720	labelBoardTest
+extern	0x2079724	labelBuildSize
+extern	0x207972c	panelMachine
+extern	0x2079730	buttonCorner3
+extern	0x2079734	aboutDeviceButtonBack
+extern	0x2079738	labelMachineTest
+extern	0x207973c	labelBoxSn3
+extern	0x2079740	labelBoxSn4
+extern	0x2079744	labelDeviceName
+extern	0x2079748	aboutDevicePanelTitle
+extern	0x207974c	labelSnBubble
+extern	0x2079750	labelStorageValue
+extern	0x2079754	panelFactory
+extern	0x2079758	aboutDeviceLabelBack
+extern	0x207975c	buttonFactoryOk
+extern	0x2079760	aboutDeviceImageHome
+extern	0x2079764	labelBoxSn2
+extern	0x2079768	panelBoxSns
+extern	0x207976c	labelStorage
+extern	0x2079770	tableLevel
+extern	0x2079774	panelFacts
+extern	0x2079778	imageBoxArrow
+extern	0x207977c	buttonBoardTest
+extern	0x2079780	labelFactoryOk
+extern	0x2079784	dropdownServer
+extern	0x2079788	panelSnBack
+extern	0x207978c	labelNameValue
+extern	0x2079790	aboutDeviceImageAxisMove
+extern	0x2079794	labelModel
+extern	0x2079798	panelSnBubble
+extern	0x207979c	labelBox3
+extern	0x20797a0	buttonMachineTest
+extern	0x20797a4	dropdownTestType
+extern	0x20797a8	aboutDeviceImageFiles
+extern	0x20797ac	aboutDeviceLabelTitle
+extern	0x20797b0	labelFirstBoxSn
+extern	0x20797b4	aboutDeviceLabelMac
+extern	0x20797b8	labelMacValue
+extern	0x20797bc	buttonLevelData
+extern	0x20797c0	labelNameBubble
+extern	0x20797c4	panelSnShade
+extern	0x20797c8	panelNameBubble
+extern	0x20797cc	aboutDeviceImageSettings
+extern	0x20797d0	labelSnTitle
+extern	0x20797d4	labelPrintTime
+extern	0x20797d8	aboutDevicePanelNavigation

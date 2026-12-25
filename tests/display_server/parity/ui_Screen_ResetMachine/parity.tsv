@@ -1,0 +1,118 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_ResetMachine.c against stock display-server 1.1.8.0, 0xcdf60-0xd0b68.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_ResetMachine/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_ResetMachine.c
+func	0xcdf60	0xcdfa4	lv_pct
+func	0xcdfa4	0xcdfd4	lv_color_hex
+func	0xcdfd4	0xcdff8	lv_scr_act
+func	0xcdff8	0xd0028	ui_Screen_ResetMachine_screen_init
+func	0xd0028	0xd01e8	ui_event_Screen_ResetMachine
+func	0xd01e8	0xd0238	ui_event_imageHome
+func	0xd0238	0xd0280	ui_event_imageAxisMove
+func	0xd0280	0xd02d0	ui_event_imageFiles
+func	0xd02d0	0xd0320	ui_event_imageSettings
+func	0xd0320	0xd0370	ui_event_imageService
+func	0xd0370	0xd03c0	ui_event_buttonBack
+func	0xd03c0	0xd0454	ResetMachineHasSerialNumber
+func	0xd0454	0xd0634	ResetMachineConfirm
+func	0xd0634	0xd0650	ResetMachineCancel
+func	0xd0650	0xd08c8	ui_event_buttonReset
+func	0xd08c8	0xd0b68	ResetMachineShowLanguage
+extern	0x13be8	GetDeviceState
+extern	0x345c8	PlayTouchTone
+extern	0x3dd08	SetPrinterItem
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x109220	ShowMsgbox
+extern	0x10953c	SetMsgboxPictureColor
+extern	0x109e50	FitLabel
+extern	0x109ecc	FitButton
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x1acca4	ColorBoxIsBusy
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e13d4	lv_obj_get_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x1076a0c	ui_img_shared_80x96_10
+extern	0x118c66c	ui_img_ResetMachine_30x30
+extern	0x12e3030	deviceModel
+extern	0x12e34ec	textOK_2
+extern	0x12e3ac4	textBack
+extern	0x12e3b48	textCancel_2
+extern	0x12e3ba0	textTips
+extern	0x12e3f68	textFilamentDetectedInExtruderPleaseUnload_2
+extern	0x12e47d4	textFactoryReset
+extern	0x12e4800	textResettingToFactorySettingsDoNot
+extern	0x12e4858	textLogs
+extern	0x12e60ec	textReset_1
+extern	0x12e6118	textPrintRecords
+extern	0x12e6144	textGCodeFiles
+extern	0x12e6170	textErasureOptions
+extern	0x12e619c	textTimeLapseVideos
+extern	0x12e742c	textAreYouSureToFactoryReset
+extern	0x12eaa7c	textPreloadingOfRetractionInProgressUnable
+extern	0x20795c0	lv_font24
+extern	0x2079df0	resetMachineImageHome
+extern	0x2079df4	ui_Screen_ResetMachine
+extern	0x2079df8	resetMachinePanelContent
+extern	0x2079dfc	checkboxVideos
+extern	0x2079e00	buttonReset
+extern	0x2079e04	resetMachinePanelBody
+extern	0x2079e08	checkboxLogs
+extern	0x2079e0c	resetMachineImageService
+extern	0x2079e10	checkboxRecords
+extern	0x2079e14	resetMachinePanelTitle
+extern	0x2079e18	resetMachineImageFiles
+extern	0x2079e1c	checkboxFiles
+extern	0x2079e20	resetMachineButtonBack
+extern	0x2079e24	resetMachineLabelBack
+extern	0x2079e28	resetMachinePanelNavigation
+extern	0x2079e2c	resetMachineLabelTitle
+extern	0x2079e30	labelReset
+extern	0x2079e34	resetMachineImageAxisMove
+extern	0x2079e38	resetMachineImageSettings
+extern	0x2079e3c	labelOptions
