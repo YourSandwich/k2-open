@@ -1,0 +1,5 @@
+#!/bin/sh
+# K2_BOOT_PROCD=1 (options.md): the `ubus` entry.sh puts first on the rootfs's PATH. procd's own object, `service`, goes
+# to procd_standin.py; every other call goes to the rootfs's ubus unchanged.
+[ "$1 $2" = "call service" ] && { shift 2; exec /usr/bin/python3 /harness/procd_standin.py "$@"; }
+exec /bin/ubus "$@"

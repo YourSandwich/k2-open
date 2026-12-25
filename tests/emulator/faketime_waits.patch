@@ -1,0 +1,231 @@
+Licence: GPL-2.0-only, as libfaketime itself (docs/origins.md).
+
+Timed waits under a FAKETIME rate (K2_BOOT_SCALE), for libfaketime 0.9.13 (tag v0.9.13, 86b37fd), applied by
+faketime_build.sh. Upstream, under a rate other than 1, the timed waits CPython 3.9 makes on the K2 (glibc 2.29, ARM)
+for its GIL and its locks return at once, so its GIL handoff and its timed lock acquires spin:
+- sem_timedwait multiplies the faked time from the process's start to the deadline by the rate where it must divide
+  (src/libfaketime.c:2592), so the real deadline lies in the past;
+- sem_clockwait's CLOCK_MONOTONIC deadline adds the faked time left to the start's monotonic time, not to now (:2679);
+- pthread_cond_timedwait calls glibc outside DONT_FAKE_TIME (:5208-5215) with a deadline on the real clock (on ARM the
+  CLOCK_MONOTONIC branch is compiled out, :5181). glibc 2.29 turns a CLOCK_MONOTONIC condvar's deadline into a relative
+  wait with its own __clock_gettime, which libfaketime fakes (onto the realtime epoch under FAKETIME=+<offset>), so the
+  wait is about -1.79e9 s long.
+Here one helper, real_deadline, gives every wrapper its real deadline: real now plus the faked time left over the rate,
+a deadline already past staying past. pthread_cond_timedwait calls glibc inside DONT_FAKE_TIME, so glibc's own clock
+reads in it are real, on any glibc. As in the sem wrappers already, a signal handler run during the wait reads the real
+clock. Not wrapped, as upstream: pthread_cond_clockwait, pthread_mutex_timedlock, the pthread_rwlock_timed* calls,
+pthread_timedjoin_np and mq_timed*: nothing on the K2 imports them (libpython3.9 takes sem_timedwait and
+pthread_cond_timedwait, c_helper.so only untimed waits), and glibc 2.29 has no pthread_cond_clockwait.
+Unchanged: the process and thread CPU clocks stay scaled by the rate (:4470-4477), which pacer_lag.py's klippy
+CPU figure divides back out.
+
+--- a/src/libfaketime.c
++++ b/src/libfaketime.c
+@@ -2068,6 +2068,28 @@
+ }
+ #endif
+ 
++#if defined FAKE_SLEEP || defined FAKE_PTHREAD
++/* The deadline on the real clock clk for the absolute deadline abs on its faked counterpart: real now plus the faked
++ * time left, over the rate. A deadline already past stays past, so the wait times out at once. */
++static int real_deadline(clockid_t clk, const struct timespec *abs, struct timespec *out)
++{
++  struct timespec real_now, fake_now, left;
++  int result;
++
++  DONT_FAKE_TIME(result = (*real_clock_gettime)(clk, &real_now));
++  if (result == -1)
++    return -1;
++  fake_now = real_now;
++  if (fake_clock_gettime(clk, &fake_now) == -1)
++    return -1;
++  timespecsub(abs, &fake_now, &left);
++  if (user_rate_set)
++    timespecmul(&left, 1.0 / user_rate, &left);
++  timespecadd(&real_now, &left, out);
++  return 0;
++}
++#endif
++
+ /*
+  *      =======================================================================
+  *      Faked system functions: sleep/alarm/poll/timer related  === FAKE(SLEEP)
+@@ -2583,19 +2605,8 @@
+ 
+   if (!dont_fake)
+   {
+-    struct timespec tdiff, timeadj;
+-
+-    timespecsub(abs_timeout, &user_faked_time_timespec, &tdiff);
+-
+-    if (user_rate_set)
+-    {
+-      timespecmul(&tdiff, user_rate, &timeadj);
+-    }
+-    else
+-    {
+-        timeadj = tdiff;
+-    }
+-    timespecadd(&ftpl_starttime.real, &timeadj, &real_abs_timeout);
++    if (real_deadline(CLOCK_REALTIME, abs_timeout, &real_abs_timeout) == -1)
++      return -1;
+     real_abs_timeout_pt = &real_abs_timeout;
+   }
+   else
+@@ -2641,46 +2652,9 @@
+ 
+   if (!dont_fake)
+   {
+-    struct timespec tdiff, timeadj, fake_now;
+-
+-    if (clockid == CLOCK_MONOTONIC)
+-    {
+-      DONT_FAKE_TIME(result = (*real_clock_gettime)(CLOCK_MONOTONIC, &fake_now));
+-      if (result == -1)
+-        return -1;
+-      if (fake_clock_gettime(CLOCK_MONOTONIC, &fake_now) == -1)
+-        return -1;
+-      timespecsub(abstime, &fake_now, &tdiff);
+-    }
+-    else
+-    {
+-      timespecsub(abstime, &user_faked_time_timespec, &tdiff);
+-    }
+-
+-    if (user_rate_set)
+-    {
+-      timespecmul(&tdiff, 1.0 / user_rate, &timeadj);
+-    }
+-    else
+-    {
+-        timeadj = tdiff;
+-    }
+-    if (clockid == CLOCK_REALTIME)
+-    {
+-      timespecadd(&ftpl_starttime.real, &timeadj, &real_abstime);
+-      DONT_FAKE_TIME(result = (*real_sem_clockwait)(sem, clockid, &real_abstime));
+-    }
+-    else
+-    {
+-      /* Keep the converted deadline in the monotonic clock domain.  Using
+-       * a realtime deadline here is incorrect when the two clocks have
+-       * different epochs, and old glibc versions can otherwise wait far
+-       * past an already-expired monotonic deadline. */
+-      timespecadd(&ftpl_starttime.mon, &timeadj, &real_abstime);
+-      DONT_FAKE_TIME(result = (*real_sem_clockwait)(sem, CLOCK_MONOTONIC,
+-                                                    &real_abstime));
+-    }
+-    return result;
++    if (real_deadline(clockid, abstime, &real_abstime) == -1)
++      return -1;
++    real_abstime_pt = &real_abstime;
+   }
+   else
+   {
+@@ -5101,7 +5075,7 @@
+ 
+ int pthread_cond_timedwait_common(pthread_cond_t *cond, pthread_mutex_t *mutex, const struct timespec *abstime, ft_lib_compat_pthread compat)
+ {
+-  struct timespec tp, tdiff_actual, realtime, faketime, current_monotonic;
++  struct timespec tp, tdiff_actual, realtime;
+   struct timespec *tf = NULL;
+   struct pthread_cond_monotonic* e;
+   char *tmp_env;
+@@ -5125,14 +5099,6 @@
+     else
+       clk_id = CLOCK_REALTIME;
+ 
+-    DONT_FAKE_TIME(result = (*real_clock_gettime)(clk_id, &realtime));
+-    if (result == -1)
+-    {
+-      return EINVAL;
+-    }
+-    faketime = realtime;
+-    (void)fake_clock_gettime(clk_id, &faketime);
+-
+     if ((tmp_env = getenv("FAKETIME_WAIT_MS")) != NULL)
+     {
+       wait_ms = parse_nonnegative_long_setting("FAKETIME_WAIT_MS", tmp_env);
+@@ -5148,69 +5114,28 @@
+ 
+       tf = &tp;
+     }
+-    else
++    else if (dont_fake || (!fake_monotonic_clock && clk_id == CLOCK_MONOTONIC))
+     {
+-      if (!fake_monotonic_clock && clk_id == CLOCK_MONOTONIC)
+-      {
+-        DONT_FAKE_TIME(result = (*real_clock_gettime)(CLOCK_MONOTONIC, &current_monotonic));
+-        if (result == -1)
+-        {
+-          return -1;
+-        }
+-        timespecsub(abstime, &current_monotonic, &tp);
+-      }
+-      else
+-      {
+-        timespecsub(abstime, &faketime, &tp);
+-      }
+-      if (user_rate_set)
+-      {
+-        timespecmul(&tp, 1.0 / user_rate, &tdiff_actual);
+-      }
+-      else
+-      {
+-        tdiff_actual = tp;
+-      }
+-    }
+-
+-    /* For CLOCK_MONOTONIC, pthread_cond_timedwait uses clock_gettime
+-       internally to calculate the appropriate duration for the
+-       waiting time. This already uses the faked functions, hence, the
+-       fake time needs to be passed to pthread_cond_timedwait for
+-       CLOCK_MONOTONIC. */
+-#ifndef __ARM_ARCH
+-#ifndef FORCE_MONOTONIC_FIX
+-    if (clk_id == CLOCK_MONOTONIC) {
+-      if (!fake_monotonic_clock) {
+-        /* When not faking monotonic clock, use real monotonic time as base */
+-        DONT_FAKE_TIME(result = (*real_clock_gettime)(CLOCK_MONOTONIC, &current_monotonic));
+-        if (result == -1)
+-        {
+-          return -1;
+-        }
+-        timespecadd(&current_monotonic, &tdiff_actual, &tp);
+-      }
+-      else if (needs_forced_monotonic_fix("pthread_cond_timedwait") == true) {
+-        timespecadd(&realtime, &tdiff_actual, &tp);
+-      }
+-      else {
+-        timespecadd(&faketime, &tdiff_actual, &tp);
+-      }
++      /* already on the real clock */
++      tp = *abstime;
++      tf = &tp;
+     }
+     else
+-#endif
+-#endif
+-      timespecadd(&realtime, &tdiff_actual, &tp);
+-
+-    tf = &tp;
++    {
++      if (real_deadline(clk_id, abstime, &tp) == -1)
++        return EINVAL;
++      tf = &tp;
++    }
+   }
+ 
++  /* glibc may turn the deadline into a relative wait with its own clock reads (2.29 does for a CLOCK_MONOTONIC
++   * condvar, through __clock_gettime), which must then see the real clock the deadline is on */
+   switch (compat) {
+   case FT_COMPAT_GLIBC_2_3_2:
+-    result = real_pthread_cond_timedwait_232(cond, mutex, tf);
++    DONT_FAKE_TIME(result = real_pthread_cond_timedwait_232(cond, mutex, tf));
+     break;
+   case FT_COMPAT_GLIBC_2_2_5:
+-    result = real_pthread_cond_timedwait_225(cond, mutex, tf);
++    DONT_FAKE_TIME(result = real_pthread_cond_timedwait_225(cond, mutex, tf));
+     break;
+   }
+   return result;
