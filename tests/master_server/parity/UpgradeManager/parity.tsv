@@ -1,0 +1,102 @@
+# Static parity table of programs/master_server/Upgrade/UpgradeManager.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/UpgradeManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Upgrade/UpgradeManager.c
+func	0x117510	0x11759c	UpgradeManagerServerTest
+func	0x11759c	0x117628	UpgradeManagerManagerTest
+func	0x117628	0x1176dc	UpgradeManagerAnswerServer
+func	0x1176dc	0x117820	UpgradeManagerAskMcuVersion
+func	0x117820	0x11787c	UpgradeImgFilter
+func	0x11787c	0x1178d8	UpgradeBinFilter
+func	0x1178d8	0x117bd8	UpgradeSystemVersionAllowed
+func	0x117bd8	0x118134	UpgradeFindSystemImage
+func	0x118134	0x118690	UpgradeFindBoardImage
+func	0x118690	0x118a7c	UpgradeGetBoxUuid
+func	0x118a7c	0x118cc0	UpgradeGetBoxVersion
+func	0x118cc0	0x118e08	UpgradeParseBinVersion
+func	0x118e08	0x118efc	UpgradeBoxVersionAllowed
+func	0x118efc	0x1193b0	UpgradeFindBoxImage
+func	0x1193b0	0x119870	UpgradeFillLocalInfo
+func	0x119870	0x11a030	UpgradeManagerLocalInfo
+func	0x11a030	0x11a0d0	UpgradeManagerCanStart
+func	0x11a0d0	0x11a22c	UpgradeManagerStart
+func	0x11a22c	0x11a7a4	UpgradeManagerMcuVersions
+func	0x11a7a4	0x11ad84	UpgradeManagerStartDevices
+func	0x11ad84	0x11b258	UpgradeManagerSystemDone
+func	0x11b258	0x11b80c	UpgradeManagerResult
+func	0x11b80c	0x11baec	UpgradeManagerRecv
+func	0x11baec	0x11bb60	UpgradeManagerClearQueue
+func	0x11bb60	0x11bc68	UpgradeReadMaterialVersion
+func	0x11bc68	0x11c7cc	UpgradeManagerRestartCheck
+func	0x11c7cc	0x11c904	UpgradeManagerThread
+func	0x11c904	0x11c9a0	UpgradeManagerInit
+func	0x11c9a0	0x11ca54	UpgradeManagerPost
+func	0x11ca54	0x11cb08	UpgradeManagerSendToServer
+func	0x11cb08	0x11cb24	UpgradeManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2bc60	cur_mcu_version_list__unpack
+extern	0x2bca0	cur_mcu_version_list__free_unpacked
+extern	0x2c9bc	SaveFileIsInitDone
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x36ad0	SaveFileSetAiControlPrefer
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3eec0	ShareStateSetDeviceStatus
+extern	0x539e8	DataTrackingActivationUpdateStart
+extern	0x53a88	DataTrackingActivationUpdateResult
+extern	0xaee74	DataTrackingFirmwareStart
+extern	0xaefec	DataTrackingFirmwareAddFields
+extern	0xaf17c	DataTrackingFirmwareResult
+extern	0xaf2e0	DataTrackingFirmwareAfterReboot
+extern	0x1a4ea0	FileManagerGetSystemVersionPath
+extern	0x1a4eb8	FileManagerGetCxswParamsPath
+extern	0x1a4f6c	FileManagerGetLogConfigPath
+extern	0x1a4fcc	FileManagerGetUpgradePath
+extern	0x1a4fd8	FileManagerGetUpgradeInfoPath
+extern	0x1a5098	FileManagerGetMaterialDatabasePath
+extern	0x1a50b0	FileManagerGetBoxUsrMaterialPath
+extern	0x1a5128	FileManagerGetLocalGcodePath
+extern	0x1a5158	FileManagerGetUdiskGcodePath
+extern	0x1a5188	FileManagerGetDotUdiskGcodePath
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a5248	FileManagerGetPrinterDataConfigPath
+extern	0x1a5254	FileManagerGetPrinterCfgPath
+extern	0x1a52e4	FileManagerGetDeviceStructureConfigPath
+extern	0x1a52fc	FileManagerGetPrintParaConfigPath
+extern	0x1a5398	FileManagerGetDefaultDefDataMaterialPath
+extern	0x1a53b0	FileManagerGetMaterialOptionPath
+extern	0x1a53bc	FileManagerGetMaterialDryInfoPath
+extern	0x1a6b40	CopyFileWithProgress
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a8484	SystemCmdShmOpen
+extern	0x1a8624	SystemCmdShmClose
+extern	0x1a8754	SystemCmdShmRead
+extern	0x1a8ca8	SystemCmdVersionToNumber
+extern	0x1a8de4	SystemCmdVersionNewer
+extern	0x1a962c	upgrade_info__init
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1ab880	upgrade_info_list__pack
+extern	0x1ab8f0	upgrade_info_list__unpack
+extern	0x1ab908	upgrade_info_list__free_unpacked
+extern	0x1acd40	upgrade_reboot_sync__pack
+extern	0x1b2cb0	lstat
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x2056fc	upgrade_info_list__descriptor
+extern	0x206628	upgrade_reboot_sync__descriptor
+extern	0x4585b0	upgradeHandle
+extern	0x4585b8	upgradeBusy
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

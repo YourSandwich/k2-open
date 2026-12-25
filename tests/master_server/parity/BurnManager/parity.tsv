@@ -1,0 +1,18 @@
+# Static parity table of programs/master_server/Burn/BurnManager.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/BurnManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Burn/BurnManager.c
+func	0x41334	0x413c0	BurnManagerServerTest
+func	0x413c0	0x4144c	BurnManagerManagerTest
+func	0x4144c	0x41588	BurnManagerRecv
+func	0x41588	0x415fc	BurnManagerClearQueue
+func	0x415fc	0x41718	BurnManagerThread
+func	0x41718	0x417b4	BurnManagerInit
+func	0x417b4	0x41868	BurnManagerPost
+func	0x41868	0x4191c	BurnManagerSendToServer
+func	0x4191c	0x41938	BurnManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x24b9fc	burnHandle
