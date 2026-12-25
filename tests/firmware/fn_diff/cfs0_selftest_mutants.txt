@@ -1,0 +1,31 @@
+selftest_080228da|tests/firmware/fn_diff/cfs0_selftest.c|if (!(*ctl & 1u))|if (!(*ctl & 2u))
+selftest_080228da|tests/firmware/fn_diff/cfs0_selftest.c|(base + 8u)|(base + 4u)
+selftest_08005654_s|tests/firmware/fn_diff/cfs0_selftest.c|realtime pullout", slot)|realtime pullout", slot + 1u)
+selftest_08005654|tests/firmware/fn_diff/cfs0_selftest.c|realtime pullout", slot)|realtime pullout", slot + 1u)
+selftest_08005654|tests/firmware/fn_diff/cfs0_selftest.c|[D/preloading] ")|[D/preloading]_")
+selftest_080160e4|tests/firmware/fn_diff/cfs0_selftest.c|"r"(level)|"r"(level + 1u)
+selftest_080160dc|tests/firmware/fn_diff/cfs0_selftest.c|mrs %0, primask\n\tcpsid i|mrs %0, faultmask\n\tcpsid i
+selftest_08011c02|tests/firmware/fn_diff/cfs0_selftest.c|= &selftest_gd32_flash;|= &selftest_gd32_flash + 1;
+selftest_08011c02|tests/firmware/fn_diff/cfs0_selftest.c|"gd32_flash", 0x800}|"gd32_flash", 0x400}
+selftest_08017908|tests/firmware/fn_diff/cfs0_selftest.c|selftest_completion_func, 26)|selftest_completion_func + 1, 26)
+selftest_08017908|tests/firmware/fn_diff/cfs0_selftest.c|"completion != RT_NULL"|"completion == RT_NULL"
+selftest_08017908|tests/firmware/fn_diff/cfs0_selftest.c|"rt_completion_init";|"rt_completion_inix";
+selftest_080160e4_r8|tests/firmware/fn_diff/cfs0_selftest.c|mov %0, %0|mov %0, r8
+selftest_08014576_c|tests/firmware/fn_diff/cfs0_selftest.c|if (ack == 0)|if (retry == 3)
+selftest_08005444_strcap|tests/firmware/fn_diff/cfs0_selftest.c|SELFTEST_STRCAP_LAST "\x0b"|"\x01" "\x0a"
+selftest_08026156|tests/firmware/fn_diff/cfs0_selftest_mask.c|[i][4 + j]|[i][j]
+rfid_sector_trailer|firmware/cfs/src/aes/aes.c|out[9] = 0x69;|out[9] = 0x69u;
+selftest_0802368e|tests/firmware/fn_diff/cfs0_selftest_const.c|0x40010404u|0x40010408u
+selftest_0802368e|tests/firmware/fn_diff/cfs0_selftest_const.c|0x40010404u|0x40020404u
+selftest_080228a4|tests/firmware/fn_diff/cfs0_selftest_const.c|0x40012400u|0x40012404u
+selftest_080228a4|tests/firmware/fn_diff/cfs0_selftest_const.c|0x40012400u|0x40022400u
+selftest_080239ee|tests/firmware/fn_diff/cfs0_selftest_const.c|0xe000e180u|0xe000e184u
+selftest_080239ee|tests/firmware/fn_diff/cfs0_selftest_const.c|0xe000e180u|0xe000f180u
+selftest_0802368e_named|tests/firmware/fn_diff/cfs0_selftest_const.c|keep = 0x12345678u;|keep = 0u;
+selftest_0802368e_named|tests/firmware/fn_diff/cfs0_selftest_const.c|helper)(void) = selftest_named_helper;|helper)(void) = 0; selftest_named_helper();
+selftest_08027332|firmware/cfs/src/clib/fplib.c|return x >= y;|return x > y;
+selftest_08027332|firmware/cfs/src/clib/fplib.c|return x >= y;|return y >= x;
+selftest_08027332|firmware/cfs/src/clib/fplib.c|return x >= y;|return x >> 32 >= y >> 32;
+selftest_08027332|firmware/cfs/src/clib/fplib.c|== 0 && (y & inf) == 0)|== 0 || (y & inf) == 0)
+selftest_08023bc8|tests/firmware/fn_diff/cfs0_selftest_getter.c|head[0x24]|head[0x28]
+selftest_0800e97e|tests/firmware/fn_diff/cfs0_selftest.c|(int32_t)(selftest_rtt_0801d4d2() - deadline)|(int32_t)(start - deadline)

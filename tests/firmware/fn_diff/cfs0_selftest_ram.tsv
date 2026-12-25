@@ -1,0 +1,2 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_list	0x2000055c	0x8	ours	the fixture at stock's g_list (a list head, +0 next, +4 prev, each its own address at start)	data	-	-	-

@@ -1,0 +1,115 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_080228da	0x080228da	0x10	ours	sets bit 0 of the word at its argument + 8 unless set	i(0x40012400,0x40012800,0x40013c00)	-	rand@0x40012408+4 rand@0x40012808+4 rand@0x40013c08+4	-
+selftest_080228f4	0x080228f4	0x1e	ours	polls bits it sets itself, which a zeroed window never clears: hangs	i(0x40012400)	-	-	-
+selftest_08006dbe	0x08006dbe	0x24	ours	a struct pointer and a byte in, a byte out	pi	i	-	-
+selftest_0800b606	0x0800b606	0x12	ours	a float read from RAM, times a constant, in s0	-	f	float@0x200001ac+4	-
+selftest_0800d2aa	0x0800d2aa	0x6	ours	a tail call to a stubbed callee	i	i	-	0x080102f6:i:i
+selftest_080143b0	0x080143b0	0x34	ours	a stubbed print with formats in the image	i(0-20)p	-	-	0x08020074:si:i
+selftest_bad	0x080228da	0x10	ours	a spec the harness refuses	x	-	-	-
+selftest_0800ce86	0x0800ce86	0x28	ours	stores its own entry and its caller's into an object	p	-	-	-
+selftest_0800ce12	0x0800ce12	0x74	ours	the caller of selftest_0800ce86, pinned to stock's entry	-	-	-	-
+selftest_0800b088	0x0800b088	0x4e	ours	with 0x0800b02a always 0 the rest of the function never runs	-	i	-	0x0800b02a:-:i=0 0x0800aec2:ipi:i 0x0800af7e:ipi:i
+selftest_0800b088_drawn	0x0800b088	0x4e	ours	0x0800b02a draws 0 or 1, so the rest runs	-	i	-	0x0800b02a:-:i=(0,1) 0x0800aec2:ipi:i 0x0800af7e:ipi:i
+selftest_08014576	0x08014576	0x48	ours	the byte the probe reads is the slot push saved r3 in, 0 here: the retry loop never runs	iiii(0)	i	-	0x08014408:-:- 0x0801454a:-:- 0x080144a4:ip:i 0x08014478:-:- 0x08021e28:i:- 0x08020074:si:i
+selftest_08014576_out	0x08014576	0x48	ours	the probe writes 0, 1 or 0x5a through its pointer, so the retry loop runs	iiii(0)	i	-	0x08014408:-:- 0x0801454a:-:- 0x080144a4:ip:i>1:1=(0,1,0x5a) 0x08014478:-:- 0x08021e28:i:- 0x08020074:si:i
+rt_kprintf	0x08020074	0x4e	interface:RT-Thread	the fixture 0x08005654 calls, pinned to stock	-	-	-	-
+selftest_g_control	0x20000024	0x10	ours	the control block 0x08005654 writes	data	-	-	-
+selftest_08005654	0x08005654	0x30	ours	LOG_D: a header and a reset without arguments around a %d line; logged as v	i(0-3)	-	-	rt_kprintf:v:-
+selftest_08005654_s	0x08005654	0x30	ours	LOG_D: a header and a reset without arguments around a %d line; logged as s	i(0-3)	-	-	rt_kprintf:s:-
+selftest_08005654_ss	0x08005654	0x30	ours	LOG_D: a header and a reset without arguments around a %d line; logged as ss	i(0-3)	-	-	rt_kprintf:ss:-
+selftest_08005444_fmt	0x08005444	0x18	ours	memcpy's source read as a format: "%d" takes r2	i(0-3)i(0x20007000)	-	word@0x20007000=0x00006425	0x08026ac8:pv:-
+selftest_08005444_cap	0x08005444	0x18	ours	0x0802db6c starts 315 bytes without a NUL or a %, then a NUL: over the cap, though it would parse	i(0-3)i(0x0802db6c)	-	-	0x08026ac8:pv:-
+selftest_08005444_end	0x08005444	0x18	ours	no NUL before the end of RAM	i(0-3)i(0x20007ffc)	-	word@0x20007ffc=0x41414141	0x08026ac8:pv:-
+selftest_08005444_conv	0x08005444	0x18	ours	"%q": a conversion it does not know	i(0-3)i(0x20007000)	-	word@0x20007000=0x00007125	0x08026ac8:pv:-
+selftest_08005444_other	0x08005444	0x18	ours	a source that points nowhere readable	i(0-3)i(4)	-	-	0x08026ac8:pv:-
+selftest_08005444_long	0x08005444	0x18	ours	the image's longest format (104 bytes at 0x0802c334): under the cap, parsed	i(0-3)i(0x0802c334)	-	-	0x08026ac8:pv:-
+selftest_080160dc	0x080160dc	0x8	ours	rt_hw_interrupt_disable: PRIMASK out, then cpsid i (a no-op under qemu-arm)	-	i	-	-
+selftest_080160e4	0x080160e4	0x6	ours	rt_hw_interrupt_enable: PRIMASK from its argument	i	-	-	-
+selftest_080160dc_it	0x080160dc	0x8	ours	ours reads PRIMASK inside an IT block, which the harness leaves a fault	-	i	-	-
+selftest_080254fa	0x080254fa	0x58	ours	SEGGER RTT: an up buffer set under BASEPRI 0x20 (mrs r1, msr r2, msr r0); its block's 'S' set, so the init that stores image pointers stays out	i(0-3)ppii	i	word@0x20005f24=0x47474553	-
+selftest_080254fa_init	0x080254fa	0x58	ours	SEGGER RTT as above, its init run: it stores the image string "Terminal" (row selftest_rtt_terminal) into RAM	i(0-3)ppii	i	-	-
+selftest_rtt_terminal	0x080251b0	0x9	ours	the string "Terminal" SEGGER RTT init stores	data	-	-	-
+selftest_08011c02	0x08011c02	0x12	ours	gd32_flash_register: the flash device address into RAM, its name field to list_append	-	i	-	selftest_list_append:-:-
+selftest_list_append	0x08011c4c	0x10	ours	the callee 0x08011c02 calls, pinned to stock	-	-	-	-
+selftest_flash_part	0x20004a20	0x10	ours	the partition 0x08011c02 writes: device, list node	data	-	-	-
+selftest_gd32_flash	0x08029d2c	0x10	ours	the flash device in the image, which ours defines as its own	data	-	-	-
+selftest_08017908	0x08017908	0x24	ours	rt_completion_init: on NULL it asserts with its __func__, an image string at an odd address	i(0,0x20007000)	-	-	selftest_assert:ppi:-
+selftest_assert	0x080200ee	0x30	ours	rt_assert_handler, which 0x08017908 calls on NULL, pinned to stock	-	-	-	-
+selftest_completion_func	0x0802a8b1	0x13	ours	the string rt_completion_init: odd in stock, aligned in ours	data	-	-	-
+selftest_08014576#loop	0x08014576	0x48	ours	case set: the probe writes 0, 1 or 0x5a through its pointer, so the retry loop runs	iiii(0)	i	-	0x08014408:-:- 0x0801454a:-:- 0x080144a4:ip:i>1:1=(0,1,0x5a) 0x08014478:-:- 0x08021e28:i:- 0x08020074:si:i
+selftest_080160e4#zero	0x080160e4	0x6	ours	case set: rt_hw_interrupt_enable with level 0	i(0)	-	-	-
+selftest_080120c0	0x080120c0	0x34	ours	aging_over_4 on listed floats only: 0.5 as a decimal, 1.5 as bits	i(0-5)f(0.5,0x3fc00000)	i	-	-
+selftest_080120c0#plain	0x080120c0	0x34	ours	the same with any float: the fixture differs off the list	i(0-5)f	i	-	-
+selftest_080120c0#nan	0x080120c0	0x34	ours	a float list with nan as a decimal, which the harness refuses	i(0-5)f(nan)	i	-	-
+selftest_080120c0#range	0x080120c0	0x34	ours	a float list with a range, which the harness refuses	i(0-5)f(1.5-2.5)	i	-	-
+selftest_g_aging	0x2000057e	0x7	ours	the seven bytes aging_over_4 sets +2 of	data	-	-	-
+selftest_080160e4_r8	0x080160e4	0x6	ours	rt_hw_interrupt_enable's twin, whose mutant reads the never-written entry r8	i	-	-	-
+selftest_08014576_c	0x08014576	0x48	ours	rfid_fm15l013_check in C; x: the probe gets a pointer into the caller's frame, whose bytes differ by image	-	i	-	0x08014408:-:- 0x0801454a:-:- 0x08014478:-:- 0x08021e28:i:- 0x08020074:v:i 0x080144a4:ix:->1:1=(0,1,0x5a)
+selftest_08014576_c#ip	0x08014576	0x48	ours	the control: the same pointer logged as p shows the frames' differing bytes	-	i	-	0x08014408:-:- 0x0801454a:-:- 0x08014478:-:- 0x08021e28:i:- 0x08020074:v:i 0x080144a4:ip:->1:1=(0,1,0x5a)
+selftest_fm15_init	0x08014408	0x70	ours	the callee 0x08014576 calls first, pinned to stock	-	-	-	-
+selftest_fm15_i2c_start	0x0801454a	0x2c	ours	pinned to stock	-	-	-	-
+selftest_fm15_i2c_write	0x080144a4	0xa6	ours	pinned to stock; writes the ack through its pointer	-	-	-	-
+selftest_fm15_i2c_stop	0x08014478	0x2c	ours	pinned to stock	-	-	-	-
+selftest_rt_thread_mdelay	0x08021e28	0xc	ours	pinned to stock	-	-	-	-
+__aeabi_memcpy	0x08026ac8	0x8a	interface:IHI0043	the fixtures on 0x08005444 call it, pinned to stock	-	-	-	-
+selftest_rfid_base	0x2000391c	0xfc	ours	the slot records 0x08005444 copies into (stock's literal at 0x08005728)	data	-	-	-
+selftest_08005444_open	0x08005444	0x18	ours	stock's source runs 8 NUL-free bytes to the image's end, ours' copy of them ends in a NUL: the same bytes, one string unterminated	i(0-3)i(0x0802de30)	-	-	__aeabi_memcpy:psi:-
+selftest_08005444_strcap	0x08005444	0x18	ours	stock's source starts 315 NUL-free bytes, ours' copy of 257 differs at byte 256 only: equal over the 256-byte cap	i(0-3)i(0x0802db6c)	-	-	__aeabi_memcpy:psi:-
+selftest_08017908#nonnull	0x08017908	0x24	ours	the same with a completion that is never NULL: its assert's constants are loaded in no case	i(0x20007000)	-	-	selftest_assert:ppi:-
+selftest_08005654_short	0x08005654	0x30	ours	the LOG_D fixture with its last line only: two strings stock's loads and ours never does	i(0-3)	-	-	rt_kprintf:v:-
+selftest_rfid_derive_key	0x080260a6	0x5c	ours	the callee 0x08026102 calls first, pinned to stock; its stub writes a made-up key through its out pointer	-	-	-	-
+selftest_rfid_sector_trailer	0x0802607e	0x28	ours	the callee 0x08026102 calls second, pinned to stock; its stub logs the key	-	-	-	-
+selftest_08026102	0x08026102	0x14	ours	rfid_trailer_from_uid in C; p(6): the second stub logs the 6 key bytes the first wrote, not the frames past them	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:p(6)p:-
+selftest_08026102#p16	0x08026102	0x14	ours	the control: the key logged as p, 16 bytes, reaches into the frames, which differ	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:pp:-
+selftest_08026102#p0	0x08026102	0x14	ours	p(0): refused	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:p(0)p:-
+selftest_08026102#p17	0x08026102	0x14	ours	p(17), past 16 bytes: refused	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:p(17)p:-
+selftest_08026102#p1	0x08026102	0x14	ours	p(1): the key's first byte, equal	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:p(1)p:-
+selftest_08026102#pn16	0x08026102	0x14	ours	p(16): accepted, the same 16 bytes as p, so the frames differ	pp	-	-	0x080260a6:px:->1:6=h0a1b2c3d4e5f 0x0802607e:p(16)p:-
+selftest_0802011e	0x0802011e	0x2c	ours	rt_hw_cpu_shutdown: a non-zero level asserts in a loop; with the assert never returning the case ends in it	-	-	-	rt_kprintf:s:i 0x080160dc:-:i=1 selftest_assert:ssi:!
+selftest_0802011e#bad	0x0802011e	0x2c	ours	case set: a return after ! : refused	-	-	-	rt_kprintf:s:i 0x080160dc:-:i=1 selftest_assert:ssi:!=1
+selftest_08017908#end	0x08017908	0x24	ours	case set: the assert never returns, so NULL ends the case in it where a returning stub faults	i(0,0x20007000)	-	-	selftest_assert:ppi:!
+selftest_08017908_line	0x08017908	0x24	ours	the NULL path asserting with line 27 where stock passes 26: the ending call's arguments differ	i(0)	-	-	selftest_assert:ppi:!
+selftest_hub_08011164	0x08011164	0x1a	ours	pinned to stock	-	-	-	-
+selftest_hub_0801117e	0x0801117e	0x1a	ours	pinned to stock	-	-	-	-
+selftest_hub_08011682	0x08011682	0x1e	ours	pinned to stock	-	-	-	-
+selftest_08009168_end	0x08009168	0x34	ours	hub_run_until_idle ending in 0x0801117e where stock ends in 0x08011198, after loops past call_diff's 64 recorded calls	i(0)	-	-	selftest_hub_08011164:i:- selftest_hub_0801117e:i:! 0x08011198:-:! selftest_rt_thread_mdelay:i:- selftest_hub_08011682:-:i=(0,1-0xffffffff,1-0xffffffff,1-0xffffffff,1-0xffffffff,1-0xffffffff,1-0xffffffff,1-0xffffffff)
+selftest_08011c02_mem	0x08011c02	0x12	ours	gd32_flash_register storing NULL where stock stores the device, ending in list_append: memory at the end compared	-	i	-	selftest_list_append:-:!
+selftest_08017a92_mask	0x08017a92	0x48	ours	rt_completion_done setting PRIMASK by msr where stock leaves it, ending in rt_thread_resume: masks at the end compared	i(0x20007000)	-	-	selftest_rt_thread_resume:p:!
+selftest_rt_thread_resume	0x0802180a	0x6a	ours	pinned to stock	-	-	-	-
+selftest_0801d208	0x0801d208	0x12	ours	object_split printing in a loop it never leaves: a hang with callee calls	-	i	-	0x08020074:p:i
+selftest_0801d208#last	0x0801d208	0x12	ours	case set: the print's third call ends the case (~3), so the loop that hangs above ends, and 2 prints return	i(2,3,4,100-0xffffffff)	-	-	0x08020074:x:i~3
+selftest_0801d208#last0	0x0801d208	0x12	ours	case set: ~0: refused	i(2)	-	-	0x08020074:x:i~0
+selftest_0801d208#last_twice	0x0801d208	0x12	ours	case set: ~N twice: refused	i(2)	-	-	0x08020074:x:i~3~2
+selftest_0800ced0_blind	0x0800ced0	0x114	ours	the AHT10 reading with its answer taken as zeros: equal while the stubbed transfer leaves the message's buffer alone; const 0x00060001: the second message's flags and length in one store; const 0xc2480000: -50.0 as a float, which stock works out as a double	i(0x20006000)i(0x20006004)	i	zero@0x200001d8+1	selftest_i2c_transfer:ip(6)i:i=1 selftest_rt_thread_mdelay:i:-
+selftest_0800ced0_blind#via	0x0800ced0	0x114	ours	case set: the transfer writes through the pointer at +8 of its message, so the answer shows	i(0x20006000)i(0x20006004)	i	zero@0x200001d8+1	selftest_i2c_transfer:ip(6)i:i=1>1@8:4=(0x12345678) selftest_rt_thread_mdelay:i:-
+selftest_0800ced0_blind#odd	0x0800ced0	0x114	ours	case set: an offset off a word: refused	i(0x20006000)i(0x20006004)	i	zero@0x200001d8+1	selftest_i2c_transfer:ip(6)i:i=1>1@6:4=(0x12345678) selftest_rt_thread_mdelay:i:-
+selftest_i2c_transfer	0x08017650	0x58	ours	pinned to stock	-	-	-	-
+selftest_g_aht10	0x200001d8	0x14	ours	the AHT10 state	data	-	-	-
+selftest_0801d208_two	0x0801d208	0x12	ours	at most two prints where stock goes on: its third call, which ends stock's case, is missing	i(3,4,100-0xffffffff)	-	-	0x08020074:x:i~3
+selftest_0801d208_two#last2	0x0801d208	0x12	ours	case set: ended at the second print, before the two differ	i(3,4,100-0xffffffff)	-	-	0x08020074:x:i~2
+selftest_08014576_c#ack1	0x08014576	0x48	ours	the probe always writes ack 1, so all three retries run	-	i	-	0x08014408:-:- 0x0801454a:-:- 0x08014478:-:- 0x08021e28:i:- 0x08020074:v:i 0x080144a4:ix:->1:1=(1)
+selftest_08023bc8	0x08023bc8	0x4	ours	stock's word load at its argument + 0x24, aimed at the progress page's in_ours (0xc6980004): a run must fault there	i(0xc697ffe0)	i	-	-
+selftest_08023bc8#ctl	0x08023bc8	0x4	ours	the same load aimed at the seal table (0xc6981000), which a run reads: the run region sits at its fixed address	i(0xc6980fdc)	i	-	-
+selftest_08023bc8#edge	0x08023bc8	0x4	ours	the same load aimed at 0x10000, a word_value edge and call_diff's old load address: a run must fault there	i(0xffdc)	i	-	-
+selftest_08023bc8#base	0x08023bc8	0x4	ours	the same load aimed at 0x9e830000, call_diff's first word, which a run reads: call_diff sits where cfs0.sh links it	i(0x9e82ffdc)	i	-	-
+selftest_08023bc8#seal	0x08023bc8	0x4	ours	the same load aimed at the seal table's zero tail (0xc6981800), read alike in both runs: harness accesses counted, equal	i(0xc69817dc)	i	-	-
+selftest_080201c0_recstack	0x080201c0	0x54	ours	rt_memset of 4 bytes onto the recorder's stack (0xc6984000), open in a run: stores counted alike in both runs	i(0xc6984000)i(0xbc)i(4)	i	-	-
+selftest_rtt_0801d4d2	0x0801d4d2	0x6	ours	the tick read, pinned to stock: it loads the tick word at 0x200009e4	-	-	-	-
+selftest_rtt_0801d536	0x0801d536	0x32	ours	pinned to stock	-	-	-	-
+selftest_input_read_4	0x0800e79c	0x12	ours	pinned to stock	-	-	-	-
+selftest_0800e97e	0x0800e97e	0x3c	ours	hub_pin_low_50ms in C; the delay leaves the tick where the case's random RAM put it, so a fixture reading the tick once passes	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i
+selftest_0800e97e#tick	0x0800e97e	0x3c	ours	case set: the delay adds its argument to the tick word (+0x200009e4), so stock passes a deadline of 1-7 within its eight reads where a fixture reading the tick once does not	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i+0x200009e4
+selftest_0800e97e#noarg	0x0800e97e	0x3c	ours	case set: +T on a stub with no argument 0: refused	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:-:i+0x200009e4
+selftest_0800e97e#past	0x0800e97e	0x3c	ours	case set: T the first word past RAM: refused	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i+0x20008000
+selftest_0800e97e#odd	0x0800e97e	0x3c	ours	case set: T not word-aligned: refused	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i+0x200009e6
+selftest_0800e97e#twice	0x0800e97e	0x3c	ours	case set: a second +T: refused	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i+0x200009e4+0x200009e4
+selftest_0800e97e#below	0x0800e97e	0x3c	ours	case set: T the last word below RAM (in the option bytes' window, so a copy that drops the lower bound runs it): refused	i(0-255)	i	-	0x0801d536:i:i=(0,1-7,50) 0x0800e79c:i:i=0,0,0,0,0,0,1,1 0x08021e28:i:i+0x1ffffffc
+selftest_slot_output_set	0x0800d1f8	0x2e	ours	pinned to stock	-	-	-	-
+selftest_0800856e_split	0x0800856e	0x44	ours	slot_outputs_hub_set for the modes 0 to 2, the hub's part in a static helper	i(0,1)i(0,1)i(0-2)	-	-	selftest_slot_output_set:iii:i selftest_hub_08011164:i:- selftest_hub_0801117e:i:-
+selftest_0800856e_split#feeders	0x0800856e	0x44	ours	case set: mode 1 alone, so no case comes to the helper's direction	i(0,1)i(0,1)i(1)	-	-	selftest_slot_output_set:iii:i selftest_hub_08011164:i:- selftest_hub_0801117e:i:-
+selftest_hub_pin_low	0x08006b24	0x10	ours	pinned to stock	-	-	-	-
+selftest_hub_pin_low_50ms	0x0800e97e	0x3c	ours	pinned to stock	-	-	-	-
+selftest_080054c4	0x080054c4	0x24	ours	hub_any_pin_held_low	-	i	-	selftest_hub_pin_low:i:i=(0,1) selftest_hub_pin_low_50ms:i:i=(0,1)
+selftest_init_flags	0x2000390d	0x6	ours	the start-up results	data	-	-	-
+selftest_rfid_check	0x08014576	0x48	ours	pinned to stock	-	-	-	-
+selftest_080145be	0x080145be	0x18	ours	fm15_detect; const 0x20003912: the second byte, which stock's loop reaches by its index	-	-	-	selftest_rfid_check:-:i

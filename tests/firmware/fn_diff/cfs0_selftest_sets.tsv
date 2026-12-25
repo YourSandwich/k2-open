@@ -1,0 +1,3 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_nobase#x	0x080160e4	0x6	ours	a case set whose base has no row	i	-	-	-
+selftest_080160e4#moved	0x080160e6	0x6	ours	a case set at another address than its base	i	-	-	-

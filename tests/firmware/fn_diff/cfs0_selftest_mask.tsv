@@ -1,0 +1,4 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_080260a6	0x080260a6	0x5c	ours	rfid_derive_key: an AES block of the uid under words of the key object (masked in this arm)	pp	-	-	-
+selftest_08026156	0x08026156	0x20	ours	rfid_block_key: reads the key object (masked in this arm)	p	-	-	-
+selftest_key_object	0x0802bd59	0x30	ours	the key object: 4 records of 12 B (masked in this arm)	data	-	-	-

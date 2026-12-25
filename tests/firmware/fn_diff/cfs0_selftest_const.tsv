@@ -1,0 +1,7 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+rcu_periph_reset_enable	0x08022ea4	0x16	interface:GD32 SPL	the call adc_deinit's fixture makes, pinned to stock	-	-	-	-
+rcu_periph_reset_disable	0x08022eba	0x16	interface:GD32 SPL	the call adc_deinit's fixture makes, pinned to stock	-	-	-	-
+selftest_0802368e	0x0802368e	0xc	ours	exti_event_disable: stock loads 0x40010400 and adds #4, ours loads 0x40010404 (R-a)	i	-	rand@0x40010400+0x18	-
+selftest_080228a4	0x080228a4	0x36	ours	adc_deinit on ADC0 or no ADC: stock adds 0xbffedc00 and tests zero, ours compares with 0x40012400 (R-neg)	i(0x40012400,0)	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+selftest_080239ee	0x080239ee	0x16	ours	nvic_irq_disable: stock adds #0xe000e000 to the index and stores at +0x180, ours loads 0xe000e180 (R-addimm)	i(0-95)	-	rand@0xe000e000+0x1000	-
+selftest_0802368e_named	0x0802368e	0xc	ours	exti_event_disable with two locals stock has no form of; const 0x12345678: the fixture's own local, never read; const selftest_named_helper: its own static helper's address, kept in a local	i	-	rand@0x40010400+0x18	-

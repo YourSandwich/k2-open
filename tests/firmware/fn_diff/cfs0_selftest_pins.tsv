@@ -1,0 +1,2 @@
+name	address	evidence
+selftest_pinned_ram	0x20004a20	the ldr at 0x08011c02 loads it from its pool (0x08011c48)

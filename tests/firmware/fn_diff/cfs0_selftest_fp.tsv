@@ -1,0 +1,4 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_08027332	0x08027332	0x1c	ours	a character's digit value when below an unsigned base, else -1; ours compares the two as doubles through __aeabi_dcmpge	i(0-0x7f)i(0-40)	i	-	-
+selftest_08027332#big	0x08027332	0x1c	ours	case set: characters below '0', which wrap to 0xffffff89-0xffffffa8, against bases around them: doubles apart in the low word only	i(0-0x2f)i(0xffffff80-0xffffffb0)	i	-	-
+selftest_08027332#zero	0x08027332	0x1c	ours	case set: '0' and '1' against 0 and 1, so 0 against 0	i(0x30,0x31)i(0,1)	i	-	-

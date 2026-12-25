@@ -1,0 +1,5 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+selftest_0802014e	0x0802014e	0x28	ours	rt_strerror: the address of an image string in r0	i	i	-	-
+selftest_08024cf0	0x08024cf0	0x16	ours	SEGGER RTT: its init stores the image string "Terminal" into RAM, which no row here names	-	i	-	-
+selftest_0801754c	0x0801754c	0xd8	ours	rt_i2c_bus_device_register: faults in every case, never at the bases' distance with these seeds (no rule B hit)	pp	i	-	-
+selftest_080201c0_stack	0x080201c0	0x54	ours	rt_memset filling 8 MiB of 0xbc from 0x40030000, the harness's own stack above the peripheral window: sealed, every store faults	i(0x40030000)i(0xbc)i(0x00800000)	i	-	-

@@ -1,0 +1,5 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+a:selftest_static	0x080160dc	0x8	ours	the static in a.o, by <object>:<name>, against RT-Thread's PRIMASK read (no constant)	-	-	-	-
+b:selftest_static	0x080160e4	0x6	ours	the same static in b.o, against the PRIMASK write (no constant)	-	-	-	-
+selftest_pinned_user	0x08011c02	0x12	ours	loads the RAM object only cfs0_selftest_pins.tsv names, which stock loads at 0x08011c48	-	-	-	-
+selftest_weak_strong	0x080160e4	0x6	ours	strong in a.o (no constant), weak in b.o (loads 0x12345678): the strong one is compared	-	-	-	-
