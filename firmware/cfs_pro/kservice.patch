@@ -1,0 +1,11 @@
+--- a/src/kservice.c
++++ b/src/kservice.c
+@@ -1034,7 +1034,7 @@
+                 }
+             }
+
+-            for (i = 0; i < len; ++i)
++            for (i = len; i > 0; --i)
+             {
+                 if (str < end) *str = *s;
+                 ++ str;

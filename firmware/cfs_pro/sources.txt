@@ -1,0 +1,69 @@
+# What build.sh compiles: where the file comes from (ours, kernel, library, system, rtt; changed is one of theirs
+# with our patch), the file, and when it was compiled where the program prints that. The order is the link's.
+kernel libcpu/arm/cortex-m4/context_gcc.S
+ours motor/api_motor.c
+ours app/api_test.c 2026-09-24 10:13:56
+ours app/api_preload.c
+ours app/comm.c 2026-09-24 10:22:21
+ours app/box.c
+ours app/ind.c
+ours motor/buffer.c
+ours app/api_heat.c
+ours motor/odom.c
+ours bus/rs485.c
+ours bus/canbus.c
+ours motor/bdc.c
+ours motor/bldc.c
+ours motor/det.c
+ours sensor/sensor.c
+ours rfid/des.c
+ours rfid/fm15l013.c
+ours rfid/aes.c
+ours rfid/tag.c
+ours screen/lcd.c
+ours screen/pictures.S
+ours hal/heat.c
+ours hal/gpio.c
+ours hal/i2c.c
+ours hal/hwtimer.c
+ours hal/uart.c
+ours hal/flash.c
+ours hal/adc.c
+ours hal/rgb.c
+ours hal/can.c
+ours hal/pwm.c
+ours hal/ring.c
+ours hal/util.c
+ours console/console.c 2026-09-23 17:59:31
+rtt SEGGER_RTT.c
+changed SEGGER_RTT_printf.c
+kernel src/clock.c
+kernel src/idle.c
+kernel src/ipc.c
+kernel src/irq.c
+changed kservice.c
+kernel src/object.c
+kernel src/scheduler.c
+kernel src/thread.c
+kernel src/timer.c
+ours board/components.c
+kernel libcpu/arm/cortex-m4/cpuport.c
+ours board/board.c
+ours board/interrupts.c
+ours app/main.c 2026-09-23 17:59:49
+ours board/pins.c
+ours screen/screen_home.c
+library gd32f30x_adc.c
+library gd32f30x_can.c
+library gd32f30x_dma.c
+library gd32f30x_exti.c
+library gd32f30x_fmc.c
+library gd32f30x_fwdgt.c
+library gd32f30x_gpio.c
+library gd32f30x_misc.c
+library gd32f30x_rcu.c
+library gd32f30x_spi.c
+library gd32f30x_timer.c
+library gd32f30x_usart.c
+system system_gd32f30x.c
+ours runtime/startup.S

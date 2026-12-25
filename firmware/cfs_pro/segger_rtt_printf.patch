@@ -1,0 +1,19 @@
+--- a/RTT/SEGGER_RTT_printf.c
++++ b/RTT/SEGGER_RTT_printf.c
+@@ -426,8 +426,16 @@
+             c = *s;
+             s++;
+             if (c == '\0') {
++              if (FormatFlags & FORMAT_FLAG_LEFT_JUSTIFY) {
++                while (FieldWidth--) {
++                  _StoreChar(&BufferDesc, ' ');
++                }
++              }
+               break;
+             }
++            if (FieldWidth) {
++              FieldWidth--;
++            }
+            _StoreChar(&BufferDesc, c);
+           } while (BufferDesc.ReturnValue >= 0);
+         }

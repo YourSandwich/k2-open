@@ -1,0 +1,714 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+frame_dummy	0x08004244	0x10	linked	crtbegin.o	?	?	?	?
+rt_hw_interrupt_disable	0x08004260	0x8	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_hw_interrupt_enable	0x08004268	0x6	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_hw_context_switch	0x0800426e	0x20	RT-Thread nano 4.1.1	-	?	?	?	?
+PendSV_Handler	0x0800428e	0x3c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_hw_context_switch_to	0x080042ca	0x44	RT-Thread nano 4.1.1	-	?	?	?	?
+HardFault_Handler	0x08004310	0x36	RT-Thread nano 4.1.1	-	?	?	?	?
+odom_now	0x08004ef0	0x16	ours	-	?	?	?	?
+api_motor_send_run	0x08004f0c	0x3e	ours	-	?	?	?	?
+api_motor_send	0x08004f50	0x2c	ours	-	?	?	?	?
+api_motor_send_wind	0x08004f80	0x34	ours	-	?	?	?	?
+api_motor_msg_response	0x08004fb8	0x46	text	-	?	?	?	?
+api_motor_thread_init	0x0800500c	0x46	ours	-	?	?	?	?
+motor_odom_get	0x08005070	0x16	ours	-	?	?	?	?
+motor_odom_reset	0x0800508c	0x14	ours	-	?	?	?	?
+motor_direction	0x080050a4	0x18	ours	-	?	?	?	?
+feeder_forward	0x080050c0	0x1c	ours	-	?	?	?	?
+feeder_backward	0x080050dc	0x1c	ours	-	?	?	?	?
+feeder_stop	0x080050f8	0x1a	ours	-	?	?	?	?
+feeder_wind	0x08005112	0x72	ours	-	?	?	?	?
+hub_forward	0x08005184	0x16	ours	-	?	?	?	?
+hub_forward_soft	0x0800519a	0x1e	ours	-	?	?	?	?
+hub_backward	0x080051b8	0x16	ours	-	?	?	?	?
+hub_stop	0x080051ce	0x12	ours	-	?	?	?	?
+api_motor_abort_all	0x080051e0	0x4a	text	-	?	?	?	?
+slot_check	0x0800523c	0x30	ours	-	?	?	?	?
+api_motor_feed_hub_gear	0x0800526c	0x170	text	-	?	?	?	?
+api_motor_feed_det	0x080053f0	0x64	ours	-	?	?	?	?
+api_motor_feed_to_buffer_full	0x08005454	0x25e	text	-	?	?	?	?
+api_motor_print_to_buffer_full	0x080056cc	0x240	text	-	?	?	?	?
+api_motor_back_to_buffer_empty	0x0800592c	0xf6	ours	-	?	?	?	?
+api_motor_back_hub	0x08005a28	0x352	text	-	?	?	?	?
+api_motor_back_hub_all	0x08005da0	0x5c	text	-	?	?	?	?
+api_motor_feed_by_distance	0x08005e0c	0x28e	text	-	?	?	?	?
+api_motor_back_by_distance	0x080060b4	0x1c6	text	-	?	?	?	?
+api_motor_pretension	0x0800628c	0xc0	ours	-	?	?	?	?
+api_motor_back_heat	0x0800634c	0x56	ours	-	?	?	?	?
+motor_handle	0x080063a2	0xc6	ours	-	?	?	?	?
+motor_thread_entry	0x08006468	0xa2	text	-	?	?	?	?
+motor	0x08006524	0x54c	text	-	?	?	?	?
+test_rfid_move_outside	0x08006ac8	0xa4	text	-	?	?	?	?
+test_settings_load	0x08006b7c	0x1c	ours	-	?	?	?	?
+test_settings_save	0x08006ba0	0x1a	ours	-	?	?	?	?
+_write	0x08006bc4	0x2c	ours	-	?	?	?	?
+test_mode_set	0x08006bf0	0x26	ours	-	?	?	?	?
+test_mode_get	0x08006c1c	0xe	ours	-	?	?	?	?
+test_value_set	0x08006c30	0x60	ours	-	?	?	?	?
+api_test_mode_machine_aging	0x08006c9c	0x3dc	text	-	?	?	?	?
+api_test_mode_feeder_aging	0x08007090	0x176	text	-	?	?	?	?
+api_test_mode_bldc_aging	0x0800725c	0x180	text	-	?	?	?	?
+test_detect_count	0x08007428	0x12	ours	-	?	?	?	?
+api_test_mode_fila_insert_aging	0x08007440	0xb6	text	-	?	?	?	?
+api_test_mode_rfid_aging	0x08007528	0x402	text	-	?	?	?	?
+api_test_mode_rfid_aging2	0x08007938	0x222	text	-	?	?	?	?
+test_tag_read	0x08007bc8	0x3e	ours	-	?	?	?	?
+api_test_mode_rfid_write_aging	0x08007c0c	0x238	text	-	?	?	?	?
+api_test_mode_fila_mgr_aging	0x08007ea8	0x208	text	-	?	?	?	?
+api_test_mode_motor_life1_aging	0x08008100	0xd2	text	-	?	?	?	?
+api_test_mode_motor_life2_aging	0x08008208	0x10a	text	-	?	?	?	?
+api_test_mode_motor_life3_aging	0x08008348	0x10a	text	-	?	?	?	?
+api_test_mode_bldc_life_aging	0x08008488	0xa8	text	-	?	?	?	?
+api_test_mode_rfid_loop	0x08008560	0x1ee	text	-	?	?	?	?
+api_test_mode_preload_aging	0x080087bc	0x286	text	-	?	?	?	?
+api_test_mode_hard_emc_aging	0x08008aa4	0x188	text	-	?	?	?	?
+api_test_mode_hard_ptc_aging	0x08008c70	0xfe	text	-	?	?	?	?
+api_test_mode_hard_lcd_aging	0x08008da0	0xa4	text	-	?	?	?	?
+api_test_mode_dry_aging	0x08008e74	0x384	text	-	?	?	?	?
+pins_inverted_check	0x080091fc	0x4e	ours	-	?	?	?	?
+pins_inverted_test	0x0800924a	0x20	ours	-	?	?	?	?
+pins_check	0x0800926a	0x4c	ours	-	?	?	?	?
+pins_check_twice	0x080092b6	0x1a	ours	-	?	?	?	?
+pins_test	0x080092d0	0x1c	ours	-	?	?	?	?
+test_error_show	0x080092ec	0x12	ours	-	?	?	?	?
+test_reader	0x08009308	0x2e	ours	-	?	?	?	?
+test_sensor	0x0800933c	0x5e	ours	-	?	?	?	?
+test_parts_show	0x0800939c	0xc6	ours	-	?	?	?	?
+test_feeder_currents	0x08009484	0x132	ours	-	?	?	?	?
+test_pins	0x08009608	0x306	ours	-	?	?	?	?
+board_led_toggle	0x08009968	0x6	ours	-	?	?	?	?
+test_timer_run	0x0800996e	0x4	ours	-	?	?	?	?
+main_pcb_test_mode	0x08009974	0x20c	text	-	?	?	?	?
+api_test_mode_hub_aging	0x08009be4	0x1ba	text	-	?	?	?	?
+api_test_mode_fan_aging	0x08009dd8	0x11c	text	-	?	?	?	?
+api_test_mode_fan2_aging	0x08009f2c	0xf2	text	-	?	?	?	?
+api_test_mode_buffer_aging	0x0800a058	0xbc	text	-	?	?	?	?
+test_thread_entry	0x0800a140	0xd8	text	-	?	?	?	?
+api_test_thread_init	0x0800a230	0x4a	ours	-	?	?	?	?
+test_rfid_speed	0x0800a298	0x80	ours	-	?	?	?	?
+test_set	0x0800a31c	0x10c	text	-	?	?	?	?
+filament_detect	0x0800a468	0x156	ours	-	?	?	?	?
+preload_move	0x0800a5d8	0x60	ours	-	?	?	?	?
+preload_side_back_rfid	0x0800a63c	0x120	text	-	?	?	?	?
+preload_rfid	0x0800a770	0x4cc	ours	-	?	?	?	?
+preload	0x0800ac64	0xb8	text	-	?	?	?	?
+api_preload_thread_init	0x0800ad54	0x5e	ours	-	?	?	?	?
+preload_finish	0x0800addc	0x56	ours	-	?	?	?	?
+preload_task	0x0800ae40	0x362	text	-	?	?	?	?
+preload_thread_entry	0x0800b1ac	0x52	ours	-	?	?	?	?
+preload_done_clear	0x0800b214	0x8	ours	-	?	?	?	?
+preload_done	0x0800b220	0x18	ours	-	?	?	?	?
+slot_is_preloading	0x0800b240	0x18	ours	-	?	?	?	?
+slots_worn_out	0x0800b25c	0x2a	ours	-	?	?	?	?
+answer	0x0800b288	0x36	ours	-	?	?	?	?
+comm_thread_entry	0x0800b2c4	0x14c	ours	-	?	?	?	?
+answer_short	0x0800b430	0x10	ours	-	?	?	?	?
+command_address_set	0x0800b440	0x44	ours	-	?	?	?	?
+command_address_find	0x0800b484	0x96	ours	-	?	?	?	?
+command_online	0x0800b528	0x36	ours	-	?	?	?	?
+command_address_get	0x0800b55e	0x36	ours	-	?	?	?	?
+comm_thread_init	0x0800b594	0x46	ours	-	?	?	?	?
+comm_mq_empty	0x0800b5f8	0x18	ours	-	?	?	?	?
+command_direction	0x0800b614	0x46	ours	-	?	?	?	?
+command_preload	0x0800b65c	0x7c	ours	-	?	?	?	?
+command_power	0x0800b6e4	0x2a	ours	-	?	?	?	?
+command_screen	0x0800b70e	0x2c	ours	-	?	?	?	?
+command_dry	0x0800b73a	0x68	ours	-	?	?	?	?
+command_dry_status	0x0800b7a2	0x46	ours	-	?	?	?	?
+command_reset	0x0800b7e8	0x1c	ours	-	?	?	?	?
+command_loader_to_app	0x0800b804	0x20	ours	-	?	?	?	?
+command_echo	0x0800b824	0x28	ours	-	?	?	?	?
+command_test_mode	0x0800b84c	0x2c	ours	-	?	?	?	?
+command_test_box	0x0800b878	0x1e	ours	-	?	?	?	?
+command_test_value	0x0800b896	0x30	ours	-	?	?	?	?
+command_chip_id	0x0800b8c8	0x28	ours	-	?	?	?	?
+command_key	0x0800b8f8	0x38	ours	-	?	?	?	?
+command_board_test	0x0800b930	0x182	ours	-	?	?	?	?
+box_command	0x0800badc	0x7da	ours	-	?	?	?	?
+box_state_init	0x0800c2b8	0x22	ours	-	?	?	?	?
+box_mode_get	0x0800c2e4	0x6	ours	-	?	?	?	?
+box_mode_set	0x0800c2f0	0x1a	ours	-	?	?	?	?
+box_online_mark	0x0800c310	0x10	ours	-	?	?	?	?
+box_online_wait	0x0800c324	0x1c	ours	-	?	?	?	?
+box_online_get	0x0800c344	0x6	ours	-	?	?	?	?
+box_abort_set	0x0800c350	0x14	ours	-	?	?	?	?
+box_abort_get	0x0800c368	0x12	ours	-	?	?	?	?
+box_fault_set	0x0800c380	0x26	ours	-	?	?	?	?
+box_fault_get	0x0800c3ac	0x2a	ours	-	?	?	?	?
+box_loaded_set	0x0800c3dc	0x18	ours	-	?	?	?	?
+box_loaded_get	0x0800c3f8	0x6	ours	-	?	?	?	?
+box_preload_enable	0x0800c404	0x22	ours	-	?	?	?	?
+box_preload_enabled	0x0800c42c	0x6	ours	-	?	?	?	?
+box_preload_slot_set	0x0800c438	0x14	ours	-	?	?	?	?
+box_preload_slot_get	0x0800c450	0x6	ours	-	?	?	?	?
+box_slot	0x0800c45c	0x18	ours	-	?	?	?	?
+box_error_set	0x0800c474	0x1e	ours	-	?	?	?	?
+box_error_slot	0x0800c498	0x12	ours	-	?	?	?	?
+box_error_code	0x0800c4b0	0x12	ours	-	?	?	?	?
+box_feed_slot_set	0x0800c4c8	0x14	ours	-	?	?	?	?
+box_feed_slot_get	0x0800c4e0	0x12	ours	-	?	?	?	?
+box_chip_id	0x0800c4f8	0x12	ours	-	?	?	?	?
+box_test_set	0x0800c510	0x14	ours	-	?	?	?	?
+box_test_get	0x0800c528	0x6	ours	-	?	?	?	?
+box_power_set	0x0800c534	0x14	ours	-	?	?	?	?
+box_power_get	0x0800c54c	0x6	ours	-	?	?	?	?
+box_preload_wanted_set	0x0800c558	0x14	ours	-	?	?	?	?
+box_preload_wanted_get	0x0800c570	0x6	ours	-	?	?	?	?
+box_printing_set	0x0800c57c	0x14	ours	-	?	?	?	?
+box_printing_get	0x0800c594	0x6	ours	-	?	?	?	?
+ind_all	0x0800c5a0	0x16	ours	-	?	?	?	?
+ind_open	0x0800c5b6	0x22	ours	-	?	?	?	?
+ind_open_loaded	0x0800c5d8	0x26	ours	-	?	?	?	?
+ind_blink	0x0800c5fe	0x4a	ours	-	?	?	?	?
+ind_water	0x0800c648	0x34	ours	-	?	?	?	?
+ind	0x0800c67c	0x15e	ours	-	?	?	?	?
+ind_thread_entry	0x0800c830	0x242	text	-	?	?	?	?
+ind_thread_init	0x0800ca98	0x32	ours	-	?	?	?	?
+tight_changed	0x0800cadc	0x2	ours	-	?	?	?	?
+full_changed	0x0800cade	0x4	ours	-	?	?	?	?
+empty_changed	0x0800cae4	0x14	ours	-	?	?	?	?
+loose_changed	0x0800cafc	0x2	ours	-	?	?	?	?
+buffer_irq_enable	0x0800cafe	0x16	ours	-	?	?	?	?
+buffer_read	0x0800cb14	0x22	ours	-	?	?	?	?
+buffer_get	0x0800cb36	0x28	ours	-	?	?	?	?
+slack_read	0x0800cb5e	0x22	ours	-	?	?	?	?
+slack_get	0x0800cb80	0x28	ours	-	?	?	?	?
+buffer_init	0x0800cba8	0x88	ours	-	?	?	?	?
+buffer_ran_empty	0x0800cc4c	0x22	ours	-	?	?	?	?
+dry_heaters_off	0x0800cc74	0x1a	ours	-	?	?	?	?
+dry_show	0x0800cc94	0x44	ours	-	?	?	?	?
+dry_sensor_error	0x0800ccdc	0x48	ours	-	?	?	?	?
+api_heat_thread_init	0x0800cd2c	0x46	ours	-	?	?	?	?
+dry_stop	0x0800cd90	0x42	text	-	?	?	?	?
+dry_set	0x0800cdd8	0x156	ours	-	?	?	?	?
+dry	0x0800cf38	0x182	ours	-	?	?	?	?
+api_dry_send	0x0800d0f4	0x32	ours	-	?	?	?	?
+dry_heater_set	0x0800d12c	0x1a	ours	-	?	?	?	?
+dry_control	0x0800d148	0x73a	ours	-	?	?	?	?
+heat_thread_entry	0x0800d884	0x378	ours	-	?	?	?	?
+api_dry_status	0x0800dc00	0x58	ours	-	?	?	?	?
+dry_air	0x0800dc5c	0x24	ours	-	?	?	?	?
+dry_mcu_temperature	0x0800dc84	0x18	ours	-	?	?	?	?
+dry_state	0x0800dc9c	0x14	ours	-	?	?	?	?
+dry_error	0x0800dcb4	0x2c	ours	-	?	?	?	?
+dry_is_running	0x0800dce4	0x1a	ours	-	?	?	?	?
+dry_door_open	0x0800dd04	0x16	ours	-	?	?	?	?
+odom_step	0x0800dd20	0x1e	ours	-	?	?	?	?
+odom_init	0x0800dd40	0x32	text	-	?	?	?	?
+odom	0x0800dd78	0x5a	text	-	?	?	?	?
+odom_reset	0x0800ddf4	0x16	ours	-	?	?	?	?
+odom_get	0x0800de0c	0x10	text	-	?	?	?	?
+odom_direction	0x0800de20	0x4	ours	-	?	?	?	?
+rs485_rx	0x0800de24	0x6e	ours	-	?	?	?	?
+bus_address	0x0800dea4	0x6	ours	-	?	?	?	?
+bus_address_set	0x0800deb0	0xe	ours	-	?	?	?	?
+rs485_send	0x0800dec4	0x68	ours	-	?	?	?	?
+rs485_reply	0x0800df2c	0x18	ours	-	?	?	?	?
+rs485_init	0x0800df48	0x32	ours	-	?	?	?	?
+rs485_frame_good	0x0800df8c	0x64	ours	-	?	?	?	?
+rs485_poll	0x0800dff0	0x14c	ours	-	?	?	?	?
+hex_digit	0x0800e158	0x26	ours	-	?	?	?	?
+canbus_rx	0x0800e180	0x6e	ours	-	?	?	?	?
+canbus_send	0x0800e200	0x66	ours	-	?	?	?	?
+canbus	0x0800e26c	0xde	text	-	?	?	?	?
+canbus_poll	0x0800e384	0xd8	ours	-	?	?	?	?
+canbus_init	0x0800e470	0x28	ours	-	?	?	?	?
+bdc_init	0x0800e4ac	0x72	ours	-	?	?	?	?
+bdc_run	0x0800e538	0x3e	ours	-	?	?	?	?
+bdc	0x0800e580	0x144	ours	-	?	?	?	?
+bdc_volts	0x0800e6f8	0x48	ours	-	?	?	?	?
+bdc_current_detect	0x0800e748	0x90	text	-	?	?	?	?
+bldc_pulse	0x0800e7e4	0x8	ours	-	?	?	?	?
+bldc_speed_detect	0x0800e7ec	0x4a	text	-	?	?	?	?
+bldc_power	0x0800e838	0x54	ours	-	?	?	?	?
+bldc_init	0x0800e890	0x7e	ours	-	?	?	?	?
+bldc_feed	0x0800e920	0x1e	ours	-	?	?	?	?
+bldc_back	0x0800e93e	0x1e	ours	-	?	?	?	?
+bldc_stop	0x0800e95c	0x14	ours	-	?	?	?	?
+bldc	0x0800e970	0x200	text	-	?	?	?	?
+bldc_stalled	0x0800ebc4	0x1e	ours	-	?	?	?	?
+bldc_pulses	0x0800ebe8	0x6	ours	-	?	?	?	?
+bldc_test_run	0x0800ebf4	0x28	ours	-	?	?	?	?
+bldc_test_stop	0x0800ec20	0x1e	ours	-	?	?	?	?
+det_init	0x0800ec44	0x26	ours	-	?	?	?	?
+feed_det_read	0x0800ec74	0x26	ours	-	?	?	?	?
+feed_det_get	0x0800eca0	0x28	ours	-	?	?	?	?
+hub_det_adc	0x0800ecc8	0x2a	ours	-	?	?	?	?
+hub_det_has	0x0800ecf8	0x1c	ours	-	?	?	?	?
+hub_det_read	0x0800ed14	0x2c	ours	-	?	?	?	?
+hub_det_get	0x0800ed40	0x28	ours	-	?	?	?	?
+det	0x0800ed68	0x144	ours	-	?	?	?	?
+sensor_crc8	0x0800eefc	0x2e	ours	-	?	?	?	?
+sht_read	0x0800ef2c	0x7c	ours	-	?	?	?	?
+sensor_init	0x0800efac	0x3e	ours	-	?	?	?	?
+sensor_start	0x0800eff4	0x52	ours	-	?	?	?	?
+sensor_read	0x0800f050	0xdc	ours	-	?	?	?	?
+sen	0x0800f130	0x12c	ours	-	?	?	?	?
+des_zeroize	0x0800f2a0	0x10	cfs0	start export	pi(0-64)	-	-	-
+des3_free	0x0800f2b0	0xc	cfs0	start export	p	-	-	-
+des_setkey	0x0800f2bc	0x2fa	cfs0	start export	pp	-	-	-
+des3_set2key	0x0800f5c0	0x6a	cfs0	start export	ppp	-	-	-
+des3_set3key	0x0800f62a	0x6c	cfs0	start export	ppp	-	-	-
+des3_set2key_enc	0x0800f696	0x1e	cfs0	start export	pp	i	-	-
+des3_set2key_dec	0x0800f6b4	0x20	cfs0	start export	pp	i	-	-
+des3_set3key_enc	0x0800f6d4	0x1e	cfs0	start export	pp	i	-	-
+des3_set3key_dec	0x0800f6f2	0x20	cfs0	start export	pp	i	-	-
+des3_crypt_ecb	0x0800f714	0x40e	cfs0	start export	ppp	i	-	-
+des3_ecb_decrypt.part.0	0x0800fb24	0x44	split	start export; the body GCC split out of des3_ecb_decrypt (0x0800fbc6), whose tail branch is its only entry; never compared on its own	?	?	?	?
+des3_ecb_encrypt	0x0800fb68	0x5e	cfs0	start export	ppi(0,8,16,24,32,13)pi(16,24,8)	i	-	-
+des3_ecb_decrypt	0x0800fbc6	0xe	cfs0	start export	ppi(0,8,16,24,32,13)pi(16,24,8)	i	-	-
+fm15_err_sw	0x0800fbd4	0x14	cfs0	start export	i(0-16)	i	-	-
+fm15_to_bcd	0x0800fbec	0x5c	cfs0	start export; behaves as cfs0's fm15_to_bcd; its only caller, 0x08010e9c (twice), is cfs0's fm15_life_update's place	pi	-	-	-
+fm15_scl_wait	0x0800fc48	0x28	ours	start export; cfs6's clock-stretch wait, no cfs0 counterpart (our name): SCL (pin 22) high, then up to 501 reads of it 1 us apart; 0, or 12 while it stays low	-	i	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:-
+fm15_scl_wait#low	0x0800fc48	0x28	ours	case set: SCL stays low, the 501-read timeout	-	i	-	rt_pin_write:ii:- rt_pin_read:i:i=0 rt_hw_us_delay:i:-
+fm15_i2c_start	0x0800fc70	0x26	inference	start export; the start condition: the first bus call of both frame functions (0x0800fed8, 0x0800ff84), as cfs0's fm15_i2c_start is in fm15_send and fm15_recv; cfs6's body (pins 22 and 23, the stretch wait)	-	-	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:-
+fm15_i2c_stop	0x0800fc96	0x26	inference	start export; the stop condition: the last bus call of both frame functions, as cfs0's fm15_i2c_stop; cfs6's body	-	-	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:-
+fm15_i2c_read_ack	0x0800fcbc	0x78	inference	start export; reads a byte and ACKs it, called five times by 0x0800ff84 as cfs0's fm15_i2c_read_ack by fm15_recv; cfs6's body	p	-	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:-
+fm15_memmove	0x0800fd34	0x44	cfs0	start export	i(0x20006000,0x20006010,0x20006020,0)i(0x20006000,0x20006008,0x20006018,0)i(0-48)	i	-	-
+fm15_encrypt_pad	0x0800fd78	0x54	clone	start export; GCC's constant-propagation clone of fm15_encrypt_pad (fm15_tag.c), named fm15_encrypt_pad.constprop.0 by GCC 9 -Os (0x5c there): the length is its only argument, in and buf fm15_tx+5 (pool word 0x20004930), key fm15_key (0x2000729e), outlen fm15_tx+4; the gate's clang -Oz build makes the same one-argument function under the plain name	i(0-24)	-	rand@fm15_tx+261 rand@fm15_key+16	-
+fm15_decrypt_unpad	0x0800fdd8	0x4a	clone	start export; GCC's clone of cfs6's fm15_decrypt_unpad, named fm15_decrypt_unpad.isra.0.constprop.0 by GCC 9 -Os (0x54 there): arguments (len, out, outlen), the input fm15_rx (pool word 0x2000489c), key fm15_key (0x2000729e), keylen dropped; the gate's clang -Oz build has the same arguments under the plain name; lengths outside 1..32 give *outlen 0	i(0,1,8,16,24,32,33,255)pp	-	rand@fm15_rx+64 rand@fm15_key+16	-
+fm15_i2c_write	0x0800fe2c	0xac	inference	start export; writes a byte MSB first and reads the ACK into a signed byte (12 on NACK or a stretch timeout), called by both frame functions as cfs0's fm15_i2c_write; cfs6's body drives SCL low twice per bit	i(0-255)p	-	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:-
+fm15_i2c_write#nack	0x0800fe2c	0xac	inference	case set: SDA stays high, the 501-read NACK	i(0-255)p	-	-	rt_pin_write:ii:- rt_pin_read:i:i=1 rt_hw_us_delay:i:-
+fm15_i2c_write#low	0x0800fe2c	0xac	inference	case set: SCL stays low, the first bit's stretch timeout	i(0-255)p	-	-	rt_pin_write:ii:- rt_pin_read:i:i=0 rt_hw_us_delay:i:-
+fm15_send	0x0800fed8	0xa8	inference	start export; sends a frame (0xe2, length+3, 0, type, data, XOR sum) under fm15_i2c_lock, as cfs0's fm15_send; cfs6's: the stop on every path, 1 ms after	i(2,48)pi(0-32)	i	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_send#nack	0x0800fed8	0xa8	inference	case set: SDA stays high, the address byte's NACK	i(2,48)pi(0-32)	i	-	rt_pin_write:ii:- rt_pin_read:i:i=1 rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_recv	0x0800ff84	0x148	inference	start export; reads a reply frame (0xe3, at most 29 bytes, XOR sum) under fm15_i2c_lock, as cfs0's fm15_recv; cfs6's: the stop after a bad length too, 1 ms after; cfs0's fm15_i2c_read_nack is inlined here	pp	i	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_recv#nack	0x0800ff84	0x148	inference	case set: SDA stays high, the address byte's NACK	pp	i	-	rt_pin_write:ii:- rt_pin_read:i:i=1 rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_recv#frame	0x0800ff84	0x148	inference	case set: the byte functions stubbed, header and data bytes drawn from 0, 0, 0, 3, 5, 0x20 and 0x21 (lengths 0, 2 and 29, the length limit at 0x21 and at 0), the NACK byte 0: the data loop and both sum outcomes	pp	i	-	rt_pin_write:ii:- rt_pin_read:i:i=0 rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i fm15_i2c_start:-:- fm15_i2c_stop:-:- fm15_i2c_write:ix:->1:1=(0) fm15_scl_wait:-:i=0 fm15_i2c_read_ack:x:->0:1=(0,0,0,3,5,0x20,0x21)
+fm15_transceive	0x080100d0	0x4c	clone	start export; GCC's clone of cfs6's fm15_transceive, named fm15_transceive.constprop.0 by GCC 9 -Os (0x4c there too): arguments (txlen, rx, rxlen, budget), tx fm15_tx (pool word 0x20004930), wait_ms 1; the gate's clang -Oz build has the same arguments under the plain name; one read comes before any budget check	i(0-32)ppi(0-5)	i	-	fm15_send:ipi:i=(0,12) fm15_recv:pp:i=(0,4,12,13) rt_thread_mdelay:i:i
+fm15_transceive#bus	0x080100d0	0x4c	clone	case set: the frame functions run, only RT-Thread stubbed	i(0-32)ppi(0-3)	i	-	rt_pin_write:ii:- rt_pin_read:i:i=(0-1) rt_hw_us_delay:i:- rt_mutex_take:pi:i rt_mutex_release:p:i rt_thread_mdelay:i:i
+fm15_tag_auth	0x08010120	0x84	inference	start export; cfs0's fm15_tag_auth without its P2 bit 7 check (cfs6's own C), at its call positions in 0x08010b88 and 0x08010e9c	i(0xff81,0xff01,0x80)i(0-3)ppp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_key_valid	0x080101b0	0x2a	ours	start export; our name: reads the key by 0x08011938 into its frame, 1 at the first byte neither 0x00 nor 0xFF, else 0; called by 0x080101dc and 0x08010208 before their image fallbacks	-	i	-	rfid_key_read:x:->0:16=h80ff00ff00ff00ff00ff00ff00ff00ff
+fm15_key_valid#tail	0x080101b0	0x2a	ours	case set: only the last of the 16 bytes valid	-	i	-	rfid_key_read:x:->0:16=h00ff00ff00ff00ff00ff00ff00ff0001
+fm15_key_valid#erased	0x080101b0	0x2a	ours	case set: an erased key, all 0xFF	-	i	-	rfid_key_read:x:->0:16=hffffffffffffffffffffffffffffffff
+fm15_key_valid#zero	0x080101b0	0x2a	ours	case set: a key of zeros	-	i	-	rfid_key_read:x:->0:16=h00000000000000000000000000000000
+fm15_get_key	0x080101dc	0x26	inference	start export; cfs0's fm15_get_key (rfid_key_read into its argument, 16) plus a fallback: when 0x080101b0 gives 0 it copies fm15_default_key (0x0801ea1a, 16 bytes) over it; called by 0x080107f4 where cfs0's session open reads the app key	p	i	-	rfid_key_read:x:->0:16=h00ff00ff00ff00ff00ff00ff00ff0001
+fm15_get_key#erased	0x080101dc	0x26	inference	case set: an erased key, the default copy in every case	p	i	-	rfid_key_read:x:->0:16=hffffffffffffffffffffffffffffffff
+fm15_get_chip_id	0x08010208	0x34	inference	start export; cfs0's fm15_get_chip_id (unique ID word 0, then word 1 AND word 2 from 0x1FFFF7E8, 8) plus a fallback to fm15_default_chip_id (0x0801ee1d, 8 bytes) when 0x080101b0 gives 0; called by 0x080107f4 before the challenge, as cfs0's by fm15_session_open	p	i	rand@0x1ffff7e8+12	rfid_key_read:x:->0:16=h00ff00ff00ff00ff00ff00ff00ff0001
+fm15_get_chip_id#erased	0x08010208	0x34	inference	case set: an erased key, the default ID in every case	p	i	rand@0x1ffff7e8+12	rfid_key_read:x:->0:16=hffffffffffffffffffffffffffffffff
+fm15_tag_detect	0x08010248	0xb4	inference	start export; cfs0's fm15_tag_detect without its UID dump (cfs6's own C), called by 0x08010b20 as cfs0's by rfid_detect_tag; its transceive budget, 100, is the one call that keeps the clone's budget an argument	i(0xff00,0x1234)i(0-3)p	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_tag_detect#uid4	0x08010248	0xb4	inference	case set: ATQA 04 00 and SAK 8 in fm15_plain, the 4-byte UID path	i(0xff00,0x1234)i(0-3)p	i	word@fm15_rx_len=2 word@fm15_rx=144 word@0x200072ac=262144 word@0x200072b4=8	fm15_transceive:ippi:i=0,12,0,4
+fm15_tag_write	0x08010314	0x60	cfs0	start export; behaves as cfs0's fm15_tag_write (fm15_tag.c, with cfs6's sw_at), called twice by 0x08010e9c as cfs0's by fm15_life_update	i(0x11,0x12)i(0-8)p	i	word@fm15_plain_len=2 word@0x200072ac=9437184	fm15_transceive:ippi:i=0,12,0,4
+fm15_tag_read_page	0x08010380	0x92	cfs0	start export; behaves as cfs0's fm15_tag_read_page (fm15_tag.c, with cfs6's sw_at), called once by 0x08010b88	i(0xff80-0xff84,0x80,0x10080,0xff00)pppi(0-3)	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_chip_version	0x08010420	0x10e	cfs0	start export; behaves as cfs0's fm15_chip_version (fm15_tag.c with cfs6's sw_at, the same size), called by 0x080107f4; its variable copy is a memcpy call (0x080104d0)	pp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,0,0,12 memcpy:ppi:-
+fm15_reader_set	0x08010540	0x82	cfs0	start export; behaves as cfs0's fm15_reader_set (fm15_tag.c, with cfs6's sw_at), called by 0x080107f4	i(0)i(0)i(0-15)pi(0x28,0x29)i(0)pp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_tag_read_block	0x080105d0	0x8e	cfs0	start export; behaves as cfs0's fm15_tag_read_block (fm15_tag.c, with cfs6's sw_at), called three times by 0x08010b88 (p1p2 0xff84-0xff86)	i(0xff84-0xff86)ppi(0-3)pp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_tag_read_value	0x0801066c	0x74	cfs0	start export; behaves as cfs0's fm15_tag_read_value (fm15_tag.c, with cfs6's sw_at), called three times by 0x08010b88	i(0x10-0x12)pp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_life_get	0x080106ec	0x72	cfs0	start export; behaves as cfs0's fm15_life_get (fm15_tag.c, with cfs6's sw_at), called by 0x08010b88 and 0x08010e9c	pp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_life_dec	0x0801076c	0x7c	cfs0	start export; behaves as cfs0's fm15_life_dec (fm15_tag.c, with cfs6's sw_at), called by 0x08010e9c	i(0-8)ppp	i	word@fm15_rx_len=2 word@fm15_rx=144	fm15_transceive:ippi:i=0,12,0,4
+fm15_power_on	0x080107f4	0x234	inference	start export; cfs0's fm15_power_on by its frame 0x30, 2000 recv polls, fm15_chip_version and fm15_reader_set calls and its strings (0x0801ea38 on); cfs0's fm15_session_open with its challenge and response is inlined (0x08010874-0x080109a2); reader register 0x29 only; called by 0x08010a58, 0x08010ad0 and 0x08010b20	-	i	-	fm15_send:ipi:i=(0,12) fm15_recv:pp:i=12,0 rt_thread_mdelay:i:i fm15_chip_version:xx:i=(36864,1) srand:i:- rand:-:i fm15_get_chip_id:x:i=8 fm15_get_key:x:i=16>0:16=h00112233445566778899aabbccddeeff fm15_transceive:ixxi:i=(0,12)>1:16=h90005a5a0102030405060708090a0b0c>2:2=(2,1) memcmp:pxi:i=(0,1) fm15_reader_set:iiipiixx:i=(36864,9) SEGGER_RTT_printf:iv:i
+fm15_power_on#ok	0x080107f4	0x234	inference	case set: the chip answers at once and the session opens; reader_set passes or fails	-	i	-	fm15_send:ipi:i=0 fm15_recv:pp:i=0 rt_thread_mdelay:i:i fm15_chip_version:xx:i=36864 srand:i:- rand:-:i fm15_get_chip_id:x:i=8 fm15_get_key:x:i=16>0:16=h00112233445566778899aabbccddeeff fm15_transceive:ixxi:i=0>1:16=h90005a5a0102030405060708090a0b0c>2:2=(2) memcmp:pxi:i=0 fm15_reader_set:iiipiixx:i=(36864,9) SEGGER_RTT_printf:iv:i
+fm15_power_on#resp	0x080107f4	0x234	inference	case set: the challenge passes, the response transceive gives 12	-	i	-	fm15_send:ipi:i=0 fm15_recv:pp:i=0 rt_thread_mdelay:i:i fm15_chip_version:xx:i=36864 srand:i:- rand:-:i fm15_get_chip_id:x:i=8 fm15_get_key:x:i=16>0:16=h00112233445566778899aabbccddeeff fm15_transceive:ixxi:i=0,12>1:16=h90005a5a0102030405060708090a0b0c>2:2=(2) memcmp:pxi:i=0 fm15_reader_set:iiipiixx:i=(36864,9) SEGGER_RTT_printf:iv:i
+fm15_power_on#norecv	0x080107f4	0x234	inference	case set: no answer in 2000 polls	-	i	-	fm15_send:ipi:i=0 fm15_recv:pp:i=12 rt_thread_mdelay:i:i SEGGER_RTT_printf:iv:i
+fm15_power_up	0x08010a58	0x66	ours	start export; our name: pins 23, 22, 25 and 64 open-drain outputs (mode 4) driven high, rt_mutex_init(fm15_i2c_lock, "i2c", 1) once under fm15_inited, then 0x080107f4: 0 with fm15_session_ok 1, or 1; called by 0x08011144 and 0x08011724	-	i	-	rt_pin_mode:ii:- rt_pin_write:ii:- rt_mutex_init:psi:i fm15_power_on:-:i=(0,1,2,251)
+fm15_power_up#first	0x08010a58	0x66	ours	case set: fm15_inited and fm15_session_ok 0	-	i	word@fm15_inited=0	rt_pin_mode:ii:- rt_pin_write:ii:- rt_mutex_init:psi:i fm15_power_on:-:i=(0,1,2,251)
+rfid_auth_check	0x08010ad0	0x3e	string:0x0801edd9	start export; on 0x6985 or 0x6A88 logs its name (0x0801edd9) with the status word, clears fm15_session_ok and sets it again when 0x080107f4 gives 0; cfs0's without rfid_auth_ok and fm15_detect; called after a failed APDU by 0x08010b20, 0x08010b88 (5) and 0x08010e9c	i(27013,27272,36864,0-3)	-	-	fm15_power_on:-:i=(0,1) SEGGER_RTT_printf:iv:i
+rfid_detect_tag	0x08010b20	0x58	string:0x0801ede9	start export; behaves as cfs0's rfid_detect_tag (fm15_tag.c): logs its name (0x0801ede9) and reruns 0x080107f4 while fm15_session_ok is 0, then fm15_tag_detect(0xFF00, reader, &tag->info): 0 found, 2 on 0x9EF5, else 1 after 0x08010ad0	p	i	-	fm15_power_on:-:i=(0,1) fm15_tag_detect:iip:i=(36864,40693,27013,1) rfid_auth_check:i:- SEGGER_RTT_printf:iv:i
+rfid_detect_tag#reauth	0x08010b20	0x58	string:0x0801ede9	case set: fm15_inited and fm15_session_ok 0 (one aligned word)	p	i	word@fm15_inited=0	fm15_power_on:-:i=(0,1) fm15_tag_detect:iip:i=(36864,40693,27013,1) rfid_auth_check:i:- SEGGER_RTT_printf:iv:i
+fm15_tag_read	0x08010b88	0x308	inference	start export; cfs0's fm15_tag_read by its calls (rfid_derive_key, fm15_tag_read_block 0xFF84-0xFF86, five fm15_tag_read_page, fm15_tag_auth 0xFF81, fm15_tag_read_value 0x10-0x12, fm15_life_get) and returns (1-3, 0x10, 6, 3); no value dumps, and six rt_tick_get calls whose result goes unused, one before each step of the page branch	p	i	-	rfid_derive_key:px:- rfid_block_decrypt:xx:->1:16=h0123456789abcdeffedcba9876543210 fm15_tag_read_block:ixxixp:i=(36864,36864,36864,1) fm15_tag_read_page:ixxpi:i=(36864,36864,36864,36864,2)>1:4=(0x12345678,0x9abcdef0,0) fm15_tag_auth:iixxp:i=(36864,36864,1) fm15_tag_read_value:ixx:i=(36864,36864,36864,1)>1:4=(0x12345678,0x99999999,0) fm15_life_get:xx:i=(36864,1)>0:4=(0x01020304,0) rfid_auth_check:i:-
+fm15_tag_read#mifare	0x08010b88	0x308	inference	case set: ATQA 04 00 and SAK 8 in the tag record (scratch block 0, +60 and +70)	p	i	word@0x2000903c=4 word@0x20009044=0x80000	rfid_derive_key:px:- rfid_block_decrypt:xx:->1:16=h0123456789abcdeffedcba9876543210 fm15_tag_read_block:ixxixp:i=(36864,36864,36864,1) fm15_tag_read_page:ixxpi:i=(36864,36864,36864,36864,2)>1:4=(0x12345678,0x9abcdef0,0) fm15_tag_auth:iixxp:i=(36864,36864,1) fm15_tag_read_value:ixx:i=(36864,36864,36864,1)>1:4=(0x12345678,0x99999999,0) fm15_life_get:xx:i=(36864,1)>0:4=(0x01020304,0) rfid_auth_check:i:-
+fm15_life_update	0x08010e9c	0x18e	cfs0	start export; behaves as cfs0's fm15_life_update (fm15_tag.c, through cfs6's LOG_I and LOG_W): cfs0's calls (fm15_tag_auth 0xFF81, fm15_to_bcd and fm15_tag_write 0x12 and 0x11, fm15_life_get, fm15_life_dec), limits 103 % and 110 % and strings (0x0801eb6b on)	pi	i	-	fm15_tag_auth:iixxp:i=(36864,1) fm15_tag_write:iix:i=(36864,36864,3) fm15_life_get:xx:i=(36864,1)>0:4=(0,0x1000000)>1:2=(4,2) fm15_life_dec:ixxx:i=(36864,1)>2:4=(0,5)>3:2=(4,3) rfid_auth_check:i:- SEGGER_RTT_printf:iv:i
+fm15_life_update#life	0x08010e9c	0x18e	cfs0	case set: total 1000 and life 5 in the tag record, used 500, 1200 or 2000	pi(500,1200,2000)	i	word@0x20009004=1000 word@0x20009010=5	fm15_tag_auth:iixxp:i=(36864,1) fm15_tag_write:iix:i=(36864,36864,3) fm15_life_get:xx:i=(36864,1)>0:4=(0,0x1000000)>1:2=(4,2) fm15_life_dec:ixxx:i=(36864,1)>2:4=(0,5)>3:2=(4,3) rfid_auth_check:i:- SEGGER_RTT_printf:iv:i
+rfid_reader_select	0x08011048	0x28	ours	-	?	?	?	?
+rfid_data_show	0x08011070	0xba	ours	-	?	?	?	?
+rfid	0x08011144	0x17e	text	-	?	?	?	?
+gf_mul2	0x08011310	0x10	ours	-	?	?	?	?
+xor_bytes	0x08011320	0x1e	ours	-	?	?	?	?
+key_expansion	0x08011340	0x82	ours	-	?	?	?	?
+sub_bytes	0x080113d0	0x1e	ours	-	?	?	?	?
+mix_columns	0x080113f8	0xcc	ours	-	?	?	?	?
+aes_encrypt	0x080114c4	0xae	ours	-	?	?	?	?
+aes_decrypt	0x08011580	0xb0	ours	-	?	?	?	?
+get_key_a	0x0801163c	0x1c	ours	-	?	?	?	?
+rfid_derive_key	0x08011664	0x86	inference	start export; called once by 0x08010b88 with (tag+62, a 6-byte frame buffer) before the three fm15_tag_read_block calls that take that buffer as their key, as cfs0's rfid_derive_key in fm15_tag_read; builds the key from 2 pool words (key material: listings mask them and the immediates that offset them)	?	?	?	?
+rfid_block_decrypt	0x080116f4	0x2e	inference	start export; called by 0x08010b88 after each fm15_tag_read_block with (the block read, a 16-byte frame buffer) whose bytes then go to tag->data, as cfs0's rfid_block_decrypt	?	?	?	?
+tag_init	0x08011724	0x42	ours	-	?	?	?	?
+tag_uid	0x08011770	0x36	ours	-	?	?	?	?
+tag_find	0x080117ac	0x3c	ours	-	?	?	?	?
+tag_read	0x080117ec	0x3e	ours	-	?	?	?	?
+tag	0x08011830	0xac	ours	-	?	?	?	?
+rfid_key_write	0x08011900	0x32	ours	-	?	?	?	?
+rfid_key_read	0x08011938	0x1e	inference	start export; copies 16 bytes from a fixed flash range below the image (address not printed) to its argument, returns 16; the first call of 0x080101dc, as cfs0's rfid_key_read is the only call of cfs0's fm15_get_key; also called by 0x080101b0 and 0x0800b8f8	?	?	?	?
+tag_track_start	0x08011960	0x2c	ours	-	?	?	?	?
+tag_track_stop	0x08011998	0x56	ours	-	?	?	?	?
+tag_save	0x080119fc	0x134	ours	-	?	?	?	?
+tag_clear	0x08011b38	0x20	ours	-	?	?	?	?
+tag_track_step	0x08011b5c	0x2e4	ours	-	?	?	?	?
+tag_data	0x08011e74	0x3a	ours	-	?	?	?	?
+tag_percent	0x08011eb4	0x1a	ours	-	?	?	?	?
+tag_worn_out	0x08011ed4	0x26	ours	-	?	?	?	?
+tag_is_creality	0x08011f00	0x20	ours	-	?	?	?	?
+tag_is_tracked	0x08011f24	0x26	ours	-	?	?	?	?
+lcd_send	0x08011f50	0x22	ours	-	?	?	?	?
+lcd_write_data	0x08011f78	0x26	ours	-	?	?	?	?
+lcd_write_command	0x08011f9e	0x26	ours	-	?	?	?	?
+lcd_write_data16	0x08011fc4	0x2c	ours	-	?	?	?	?
+lcd_is_gc9307	0x08011ff0	0xfc	ours	-	?	?	?	?
+lcd_reset	0x080120f4	0x22	ours	-	?	?	?	?
+lcd_take	0x08012118	0xa	ours	-	?	?	?	?
+lcd_give	0x08012128	0x6	ours	-	?	?	?	?
+lcd_window	0x08012134	0x54	ours	-	?	?	?	?
+lcd_fill	0x08012188	0x8e	ours	-	?	?	?	?
+lcd_clear	0x08012216	0x18	ours	-	?	?	?	?
+lcd_head_line	0x0801222e	0x1c	ours	-	?	?	?	?
+lcd_stripes	0x0801224a	0x8e	ours	-	?	?	?	?
+lcd_bits	0x080122d8	0xe4	ours	-	?	?	?	?
+lcd_small_digit.part.0	0x080123bc	0x2c	ours	-	?	?	?	?
+lcd_picture	0x080123ec	0xae	ours	-	?	?	?	?
+lcd_large_digit	0x0801249c	0x2c	ours	-	?	?	?	?
+lcd_small_digit	0x080124cc	0x38	ours	-	?	?	?	?
+lcd_colon	0x08012508	0x28	ours	-	?	?	?	?
+lcd_thermometer	0x08012534	0x14	ours	-	?	?	?	?
+lcd_drop	0x0801254c	0x22	ours	-	?	?	?	?
+lcd_lamp	0x0801257c	0x3c	ours	-	?	?	?	?
+lcd_celsius	0x080125bc	0x14	ours	-	?	?	?	?
+lcd_percent	0x080125d4	0x14	ours	-	?	?	?	?
+lcd_hot	0x080125ec	0x28	ours	-	?	?	?	?
+lcd_swirl	0x08012618	0x28	ours	-	?	?	?	?
+lcd_show_lamp	0x08012644	0x34	ours	-	?	?	?	?
+lcd_show_home	0x08012680	0x180	ours	-	?	?	?	?
+lcd_show_air	0x0801280c	0xde	ours	-	?	?	?	?
+lcd_show_minutes	0x080128ea	0xb6	ours	-	?	?	?	?
+lcd_show_address	0x080129a0	0x1e	ours	-	?	?	?	?
+lcd_show_hot	0x080129be	0x1a	ours	-	?	?	?	?
+lcd_show_swirl	0x080129d8	0x1a	ours	-	?	?	?	?
+lcd_backlight	0x080129f4	0x22	ours	-	?	?	?	?
+lcd_test_values	0x08012a1c	0x134	ours	-	?	?	?	?
+lcd_test_counts	0x08012b5c	0xdc	ours	-	?	?	?	?
+lcd_test_percents	0x08012c48	0x7a	ours	-	?	?	?	?
+lcd_show_empty	0x08012cc8	0x16	ours	-	?	?	?	?
+lcd_colour	0x08012cde	0x22	ours	-	?	?	?	?
+lcd_test_table	0x08012d00	0x1e8	ours	-	?	?	?	?
+lcd_test_results	0x08012eec	0x174	ours	-	?	?	?	?
+lcd_test_drying	0x08013064	0x2ba	ours	-	?	?	?	?
+lcd_on	0x08013330	0x28	ours	-	?	?	?	?
+lcd_start_gc9307	0x08013358	0x1d4	ours	-	?	?	?	?
+lcd_init	0x0801352c	0x120	ours	-	?	?	?	?
+lcd	0x08013668	0x22a	ours	-	?	?	?	?
+fan_fg_pulse	0x08013910	0x8	ours	-	?	?	?	?
+fan_fg_event	0x08013918	0x32	text	-	?	?	?	?
+ptc_set	0x08013950	0x2c	ours	-	?	?	?	?
+ptc_out_event	0x08013980	0x130	text	-	?	?	?	?
+fan_set	0x08013ac0	0x66	ours	-	?	?	?	?
+heat_init	0x08013b30	0x12a	ours	-	?	?	?	?
+heat_fan_start	0x08013c88	0xa	ours	-	?	?	?	?
+heat_fan_stop	0x08013c92	0xc	ours	-	?	?	?	?
+heat_dry_start	0x08013ca0	0x16	ours	-	?	?	?	?
+heat_dry_stop	0x08013cbc	0x16	ours	-	?	?	?	?
+heat_ptc_start	0x08013cd8	0xa	ours	-	?	?	?	?
+heat_ptc_stop	0x08013ce2	0xc	ours	-	?	?	?	?
+heat_case_fan_off	0x08013cee	0x8	ours	-	?	?	?	?
+heat_case_fan_on	0x08013cf6	0x8	ours	-	?	?	?	?
+heat_ntc_get	0x08013d00	0x12	ours	-	?	?	?	?
+heat_ac_connected	0x08013d18	0x30	ours	-	?	?	?	?
+heat_fan_rpm	0x08013d48	0xa	ours	-	?	?	?	?
+heat_mcu_temperature	0x08013d58	0x14	ours	-	?	?	?	?
+heat	0x08013d6c	0x296	text	-	?	?	?	?
+heat_ptc_timer_start	0x08014088	0x6	ours	-	?	?	?	?
+heat_ptc_timer_stop	0x08014094	0x6	ours	-	?	?	?	?
+exti_dispatch	0x080140a0	0x2e	ours	-	?	?	?	?
+rt_pin_mode	0x080140d4	0x2e	inference	start export; called with (pin, 4) for pins 23, 22, 25 and 64 by 0x08010a58 before rt_pin_write drives each high, as cfs0's fm15_init calls rt_pin_mode before rt_pin_write; 4 is PIN_MODE_OUTPUT_OD (pin.h:37)	?	?	?	?
+rt_pin_write	0x0801410c	0x1e	inference	start export; called with (pin, level) (22,1) (23,1) (23,0) by the FM15 bus functions 0x0800fc48, 0x0800fc70, 0x0800fc96	?	?	?	?
+rt_pin_toggle	0x0801412a	0x1c	ours	-	?	?	?	?
+rt_pin_read	0x08014146	0x20	inference	start export; called with pin 22, its result tested (cbnz) in the poll loop of 0x0800fc48	?	?	?	?
+pin_irq_enable	0x08014168	0x50	ours	-	?	?	?	?
+pin_irq_disable	0x080141c0	0xc	ours	-	?	?	?	?
+pin_irq_attach	0x080141d0	0x16	ours	-	?	?	?	?
+EXTI0_IRQHandler	0x080141ec	0x14	ours	-	?	?	?	?
+EXTI1_IRQHandler	0x08014200	0x14	ours	-	?	?	?	?
+EXTI2_IRQHandler	0x08014214	0x14	ours	-	?	?	?	?
+EXTI3_IRQHandler	0x08014228	0x14	ours	-	?	?	?	?
+EXTI4_IRQHandler	0x0801423c	0x14	ours	-	?	?	?	?
+EXTI5_9_IRQHandler	0x08014250	0x2c	ours	-	?	?	?	?
+EXTI10_15_IRQHandler	0x0801427c	0x32	ours	-	?	?	?	?
+i2c_delay	0x080142b0	0x2a	ours	-	?	?	?	?
+i2c_half	0x080142e4	0x8	ours	-	?	?	?	?
+i2c_start	0x080142ec	0x34	ours	-	?	?	?	?
+i2c_scl_high	0x08014320	0x3e	ours	-	?	?	?	?
+i2c_stop	0x0801435e	0x30	ours	-	?	?	?	?
+i2c_read_ack	0x08014390	0x4a	ours	-	?	?	?	?
+i2c_write_byte	0x080143e4	0x5c	ours	-	?	?	?	?
+soft_i2c_write	0x08014440	0x46	ours	-	?	?	?	?
+soft_i2c_read	0x08014486	0xb0	ours	-	?	?	?	?
+hwtimer_tick	0x08014536	0x2	ours	-	?	?	?	?
+hwtimer_dispatch	0x08014538	0x2c	ours	-	?	?	?	?
+hwtimer_init	0x0801456c	0x2a	ours	-	?	?	?	?
+hwtimer_start	0x080145a0	0xc2	ours	-	?	?	?	?
+hwtimer_stop	0x08014674	0x1a	ours	-	?	?	?	?
+hwtimer	0x08014694	0x9c	text	-	?	?	?	?
+TIMER3_IRQHandler	0x0801475c	0x6	ours	-	?	?	?	?
+TIMER4_IRQHandler	0x08014762	0x6	ours	-	?	?	?	?
+TIMER5_IRQHandler	0x08014768	0x6	ours	-	?	?	?	?
+TIMER6_IRQHandler	0x0801476e	0x6	ours	-	?	?	?	?
+uart0_init	0x08014774	0x76	text	-	?	?	?	?
+uart_console_rx	0x080147fc	0x1a	ours	-	?	?	?	?
+uart_send_byte	0x0801481c	0x22	ours	-	?	?	?	?
+uart_listen	0x08014844	0x46	ours	-	?	?	?	?
+uart	0x08014894	0xee	text	-	?	?	?	?
+uart_init	0x080149c0	0xa	ours	-	?	?	?	?
+uart_put	0x080149ca	0xa	ours	-	?	?	?	?
+USART0_IRQHandler	0x080149d4	0x8a	ours	-	?	?	?	?
+uart_start	0x08014a6c	0xa	ours	-	?	?	?	?
+uart_callback	0x08014a78	0xc	ours	-	?	?	?	?
+flash_flags_clear	0x08014a88	0x1e	ours	-	?	?	?	?
+flash_erase	0x08014aa8	0x70	ours	-	?	?	?	?
+flash_write	0x08014b24	0x70	ours	-	?	?	?	?
+flash	0x08014ba0	0xa6	text	-	?	?	?	?
+flash_read	0x08014c78	0x4	ours	-	?	?	?	?
+adc_calibrate	0x08014c7c	0x32	ours	-	?	?	?	?
+adc_start	0x08014cb0	0xce	ours	-	?	?	?	?
+adc_stop	0x08014da4	0x1e	ours	-	?	?	?	?
+adc_read	0x08014dd0	0x3e	ours	-	?	?	?	?
+adc_mcu_temperature	0x08014e1c	0xb6	ours	-	?	?	?	?
+DMA0_Channel1_IRQHandler	0x08014eec	0x34	ours	-	?	?	?	?
+rgb_send	0x08014f28	0x30	ours	-	?	?	?	?
+hal_rgb_init	0x08014f64	0x16a	text	-	?	?	?	?
+rgb	0x080150f0	0x5e	ours	-	?	?	?	?
+can_setup	0x08015170	0xb4	ours	-	?	?	?	?
+can_mailbox_free	0x0801522c	0x1a	ours	-	?	?	?	?
+can_send	0x0801524c	0x40	ours	-	?	?	?	?
+can_callback_set	0x08015290	0x6	ours	-	?	?	?	?
+pwm_deinit	0x0801529c	0x10	ours	-	?	?	?	?
+pwm_init	0x080152b0	0x116	ours	-	?	?	?	?
+pwm_enable	0x080153d8	0x58	ours	-	?	?	?	?
+pwm_set	0x08015434	0x8e	ours	-	?	?	?	?
+ring_init	0x080154d0	0xc	ours	-	?	?	?	?
+ring_used	0x080154dc	0x34	ours	-	?	?	?	?
+ring_write	0x08015510	0x70	ours	-	?	?	?	?
+ring_read	0x08015580	0x70	ours	-	?	?	?	?
+crc8	0x080155f0	0x30	ours	-	?	?	?	?
+rt_tick_get_millisecond	0x08015620	0x4	inference	start export thunk; a b.w to 0x08015f7c (rt_tick_get), which is RT-Thread's rt_tick_get_millisecond (src/clock.c:167-176) at RT_TICK_PER_SECOND 1000; the %lu of every FM15 warning and info line; too short to stub, it runs as stock's in both runs	?	?	?	?
+reboot	0x08015624	0x1a	text	-	?	?	?	?
+version	0x08015648	0x26	text	-	?	?	?	?
+clear	0x08015680	0xe	text	-	?	?	?	?
+hello	0x08015694	0xe	text	-	?	?	?	?
+help	0x080156a8	0x56	text	-	?	?	?	?
+console_run	0x08015710	0xbe	ours	-	?	?	?	?
+console_init	0x080157d8	0x22	ours	-	?	?	?	?
+console_poll	0x08015810	0xa8	ours	-	?	?	?	?
+_GetAvailWriteSpace	0x080158c4	0x1c	SEGGER RTT 7.94a	-	?	?	?	?
+_WriteNoCheck	0x080158e0	0x3c	SEGGER RTT 7.94a	-	?	?	?	?
+_WriteBlocking	0x0801591c	0x58	SEGGER RTT 7.94a	-	?	?	?	?
+_DoInit	0x08015974	0x54	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_ReadNoLock	0x080159dc	0x8c	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_Read	0x08015a6c	0x1c	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_WriteNoLock	0x08015a88	0x62	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_Write	0x08015af0	0x30	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_PutChar	0x08015b24	0x66	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_GetKey	0x08015b90	0x20	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_HasKey	0x08015bb0	0x1a	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_Init	0x08015bd0	0x4	SEGGER RTT 7.94a	-	?	?	?	?
+_StoreChar	0x08015bd4	0x3c	SEGGER RTT 7.94a	-	?	?	?	?
+_PrintUnsigned	0x08015c10	0xca	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_vprintf	0x08015ce0	0x27a	SEGGER RTT 7.94a	-	?	?	?	?
+SEGGER_RTT_printf	0x08015f60	0x1c	SEGGER RTT 7.94a	-	?	?	?	?
+rt_tick_get	0x08015f7c	0x6	RT-Thread nano 4.1.1	start export; returns the word at 0x200056c0, as RT-Thread's rt_tick_get returns rt_tick (src/clock.c:66-70); 0x08015620 tail-calls it; too short to stub, it runs as stock's in both runs	?	?	?	?
+rt_tick_increase	0x08015f88	0x46	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_tick_from_millisecond	0x08015fd4	0x24	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_defunct_enqueue	0x08015ff8	0x12	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_defunct_dequeue	0x08016010	0x2a	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_idle_entry	0x08016040	0x26	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_idle_init	0x08016068	0x36	RT-Thread nano 4.1.1	-	?	?	?	?
+_ipc_list_suspend	0x080160b0	0x4e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_sem_init	0x080160fe	0x20	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_sem_take	0x0801611e	0x6a	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_sem_release	0x08016188	0x4e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_mutex_init	0x080161d8	0x22	RT-Thread nano 4.1.1	start export; called once by 0x08010a58 with (fm15_i2c_lock, "i2c" 0x0801eb19, 1) under fm15_inited, as cfs0's fm15_init calls rt_mutex_init(&fm15_i2c_lock, "i2c", RT_IPC_FLAG_PRIO)	?	?	?	?
+rt_mutex_take	0x08016200	0xb6	RT-Thread nano 4.1.1	start export; first call of the FM15 send 0x0800fed8: r0 the lock word (pool 0x0800ff80 = 0x20004a38), r1 0xffffffff (wait forever)	?	?	?	?
+rt_mutex_release	0x080162b6	0xa2	RT-Thread nano 4.1.1	start export; called with the same lock word alone (r0) after the bus stop in 0x0800fed8 and 0x0800ff84	?	?	?	?
+rt_mq_init	0x08016358	0x5c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_mq_send_wait	0x080163b4	0x11c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_mq_recv	0x080164d0	0x114	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_interrupt_enter	0x080165e4	0x18	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_interrupt_leave	0x08016600	0x18	RT-Thread nano 4.1.1	-	?	?	?	?
+print_number	0x0801661c	0x164	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_memset	0x08016788	0x64	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_memcpy	0x080167ec	0x94	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_strncpy	0x08016880	0x2c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_strncmp	0x080168ac	0x22	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_vsnprintf	0x080168d0	0x35e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_vsprintf	0x08016c34	0x10	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_sprintf	0x08016c44	0x1a	RT-Thread nano 4.1.1	-	?	?	?	?
+__rt_ffs	0x08016c60	0x38	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_object_get_information	0x08016c9c	0x1c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_object_init	0x08016cbc	0x52	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_object_detach	0x08016d0e	0x24	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_object_is_systemobject	0x08016d32	0x8	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_object_find	0x08016d3a	0x46	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_system_scheduler_init	0x08016d80	0x1e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_schedule_insert_thread	0x08016dac	0x70	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_schedule_remove_thread	0x08016e28	0x3e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_system_scheduler_start	0x08016e70	0x30	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_schedule	0x08016eac	0xce	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_enter_critical	0x08016f94	0x16	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_exit_critical	0x08016fb0	0x34	RT-Thread nano 4.1.1	-	?	?	?	?
+_thread_exit	0x08016fec	0x34	RT-Thread nano 4.1.1	-	?	?	?	?
+_thread_timeout	0x08017024	0x34	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_init	0x08017058	0x7a	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_self	0x080170dc	0x6	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_detach	0x080170e8	0x3a	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_suspend	0x08017122	0x44	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_sleep	0x08017168	0x44	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_delay	0x080171b0	0x4	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_mdelay	0x080171b4	0xe	RT-Thread nano 4.1.1	start export; called with one small constant (250 at 0x08005158, 1 at 0x08005178) and by 0x080100d0 between send and receive	?	?	?	?
+rt_thread_resume	0x080171c2	0x44	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_startup	0x08017208	0x24	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_control	0x08017230	0x72	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_thread_find	0x080172a2	0x6	RT-Thread nano 4.1.1	-	?	?	?	?
+_timer_remove	0x080172a8	0x12	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_init	0x080172ba	0x30	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_detach	0x080172ea	0x28	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_start	0x08017314	0x9c	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_stop	0x080173c4	0x2e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_control	0x080173f2	0x4e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_timer_check	0x08017440	0x98	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_soft_timer_check	0x080174dc	0xa8	RT-Thread nano 4.1.1	-	?	?	?	?
+_timer_thread_entry	0x0801758c	0x3e	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_system_timer_init	0x080175d0	0x8	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_system_timer_thread_init	0x080175dc	0x34	RT-Thread nano 4.1.1	-	?	?	?	?
+stack_usage	0x08017624	0x3a	ours	-	?	?	?	?
+rtthread_startup	0x0801765e	0x22	ours	-	?	?	?	?
+stack_print_all	0x08017680	0x64	ours	-	?	?	?	?
+stk_monitor	0x080176f4	0x6a	text	-	?	?	?	?
+rt_hw_stack_init	0x08017770	0x36	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_hw_hard_fault_exception	0x080177ac	0x12	RT-Thread nano 4.1.1	-	?	?	?	?
+rt_hw_cpu_reset	0x080177c4	0x8	RT-Thread nano 4.1.1	-	?	?	?	?
+systick_init	0x080177d4	0x30	ours	-	?	?	?	?
+rt_hw_us_delay	0x08017810	0x28	inference	start export; called with small constants (1, 5) between the FM15 bus pin writes	?	?	?	?
+tick_elapsed	0x08017844	0xc	ours	-	?	?	?	?
+watchdog_init	0x08017850	0x14	ours	-	?	?	?	?
+watchdog_feed	0x08017864	0x4	ours	-	?	?	?	?
+NMI_Handler	0x08017868	0x2	ours	-	?	?	?	?
+MemManage_Handler	0x0801786a	0x2	ours	-	?	?	?	?
+BusFault_Handler	0x0801786c	0x2	ours	-	?	?	?	?
+UsageFault_Handler	0x0801786e	0x2	ours	-	?	?	?	?
+SVC_Handler	0x08017870	0x2	ours	-	?	?	?	?
+DebugMon_Handler	0x08017872	0x2	ours	-	?	?	?	?
+SysTick_Handler	0x08017874	0x12	ours	-	?	?	?	?
+cli_thread_entry	0x08017888	0x3a	text	-	?	?	?	?
+app_thread_entry	0x080178d4	0x30	text	-	?	?	?	?
+main	0x08017914	0x6e	ours	-	?	?	?	?
+os_application_init	0x080179a8	0x80	text	-	?	?	?	?
+system_reset	0x08017a54	0x4	ours	-	?	?	?	?
+screen_draw_air	0x08017a58	0x52	ours	-	?	?	?	?
+screen_draw_address	0x08017ab0	0x18	ours	-	?	?	?	?
+screen_draw_lamps	0x08017ac8	0x28	ours	-	?	?	?	?
+screen_breath	0x08017afc	0x7c	ours	-	?	?	?	?
+screen_lamp	0x08017b88	0x8	ours	-	?	?	?	?
+screen_lamp_breathe	0x08017b90	0x66	ours	-	?	?	?	?
+screen_breath_init	0x08017c00	0x22	ours	-	?	?	?	?
+screen_home_start	0x08017c30	0x38	ours	-	?	?	?	?
+screen_nothing	0x08017c78	0x2	ours	-	?	?	?	?
+screen_home_draw	0x08017c7c	0x1a	ours	-	?	?	?	?
+screen_in_use	0x08017c9c	0xa	ours	-	?	?	?	?
+screen_breath_test	0x08017ca8	0x12	ours	-	?	?	?	?
+screen_air	0x08017cc8	0x3c	ours	-	?	?	?	?
+screen_minutes	0x08017d08	0x2e	ours	-	?	?	?	?
+screen_lamps	0x08017d3c	0x4c	ours	-	?	?	?	?
+adc_enable	0x08017d94	0x10	GD32F30x library 3.0.1	-	?	?	?	?
+adc_disable	0x08017da4	0xa	GD32F30x library 3.0.1	start export	p	-	-	-
+adc_tempsensor_vrefint_enable	0x08017db0	0xc	GD32F30x library 3.0.1	start export	-	-	rand@0x40012400+0x100	-
+adc_data_alignment_config	0x08017dc0	0x12	GD32F30x library 3.0.1	-	?	?	?	?
+adc_channel_length_config	0x08017dd2	0x3a	GD32F30x library 3.0.1	start export	pi(0-3)i	-	-	-
+adc_regular_channel_config	0x08017e0c	0x9e	GD32F30x library 3.0.1	-	?	?	?	?
+adc_external_trigger_config	0x08017eaa	0x36	GD32F30x library 3.0.1	-	?	?	?	?
+adc_external_trigger_source_config	0x08017ee0	0x22	GD32F30x library 3.0.1	start export	pi(0-3)i	-	-	-
+adc_software_trigger_enable	0x08017f02	0x1a	GD32F30x library 3.0.1	-	?	?	?	?
+adc_regular_data_read	0x08017f1c	0x6	GD32F30x library 3.0.1	start export	p	i	-	-
+adc_flag_get	0x08017f22	0xc	GD32F30x library 3.0.1	-	?	?	?	?
+adc_flag_clear	0x08017f2e	0x6	GD32F30x library 3.0.1	-	?	?	?	?
+can_deinit	0x08017f34	0x1e	GD32F30x library 3.0.1	-	?	?	?	?
+can_struct_para_init	0x08017f58	0x5c	GD32F30x library 3.0.1	-	?	?	?	?
+can_init	0x08017fb4	0xea	GD32F30x library 3.0.1	-	?	?	?	?
+can_filter_init	0x080180a0	0xac	GD32F30x library 3.0.1	-	?	?	?	?
+can_message_transmit	0x08018160	0x8a	GD32F30x library 3.0.1	-	?	?	?	?
+can_interrupt_enable	0x080181ea	0x8	GD32F30x library 3.0.1	-	?	?	?	?
+dma_deinit	0x080181f4	0x34	GD32F30x library 3.0.1	-	?	?	?	?
+dma_struct_para_init	0x0801822c	0x18	GD32F30x library 3.0.1	-	?	?	?	?
+dma_init	0x08018244	0x6e	GD32F30x library 3.0.1	-	?	?	?	?
+dma_circulation_disable	0x080182b8	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+dma_memory_to_memory_disable	0x080182d8	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+dma_channel_enable	0x080182f8	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+dma_channel_disable	0x08018318	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+dma_transfer_number_config	0x08018338	0x18	GD32F30x library 3.0.1	-	?	?	?	?
+dma_flag_clear	0x08018354	0xc	GD32F30x library 3.0.1	-	?	?	?	?
+dma_interrupt_flag_get	0x08018360	0x5e	GD32F30x library 3.0.1	-	?	?	?	?
+dma_interrupt_flag_clear	0x080183be	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+dma_interrupt_enable	0x080183c4	0x1a	GD32F30x library 3.0.1	-	?	?	?	?
+exti_init	0x080183e4	0x74	GD32F30x library 3.0.1	start export	iii	-	rand@0x40010400+0x18	-
+exti_flag_get	0x08018468	0xe	GD32F30x library 3.0.1	start export	i	i	rand@0x40010400+0x18	-
+exti_interrupt_flag_get	0x0801847c	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+exti_interrupt_flag_clear	0x08018480	0x6	GD32F30x library 3.0.1	start starts:jump; name an inference from its callers: an IRQ handler that tests the flag, runs a callback and then clears it, and the pin-IRQ enable after exti_init; body equal to exti_flag_clear	i	-	rand@0x40010400+0x18	-
+fmc_unlock	0x0801848c	0x34	GD32F30x library 3.0.1	start export	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_lock	0x080184d8	0x1e	GD32F30x library 3.0.1	start starts:jump	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_interrupt_enable	0x08018500	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+fmc_flag_clear	0x0801851c	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+fmc_bank0_state_get	0x08018520	0x24	GD32F30x library 3.0.1	start export	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank1_state_get	0x08018548	0x24	GD32F30x library 3.0.1	-	?	?	?	?
+fmc_bank0_ready_wait	0x08018570	0x18	GD32F30x library 3.0.1	start export	i	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_state_get:-:i=1,1,0
+fmc_bank1_ready_wait	0x08018588	0x18	GD32F30x library 3.0.1	-	?	?	?	?
+fmc_page_erase	0x080185a0	0x80	GD32F30x library 3.0.1	-	?	?	?	?
+fmc_word_program	0x0801863c	0x58	GD32F30x library 3.0.1	-	?	?	?	?
+fwdgt_enable	0x080186a8	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+fwdgt_counter_reload	0x080186b8	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+fwdgt_config	0x080186c8	0x54	GD32F30x library 3.0.1	-	?	?	?	?
+gpio_init	0x08018730	0x9a	GD32F30x library 3.0.1	-	?	?	?	?
+gpio_pin_remap_config	0x080187cc	0x5c	GD32F30x library 3.0.1	start export	ii	-	rand@0x40010000+0x24	-
+gpio_exti_source_select	0x08018830	0x38	GD32F30x library 3.0.1	-	?	?	?	?
+nvic_priority_group_set	0x08018878	0xe	GD32F30x library 3.0.1	start export; const 0x05fa0000: stock (GCC) ORs the key in as two immediates, orr.w #0x5f80000 at 0x0801887a and orr.w #0x20000 at 0x0801887e, where clang loads it from the pool	i	-	rand@0xe000e000+0x1000	-
+nvic_irq_enable	0x0801888c	0x92	GD32F30x library 3.0.1	-	?	?	?	?
+nvic_irq_disable	0x0801892c	0x16	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_periph_clock_enable	0x08018948	0x1c	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_periph_clock_disable	0x08018964	0x1e	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_periph_reset_enable	0x08018982	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_periph_reset_disable	0x08018986	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_adc_clock_config	0x0801898c	0x50	GD32F30x library 3.0.1	-	?	?	?	?
+rcu_clock_freq_get	0x080189ec	0xd2	GD32F30x library 3.0.1	-	?	?	?	?
+spi_init	0x08018ad8	0x30	GD32F30x library 3.0.1	-	?	?	?	?
+spi_enable	0x08018b08	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+gpio_port_write	0x08018b12	0x4	GD32F30x library 3.0.1	-	?	?	?	?
+gpio_input_bit_get	0x08018b16	0xc	GD32F30x library 3.0.1	-	?	?	?	?
+timer_deinit	0x08018b24	0xb6	GD32F30x library 3.0.1	-	?	?	?	?
+timer_struct_para_init	0x08018be8	0x10	GD32F30x library 3.0.1	start export	p	-	-	-
+timer_init	0x08018bf8	0x70	GD32F30x library 3.0.1	start export; const 0x40000400: stock (GCC) tests TIMER1-4 at once with bic.w #0xc00 where clang tests each base in any order of the C; const 0x40000800: stock (GCC) tests TIMER1-4 at once with bic.w #0xc00 where clang tests each base in any order of the C; const 0x40000c00: stock (GCC) tests TIMER1-4 at once with bic.w #0xc00 where clang tests each base in any order of the C	i(0x40012c00,0x40000000,0x40000400,0x40001000,0x40001400,0x40013400,0x40002000)p	-	rand@0x40012c00+0x18 rand@0x40000000+0x18 rand@0x40000400+0x18 rand@0x40001000+0x18 rand@0x40001400+0x18 rand@0x40013400+0x18 rand@0x40002000+0x18	-
+timer_enable	0x08018c74	0xa	GD32F30x library 3.0.1	start export	p	-	-	-
+timer_disable	0x08018c7e	0xa	GD32F30x library 3.0.1	start export	p	-	-	-
+timer_auto_reload_shadow_enable	0x08018c88	0xa	GD32F30x library 3.0.1	start export	p	-	-	-
+timer_prescaler_config	0x08018c92	0xe	GD32F30x library 3.0.1	start export	pii	-	-	-
+timer_autoreload_value_config	0x08018ca0	0x4	GD32F30x library 3.0.1	start export	pi	-	-	-
+timer_counter_value_config	0x08018ca4	0x4	GD32F30x library 3.0.1	start export	pi	-	-	-
+timer_single_pulse_mode_config	0x08018ca8	0x18	GD32F30x library 3.0.1	-	?	?	?	?
+timer_interrupt_enable	0x08018cc0	0x8	GD32F30x library 3.0.1	start starts:jump; name an inference from its only caller, a tail call with r1 = 1 (TIMER_INT_UP) right after timer_interrupt_flag_clear; body equal to timer_dma_enable	pi	-	-	-
+timer_interrupt_disable	0x08018cc8	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+timer_interrupt_flag_clear	0x08018cd2	0x6	GD32F30x library 3.0.1	start export; name an inference from order: within each file the matched cfs6 rows keep the address order of cfs0's committed SPL table (adc, exti, fmc, timer and usart pairs), and there timer_interrupt_flag_clear 0x08023c26 comes before timer_flag_clear 0x08023c36; body equal to timer_flag_clear (0x08018cd8)	pi	-	-	-
+timer_flag_clear	0x08018cd8	0x6	GD32F30x library 3.0.1	start export; name an inference from order: within each file the matched cfs6 rows keep the address order of cfs0's committed SPL table (adc, exti, fmc, timer and usart pairs), and there timer_interrupt_flag_clear 0x08023c26 comes before timer_flag_clear 0x08023c36; body equal to timer_interrupt_flag_clear (0x08018cd2)	pi	-	-	-
+timer_dma_enable	0x08018cde	0x8	GD32F30x library 3.0.1	-	?	?	?	?
+timer_channel_dma_request_source_select	0x08018ce6	0x18	GD32F30x library 3.0.1	-	?	?	?	?
+timer_dma_transfer_config	0x08018cfe	0x16	GD32F30x library 3.0.1	start export	pii	-	-	-
+timer_event_software_generate	0x08018d14	0x8	GD32F30x library 3.0.1	-	?	?	?	?
+timer_break_struct_para_init	0x08018d1c	0x12	GD32F30x library 3.0.1	start export	p	-	-	-
+timer_break_config	0x08018d2e	0x20	GD32F30x library 3.0.1	start export	pp	-	-	-
+timer_primary_output_config	0x08018d4e	0x12	GD32F30x library 3.0.1	-	?	?	?	?
+timer_channel_output_config	0x08018d60	0x1da	GD32F30x library 3.0.1	-	?	?	?	?
+timer_channel_output_mode_config	0x08018f40	0x4c	GD32F30x library 3.0.1	start export	pi(0-4)i	-	-	-
+timer_channel_output_pulse_value_config	0x08018f8c	0x1c	GD32F30x library 3.0.1	start export	pi(0-4)i	-	-	-
+timer_channel_output_shadow_config	0x08018fa8	0x4c	GD32F30x library 3.0.1	start export	pi(0-4)i	-	-	-
+timer_channel_output_state_config	0x08018ff4	0x4c	GD32F30x library 3.0.1	start export	pi(0-4)i	-	-	-
+timer_channel_complementary_output_state_config	0x08019040	0x3a	GD32F30x library 3.0.1	start export	pi(0-4)i	-	-	-
+timer_internal_clock_config	0x0801907a	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+usart_deinit	0x08019084	0x76	GD32F30x library 3.0.1	-	?	?	?	?
+usart_baudrate_set	0x08019104	0x48	GD32F30x library 3.0.1	-	?	?	?	?
+usart_enable	0x08019154	0xa	GD32F30x library 3.0.1	-	?	?	?	?
+usart_transmit_config	0x0801915e	0x14	GD32F30x library 3.0.1	-	?	?	?	?
+usart_receive_config	0x08019172	0x14	GD32F30x library 3.0.1	-	?	?	?	?
+adc_oversample_mode_enable	0x08019186	0xe	GD32F30x library 3.0.1	-	?	?	?	?
+usart_receiver_timeout_threshold_config	0x08019194	0x18	GD32F30x library 3.0.1	start export	pi	-	-	-
+usart_data_transmit	0x080191ac	0x8	GD32F30x library 3.0.1	start export	pi	-	-	-
+usart_data_receive	0x080191b4	0x8	GD32F30x library 3.0.1	start export	p	i	-	-
+can_flag_get	0x080191bc	0x10	GD32F30x library 3.0.1	-	?	?	?	?
+usart_flag_clear	0x080191cc	0x12	GD32F30x library 3.0.1	-	?	?	?	?
+usart_interrupt_enable	0x080191de	0x16	GD32F30x library 3.0.1	-	?	?	?	?
+usart_interrupt_flag_get	0x080191f4	0x2c	GD32F30x library 3.0.1	-	?	?	?	?
+usart_interrupt_flag_clear	0x08019220	0x12	GD32F30x library 3.0.1	-	?	?	?	?
+SystemInit	0x08019234	0x1c8	GD32F30x library 3.0.3	-	?	?	?	?
