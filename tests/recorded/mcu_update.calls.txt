@@ -1,0 +1,737 @@
+=== K2_FLASH_STUB=stubs/current.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/outdated.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin -n
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_080
+[<time>] extruder_version: mot2_022_C30-mot2_002_080
+[<time>] old version: mot2_022_C30-mot2_002_080, will update: /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin
+[<time>] fw_update success
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_021_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_021_000
+[<time>] old version: mcu0_140_G32-mcu0_021_000, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_020_000
+[<time>] noz0_version: noz0_130_G30-noz0_020_000
+[<time>] old version: noz0_130_G30-noz0_020_000, will update: /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+[<time>] fw_update success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/update_fail.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin -n
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_080
+[<time>] extruder_version: mot2_022_C30-mot2_002_080
+[<time>] old version: mot2_022_C30-mot2_002_080, will update: /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin
+[<time>] stub update fail
+[<time>] fw_update /dev/ttyS3 fail, /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin, ret=2
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_021_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_021_000
+[<time>] old version: mcu0_140_G32-mcu0_021_000, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] stub update fail
+[<time>] fw_update /dev/ttyS2 fail, /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin, ret=2
+[<time>] get_version noz0_130_G30-noz0_020_000
+[<time>] noz0_version: noz0_130_G30-noz0_020_000
+[<time>] old version: noz0_130_G30-noz0_020_000, will update: /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+[<time>] stub update fail
+[<time>] fw_update /dev/ttyS3 fail, /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin, ret=2
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/noz0_down.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+- mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] stub handshake fail
+[<time>] handshake /dev/ttyS3 fail, ret=2
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "" } }
+
+=== K2_FLASH_STUB=stubs/transparent_fail.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+- mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+- mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] stub transparent fail
+[<time>] enter transparent mode fail
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "" } }
+
+=== K2_FLASH_STUB=stubs/version_fail.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS3 -g
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] stub version timeout
+[<time>] get_version /dev/ttyS3 fail, ret=1
+[<time>] exit transparent mode 0, output: 
+[<time>] stub version timeout
+[<time>] get_version /dev/ttyS2 fail, ret=1
+[<time>] stub version timeout
+[<time>] get_version /dev/ttyS3 fail, ret=1
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "unknown" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "unknown" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "" } }
+
+=== K2_FLASH_STUB=stubs/invalid_version.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-garbage
+[<time>] mcu0_version: mcu0_140_G32-garbage
+[<time>] get invalid fw version
+[<time>] old version: mcu0_140_G32-garbage, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/mcu0_130.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_130_G32-mcu0_020_000.bin
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_130_G32-mcu0_019_000
+[<time>] mcu0_version: mcu0_130_G32-mcu0_019_000
+[<time>] old version: mcu0_130_G32-mcu0_019_000, will update: /usr/share/klipper/fw/F008/mcu0_130_G32-mcu0_020_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_130_G32-mcu0_020_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/nomatch.tsv /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+ls: ext0_000_X00*.bin: No such file or directory
+ls: mcu0_150_G32*.bin: No such file or directory
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version ext0_000_X00-ext0_000_000
+[<time>] extruder_version: ext0_000_X00-ext0_000_000
+[<time>] we should keep only one firmware file for ext0_000_X00 board!
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_150_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_150_G32-mcu0_022_000
+[<time>] we should keep only one firmware file for mcu0_150_G32 board!
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_150_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "ext0_000_X00-ext0_000_000" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv FORCE=mcu0 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] old version: mcu0_140_G32-mcu0_022_000, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv FORCE=noz0 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] old version: noz0_130_G30-noz0_021_000, will update: /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+[<time>] fw_update success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv FORCE=extruder /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -u -f /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin -n
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] old version: mot2_022_C30-mot2_002_081, will update: /usr/share/klipper/fw/F008/mot2_022_C30-mot2_002_081.bin
+[<time>] fw_update success
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv FORCE=bed0 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv CFS=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -j /tmp/cfs_update.json
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_STRUCT_VER=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] struct version: 1
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_MODEL=GS-03 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_MODEL=F012 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_MODEL=CR-K1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: K1
+--- stderr
+ls: mcu0_140_G32*.bin: No such file or directory
+ls: noz0_130_G30*.bin: No such file or directory
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS4 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS4 -g
+- mcu_util -i /dev/ttyS4 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS4 success
+[<time>] bed0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] we should keep only one firmware file for mcu0_140_G32 board!
+[<time>] startup app success
+[<time>] get_version bed0_110_G21-bed0_004_000
+[<time>] bed0_version: bed0_110_G21-bed0_004_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] we should keep only one firmware file for noz0_130_G30 board!
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "bed0": { "serial": "\/dev\/ttyS4", "version": "bed0_110_G21-bed0_004_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_MODEL=X /etc/init.d/mcu_update start
+exit 1
+--- stdout
+--- stderr
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_BOARD=CR0CN240319C13 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- calls
+- mcu_util -i /dev/ttyS2 -c
+- mcu_util -i /dev/ttyS3 -c
+- mcu_util -i /dev/ttyS3 -t
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+t mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+t mcu_util -i /dev/ttyS3 -g
+t mcu_util -i /dev/ttyS3 -e
+- mcu_util -i /dev/ttyS2 -g
+- mcu_util -i /dev/ttyS2 -s
+- mcu_util -i /dev/ttyS3 -g
+- mcu_util -i /dev/ttyS3 -s
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] stub mcu_util_485 output
+[<time>] get_version mot2_022_C30-mot2_002_081
+[<time>] extruder_version: mot2_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot2_022_C30-mot2_002_081" } }
+
+=== K2_FLASH_STUB=stubs/current.tsv K2_BOARD=X /etc/init.d/mcu_update start
+exit 1
+--- stdout
+--- stderr
+

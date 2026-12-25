@@ -1,0 +1,423 @@
+=== mcu_util -h
+exit 0
+--- stdout
+mcu_util -- MCU fw update util
+
+Usage: mcu_util [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --file          MCU binary firmware
+    -c --handshake     Handshake with mcu only
+    -g --get-version   Get mcu hw/fw version only, need handshake first!
+    -t --enter-transparent  Enter transparent mode
+    -e --exit-transparent   Exit transparent mode
+    -u --update        Switch to update fw workflow, auto startup when success
+    -n --no-startup    Not auto startup when success
+    -s --startup       Startup only, need handshake first!
+    -d --delay         Delay in microseconds between bytes
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== mcu_util --help
+exit 0
+--- stdout
+mcu_util -- MCU fw update util
+
+Usage: mcu_util [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --file          MCU binary firmware
+    -c --handshake     Handshake with mcu only
+    -g --get-version   Get mcu hw/fw version only, need handshake first!
+    -t --enter-transparent  Enter transparent mode
+    -e --exit-transparent   Exit transparent mode
+    -u --update        Switch to update fw workflow, auto startup when success
+    -n --no-startup    Not auto startup when success
+    -s --startup       Startup only, need handshake first!
+    -d --delay         Delay in microseconds between bytes
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== /usr/bin/mcu_util -h
+exit 0
+--- stdout
+mcu_util -- MCU fw update util
+
+Usage: mcu_util [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --file          MCU binary firmware
+    -c --handshake     Handshake with mcu only
+    -g --get-version   Get mcu hw/fw version only, need handshake first!
+    -t --enter-transparent  Enter transparent mode
+    -e --exit-transparent   Exit transparent mode
+    -u --update        Switch to update fw workflow, auto startup when success
+    -n --no-startup    Not auto startup when success
+    -s --startup       Startup only, need handshake first!
+    -d --delay         Delay in microseconds between bytes
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== mcu_util
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util -x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: invalid option -- 'x'
+
+=== mcu_util -i
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option requires an argument -- 'i'
+
+=== mcu_util -c
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util -i /dev/ttyS9 -c
+exit 255
+--- stdout
+Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util -i /dev/ttyS2
+exit 255
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 extra
+exit 255
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -g
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== mcu_util -i /dev/ttyS2 -t
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 4
+usart_rec_Process: transparent_confirm, err_cnt 1
+usart_rec_Process: select time out, state = 4
+usart_rec_Process: select time out, state = 4
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb04fb
+
+=== mcu_util -i /dev/ttyS2 -e
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 6
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 05fa
+
+=== mcu_util -i /dev/ttyS2 -s
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 18
+usart_rec_Process: select time out, state = 18
+usart_rec_Process: select time out, state = 18
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd02fd
+
+=== mcu_util -i /dev/ttyS2 -u
+exit 255
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 -u -f /nonexistent.bin
+exit 255
+--- stdout
+Fail to Open /nonexistent.bin
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc03fc
+
+=== mcu_util -i /dev/ttyS2 -u -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin -n
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc03fc
+
+=== mcu_util -i /dev/ttyS2 -f /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 -n
+exit 255
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 
+
+=== mcu_util -i /dev/ttyS2 -c -g
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== mcu_util -i /dev/ttyS2 -g -c
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== mcu_util -i /dev/ttyS2 -q -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -v -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+usart_sent_retval: 2, usart_rec_retval: 2
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -d 100 -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -d abc -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -H -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 -F -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 --ignore-hw-ver -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util -i /dev/ttyS2 --ignore-fw-ver -c
+exit 2
+--- stdout
+usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== mcu_util --hand
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util --h
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option '--h' is ambiguous; possibilities: '--handshake' '--help'
+
+=== mcu_util --foo
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: unrecognized option '--foo'
+
+=== mcu_util --foo=bar
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: unrecognized option '--foo=bar'
+
+=== mcu_util --port
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option '--port' requires an argument
+
+=== mcu_util --help=x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option '--help' doesn't allow an argument
+
+=== mcu_util --port=/dev/ttyS9
+exit 255
+--- stdout
+Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util -qv --verbose
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util -i/dev/ttyS9
+exit 255
+--- stdout
+Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util extra -i /dev/ttyS9
+exit 255
+--- stdout
+Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util -i /dev/ttyS9 -- -q
+exit 255
+--- stdout
+Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util -q -d
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option requires an argument -- 'd'
+
+=== mcu_util -x -h
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: invalid option -- 'x'
+
+=== mcu_util -h -x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: invalid option -- 'x'
+
+=== mcu_util -h --port
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util: option '--port' requires an argument
+

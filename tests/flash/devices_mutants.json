@@ -1,0 +1,16 @@
+[
+  {"old": " and data == bytes([addr, addr]):", "new": ":",
+   "case": "bc_bc", "breaks": "A1 answered whatever its data, as before"},
+  {"old": "data == bytes([addr, addr])", "new": "data == b'\\xbc\\xbc'",
+   "case": "stock_form", "breaks": "A1 answered to bc bc instead of stock's pair"},
+  {"old": "return ack(0x1f)", "new": "return ack(0x75)",
+   "case": "relay", "breaks": "the relay taken with a silent device"},
+  {"old": "len(size) >= 2 and size[0] + size[1] == 0xff", "new": "len(size) >= 2",
+   "case": "relay", "breaks": "the device's answer to 03 fc not summed"},
+  {"old": "end = reply.find(b'\\x05')", "new": "end = -1",
+   "case": "relay", "breaks": "the relay never ends on the device's 05"},
+  {"old": "return reply[:end] + ack(0x75)", "new": "return reply + ack(0x75)",
+   "case": "relay", "breaks": "the reply after the device's 05 passed on"},
+  {"old": "self.through = False\n        return reply[:end]", "new": "return reply[:end]",
+   "case": "relay", "breaks": "the relay kept after the device's 05"}
+]

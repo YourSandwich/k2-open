@@ -1,0 +1,26 @@
+# extruder_cases.py, written from the reading of mcu_update 170-241 and 262-480 and of noz0's relay before any run.
+# held is held.txt's last line; log rows match in this order; count is pattern=N over the log; version a pattern on
+# .mcu_version.
+E6_cut	held	HELD True
+E6_cut	exit	0
+E6_cut	log	enter transparent mode success
+E6_cut	log	extruder_version: mot2_022_C30-mot2_002_081
+E6_cut	log	old version: mot2_022_C30-mot2_002_081, will update: /usr/share/klipper/fw/F008/mot2_022_C30-mot2_900_081.bin
+E6_cut	log	fw_update /dev/ttyS3 fail, /usr/share/klipper/fw/F008/mot2_022_C30-mot2_900_081\.bin, ret=2
+E6_cut	log	exit transparent mode 1,
+E6_cut	log	noz0_version: mot2_022_C30-000000000000
+E6_cut	log	get invalid fw version
+E6_cut	log	old version: mot2_022_C30-000000000000, will update: /usr/share/klipper/fw/F008/mot2_022_C30-mot2_900_081.bin
+E6_cut	log	fw_update success
+E6_cut	count	startup app success=1
+E6_cut	version	"noz0":\s*\{\s*"serial":\s*"/dev/ttyS3",\s*"version":\s*"mot2_022_C30-mot2_900_081"
+E6_cut	version	"extruder":\s*\{\s*"serial":\s*"/dev/ttyS3",\s*"version":\s*"mot2_022_C30-mot2_900_081"
+E7_silent	held	HELD True
+E7_silent	exit	0
+E7_silent	log	enter transparent mode fail
+E7_silent	log	update fw for all rs485 slave devices
+E7_silent	log	noz0_version: noz0_130_G30-noz0_021_000
+E7_silent	count	startup app success=2
+E7_silent	count	extruder_version=0
+E7_silent	version	"noz0":\s*\{\s*"serial":\s*"/dev/ttyS3",\s*"version":\s*"noz0_130_G30-noz0_021_000"
+E7_silent	version	"extruder":\s*\{\s*"serial":\s*"/dev/ttyS3",\s*"version":\s*""

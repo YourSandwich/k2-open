@@ -1,0 +1,5 @@
+- mcu_util -i /dev/ttyS2 -g	0	mcu0_130_G32-mcu0_019_000
+- mcu_util -i /dev/ttyS3 -g	0	noz0_130_G30-noz0_021_000
+t mcu_util -i /dev/ttyS3 -g	0	mot2_022_C30-mot2_002_081
+* mcu_util_485 *	0	stub mcu_util_485 output
+* mcu_util *	0	

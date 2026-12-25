@@ -1,0 +1,550 @@
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -c
+exit 0
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -t
+exit 0
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -e
+exit 0
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 05fa
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -s
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5014 bytes sha256 35bc9bc7d2d980b7b5bfdc0e6c987ff159c979c90fe7d0d122ea5f2df2af94ae head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin -n
+exit 0
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5012 bytes sha256 8ad3dba55ff7e1eeeb9e50f6942d819d02a1fc2e2757feda46568f04a27937ff head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -c
+exit 0
+--- stdout
+rec: 0x75, 
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -g
+exit 0
+--- stdout
+usart_send_Process: get_version
+rec: 0x6d, 0x63, 0x75, 0x30, 0x5f, 0x31, 0x34, 0x30, 0x5f, 0x47, 0x33, 0x32, 0x2d, 0x6d, 0x63, 0x75, 0x30, 0x5f, 0x30, 0x32, 0x32, 0x5f, 0x30, 0x30, 0x30, 0x7, 
+mcu0_140_G32-mcu0_022_000
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -t
+exit 0
+--- stdout
+usart_send_Process: enter_transparent
+rec: 0x75, 0x8a, 
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -e
+exit 0
+--- stdout
+usart_send_Process: exit_transparent
+rec: 0x75, 0x8a, 
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 05fa
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -s
+exit 0
+--- stdout
+rec: 0x75, 0x8a, 
+usart_rec_Process: app_run
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -v -u -f /tmp/fw.bin
+exit 0
+--- stdout
+fw_init: size is 5000
+usart_send_Process: get_sector_size
+rec: 0x2, 0xfd, 
+usart_send_Process: update_request
+rec: 0x75, 0x8a, 
+usart_send_Process: app_len
+rec: 0x75, 0x8a, 
+rec: 0x75, 0x8a, 
+rec: 0x75, 0x8a, 
+rec: 0x20, 0xdf, 
+rec: 0x75, 0x8a, 
+usart_rec_Process: app_run
+usart_sent_retval: 0, usart_rec_retval: 0
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5014 bytes sha256 35bc9bc7d2d980b7b5bfdc0e6c987ff159c979c90fe7d0d122ea5f2df2af94ae head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -d 100 -g
+exit 0
+--- stdout
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'version': 'mcu0_140_G32-mcu0_022_00!'} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'version': 'abc'} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+need more data, get 4, need len 26
+usart_rec_Process: select time out, state = 8
+abc0000000000000000000000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 1} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5016 bytes sha256 58b940a44394e2665396555a6d8d13968cdb058bdae9b4a6b1b7787a1615dca9 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 128} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5021 bytes sha256 2857cd70fdcca74f2eafb8ad4b6ea136ad61a8c8dcaafaad3691b2e305984ccd head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 0} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 1
+--- stdout
+invalid sector size!
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe8813000064
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 17} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5012 bytes sha256 f69f992ab8e51ff2cf05777b9a86ae2dd34481f21e98ccdbeb28c53a1218d374 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 18} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 134
+--- stdout
+--- stderr
+*** buffer overflow detected ***: mcu_util terminated
+qemu: uncaught target signal 6 (Aborted) - core dumped
+Aborted (core dumped)
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe8813000064
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 0xff} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/small.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe640000009b072645642983a2c1e039ff1e3d5c497b9ab9d859f7163554697392b1d079ef0e2d4c896b8aa9c899e7062544a96382a1c0b9dffe1d3cc95b7a99b8d9d7f61534e9537291b0f9cfee0d2c094b6a89a819c7e6052429436281a039bfdefd1c493b5a799859b7d6f514693352719079afceed0c892b4a698899a7c6e504a902fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'last': 0x75} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5012 bytes sha256 8ad3dba55ff7e1eeeb9e50f6942d819d02a1fc2e2757feda46568f04a27937ff head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'handshake': ['00']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -c
+exit 2
+--- stdout
+usart_rec_Process: identify fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'handshake': ['758a']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -c
+exit 0
+--- stdout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 75
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': ['0000000000000000000000000000000000000000000000000000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': ['0000000000000000000000000000000000000000000000000000', '0000000000000000000000000000000000000000000000000000', '0000000000000000000000000000000000000000000000000000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 2
+--- stdout
+usart_rec_Process: version_confirm fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+usart_rec_Process: select time out, state = 8
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': [None, None, None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'sector': ['02ff']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5016 bytes sha256 df042ad7da10c987a153c080bb33a7ee6624104a88b3add2ba49350694a0cefe head 03fc03fc01fe88130000640726456483
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'sector': ['02ff', '02ff', '02ff']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+usart_rec_Process: sector_size_confirm fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc03fc03fc
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'request': ['7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+usart_rec_Process: update_start fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'request': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 12
+usart_rec_Process: select time out, state = 12
+usart_rec_Process: select time out, state = 12
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'len': ['7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5019 bytes sha256 1c3217d437d5a50175120d659ea024bb4870948cba8671803cdc16ba12373bfb head 03fc01fe881300006488130000640726
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'len': ['7500', '7500', '7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+usart_rec_Process: app_len_confirm fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe881300006488130000648813000064
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['1fe0']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_data_confirm, no ack, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7070 bytes sha256 55945f24eb9ab5315a859672d077977479e4ff81e1a79e4142181382fd82cb9e head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['normal', 'normal', '1fe0']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_data_confirm, no ack, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 10024 bytes sha256 87d5665b277631260bb1b94ad7e89b66f5b57baa23642ee431db364c5118b730 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['1fe0', 'normal', '1fe0', 'normal', 'normal', '1fe0']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+usart_rec_Process: app_data_confirm, no ack, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: app_data_confirm, no ack, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: retry_cnt 3, no ack
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 11173 bytes sha256 824d4e56a41d797f0f15f985e50c01f7336a0d8585a6c91e99abb9652e4a7385 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['2000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_data_confirm, checksum fail, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7070 bytes sha256 55945f24eb9ab5315a859672d077977479e4ff81e1a79e4142181382fd82cb9e head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['21de']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+usart_rec_Process: app_data_confirm, flash fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 2058 bytes sha256 120638ef7acbcc74ac4fcbc6e512446abdf8b7179462d841a827df311a0c7ae5 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 2058 bytes sha256 120638ef7acbcc74ac4fcbc6e512446abdf8b7179462d841a827df311a0c7ae5 head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'start': ['7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -s
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd02fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'start': ['7500', '7500', '7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -s
+exit 2
+--- stdout
+usart_rec_Process: start_app fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd02fd02fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'start': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -s
+exit 0
+--- stdout
+usart_rec_Process: select time out, state = 18
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 02fd02fd
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'start': ['7500']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5016 bytes sha256 5b2b01f1c386a59b72b8eb3203749676e28dd3730ddf9121ca680a494022740f head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'enter': ['0000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -t
+exit 0
+--- stdout
+usart_rec_Process: transparent_confirm, err_cnt 1
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb04fb
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'enter': ['0000', '0000', '0000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -t
+exit 2
+--- stdout
+usart_rec_Process: transparent_confirm, err_cnt 1
+usart_rec_Process: transparent_confirm, err_cnt 2
+usart_rec_Process: transparent_confirm, err_cnt 3
+usart_rec_Process: transparent_confirm fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb04fb04fb
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'enter': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -t
+exit 0
+--- stdout
+usart_rec_Process: select time out, state = 4
+usart_rec_Process: transparent_confirm, err_cnt 1
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 04fb04fb
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'exit': ['0000']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -e
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 05fa
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'exit': [None]}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -e
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 6
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: select time out, state = 0
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 05fa
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'data': ['1f']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+need more data, get 1, need len 2
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: app_data_confirm, checksum fail, retry...
+usart_send_Process: retry update, so lseek fw bin
+usart_rec_Process: update_start fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 2060 bytes sha256 ae38d97653265cf370a4f5106c4a65dfc1a8f1adb72be5efba58bfb4973f1c8b head 03fc01fe88130000640726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'sector': ['02']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 0
+--- stdout
+need more data, get 1, need len 2
+usart_rec_Process: select time out, state = 10
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 5018 bytes sha256 5e72a452f2052fbcc90140b0c942475dba138a2f222b90a46939c871d1f60c22 head 03fc03fc03fc01fe8813000064072645
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'request': ['75']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/fw.bin
+exit 2
+--- stdout
+need more data, get 1, need len 2
+usart_rec_Process: select time out, state = 12
+usart_rec_Process: update_start fail
+usart_rec_Process: error
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': ['6d6375305f3134305f4733322d6d6375305f3032325f303030']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+need more data, get 25, need len 26
+usart_rec_Process: select time out, state = 8
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'script': {'version': ['6d6375305f3134305f4733322d6d6375305f3032325f303030', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']}} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -g
+exit 0
+--- stdout
+need more data, get 25, need len 26
+usart_rec_Process: select time out, state = 8
+mcu0_140_G32-mcu0_022_000
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 00ff00ff00ff
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER={'sector': 17} K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp/big.bin
+exit 0
+--- stdout
+usart_rec_Process: app_run
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 20493 bytes sha256 bf9927df607b11c8b8df0c3a667004f79cad3f3aea0c5060935a64d4395ea326 head 03fc01fe00500000af0726456483a2c1
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -u -f /tmp
+exit 139
+--- stdout
+--- stderr
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+Segmentation fault (core dumped)
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01feffffffff03
+
+=== K2_FLASH_SPEC=specs/uart_boot.py K2_FLASH_PEER= K2_FLASH_TMP=inputs/img mcu_util -i /dev/ttyS2 -c -u -f /tmp/fw.bin
+exit 1
+--- stdout
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: select time out, state = 16
+usart_rec_Process: timeout
+--- stderr
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 03fc01fe00000000ff
+

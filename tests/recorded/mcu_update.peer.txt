@@ -1,0 +1,1512 @@
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000'}, 'noz0': {'version': 'noz0_130_G30-noz0_021_000'}, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_081
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: none
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] addr [85] dev [motor], update: done
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mot0_022_C30-mot2_002_081
+[<time>] extruder_version: mot0_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"done",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7500ff02fd
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 7504fb00ff05fa00ff02fd
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cff7fd0500a1fdfdcef7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fd1000a08500000000000000000000000131f7fd1000a08600000000000000000000000283f7fd1000a08700000000000000000000000310f7fd1000a0880000000000000000000000045cf7fc1000a02300000000000000000000000553f7fc1000a024000000000000000000000006bff7fb1000a011000000000000000000000007f3f7fe1000a001000000000000000000000008a1f7fe1000a0020000000000000000000000091df7fe1000a00300000000000000000000000a80f7fe1000a00400000000000000000000000b62f7850400f0004cf7860400f0004cf7870400f0004cf7880400f0004cf7230400f0004cf7240400f0004cf7110400f0004cf7010400f0004cf7020400f0004cf7030400f0004cf7040400f0004cf7850400f00345f7860400f00345f7870400f00345f7880400f00345f7230400f00345f7240400f00345f7110400f00345f7010400f00345f7020400f00345f7030400f00345f7040400f00345f7010400f0065ef7020400f0065ef7030400f0065ef7040400f0065ef7850400f00242f7860400f00242f7870400f00242f7880400f00242f7230400f00242f7240400f00242f7110400f00242f7010400f00242f7020400f00242f7030400f00242f7040400f00242
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000'}, 'noz0': {'version': 'noz0_130_G30-noz0_021_000'}, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081'}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081'}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081'}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081'}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001'}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001'}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010'}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150'}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150'}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150'}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150'}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: app
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: app
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: app
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: app
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: app
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: app
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: app
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: app
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: app
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: app
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: app
+[<time>] set slave address [04] success!
+[<time>] send msg timeout
+[<time>] get version from slave [85] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [85] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [85] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [86] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [86] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [86] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [87] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [87] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [87] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [88] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [88] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [88] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [23] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [23] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [23] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [24] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [24] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [24] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [11] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [11] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [11] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [01] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [01] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [01] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [02] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [02] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [02] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [03] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [03] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [03] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [04] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [04] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get version from slave [04] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [85] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [85] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [85] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [86] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [86] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [86] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [87] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [87] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [87] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [88] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [88] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [88] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [23] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [23] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [23] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [24] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [24] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [24] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [11] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [11] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [11] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [01] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [01] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [01] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [02] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [02] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [02] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [03] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [03] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [03] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [04] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [04] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] get sector size from slave [04] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [01] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [01] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [01] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [02] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [02] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [02] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [03] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [03] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [03] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [04] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [04] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] erase private flash sector slave [04] failed, 2, retry...
+[<time>] send msg timeout
+[<time>] startup slave [85] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [85] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [85] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [86] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [86] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [86] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [87] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [87] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [87] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [88] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [88] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [88] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [23] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [23] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [23] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [24] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [24] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [24] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [11] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [11] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [11] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [01] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [01] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [01] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [02] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [02] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [02] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [03] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [03] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [03] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] send msg timeout
+[<time>] startup slave [04] failed, 0, retry...
+[<time>] send msg timeout
+[<time>] startup slave [04] failed, 1, retry...
+[<time>] send msg timeout
+[<time>] startup slave [04] failed, 2, retry...
+[<time>] startup app failed!
+[<time>] get_version mot0_022_C30-mot2_002_081
+[<time>] extruder_version: mot0_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7500ff02fd
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 7504fb00ff05fa00ff02fd
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 1025 bytes sha256 0b56e84896238eb267841261d30d8eba486b532df8e3e29e1b1d5aa94866f07e head f7ff04000b00cff7fd0500a1fdfdcef7
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_021_000'}, 'noz0': {'version': 'noz0_130_G30-noz0_020_000'}, 'extruder': {'version': 'mot0_022_C30-mot2_002_080'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_080', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_080
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: need
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] slave [85] old version: mot0_021_C30-mot2_002_080, will update: mot0_021_C30-mot2_002_081
+[<time>] update cost time: <ms> ms
+[<time>] addr [85] dev [motor], update: ok
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mot0_022_C30-mot2_002_080
+[<time>] extruder_version: mot0_022_C30-mot2_002_080
+[<time>] old version: mot0_022_C30-mot2_002_080, will update: /usr/share/klipper/fw/F008/mot0_022_C30-mot2_002_081.bin
+[<time>] fw_update success
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_021_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_021_000
+[<time>] old version: mcu0_140_G32-mcu0_021_000, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_020_000
+[<time>] noz0_version: noz0_130_G30-noz0_020_000
+[<time>] old version: noz0_130_G30-noz0_020_000, will update: /usr/share/klipper/fw/F008/noz0_130_G30-noz0_021_000.bin
+[<time>] fw_update success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"ok",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 715 bytes sha256 cb2bd0fd5157b97ce192163b82a9f0f0d4f2d8cbb8482177d277ff19fc9926ff head 7500ff03fc01febc0200004100070e15
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 1470 bytes sha256 26580028aa39a2ec0c909e425dacf577a11565cb43523621e0490568d7a4c913 head 7504fb00ff03fc01fed6020000270209
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 1154 bytes sha256 df62f9a31467bef544118fedcc8f200a9a8f5a82e48f29a68ddcbaa3f37faf18 head f7ff04000b00cff7fd0500a1fdfdcef7
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000'}, 'noz0': None, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] usart_rec_Process: select time out, state = 2
+usart_rec_Process: identify fail
+usart_rec_Process: error
+[<time>] handshake /dev/ttyS3 fail, ret=2
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_081
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: none
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] addr [85] dev [motor], update: done
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"done",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7500ff02fd
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 75
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cff7fd0500a1fdfdcef7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fd1000a08500000000000000000000000131f7fd1000a08600000000000000000000000283f7fd1000a08700000000000000000000000310f7fd1000a0880000000000000000000000045cf7fc1000a02300000000000000000000000553f7fc1000a024000000000000000000000006bff7fb1000a011000000000000000000000007f3f7fe1000a001000000000000000000000008a1f7fe1000a0020000000000000000000000091df7fe1000a00300000000000000000000000a80f7fe1000a00400000000000000000000000b62f7850400f0004cf7860400f0004cf7870400f0004cf7880400f0004cf7230400f0004cf7240400f0004cf7110400f0004cf7010400f0004cf7020400f0004cf7030400f0004cf7040400f0004cf7850400f00345f7860400f00345f7870400f00345f7880400f00345f7230400f00345f7240400f00345f7110400f00345f7010400f00345f7020400f00345f7030400f00345f7040400f00345f7010400f0065ef7020400f0065ef7030400f0065ef7040400f0065ef7850400f00242f7860400f00242f7870400f00242f7880400f00242f7230400f00242f7240400f00242f7110400f00242f7010400f00242f7020400f00242f7030400f00242f7040400f00242
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000', 'script': {'version': [None, None, None]}}, 'noz0': {'version': 'noz0_130_G30-noz0_021_000'}, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_081
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: none
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] addr [85] dev [motor], update: done
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mot0_022_C30-mot2_002_081
+[<time>] extruder_version: mot0_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: select time out, state = 8
+usart_rec_Process: timeout
+[<time>] get_version /dev/ttyS2 fail, ret=1
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "unknown" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"done",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7500ff00ff
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 7504fb00ff05fa00ff02fd
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cff7fd0500a1fdfdcef7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fd1000a08500000000000000000000000131f7fd1000a08600000000000000000000000283f7fd1000a08700000000000000000000000310f7fd1000a0880000000000000000000000045cf7fc1000a02300000000000000000000000553f7fc1000a024000000000000000000000006bff7fb1000a011000000000000000000000007f3f7fe1000a001000000000000000000000008a1f7fe1000a0020000000000000000000000091df7fe1000a00300000000000000000000000a80f7fe1000a00400000000000000000000000b62f7850400f0004cf7860400f0004cf7870400f0004cf7880400f0004cf7230400f0004cf7240400f0004cf7110400f0004cf7010400f0004cf7020400f0004cf7030400f0004cf7040400f0004cf7850400f00345f7860400f00345f7870400f00345f7880400f00345f7230400f00345f7240400f00345f7110400f00345f7010400f00345f7020400f00345f7030400f00345f7040400f00345f7010400f0065ef7020400f0065ef7030400f0065ef7040400f0065ef7850400f00242f7860400f00242f7870400f00242f7880400f00242f7230400f00242f7240400f00242f7110400f00242f7010400f00242f7020400f00242f7030400f00242f7040400f00242
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000'}, 'noz0': {'version': 'noz0_130_G30-noz0_021_000'}, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 FORCE=mcu0 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_081
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: none
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] addr [85] dev [motor], update: done
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mot0_022_C30-mot2_002_081
+[<time>] extruder_version: mot0_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] old version: mcu0_140_G32-mcu0_022_000, will update: /usr/share/klipper/fw/F008/mcu0_140_G32-mcu0_022_000.bin
+[<time>] fw_update success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"done",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 715 bytes sha256 cb2bd0fd5157b97ce192163b82a9f0f0d4f2d8cbb8482177d277ff19fc9926ff head 7500ff03fc01febc0200004100070e15
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 7504fb00ff05fa00ff02fd
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cff7fd0500a1fdfdcef7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fd1000a08500000000000000000000000131f7fd1000a08600000000000000000000000283f7fd1000a08700000000000000000000000310f7fd1000a0880000000000000000000000045cf7fc1000a02300000000000000000000000553f7fc1000a024000000000000000000000006bff7fb1000a011000000000000000000000007f3f7fe1000a001000000000000000000000008a1f7fe1000a0020000000000000000000000091df7fe1000a00300000000000000000000000a80f7fe1000a00400000000000000000000000b62f7850400f0004cf7860400f0004cf7870400f0004cf7880400f0004cf7230400f0004cf7240400f0004cf7110400f0004cf7010400f0004cf7020400f0004cf7030400f0004cf7040400f0004cf7850400f00345f7860400f00345f7870400f00345f7880400f00345f7230400f00345f7240400f00345f7110400f00345f7010400f00345f7020400f00345f7030400f00345f7040400f00345f7010400f0065ef7020400f0065ef7030400f0065ef7040400f0065ef7850400f00242f7860400f00242f7870400f00242f7880400f00242f7230400f00242f7240400f00242f7110400f00242f7010400f00242f7020400f00242f7030400f00242f7040400f00242
+
+=== K2_FLASH_SPEC=specs/printer.py K2_FLASH_PEER={'mcu0': {'version': 'mcu0_140_G32-mcu0_022_000'}, 'noz0': {'version': 'noz0_130_G30-noz0_021_000', 'script': {'exit': ['0000']}}, 'extruder': {'version': 'mot0_022_C30-mot2_002_081'}, 'bus': {'nodes': [{'type': 2, 'uniid': '000000000000000000000001', 'version': 'mot0_021_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000002', 'version': 'mot0_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000003', 'version': 'mot1_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 2, 'uniid': '000000000000000000000004', 'version': 'mot2_023_C30-mot2_002_081', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000005', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 3, 'uniid': '000000000000000000000006', 'version': 'bet0_023_C03-bet0_000_001', 'script': {'loader': [None]}}, {'type': 4, 'uniid': '000000000000000000000007', 'version': 'rfd0_010_G21-rfd0_000_010', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000008', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '000000000000000000000009', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000a', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}, {'type': 1, 'uniid': '00000000000000000000000b', 'version': 'cfs0_050_G30-cfs0_000_150', 'script': {'loader': [None]}}]}} K2_FLASH_FW=printer K2_FLASH_FWROOT=1 /etc/init.d/mcu_update start
+exit 0
+--- stdout
+fw_dir: F008
+--- stderr
+Failed to connect to ubus
+--- tmp/mcu_update.log
+[<time>] handshake /dev/ttyS2 success
+[<time>] mcu0 ready
+[<time>] handshake /dev/ttyS3 success
+[<time>] noz0 ready
+[<time>] enter transparent mode success
+[<time>] update fw for all rs485 slave devices
+[<time>] [<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] found all motors
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] found all belts
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] found all CFS
+[<time>] 
+addr: [85], dev: motor, mode: boot
+[<time>] set slave address [85] success!
+[<time>] 
+addr: [86], dev: motor, mode: boot
+[<time>] set slave address [86] success!
+[<time>] 
+addr: [87], dev: motor, mode: boot
+[<time>] set slave address [87] success!
+[<time>] 
+addr: [88], dev: motor, mode: boot
+[<time>] set slave address [88] success!
+[<time>] 
+addr: [23], dev: belt, mode: boot
+[<time>] set slave address [23] success!
+[<time>] 
+addr: [24], dev: belt, mode: boot
+[<time>] set slave address [24] success!
+[<time>] 
+addr: [11], dev: rfid, mode: boot
+[<time>] set slave address [11] success!
+[<time>] 
+addr: [01], dev: cfs, mode: boot
+[<time>] set slave address [01] success!
+[<time>] 
+addr: [02], dev: cfs, mode: boot
+[<time>] set slave address [02] success!
+[<time>] 
+addr: [03], dev: cfs, mode: boot
+[<time>] set slave address [03] success!
+[<time>] 
+addr: [04], dev: cfs, mode: boot
+[<time>] set slave address [04] success!
+[<time>] slave [85], fw.cur_ver: mot0_021_C30-mot2_002_081
+[<time>] slave [86], fw.cur_ver: mot0_023_C30-mot2_002_081
+[<time>] slave [87], fw.cur_ver: mot1_023_C30-mot2_002_081
+[<time>] slave [88], fw.cur_ver: mot2_023_C30-mot2_002_081
+[<time>] slave [23], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [24], fw.cur_ver: bet0_023_C03-bet0_000_001
+[<time>] slave [11], fw.cur_ver: rfd0_010_G21-rfd0_000_010
+[<time>] slave [01], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [02], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [03], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] slave [04], fw.cur_ver: cfs0_050_G30-cfs0_000_150
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] state: erase_flash, get ACK
+[<time>] slave [85], force: 0, update: none
+[<time>] slave [86], force: 0, update: none
+[<time>] slave [87], force: 0, update: none
+[<time>] slave [88], force: 0, update: none
+[<time>] slave [23], force: 0, update: none
+[<time>] slave [24], force: 0, update: none
+[<time>] slave [11], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [01], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [02], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [03], force: 0, update: none
+[<time>] cur_ver[150] - cfs0_050_G30-cfs0_000_150
+[<time>] req_ver[150] - cfs0_000_150
+[<time>] slave [04], force: 0, update: none
+[<time>] addr [85] dev [motor], update: done
+[<time>] addr [86] dev [motor], update: done
+[<time>] addr [87] dev [motor], update: done
+[<time>] addr [88] dev [motor], update: done
+[<time>] addr [23] dev [belt], update: done
+[<time>] addr [24] dev [belt], update: done
+[<time>] addr [11] dev [rfid], update: done
+[<time>] addr [01] dev [cfs], update: done
+[<time>] addr [02] dev [cfs], update: done
+[<time>] addr [03] dev [cfs], update: done
+[<time>] addr [04] dev [cfs], update: done
+[<time>] get_version mot0_022_C30-mot2_002_081
+[<time>] extruder_version: mot0_022_C30-mot2_002_081
+[<time>] exit transparent mode 0, output: 
+[<time>] get_version mcu0_140_G32-mcu0_022_000
+[<time>] mcu0_version: mcu0_140_G32-mcu0_022_000
+[<time>] startup app success
+[<time>] get_version noz0_130_G30-noz0_021_000
+[<time>] noz0_version: noz0_130_G30-noz0_021_000
+[<time>] startup app success
+--- tmp/.mcu_version
+{ "mcu0": { "serial": "\/dev\/ttyS2", "version": "mcu0_140_G32-mcu0_022_000" }, "noz0": { "serial": "\/dev\/ttyS3", "version": "noz0_130_G30-noz0_021_000" }, "extruder": { "serial": "\/dev\/ttyS3", "version": "mot0_022_C30-mot2_002_081" } }
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 01",
+      "version":"mot0_021_C30-mot2_002_081",
+      "update":"done",
+      "addr":"85"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 02",
+      "version":"mot0_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"86"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 03",
+      "version":"mot1_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"87"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 04",
+      "version":"mot2_023_C30-mot2_002_081",
+      "update":"done",
+      "addr":"88"
+    }
+  ],
+  "Belts":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 05",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"23"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 06",
+      "version":"bet0_023_C03-bet0_000_001",
+      "update":"done",
+      "addr":"24"
+    }
+  ],
+  "RFIDs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 07",
+      "version":"rfd0_010_G21-rfd0_000_010",
+      "update":"done",
+      "addr":"11"
+    }
+  ],
+  "CFSs":[
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 08",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"01"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 09",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"02"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0a",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"03"
+    },
+    {
+      "uuid":"00 00 00 00 00 00 00 00 00 00 00 0b",
+      "version":"cfs0_050_G30-cfs0_000_150",
+      "update":"done",
+      "addr":"04"
+    }
+  ]
+}
+\ No newline at end of file
+--- ttyS2 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS2 rx 7500ff02fd
+--- ttyS3 termios-exit [0, 1, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 1, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS3 rx 7504fb00ff05fa00ff02fd
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cff7fd0500a1fdfdcef7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fd1000a08500000000000000000000000131f7fd1000a08600000000000000000000000283f7fd1000a08700000000000000000000000310f7fd1000a0880000000000000000000000045cf7fc1000a02300000000000000000000000553f7fc1000a024000000000000000000000006bff7fb1000a011000000000000000000000007f3f7fe1000a001000000000000000000000008a1f7fe1000a0020000000000000000000000091df7fe1000a00300000000000000000000000a80f7fe1000a00400000000000000000000000b62f7850400f0004cf7860400f0004cf7870400f0004cf7880400f0004cf7230400f0004cf7240400f0004cf7110400f0004cf7010400f0004cf7020400f0004cf7030400f0004cf7040400f0004cf7850400f00345f7860400f00345f7870400f00345f7880400f00345f7230400f00345f7240400f00345f7110400f00345f7010400f00345f7020400f00345f7030400f00345f7040400f00345f7010400f0065ef7020400f0065ef7030400f0065ef7040400f0065ef7850400f00242f7860400f00242f7870400f00242f7880400f00242f7230400f00242f7240400f00242f7110400f00242f7010400f00242f7020400f00242f7030400f00242f7040400f00242
+

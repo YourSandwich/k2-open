@@ -1,0 +1,4 @@
+- mcu_util -i /dev/ttyS3 -c	2	stub handshake fail
+- mcu_util -i /dev/ttyS2 -g	0	mcu0_140_G32-mcu0_022_000
+* mcu_util_485 *	0	stub mcu_util_485 output
+* mcu_util *	0	

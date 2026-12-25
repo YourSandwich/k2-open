@@ -1,0 +1,723 @@
+=== mcu_util_485 -h
+exit 0
+--- stdout
+mcu_util_485 -- RS485 MCU fw update util
+
+Usage: mcu_util_485 [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --force         Force update all MCU
+    -b --baud          MCU baudrate
+    -c --broadcast     Broadcast to all MCU
+    -d --dir           Machine MCU binary firmware base dir
+    -j --json          CFS update json file
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== /usr/bin/mcu_util_485 -h
+exit 0
+--- stdout
+mcu_util_485 -- RS485 MCU fw update util
+
+Usage: mcu_util_485 [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --force         Force update all MCU
+    -b --baud          MCU baudrate
+    -c --broadcast     Broadcast to all MCU
+    -d --dir           Machine MCU binary firmware base dir
+    -j --json          CFS update json file
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== mcu_util_485
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util_485 -x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: invalid option -- 'x'
+
+=== mcu_util_485 -i
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: option requires an argument -- 'i'
+
+=== mcu_util_485 -i /dev/ttyS9
+exit 255
+--- stdout
+[<time>] Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util_485 -i /dev/ttyS5
+exit 255
+--- stdout
+[<time>] Dir path is null!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4276, 35360, 4100, 4100, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== mcu_util_485 -i /dev/ttyS5 -c
+exit 255
+--- stdout
+[<time>] Dir path is null!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4276, 35360, 4100, 4100, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4276, 35360, 4100, 4100, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 460800
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4276, 35360, 4100, 4100, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 115200
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4274, 35360, 4098, 4098, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b abc
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 9600
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 189, 35360, 13, 13, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 1000000
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4280, 35360, 4104, 4104, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /nonexistent -b 230400
+exit 255
+--- stdout
+[<time>] Fail to Open /nonexistent!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -f
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -j /tmp/cfs_update.json
+exit 255
+--- stdout
+[<time>] open json file failed!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== K2_FLASH_TMP=inputs/cfs_garbage mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -j /tmp/cfs_update.json
+exit 255
+--- stdout
+[<time>] open json file failed!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== K2_FLASH_TMP=inputs/cfs_nokey mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -j /tmp/cfs_update.json
+exit 255
+--- stdout
+[<time>] find json object CFSs failed!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
+=== K2_FLASH_TMP=inputs/cfs_empty mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -q
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -v
+exit 0
+--- stdout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_MOTOR
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_BELT
+[<time>] send msg timeout
+[<time>] send ADDR_RFID
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+[<time>] send ADDR_CFS
+[<time>] send msg timeout
+--- stderr
+--- tmp/.485_mcu_version
+{
+  "Motors":[
+  ],
+  "Belts":[
+  ],
+  "RFIDs":[
+  ],
+  "CFSs":[
+  ]
+}
+\ No newline at end of file
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7fd0500a1fdfdcef7fd0500a1fdfdcef7fd0500a1fdfdcef7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fc0500a1fcfcdcf7fb0500a1fbfba2f7fe0500a1fefef8f7fe0500a1fefef8f7fe0500a1fefef8
+
+=== mcu_util_485 --hand
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: unrecognized option '--hand'
+
+=== mcu_util_485 --h
+exit 0
+--- stdout
+mcu_util_485 -- RS485 MCU fw update util
+
+Usage: mcu_util_485 [options]
+
+Options:
+    -i --port          Input serial port, like /dev/ttyS1
+    -f --force         Force update all MCU
+    -b --baud          MCU baudrate
+    -c --broadcast     Broadcast to all MCU
+    -d --dir           Machine MCU binary firmware base dir
+    -j --json          CFS update json file
+    -q --quiet         Do not print debug info
+    -v --verbose       Print debug info
+    -h --help          Show this help
+--- stderr
+
+=== mcu_util_485 --foo
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: unrecognized option '--foo'
+
+=== mcu_util_485 --foo=bar
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: unrecognized option '--foo=bar'
+
+=== mcu_util_485 --port
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: option '--port' requires an argument
+
+=== mcu_util_485 --help=x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: option '--help' doesn't allow an argument
+
+=== mcu_util_485 --port=/dev/ttyS9
+exit 255
+--- stdout
+[<time>] Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util_485 -qv --verbose
+exit 255
+--- stdout
+--- stderr
+
+=== mcu_util_485 -i/dev/ttyS9
+exit 255
+--- stdout
+[<time>] Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util_485 extra -i /dev/ttyS9
+exit 255
+--- stdout
+[<time>] Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util_485 -i /dev/ttyS9 -- -q
+exit 255
+--- stdout
+[<time>] Fail to Open /dev/ttyS9 device
+--- stderr
+
+=== mcu_util_485 -q -d
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: option requires an argument -- 'd'
+
+=== mcu_util_485 -x -h
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: invalid option -- 'x'
+
+=== mcu_util_485 -h -x
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: invalid option -- 'x'
+
+=== mcu_util_485 -h --port
+exit 1
+--- stdout
+Unknown parameter.
+--- stderr
+mcu_util_485: option '--port' requires an argument
+
+=== K2_FLASH_FW=json_standard mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_trailing mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_comment mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_comma mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_quote mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_array_comma mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_two mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 0
+--- stdout
+[<time>] send msg timeout
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx f7ff04000b00cf
+
+=== K2_FLASH_FW=json_eof_comment mcu_util_485 -i /dev/ttyS5 -d /usr/share/klipper/fw/F008 -b 230400 -c -j /tmp/cfs_update.json
+exit 255
+--- stdout
+[<time>] open json file failed!
+--- stderr
+--- ttyS5 termios-exit [0, 0, 4275, 35360, 4099, 4099, [b'\x03', b'\x1c', b'\x7f', b'\x15', b'\x04', 0, 0, b'\x00', b'\x11', b'\x13', b'\x1a', b'\x00', b'\x12', b'\x0f', b'\x17', b'\x16', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00']]
+--- ttyS5 rx 
+
