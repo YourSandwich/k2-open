@@ -1,0 +1,20 @@
+# programs/master_server/App/UdpTestServer.c against stock master-server 1.1.8.0, 0x251f4-0x259d4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/UdpTestServer/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/App/UdpTestServer.c
+func	0x251f4	0x2577c	UdpTestCommand
+func	0x2577c	0x25918	UdpTestThread
+func	0x25918	0x259d4	UdpTestServerInit
+extern	0x2acec	gcode_cmd__pack
+extern	0x1a51dc	FileManagerGetDebugModePath
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

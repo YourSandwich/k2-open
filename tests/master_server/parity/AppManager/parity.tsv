@@ -1,0 +1,182 @@
+# programs/master_server/App/AppManager.c against stock master-server 1.1.8.0, 0x1a8e8-0x251f4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/App/AppManager.c
+func	0x1a8e8	0x1a974	AppOnServerTest
+func	0x1a974	0x1aa00	AppOnManagerTest
+func	0x1aa00	0x1abf0	AppAutoLevelAns
+func	0x1abf0	0x1aca4	AppSendDeviceState
+func	0x1aca4	0x1adb4	AppSendDelayImageReady
+func	0x1adb4	0x1aec4	AppSendUpgradeProgress
+func	0x1aec4	0x1b360	AppSendPrintWork
+func	0x1b360	0x1b558	AppGcodeListAns
+func	0x1b558	0x1b744	AppControlPrintAns
+func	0x1b744	0x1b7f8	AppSend1154
+func	0x1b7f8	0x1b9fc	AppAiControlAns
+func	0x1b9fc	0x1bc0c	AppRefreshMaterialAns
+func	0x1bc0c	0x1bd90	AppSendSettingAns
+func	0x1bd90	0x1c014	AppNozzlePositionAns
+func	0x1c014	0x1c148	AppGetDeviceUpgradeInfoRes
+func	0x1c148	0x1c270	AppStartDeviceUpgradeRes
+func	0x1c270	0x1c398	AppCancelDeviceUpgradeRes
+func	0x1c398	0x1c4c0	AppUploadLocalVideoRes
+func	0x1c4c0	0x1c5e8	AppUpdateUserCxyInfoRes
+func	0x1c5e8	0x1c710	AppSystemResetToIotRes
+func	0x1c710	0x1c838	AppUploadLocalLogRes
+func	0x1c838	0x1c8ec	AppSendSystemConfig
+func	0x1c8ec	0x1c9a0	AppSendUpdataPara
+func	0x1c9a0	0x1cb58	AppGetGcodeListReq
+func	0x1cb58	0x1cd10	AppGetUdiskGcodeListReq
+func	0x1cd10	0x1ce94	AppGetNozzlePositionReq
+func	0x1ce94	0x1d164	AppGetDeviceUpgradeInfoAns
+func	0x1d164	0x1d31c	AppStartDeviceUpgradeAns
+func	0x1d31c	0x1d4d4	AppCancelDeviceUpgradeAns
+func	0x1d4d4	0x1d66c	AppUploadLocalLogAns
+func	0x1d66c	0x1d884	AppUploadLocalVideoAns
+func	0x1d884	0x1da50	AppUpdateUserCxyInfoAns
+func	0x1da50	0x1db88	AppSystemResetToIotAns
+func	0x1db88	0x1dd8c	AppGetPrintId
+func	0x1dd8c	0x1e000	AppOnUpgradeProgress
+func	0x1e000	0x1e138	AppUpgradeDownloaded
+func	0x1e138	0x1e1e4	AppSyncMqttState
+func	0x1e1e4	0x1e35c	AppOnDownload
+func	0x1e35c	0x1e418	AppOnUploadLogState
+func	0x1e418	0x22288	AppControlPrintReq
+func	0x22288	0x223f8	AppSendDelayImagePrefer
+func	0x223f8	0x22558	AppSendPowerLossPrefer
+func	0x22558	0x226ac	AppSendAiControlPrefer
+func	0x226ac	0x2277c	AppKeepUpgradeReboot
+func	0x2277c	0x22920	AppSendUpgradeReboot
+func	0x22920	0x22a30	AppSendPrintObjects
+func	0x22a30	0x22b40	AppSendMaterialBox
+func	0x22b40	0x22c50	AppSendMaintain
+func	0x22c50	0x22d78	AppSendMaterialInfo
+func	0x22d78	0x22eb0	AppGetWifiInfoReq
+func	0x22eb0	0x23184	AppFileControlReq
+func	0x23184	0x23294	AppSendAutoLevelPoint
+func	0x23294	0x2346c	AppResonanceTestAns
+func	0x2346c	0x23644	AppBeltTensionAns
+func	0x23644	0x23754	AppWifiInfoAns
+func	0x23754	0x239c0	AppGetMaterialBoxConfigRes
+func	0x239c0	0x23af4	AppSyncMaterialDatabseRes
+func	0x23af4	0x23bd0	AppOn1153
+func	0x23bd0	0x23da0	AppSetMaterialBoxConfigAns
+func	0x23da0	0x24e28	AppDispatch
+func	0x24e28	0x24e9c	AppEmptyQueue
+func	0x24e9c	0x24fd0	AppThread
+func	0x24fd0	0x25070	AppManagerInit
+func	0x25070	0x25124	AppSend
+func	0x25124	0x251d8	AppSendToServer
+func	0x251d8	0x251f4	AppManagerExceptionHandleSemPost
+extern	0x25918	UdpTestServerInit
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2acec	gcode_cmd__pack
+extern	0x2af00	gcode_cmd_res__pack
+extern	0x2afd0	gcode_cmd_res__unpack
+extern	0x2b010	gcode_cmd_res__free_unpacked
+extern	0x2b1ec	axis_para__unpack
+extern	0x2b22c	axis_para__free_unpacked
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x362b0	SaveFileSetDelayImagePrefer
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x3674c	SaveFileGetPowerLossPrefer
+extern	0x36828	SaveFileSetPowerLossPrefer
+extern	0x368d8	SaveFileGetPowerLossPrefer
+extern	0x36ad0	SaveFileSetAiControlPrefer
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x3a2b8	SaveFileModifyDelayImageInfo
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3f9c4	ShareStateSetFault
+extern	0x3fff0	ShareStateSetMqttState
+extern	0x4003c	ShareStateSetExportLogProgress
+extern	0x400e4	ShareStateSetExportLogState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x53838	DataTrackingActivationUser
+extern	0x539e8	DataTrackingActivationUpdateStart
+extern	0x53a88	DataTrackingActivationUpdateResult
+extern	0x9da3c	ProcessTriEndMessageForFilter
+extern	0xe14c0	SmartLedUserSetLightState
+extern	0xe7c2c	ControllerSaveWorkInfo
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1a9b10	general_res__pack
+extern	0x1a9b88	general_res__unpack
+extern	0x1a9ba0	general_res__free_unpacked
+extern	0x1aa210	delay_image_prefer__pack
+extern	0x1aa310	power_loss_prefer__pack
+extern	0x1aa414	ai_control_prefer__pack
+extern	0x1aa808	axis_position_info__pack
+extern	0x1aa9f8	extruder__pack
+extern	0x1aaaf0	chamber__pack
+extern	0x1aabe8	heater_bed__pack
+extern	0x1aace0	multi_fan__pack
+extern	0x1aaed0	print_work_info__pack
+extern	0x1aafc8	app_control_print__pack
+extern	0x1ab038	app_control_print__unpack
+extern	0x1ab050	app_control_print__free_unpacked
+extern	0x1ab0c0	get_gcode_file_list__pack
+extern	0x1ab130	get_gcode_file_list__unpack
+extern	0x1ab148	get_gcode_file_list__free_unpacked
+extern	0x1ab3a8	load_quit_material__pack
+extern	0x1ab690	report_auto_level_res__pack
+extern	0x1ab8f0	upgrade_info_list__unpack
+extern	0x1ab908	upgrade_info_list__free_unpacked
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1abdc8	mutable_type_data__unpack
+extern	0x1abde0	mutable_type_data__free_unpacked
+extern	0x1ac438	refresh_rfid_material__pack
+extern	0x1ac638	material_box_config__pack
+extern	0x1aca38	web_control_print__pack
+extern	0x1acbac	file_control__unpack
+extern	0x1acbc4	file_control__free_unpacked
+extern	0x1acd40	upgrade_reboot_sync__pack
+extern	0x1acdb8	upgrade_reboot_sync__unpack
+extern	0x1acdd0	upgrade_reboot_sync__free_unpacked
+extern	0x1acec0	export_log_state__unpack
+extern	0x1aced8	export_log_state__free_unpacked
+extern	0x1ad14c	dry_box__pack
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x1b606c	gcode_cmd_res__descriptor
+extern	0x2041f4	general_res__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x2047cc	power_loss_prefer__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x204b50	axis_position_info__descriptor
+extern	0x204ca8	extruder__descriptor
+extern	0x204d40	chamber__descriptor
+extern	0x204dd4	heater_bed__descriptor
+extern	0x204e74	multi_fan__descriptor
+extern	0x204fbc	print_work_info__descriptor
+extern	0x205070	app_control_print__descriptor
+extern	0x20512c	get_gcode_file_list__descriptor
+extern	0x205358	load_quit_material__descriptor
+extern	0x205588	report_auto_level_res__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x205f94	refresh_rfid_material__descriptor
+extern	0x20611c	material_box_config__descriptor
+extern	0x206414	web_control_print__descriptor
+extern	0x206628	upgrade_reboot_sync__descriptor
+extern	0x206918	dry_box__descriptor
+extern	0x23f008	appQueueIn
+extern	0x23f00c	appQueueOut
+extern	0x23f374	ai
+extern	0x23fa70	appHandle
+extern	0x23fa78	upgradeReboot
+extern	0x23fac0	extruder
+extern	0x457d74	upgradeReboot
+extern	0x4585c4	upgradeReboot
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

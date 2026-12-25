@@ -1,0 +1,215 @@
+# programs/master_server/Display/DisplayManager.c against stock master-server 1.1.8.0, 0x104e98-0x11542c.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/DisplayManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Display/DisplayManager.c
+func	0x104e98	0x104f24	DisplayOnServerTest
+func	0x104f24	0x104fb0	DisplayOnManagerTest
+func	0x104fb0	0x10506c	UserDisExportLogState
+func	0x10506c	0x1051cc	UserDisReportFault
+func	0x1051cc	0x105280	DisSendSystemConfig
+func	0x105280	0x105334	DisSendUpdataPara
+func	0x105334	0x1053e8	DisSendDeviceState
+func	0x1053e8	0x105520	UserDisGetPowerLossFileReq
+func	0x105520	0x1056c4	DisSendUpgradeReboot
+func	0x1056c4	0x105750	DisOnPrintFinish
+func	0x105750	0x105860	DisSendUpgradeProgress
+func	0x105860	0x105cfc	DisSendPrintWork
+func	0x105cfc	0x105e80	DisSendMesError
+func	0x105e80	0x10604c	DisSendResetProgress
+func	0x10604c	0x10611c	DisKeepUpgradeReboot
+func	0x10611c	0x10622c	DisSendPrintObjects
+func	0x10622c	0x10633c	DisSendMaterialBox
+func	0x10633c	0x10644c	DisSendMaintain
+func	0x10644c	0x106528	UserDisOn366
+func	0x106528	0x106650	DisSendMaterialInfo
+func	0x106650	0x1066dc	DisAbsolutePositioningAns
+func	0x1066dc	0x106768	DisRelativePositioningAns
+func	0x106768	0x106994	DisGcodeListAns
+func	0x106994	0x106c00	DisGcodeImageAns
+func	0x106c00	0x106e5c	DisGcodePhotoAns
+func	0x106e5c	0x1070e0	DisNozzlePositionAns
+func	0x1070e0	0x1071f0	DisWifiInfoAns
+func	0x1071f0	0x107300	DisWifiScanAns
+func	0x107300	0x107410	DisUpgradeInfoAns
+func	0x107410	0x107520	DisUserCxyInfoAns
+func	0x107520	0x107704	DisSystemResetAns
+func	0x107704	0x108540	DisControlPrintAns
+func	0x108540	0x10889c	UserDisGetGcodeListReq
+func	0x10889c	0x108aa0	UserDisGetGcodeImageReq
+func	0x108aa0	0x108cc4	UserDisGetGcodePhotoReq
+func	0x108cc4	0x108e48	UserDisGetNozzlePositionReq
+func	0x108e48	0x109018	DisSendMaterialPrefer
+func	0x109018	0x1091e8	DisSendAutoPidPrefer
+func	0x1091e8	0x109358	DisSendDelayImagePrefer
+func	0x109358	0x1094b8	DisSendPowerLossPrefer
+func	0x1094b8	0x10960c	DisSendAiControlPrefer
+func	0x10960c	0x109744	UserDisGetWifiInfoReq
+func	0x109744	0x10987c	UserDisScanWifiReq
+func	0x10987c	0x109b64	UserDisGetUpgradeInfoReq
+func	0x109b64	0x109c58	UserDisGetUserCxyInfoReq
+func	0x109c58	0x109da8	UserDisGetGsensorExistReq
+func	0x109da8	0x109ef8	UserDisGetBoxSensorsReq
+func	0x109ef8	0x10a904	UserDisCheckAndHandleFaultCode
+func	0x10a904	0x1130a8	UserDisControlPrintReq
+func	0x1130a8	0x113154	UserDisPlaySoundReq
+func	0x113154	0x113350	DisPowerLossFileAns
+func	0x113350	0x113460	DisSendPidResult
+func	0x113460	0x113570	DisSendAutoLevelPoint
+func	0x113570	0x113680	DisUploadLogAns
+func	0x113680	0x113790	DisGsensorExistAns
+func	0x113790	0x1138a0	DisBoxSensorsAns
+func	0x1138a0	0x1139d8	UserDisLaserTestReq
+func	0x1139d8	0x113ae8	DisLaserTestAns
+func	0x113ae8	0x113b9c	DisSend365
+func	0x113b9c	0x113cd4	UserDisAiDetectTestReq
+func	0x113cd4	0x113de4	DisAiDetectTestAns
+func	0x113de4	0x114070	UserDisplayGetMaterialBoxConfigRes
+func	0x114070	0x114240	UserDisplaySetMaterialBoxConfigAns
+func	0x114240	0x114350	DisSendDownload
+func	0x114350	0x115064	DisplayDispatch
+func	0x115064	0x1150d8	DisplayEmptyQueue
+func	0x1150d8	0x11520c	DisplayThread
+func	0x11520c	0x1152a8	DisplayManagerInit
+func	0x1152a8	0x11535c	DisplaySend
+func	0x11535c	0x115410	DisplaySendToServer
+func	0x115410	0x11542c	DisplayManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2acec	gcode_cmd__pack
+extern	0x2adbc	gcode_cmd__unpack
+extern	0x2adfc	gcode_cmd__free_unpacked
+extern	0x2afd0	gcode_cmd_res__unpack
+extern	0x2b010	gcode_cmd_res__free_unpacked
+extern	0x2b1ec	axis_para__unpack
+extern	0x2b22c	axis_para__free_unpacked
+extern	0x2b544	control_range__pack
+extern	0x2b614	control_range__unpack
+extern	0x2b654	control_range__free_unpacked
+extern	0x2b830	gcode_photo_info_res__unpack
+extern	0x2b870	gcode_photo_info_res__free_unpacked
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x350a0	SaveFileSetMaterialPrefer
+extern	0x3545c	SaveFileGetMaterialPrefer
+extern	0x357dc	SaveFileFreeMaterialPrefer
+extern	0x35aa4	SaveFileSetAutoPidPrefer
+extern	0x35d08	SaveFileGetAutoPidPrefer
+extern	0x36088	SaveFileFreeAutoPidPrefer
+extern	0x362b0	SaveFileSetDelayImagePrefer
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x3674c	SaveFileGetPowerLossPrefer
+extern	0x36828	SaveFileSetPowerLossPrefer
+extern	0x368d8	SaveFileGetPowerLossPrefer
+extern	0x36ad0	SaveFileSetAiControlPrefer
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x3a7ec	SaveFileAddFault
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3f9c4	ShareStateSetFault
+extern	0x3fa3c	ShareStateSetFaultPopup
+extern	0x3fa9c	ShareStateGetFault
+extern	0x3fb18	ShareStateGetFaultPopup
+extern	0x3fff0	ShareStateSetMqttState
+extern	0x4003c	ShareStateSetExportLogProgress
+extern	0x400e4	ShareStateSetExportLogState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x411b0	ShareStatePlayAudio
+extern	0x9da3c	ProcessTriEndMessageForFilter
+extern	0xe14c0	SmartLedUserSetLightState
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a8fb8	ActiveRestartAppServer
+extern	0x1a91f4	CountProtobufMessageFields
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1a9c14	send_string__pack
+extern	0x1a9c84	send_string__unpack
+extern	0x1a9c9c	send_string__free_unpacked
+extern	0x1a9e0c	material_prefer__pack
+extern	0x1a9f14	material_prefer_list__pack
+extern	0x1a9f8c	material_prefer_list__unpack
+extern	0x1a9fa4	material_prefer_list__free_unpacked
+extern	0x1aa018	temp_auto_pid_prefer__pack
+extern	0x1aa114	temp_auto_pid_prefer_list__pack
+extern	0x1aa184	temp_auto_pid_prefer_list__unpack
+extern	0x1aa19c	temp_auto_pid_prefer_list__free_unpacked
+extern	0x1aa210	delay_image_prefer__pack
+extern	0x1aa310	power_loss_prefer__pack
+extern	0x1aa414	ai_control_prefer__pack
+extern	0x1aa614	networks_info__pack
+extern	0x1aa808	axis_position_info__pack
+extern	0x1aa9f8	extruder__pack
+extern	0x1aaaf0	chamber__pack
+extern	0x1aabe8	heater_bed__pack
+extern	0x1aace0	multi_fan__pack
+extern	0x1aaed0	print_work_info__pack
+extern	0x1ab130	get_gcode_file_list__unpack
+extern	0x1ab148	get_gcode_file_list__free_unpacked
+extern	0x1ab1b8	local_gcode_info__pack
+extern	0x1ab228	local_gcode_info__unpack
+extern	0x1ab240	local_gcode_info__free_unpacked
+extern	0x1ab3a8	load_quit_material__pack
+extern	0x1ab4a0	dis_control_print__pack
+extern	0x1ab510	dis_control_print__unpack
+extern	0x1ab528	dis_control_print__free_unpacked
+extern	0x1ab880	upgrade_info_list__pack
+extern	0x1ab8f0	upgrade_info_list__unpack
+extern	0x1ab908	upgrade_info_list__free_unpacked
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1ac438	refresh_rfid_material__pack
+extern	0x1ac638	material_box_config__pack
+extern	0x1acd40	upgrade_reboot_sync__pack
+extern	0x1acdb8	upgrade_reboot_sync__unpack
+extern	0x1acdd0	upgrade_reboot_sync__free_unpacked
+extern	0x1acec0	export_log_state__unpack
+extern	0x1aced8	export_log_state__free_unpacked
+extern	0x1acf4c	set_maintain_item__pack
+extern	0x1ad050	modify_hw_config__pack
+extern	0x1ad14c	dry_box__pack
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x1b633c	control_range__descriptor
+extern	0x204298	send_string__descriptor
+extern	0x2043ec	material_prefer__descriptor
+extern	0x2044a0	material_prefer_list__descriptor
+extern	0x204568	temp_auto_pid_prefer__descriptor
+extern	0x204630	temp_auto_pid_prefer_list__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x2047cc	power_loss_prefer__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x2049e0	networks_info__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x204b50	axis_position_info__descriptor
+extern	0x204ca8	extruder__descriptor
+extern	0x204d40	chamber__descriptor
+extern	0x204dd4	heater_bed__descriptor
+extern	0x204e74	multi_fan__descriptor
+extern	0x204fbc	print_work_info__descriptor
+extern	0x2051f0	local_gcode_info__descriptor
+extern	0x2052a8	system_setting__descriptor
+extern	0x205358	load_quit_material__descriptor
+extern	0x205418	dis_control_print__descriptor
+extern	0x2056fc	upgrade_info_list__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x205f94	refresh_rfid_material__descriptor
+extern	0x20611c	material_box_config__descriptor
+extern	0x206628	upgrade_reboot_sync__descriptor
+extern	0x2067a4	set_maintain_item__descriptor
+extern	0x206860	modify_hw_config__descriptor
+extern	0x206918	dry_box__descriptor
+extern	0x23f374	ai
+extern	0x23f634	displayQueueIn
+extern	0x23f638	displayQueueOut
+extern	0x23fa78	upgradeReboot
+extern	0x23fac0	extruder
+extern	0x24da48	flow
+extern	0x457d6c	displayHandle
+extern	0x457d74	upgradeReboot
+extern	0x457d98	saveFault
+extern	0x4585c4	upgradeReboot
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

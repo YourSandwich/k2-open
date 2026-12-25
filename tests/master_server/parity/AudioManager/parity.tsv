@@ -1,0 +1,34 @@
+# programs/master_server/Audio/AudioManager.c against stock master-server 1.1.8.0, 0x25d94-0x26aa4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AudioManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Audio/AudioManager.c
+func	0x25d94	0x25e7c	AudioLanguageFolder
+func	0x25e7c	0x25f84	AudioFileName
+func	0x25f84	0x26010	AudioOnServerTest
+func	0x26010	0x2609c	AudioOnManagerTest
+func	0x2609c	0x26170	AudioSetBeep
+func	0x26170	0x26508	AudioOnPlay
+func	0x26508	0x266dc	AudioDispatch
+func	0x266dc	0x26750	AudioEmptyQueue
+func	0x26750	0x26884	AudioThread
+func	0x26884	0x26920	AudioManagerInit
+func	0x26920	0x269d4	AudioSend
+func	0x269d4	0x26a88	AudioSendToServer
+func	0x26a88	0x26aa4	AudioManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2b3f8	audio_num__unpack
+extern	0x2b438	audio_num__free_unpacked
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x1a4e70	FileManagerGetDefaultAudioPath
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1a9d0c	voice_commands__pack
+extern	0x20433c	voice_commands__descriptor
+extern	0x23f014	audioQueueIn
+extern	0x23f018	audioQueueOut
+extern	0x23f034	beepError
+extern	0x23f050	beepSlow
+extern	0x23f064	beepDone
+extern	0x23faa4	audioHandle
+extern	0x23fb30	unused

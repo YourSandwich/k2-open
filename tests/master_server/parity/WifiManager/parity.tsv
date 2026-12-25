@@ -1,0 +1,54 @@
+# programs/master_server/Wifi/WifiManager.c against stock master-server 1.1.8.0, 0x127f64-0x129cf8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/WifiManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Wifi/WifiManager.c
+func	0x127f64	0x127ff0	WifiOnServerTest
+func	0x127ff0	0x12807c	WifiOnManagerTest
+func	0x12807c	0x128398	UserControlScanWifiAns
+func	0x128398	0x1285e0	UserControlConnectNetworkAns
+func	0x1285e0	0x128828	UserControlConnectSaveNetworkAns
+func	0x128828	0x128ad8	UserControlGetWifiInfoAns
+func	0x128ad8	0x128c28	UserControlDisconnectNetworkAns
+func	0x128c28	0x128d78	UserControlRemoveNetworkAns
+func	0x128d78	0x128ea0	UserControlScanWifiRes
+func	0x128ea0	0x128fd0	UserControlConnectNetworkRes
+func	0x128fd0	0x129100	UserControlConnectSaveNetworkRes
+func	0x129100	0x129228	UserControlGetWifiInfoRes
+func	0x129228	0x129350	UserControlDisconnectNetworkRes
+func	0x129350	0x129478	UserControlRemoveNetworkRes
+func	0x129478	0x129770	WifiDispatch
+func	0x129770	0x1297e4	WifiEmptyQueue
+func	0x1297e4	0x129918	WifiThread
+func	0x129918	0x129a58	WifiPollInfo
+func	0x129a58	0x129a90	WifiPollThread
+func	0x129a90	0x129b74	WifiManagerInit
+func	0x129b74	0x129c28	WifiSend
+func	0x129c28	0x129cdc	WifiSendToServer
+func	0x129cdc	0x129cf8	WifiManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3f564	ShareStateSetWifiState
+extern	0x534d4	DataTrackingActivationNetworkStart
+extern	0x5354c	DataTrackingActivationNetworkResult
+extern	0x53760	DataTrackingActivationNetworkIp
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1a9b88	general_res__unpack
+extern	0x1a9ba0	general_res__free_unpacked
+extern	0x1aa684	networks_info__unpack
+extern	0x1aa69c	networks_info__free_unpacked
+extern	0x23f7a8	wifiQueueIn
+extern	0x23f7ac	wifiQueueOut
+extern	0x4585e8	wifiHandle
+extern	0x4585f0	wifiPollTicks
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

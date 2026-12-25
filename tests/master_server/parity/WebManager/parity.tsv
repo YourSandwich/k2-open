@@ -1,0 +1,170 @@
+# programs/master_server/Web/WebManager.c against stock master-server 1.1.8.0, 0x11d288-0x127f64.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/WebManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Web/WebManager.c
+func	0x11d288	0x11d314	WebOnServerTest
+func	0x11d314	0x11d3a0	WebOnManagerTest
+func	0x11d3a0	0x11d454	WebSendDeviceState
+func	0x11d454	0x11d508	WebSendMaterialDatabase
+func	0x11d508	0x11d618	WebSendPrintId
+func	0x11d618	0x11dab4	WebSendPrintWork
+func	0x11dab4	0x11dcf4	WebGcodeListAns
+func	0x11dcf4	0x11df60	WebGcodeImageAns
+func	0x11df60	0x11e150	WebAutoLevelAns
+func	0x11e150	0x11e33c	WebControlPrintAns
+func	0x11e33c	0x11e54c	WebRefreshMaterialAns
+func	0x11e54c	0x11e750	WebAiControlAns
+func	0x11e750	0x11e8d4	WebSendSettingAns
+func	0x11e8d4	0x11eb58	WebNozzlePositionAns
+func	0x11eb58	0x11ec0c	WebSendSystemConfig
+func	0x11ec0c	0x11ecc0	WebSendUpdataPara
+func	0x11ecc0	0x11ee70	WebGetGcodeListReq
+func	0x11ee70	0x11eff4	WebGetNozzlePositionReq
+func	0x11eff4	0x124b3c	WebControlPrintReq
+func	0x124b3c	0x124ce4	WebSetBedTempsReq
+func	0x124ce4	0x124e54	WebSendDelayImagePrefer
+func	0x124e54	0x125024	WebSendAutoPidPrefer
+func	0x125024	0x1250c4	WebKeepUpgradeReboot
+func	0x1250c4	0x1251d4	WebSendPrintObjects
+func	0x1251d4	0x1252e4	WebSendMaterialBox
+func	0x1252e4	0x12540c	WebSendMaterialInfo
+func	0x12540c	0x12551c	WebSendMaintain
+func	0x12551c	0x125644	WebSendAutoLevelPoint
+func	0x125644	0x125808	WebGetDeviceUpgradeInfoRes
+func	0x125808	0x125918	WebUpgradeInfoAns
+func	0x125918	0x125a28	WebSendUpgradeProgress
+func	0x125a28	0x125b88	WebSendPowerLossPrefer
+func	0x125b88	0x125cdc	WebSendAiControlPrefer
+func	0x125cdc	0x125d68	WebSystemResetAns
+func	0x125d68	0x125f6c	WebGetGcodeImageReq
+func	0x125f6c	0x126240	WebFileControlReq
+func	0x126240	0x1262fc	WebOnUploadLogState
+func	0x1262fc	0x1264c8	WebOnMesError
+func	0x1264c8	0x126600	WebSendFaultReport
+func	0x126600	0x12688c	WebGetMaterialBoxConfigRes
+func	0x12688c	0x126a5c	WebSetMaterialBoxConfigAns
+func	0x126a5c	0x126b94	WebOnDownload
+func	0x126b94	0x127b9c	WebDispatch
+func	0x127b9c	0x127c10	WebEmptyQueue
+func	0x127c10	0x127d44	WebThread
+func	0x127d44	0x127de0	WebManagerInit
+func	0x127de0	0x127e94	WebSend
+func	0x127e94	0x127f48	WebSendToServer
+func	0x127f48	0x127f64	WebManagerExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2acec	gcode_cmd__pack
+extern	0x2afd0	gcode_cmd_res__unpack
+extern	0x2b010	gcode_cmd_res__free_unpacked
+extern	0x2b1ec	axis_para__unpack
+extern	0x2b22c	axis_para__free_unpacked
+extern	0x2b544	control_range__pack
+extern	0x2b614	control_range__unpack
+extern	0x2b654	control_range__free_unpacked
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x35aa4	SaveFileSetAutoPidPrefer
+extern	0x35d08	SaveFileGetAutoPidPrefer
+extern	0x36088	SaveFileFreeAutoPidPrefer
+extern	0x362b0	SaveFileSetDelayImagePrefer
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x3674c	SaveFileGetPowerLossPrefer
+extern	0x36828	SaveFileSetPowerLossPrefer
+extern	0x368d8	SaveFileGetPowerLossPrefer
+extern	0x36ad0	SaveFileSetAiControlPrefer
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x3a2b8	SaveFileModifyDelayImageInfo
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3f9c4	ShareStateSetFault
+extern	0x4003c	ShareStateSetExportLogProgress
+extern	0x400e4	ShareStateSetExportLogState
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x9da3c	ProcessTriEndMessageForFilter
+extern	0xe14c0	SmartLedUserSetLightState
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a9a84	server_test__unpack
+extern	0x1a9a9c	server_test__free_unpacked
+extern	0x1a9b10	general_res__pack
+extern	0x1a9c14	send_string__pack
+extern	0x1a9c84	send_string__unpack
+extern	0x1a9c9c	send_string__free_unpacked
+extern	0x1aa018	temp_auto_pid_prefer__pack
+extern	0x1aa114	temp_auto_pid_prefer_list__pack
+extern	0x1aa184	temp_auto_pid_prefer_list__unpack
+extern	0x1aa19c	temp_auto_pid_prefer_list__free_unpacked
+extern	0x1aa210	delay_image_prefer__pack
+extern	0x1aa310	power_loss_prefer__pack
+extern	0x1aa414	ai_control_prefer__pack
+extern	0x1aa808	axis_position_info__pack
+extern	0x1aa9f8	extruder__pack
+extern	0x1aaaf0	chamber__pack
+extern	0x1aabe8	heater_bed__pack
+extern	0x1aace0	multi_fan__pack
+extern	0x1aaed0	print_work_info__pack
+extern	0x1ab1b8	local_gcode_info__pack
+extern	0x1ab228	local_gcode_info__unpack
+extern	0x1ab240	local_gcode_info__free_unpacked
+extern	0x1ab3a8	load_quit_material__pack
+extern	0x1ab690	report_auto_level_res__pack
+extern	0x1ab880	upgrade_info_list__pack
+extern	0x1ab8f0	upgrade_info_list__unpack
+extern	0x1ab908	upgrade_info_list__free_unpacked
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1abfb8	multiple_bed_temp__unpack
+extern	0x1abfd0	multiple_bed_temp__free_unpacked
+extern	0x1ac438	refresh_rfid_material__pack
+extern	0x1ac638	material_box_config__pack
+extern	0x1aca38	web_control_print__pack
+extern	0x1acab0	web_control_print__unpack
+extern	0x1acac8	web_control_print__free_unpacked
+extern	0x1acbac	file_control__unpack
+extern	0x1acbc4	file_control__free_unpacked
+extern	0x1acdb8	upgrade_reboot_sync__unpack
+extern	0x1acdd0	upgrade_reboot_sync__free_unpacked
+extern	0x1acec0	export_log_state__unpack
+extern	0x1aced8	export_log_state__free_unpacked
+extern	0x1ad14c	dry_box__pack
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x1b633c	control_range__descriptor
+extern	0x2041f4	general_res__descriptor
+extern	0x204298	send_string__descriptor
+extern	0x204568	temp_auto_pid_prefer__descriptor
+extern	0x204630	temp_auto_pid_prefer_list__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x2047cc	power_loss_prefer__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x204b50	axis_position_info__descriptor
+extern	0x204ca8	extruder__descriptor
+extern	0x204d40	chamber__descriptor
+extern	0x204dd4	heater_bed__descriptor
+extern	0x204e74	multi_fan__descriptor
+extern	0x204fbc	print_work_info__descriptor
+extern	0x2051f0	local_gcode_info__descriptor
+extern	0x205358	load_quit_material__descriptor
+extern	0x205588	report_auto_level_res__descriptor
+extern	0x2056fc	upgrade_info_list__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x205f94	refresh_rfid_material__descriptor
+extern	0x20611c	material_box_config__descriptor
+extern	0x206414	web_control_print__descriptor
+extern	0x206918	dry_box__descriptor
+extern	0x23f374	ai
+extern	0x23f7a0	webQueueIn
+extern	0x23f7a4	webQueueOut
+extern	0x23fa78	upgradeReboot
+extern	0x23fac0	extruder
+extern	0x457d74	upgradeReboot
+extern	0x4585bc	webHandle
+extern	0x4585c4	upgradeReboot
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle
