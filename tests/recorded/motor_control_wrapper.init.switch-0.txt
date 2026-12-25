@@ -1,0 +1,287 @@
+== Motor_Control
+    -> Motor_Control.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    printer.get_reactor() -> <reactor>
+    config.getlist('motor_closed_loop', []) -> []
+    config.getint('switch') -> 0
+    config.getint('overcurrent_switch', 0) -> 0
+    config.getint('retries', 4) -> 4
+    config.getfloat('cut_pos_offset', 0.4) -> 0.4
+    printer.lookup_object('gcode') -> <gcode>
+    printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+    printer.lookup_object('mcu') -> <mcu>
+    printer.lookup_object('mcu nozzle_mcu') -> <mcu nozzle_mcu>
+    mcu nozzle_mcu.create_oid() -> <mcu nozzle_mcu.create_oid()>
+    mcu nozzle_mcu.register_config_callback(<bound method Motor_Control._build_config of <extras.motor_control_wrapper.Motor_Control object>>) -> <mcu nozzle_mcu.register_config_callback()>
+    gcode.register_command('MOTOR_REBOOT', <bound method Motor_Control.motor_reboot of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_REBOOT NUM=1 固件程序重新启动') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_ENCODER_CALIBRATE_OFFICIAL', <bound method Motor_Control.motor_encoder_calibrate_official of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_ENCODER_CALIBRATE_OFFICIAL NUM=1 编码器磁场一键校准') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_ELEC_OFFSET_CALIBRATE', <bound method Motor_Control.motor_elec_offset_calibrate of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_ELEC_OFFSET_CALIBRATE NUM=1 电零位一键校准') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_BOOT', <bound method Motor_Control.motor_boot of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_BOOT NUM=1 使系统进入boot模式') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_READ_ADDR', <bound method Motor_Control.motor_read485_addr of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_READ_ADDR NUM=1 读取电机地址') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_SET_ADDR', <bound method Motor_Control.motor_set485_addr of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_SET_ADDR NUM=1 设置电机地址') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_CONTROL', <bound method Motor_Control.motor_control of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_CONTROL NUM=1 DATA=4 电机控制使能相关指令') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_GET', <bound method Motor_Control.motor_get of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_GET NUM=1 DATA=1 打印系统所支持变量') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_FLASH_PARAM', <bound method Motor_Control.motor_flash_param of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_FLASH_PARAM NUM=1 DATA=1 设置系统flash参数变量的读写') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_SYS_PARAM', <bound method Motor_Control.motor_sys_param of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_SYS_PARAM NUM=1 DATA=1 ID=14 PARAMS=1.4 PARAMS_TYPE=float 设置操作系统参数变量的读写') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_VERSION', <bound method Motor_Control.motor_version of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_VERSION NUM=1 DATA=0 查询固件版本号') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_AUTO_CHECK_PROTECTION', <bound method Motor_Control.motor_auto_check_protection of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_AUTO_CHECK_PROTECTION NUM=1 DATA=11 查询错误码和警告码') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_CHECK_PROTECTION_AFTER_HOME', <bound method Motor_Control.motor_check_protection_after_home of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_CHECK_PROTECTION_AFTER_HOME DATA=11 归位后检测4个电机错误码') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_CLEAR_ERR_WARN_CODE', <bound method Motor_Control.motor_clear_err_warn_code of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_CLEAR_ERR_WARN_CODE NUM=0 DATA=5 DATA是清除错误码和警告码的参数') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_STALL_MODE', <bound method Motor_Control.motort_stall_mode of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_STALL_MODE DATA=2 改变stall管脚模式 1限位堵转信号 2紧急保护输出') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_CHECK_CUT_POS', <bound method Motor_Control.motor_check_cut_pos of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_CHECK_CUT_POS 通过x电机 tall引脚电流定位切刀位置') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_READ_ALL_PIN_IO', <bound method Motor_Control.motor_read_all_pin_io_status of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_READ_ALL_PIN_IO 获取4个电机dir和step引脚IO状态') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_READ_PIN_IO', <bound method Motor_Control.motor_read_pin_io of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_READ_PIN_IO PIN=PB15 读取单个PIN脚IO状态') -> <gcode.register_command()>
+    gcode.register_command('TRANSPARENT_SEND', <bound method Motor_Control.transparent_send_gcmd of <extras.motor_control_wrapper.Motor_Control object>>) -> <gcode.register_command()>
+    gcode.register_command('MOTOR_ELEC_OFFSET_CALIBRATE_ALL', <bound method Motor_Control.motor_elec_offset_calibrate_all of <extras.motor_control_wrapper.Motor_Control object>>, desc='MOTOR_ELEC_OFFSET_CALIBRATE_ALL  4个电机电零位一键校准') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_EXTRUDER_RETRY_PROCESS', <bound method Motor_Control.cmd_MOTOR_EXTRUDER_RETRY_PROCESS of <extras.motor_control_wrapper.Motor_Control object>>, desc='cmd_MOTOR_EXTRUDER_RETRY_PROCESS_help  E轴电机报错自动重试处理') -> <gcode.register_command()>
+    gcode.register_command('MOTOR_VERIFY_SYS_PARAM', <bound method Motor_Control.verify_sys_param of <extras.motor_control_wrapper.Motor_Control object>>) -> <gcode.register_command()>
+    gcode.register_command('MOTOR_M_UUID', <bound method Motor_Control.motor_uuid of <extras.motor_control_wrapper.Motor_Control object>>) -> <gcode.register_command()>
+    printer.register_event_handler('klippy:ready', <bound method Motor_Control.find_objs of <extras.motor_control_wrapper.Motor_Control object>>) -> <printer.register_event_handler()>
+    printer.load_object(<config>, 'buttons') -> <printer.load_object()>
+    printer.lookup_object('pins') -> <pins.PrinterPins object>
+    mcu.setup_pin('digital_out', {'chip': <mcu>, 'chip_name': 'mcu', 'pin': 'PA9', 'invert': 1, 'pullup': 0, 'share_type': None}) -> <mcu.setup_pin()>
+    mcu.setup_pin().setup_max_duration(0.0) -> <mcu.setup_pin().setup_max_duration()>
+    printer.lookup_object('webhooks') -> <webhooks>
+    webhooks.register_endpoint('force_stop', <bound method Motor_Control.web_force_stop of <extras.motor_control_wrapper.Motor_Control object>>) -> <webhooks.register_endpoint()>
+    webhooks.register_endpoint('motor_err_detail_data', <bound method Motor_Control.motor_err_detail_data of <extras.motor_control_wrapper.Motor_Control object>>) -> <webhooks.register_endpoint()>
+    webhooks.register_endpoint('motor_dev_uuid', <bound method Motor_Control.motor_dev_uuid of <extras.motor_control_wrapper.Motor_Control object>>) -> <webhooks.register_endpoint()>
+    webhooks.register_endpoint('motor_cut_detail_data', <bound method Motor_Control.motor_cut_detail_data of <extras.motor_control_wrapper.Motor_Control object>>) -> <webhooks.register_endpoint()>
+    webhooks.register_endpoint('motor_param_modifi_data', <cyfunction Motor_Control.__init__.<locals>.<lambda>>) -> <webhooks.register_endpoint()>
+    config.getsection('stepper_x') -> <config[stepper_x]>
+    config[stepper_x].getfloat('position_min') -> -10.0
+    config.getsection('stepper_y') -> <config[stepper_y]>
+    config[stepper_y].getfloat('position_min') -> -6.2
+    printer.register_event_handler('motor_control:extruder_motor_err_state', <bound method Motor_Control.extruder_motor_err_state_query of <extras.motor_control_wrapper.Motor_Control object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('motor_control:extruder_motor_err_clear', <bound method Motor_Control.extruder_motor_err_clear of <extras.motor_control_wrapper.Motor_Control object>>) -> <printer.register_event_handler()>
+    <- Motor_Control.__init__
+  -- attributes
+    config: Stub = <config>
+    printer: Stub = <printer>
+    reactor: Stub = <reactor>
+    motor_closed_loop: list = []
+    motor_params_table: dict = {}
+    switch: int = 0
+    is_ready: bool = True
+    overcurrent_switch: int = 0
+    retries: int = 4
+    cut_pos_offset: float = 0.4
+    gcode: Stub = <gcode>
+    box_action: BoxAction = <extras.box_wrapper.BoxAction object>
+        config: Stub = <config[box]>
+        printer: Stub = <printer>
+        reactor: Stub = <reactor>
+        gcode: Stub = <gcode>
+        box_save: BoxSave = <extras.box_wrapper.BoxSave object>
+            last_cmd: NoneType = None
+            last_cmd_tmp: NoneType = None
+            config: Stub = <config[box]>
+            gcode: Stub = <gcode>
+            fan0_last_value: NoneType = None
+            fan2_last_value: NoneType = None
+            output_pin_fan0: NoneType = None
+            output_pin_fan2: NoneType = None
+            move_z: float = 0.0
+            max_velocity: NoneType = None
+            max_accel: NoneType = None
+            speed_factor: NoneType = None
+            error: NoneType = None
+            error_list: list = ['cut_err', 'retrude_err', 'box_extrude_err', 'extruder_extrude_err', 'state_err', 'filament_err', 'empty_print', 'flush_err', 'print_end_err', 'e_err_cut_err', 'z_err_extrusion_all_materials_err', 'macro_extrusion_all_materials_err', 'print_end_move_to_cut_err', 'e_err_tn_extrude_err']
+            macro_error_list: list = ['macro_cut_err', 'macro_retrude_err', 'macro_box_extrude_err', 'macro_extruder_extrude_err', 'macro_flush_err']
+            cr_break_err_list: list = ['cr_break_ending_flush_err', 'cr_break_cut_err', 'cr_break_retrude_err', 'cr_break_box_extrude_err', 'cr_break_extruder_extrude_err', 'cr_break_flush_err']
+            error_tnn: dict = {'last_tnn': None, 'tnn': None, 'addr': None, 'vtnn': None}
+            error_next_macro: list = []
+            last_err: NoneType = None
+            preloading_en: NoneType = None
+            preloading_poweron: NoneType = None
+            material_auto_refill_flag: bool = False
+            box_filament_err: bool = False
+            resume_tnn: NoneType = None
+        parse: ParseData = <extras.box_wrapper.ParseData object>
+        boxcfg: BoxCfg = <extras.box_wrapper.BoxCfg object>
+            bus: str = 'serial485'
+            has_extrude_pos: int = 0
+            filament_sensor: NoneType = None
+            version: int = 0
+            box_extrude_retry_num: int = 0
+            extrude_err_auto_retry_set: int = 1
+            box_first_clean_length: int = 90
+            box_need_clean_length: int = 80
+            box_need_clean_length_max: int = 100
+            pre_cut_pos_x: int = 0
+            pre_cut_pos_y: int = 0
+            cut_pos_x: float = -6.5
+            pre_cut_cal_pos_x: int = -5
+            check_cut_pos_x_max: int = -5
+            check_cut_pos_x_min: int = -10
+            cut_pos_y: int = 0
+            cut_velocity: int = 6000
+            cut_push_rod: float = 5.5
+            Tn_retrude: int = -60
+            Tn_retrude_velocity: tuple = (360,)
+            Tn_extrude_temp: int = 220
+            nozzle_volume: int = 183
+            max_temp_flush_times: int = 3
+            diff_material_type_min_flush_len: int = 370
+            flush_multiplier: int = 1
+            flush_velocity_factor: float = 1.2
+            Tn_extrude: int = 140
+            Tn_extrude_percent: tuple = (1,)
+            Tn_extrude_velocity: tuple = (360,)
+            buffer_empty_len: int = 30
+            diff_length: int = -10
+            extrude_material_len_for_box: int = 3
+            extrude_material_len_for_extruder: int = 9
+            extrude_material_velocity: int = 180
+            extrude_material_times: int = 6
+            max_tube_length: int = 3000
+            clean_left_pos_x: int = 0
+            clean_left_pos_y: int = 0
+            clean_right_pos_x: int = 0
+            clean_right_pos_y: int = 0
+            clean_velocity: int = 0
+            extrude_pos_x: int = 0
+            extrude_pos_y: int = 0
+            clean_pos_min_x: int = 0
+            clean_pos_min_y: int = 0
+            clean_pos_max_x: int = 0
+            clean_pos_max_y: int = 0
+        cut: CutSensor = <extras.box_wrapper.CutSensor object>
+            printer: Stub = <printer>
+            gcode: Stub = <gcode>
+            switch_pin: NoneType = None
+            cut_present: bool = False
+            cut_return_failed: int = 0
+            cut_succeed_num: int = 0
+            cut_release_failed: int = 0
+            cut_release_succeed: int = 0
+        box_state: BoxState = <extras.box_wrapper.BoxState object>
+            Tnn_content: dict = {'T1A': {'addr': 1, 'num': 'A'}, 'T1B': {'addr': 1, 'num': 'B'}, 'T1C': {'addr': 1, 'num': 'C'}, 'T1D': {'addr': 1, 'num': 'D'}, 'T2A': {'addr': 2, 'num': 'A'}, 'T2B': {'addr': 2, 'num': 'B'}, 'T2C': {'addr': 2, 'num': 'C'}, 'T2D': {'addr': 2, 'num': 'D'}, 'T3A': {'addr': 3, 'num': 'A'}, 'T3B': {'addr': 3, 'num': 'B'}, 'T3C': {'addr': 3, 'num': 'C'}, 'T3D': {'addr': 3, 'num': 'D'}, 'T4A': {'addr': 4, 'num': 'A'}, 'T4B': {'addr': 4, 'num': 'B'}, 'T4C': {'addr': 4, 'num': 'C'}, 'T4D': {'addr': 4, 'num': 'D'}}
+            Tn_map: dict = {'T0': 'T1A', 'T1': 'T1B', 'T2': 'T1C', 'T3': 'T1D', 'T4': 'T2A', 'T5': 'T2B', 'T6': 'T2C', 'T7': 'T2D', 'T8': 'T3A', 'T9': 'T3B', 'T10': 'T3C', 'T11': 'T3D', 'T12': 'T4A', 'T13': 'T4B', 'T14': 'T4C', 'T15': 'T4D'}
+            Tnn_map: dict = {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}
+            Tn_data: dict = {'filament': 1, 'state': 'None', 'auto_refill': 1, 'enable': 1, 'filament_useup': 1, 'same_material': [], 'map': {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}, 'T1': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T2': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T3': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T4': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}}
+            data_parts: list = ['state', 'filament', 'temperature', 'dry_and_humidity', 'filament_detected', 'measuring_wheel', 'version', 'sn', 'mode', 'vender', 'remain_len', 'color_value', 'material_type', 'uuid', 'change_color_num', 'type', 'material_bin_status', 'ac', 'slot_rfid_scrap']
+            data_upper_parts: list = ['filament', 'state', 'auto_refill', 'enable', 'filament_useup', 'same_material']
+            Tn_inner_data: dict = {'buffer': None, 'T1': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T2': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T3': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T4': {'filament_sensor': {'material': 0, 'connections': 0}}}
+            inner_data_parts: list = ['filament_sensor']
+            inner_data_upper_parts: list = ['buffer']
+            tn_save_data_path: str = '/mnt/UDISK/creality/userdata/box/tn_data.json'
+            tn_save_data: dict = {'T1': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T2': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T3': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T4': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}}
+            tn_save_data_parts: list = ['vender', 'remain_len', 'color_value', 'material_type', 'change_color_num']
+            save_parts: list = ['base_data', 'last_cmd', 'enable', 'tnn_map', 'last_cmd']
+            is_continue_print: bool = False
+            material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+            extrude_err: bool = False
+            resume_flag: bool = False
+            need_update_power_loss_info: bool = True
+            lock: lock = <unlocked _thread.lock object>
+        toolhead: NoneType = None
+        gcode_move: NoneType = None
+        _serial: NoneType = None
+        filament_switch_sensor: NoneType = None
+        print_stats: NoneType = None
+        is_shutdown: bool = True
+        is_use_ending_material: bool = False
+        dry_running_info: list = [DryRunInfo(num=1, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=2, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=3, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=4, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0]]
+        dry_status: NoneType = None
+        interval_minutes: int = 20
+        check_minutes: int = 0
+        flushing_sign: str = '/mnt/UDISK/creality/userdata/config/flushing_sign'
+        material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+        dry_record_file: str = '/mnt/UDISK/creality/userdata/box/box_heater.json'
+        ffi_main: FFI = <cffi.api.FFI object>
+        ffi_lib: FFILibrary_/usr/share/klipper/klippy/chelper/c_helper.so = <cffi.api._make_ffi_library.<locals>.FFILibrary object>
+        scv: __CDataOwn = <cdata 'rgb_t *' owning 3 bytes>
+        tcv: __CDataOwn = <cdata 'rgb_t *' owning 3 bytes>
+        extrude_process_ret_state: NoneType = None
+        filament_sensor_enable: bool = False
+        heart_process_enable: list = [True, True, True, True]
+        extrude_tnn: NoneType = None
+        Tn_action_flag: bool = False
+        extrude_process_stage7_flag: bool = False
+        extrude_process_stage7_ret: dict = {'ret': None, 'extrude_process_ret_state': None}
+        remain_material: NoneType = None
+        test: NoneType = None
+        auto_get_rfid_addr1_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+    parse: ParseData = <extras.box_wrapper.ParseData object>
+    motor_warning_code: dict = {'1': [], '2': [], '3': [], '4': [], '5': []}
+    motor_error_code: dict = {'1': [], '2': [], '3': [], '4': [], '5': []}
+    is_homing: bool = False
+    cut_state: bool = False
+    is_check_cut_pos_start: bool = False
+    auto_retry: bool = True
+    wait_auto_retry_end: bool = False
+    dev_uuid: dict = {'x': [], 'y': [], 'z': [], 'z1': [], 'e': []}
+    mcu: Stub = <mcu>
+    nozzle_mcu: Stub = <mcu nozzle_mcu>
+    oid: Stub = <mcu nozzle_mcu.create_oid()>
+    _stats_motor_get_value: str = ''
+    motor_params_init: bool = False
+    _param_modifi_data: defaultdict = defaultdict(<class 'list'>, {})
+    cmd_transparent_send: NoneType = None
+    enable_pin_pa9: Stub = <mcu.setup_pin()>
+    position_min_cut_x: float = -10.0
+    position_min_cut_y: float = -6.2
+  -- get_status(1000.0)
+    motor_ready: bool = True
+    is_homing: bool = False
+    cut: dict = {'state': False, 'pos_x': -6.5}
+    dev_uuid: dict = {'x': [], 'y': [], 'z': [], 'z1': [], 'e': []}
