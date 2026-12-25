@@ -1,0 +1,230 @@
+# Static parity table of programs/master_server/Control/Controller.c against stock master-server 1.1.8.0 (0xe5bf8-0xeea80).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/Controller/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/Controller.c
+func	0xe5bf8	0xe5cc0	AiModeName
+func	0xe5cc0	0xe5e24	AiModeFromName
+func	0xe5e24	0xe5f84	ControllerSetPhase
+func	0xe5f84	0xe5fa8	ControllerGetPhase
+func	0xe5fa8	0xe60b4	ControllerCmdSyncRecv
+func	0xe60b4	0xe610c	ControllerCmdSyncWait
+func	0xe610c	0xe6194	ControllerCmdSyncFlush
+func	0xe6194	0xe61f0	ControllerGcodeScript
+func	0xe61f0	0xe6228	ControllerMethod
+func	0xe6228	0xe62b4	ControllerOnTest
+func	0xe62b4	0xe62d4	ControllerOnCmd5006
+func	0xe62d4	0xe6334	ControllerReboot
+func	0xe6334	0xe646c	ControllerForwardAs6038
+func	0xe646c	0xe6548	ControllerOnUdisk
+func	0xe6548	0xe671c	ControllerOnPrintFinish
+func	0xe671c	0xe6870	ControllerOnDownload
+func	0xe6870	0xe6fec	ControllerOnAutoPid
+func	0xe6fec	0xe7940	ControllerOnPreheat
+func	0xe7940	0xe7b08	ControllerSendPowerLossFile
+func	0xe7b08	0xe7c2c	ControllerWriteWorkInfo
+func	0xe7c2c	0xe7c4c	ControllerSaveWorkInfo
+func	0xe7c4c	0xe7de4	ControllerSetDelayImageInterval
+func	0xe7de4	0xe805c	ControllerCopyProgress
+func	0xe805c	0xe82ec	ControllerResetPrintInfo
+func	0xe82ec	0xe8540	ControllerHasFilamentConflict
+func	0xe8540	0xe8620	ControllerLoadingInProgress
+func	0xe8620	0xe8950	ControllerCanStart
+func	0xe8950	0xe94f8	ControllerPrintFile
+func	0xe94f8	0xe9758	ControllerReadWorkInfo
+func	0xe9758	0xe998c	PowerLossSetCfsEnable
+func	0xe998c	0xea01c	ControllerOnPowerLossStart
+func	0xea01c	0xea4ac	ControllerOnPowerLossCancel
+func	0xea4ac	0xea91c	ControllerOnPowerLossForget
+func	0xea91c	0xebc30	ControllerSystemReset
+func	0xebc30	0xebd5c	ControllerOnSystemReset
+func	0xebd5c	0xec030	ControllerOnStart
+func	0xec030	0xec798	ControllerOnRemoteStart
+func	0xec798	0xec9e8	ControllerOnFluiddStart
+func	0xec9e8	0xecbe8	ControllerOnPause
+func	0xecbe8	0xece48	ControllerOnResume
+func	0xece48	0xecf78	ControllerOnStop
+func	0xecf78	0xed004	ControllerOnNozzleTempResult
+func	0xed004	0xed090	ControllerOnBedTempResult
+func	0xed090	0xed11c	ControllerOnFanResult
+func	0xed11c	0xed1f0	ControllerOnDeviceResetResult
+func	0xed1f0	0xed28c	ControllerOnAppResetResult
+func	0xed28c	0xed338	ControllerOnMaterialDatabase
+func	0xed338	0xedbc4	UserSetMaterialBoxConfigReq
+func	0xedbc4	0xee0e0	ControllerDispatch
+func	0xee0e0	0xee200	ControllerPasswordChanged
+func	0xee200	0xee244	ControllerResetChangedPassword
+func	0xee244	0xee564	ControllerThread
+func	0xee564	0xee608	ControllerInit
+func	0xee608	0xee6bc	ControllerSend
+func	0xee6bc	0xee714	ControllerExceptionHandleSemPost
+func	0xee714	0xee758	ControllerWriteObjectShm
+func	0xee758	0xee790	ControllerReadObjectShm
+func	0xee790	0xee7d4	ControllerWriteMaterialShm
+func	0xee7d4	0xee80c	ControllerReadMaterialShm
+func	0xee80c	0xee850	ControllerWriteMaintainShm
+func	0xee850	0xee888	ControllerReadMaintainShm
+func	0xee888	0xee958	ControllerReportPowerLossFile
+func	0xee958	0xeea30	ControllerSyncPost
+func	0xeea30	0xeea7c	ControllerSyncRecv
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2acec	gcode_cmd__pack
+extern	0x2adbc	gcode_cmd__unpack
+extern	0x2adfc	gcode_cmd__free_unpacked
+extern	0x2af00	gcode_cmd_res__pack
+extern	0x2afd0	gcode_cmd_res__unpack
+extern	0x2b010	gcode_cmd_res__free_unpacked
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3545c	SaveFileGetMaterialPrefer
+extern	0x357dc	SaveFileFreeMaterialPrefer
+extern	0x35d08	SaveFileGetAutoPidPrefer
+extern	0x36088	SaveFileFreeAutoPidPrefer
+extern	0x362b0	SaveFileSetDelayImagePrefer
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x3ac30	SaveFileMarkFaultsProcessed
+extern	0x3ca74	SaveFileCheckMaterialDatabase
+extern	0x3d380	SaveFileInit
+extern	0x3d5d4	SaveFileReset
+extern	0x3dcb8	UpdateMaterialBoxConfig
+extern	0x3e798	ShareStateShmRelease
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3eec0	ShareStateSetDeviceStatus
+extern	0x3f7e8	ShareStateSetPrintTime
+extern	0x3f82c	ShareStateSetRemainTime
+extern	0x3f870	ShareStateSetFilamentUsed
+extern	0x3f8b4	ShareStateSetPrintProgress
+extern	0x3f8f8	ShareStateSetCurrentLayer
+extern	0x3f93c	ShareStateSetLayerCount
+extern	0x3fb98	ShareStateSetRepoPlrStatus
+extern	0x3fd24	ShareStateSetAutoPidProgress
+extern	0x3fe00	ShareStateSetGcodePath
+extern	0x3fe5c	ShareStateSetUdiskPath
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x403d8	ShareStateClearPrintJob
+extern	0x40404	ShareStateClearPowerLossFile
+extern	0x40430	ShareStateClearStartFlags
+extern	0x40588	ShareStateNotifyPrintJob
+extern	0x4ee48	DataTrackingPrintControlSetUserStop
+extern	0x4fb34	DataTrackingPrintControlPause
+extern	0x5e614	PrintfManagerCommand
+extern	0x5f050	PrintfManagerInit
+extern	0x5fa78	GcodeCmdResAnlResetLevelPoints
+extern	0x5faa4	GcodeCmdResAnlSetPidTime
+extern	0x8f350	GcodeCmdResAnlGetPrintLayers
+extern	0x8fc40	GcodeCmdResAnlReadHistoryRecord
+extern	0x99b1c	AppModeSdPrintStop
+extern	0x9a694	FaultCodeFilterManagerInit
+extern	0x9eb80	MaterialDetectGetBoxEnable
+extern	0x9eba4	DataTrackingSelfTestReset
+extern	0x9ebfc	DataTrackingSelfTestBegin
+extern	0x9ecf0	DataTrackingSelfTestMarkFailed
+extern	0x9ed74	DataTrackingSelfTestEnd
+extern	0x9f590	ControllerFsmInit
+extern	0xa3a60	PrintControlQueueGcode
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xad5c4	AppModeAutoPrintInit
+extern	0xb00c4	GcodeManagerIsUnpacking
+extern	0xb00e8	GcodeManagerIsUnpackedDir
+extern	0xb0244	GcodeManagerTo3mfFile
+extern	0xb032c	GcodeManagerTo3mfDir
+extern	0xb4d0c	GcodeManagerSetUdisk
+extern	0xb5b40	GcodeManagerInit
+extern	0xb5b90	GcodeManagerStop
+extern	0xbdeac	AppFuncModuleReplyHasError
+extern	0xdbfd8	AppFuncModuleInit
+extern	0xdd6a4	GcodEmetadataReadFile
+extern	0xdf4fc	GcodEmetadataSaveImage
+extern	0xe584c	DataTrackingCapture
+extern	0xe5bac	DataTrackingSendKey714
+extern	0xf099c	DataTrackingPrintLifecycleTaskStarted
+extern	0xf0c64	DataTrackingPrintLifecyclePreparationStarted
+extern	0xf0e80	DataTrackingPrintLifecyclePreparationCompleted
+extern	0xf2330	AppPrintSetDevMode
+extern	0xf237c	AppPrintGetDevMode
+extern	0xf23bc	AppPrintSetDevState
+extern	0xf2400	AppPrintGetDevState
+extern	0xf2440	AppPrintSetLastFault
+extern	0xf2484	AppPrintGetLastFault
+extern	0xf2690	AppPrintOnCmd5006
+extern	0xf6fe0	AppPrintUpdateFaultCodes
+extern	0xfa148	AppPrintSetFault
+extern	0xfa3e0	AppPrintRemoveDelayVideo
+extern	0xfa45c	AppPrintRemoveAiImages
+extern	0xfb894	AppPrintUploadHistory
+extern	0x19fec4	multicolor_init
+extern	0x19fee0	multicolor_add_task
+extern	0x1a4e88	FileManagerGetOverlayUpperPath
+extern	0x1a4eac	FileManagerGetUserDataNotDeletedPath
+extern	0x1a4f0c	FileManagerGetHistoryPath
+extern	0x1a4f24	FileManagerGetHistoryHumbnailPath
+extern	0x1a4f3c	FileManagerGetConfigPath
+extern	0x1a4f48	FileManagerGetBoxPath
+extern	0x1a4f54	FileManagerGetRemainMaterialDataPath
+extern	0x1a4f60	FileManagerGetLogPath
+extern	0x1a4ff0	FileManagerGetDelayImagePath
+extern	0x1a50a4	FileManagerGetTnDataPath
+extern	0x1a511c	FileManagerGetTmpCurrentPrintImagePath
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a51c4	FileManagerGetCrealityPath
+extern	0x1a51d0	FileManagerGetUserdataPath
+extern	0x1a5248	FileManagerGetPrinterDataConfigPath
+extern	0x1a52c0	FileManagerGetCurrentWorkInfoPath
+extern	0x1a52cc	FileManagerGetLaserOffsetInfoPath
+extern	0x1a52d8	FileManagerGetZPosPath
+extern	0x1a53b0	FileManagerGetMaterialOptionPath
+extern	0x1a53bc	FileManagerGetMaterialDryInfoPath
+extern	0x1a53e0	FileManagerGetCamVersionPath
+extern	0x1a5650	FileManagerGetWipePartCmd
+extern	0x1a565c	FileManagerGetWipeAllCmd
+extern	0x1a6b40	CopyFileWithProgress
+extern	0x1a7c90	SystemCmdEndsWith
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a7fb4	SystemCmdGetFileMd5
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a8484	SystemCmdShmOpen
+extern	0x1a86c4	SystemCmdShmWrite
+extern	0x1a8754	SystemCmdShmRead
+extern	0x1a87c8	SystemCmdShmRelease
+extern	0x1a9c84	send_string__unpack
+extern	0x1a9c9c	send_string__free_unpacked
+extern	0x1a9e84	material_prefer__unpack
+extern	0x1a9e9c	material_prefer__free_unpacked
+extern	0x1aa088	temp_auto_pid_prefer__unpack
+extern	0x1aa0a0	temp_auto_pid_prefer__free_unpacked
+extern	0x1aa9f8	extruder__pack
+extern	0x1aabe8	heater_bed__pack
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1abdc8	mutable_type_data__unpack
+extern	0x1abde0	mutable_type_data__free_unpacked
+extern	0x1ac6b0	material_box_config__unpack
+extern	0x1ac6c8	material_box_config__free_unpacked
+extern	0x1accb0	download_gcode__unpack
+extern	0x1accc8	download_gcode__free_unpacked
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x1b606c	gcode_cmd_res__descriptor
+extern	0x2044a0	material_prefer_list__descriptor
+extern	0x204630	temp_auto_pid_prefer_list__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x204ca8	extruder__descriptor
+extern	0x204dd4	heater_bed__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x23f364	controllerQueue
+extern	0x23f368	controllerSyncQueue
+extern	0x4552a8	controllerHandle
+extern	0x4552b0	controllerPhase
+extern	0x4552b4	systemResetBits
+extern	0x4552b8	appResetDone
+extern	0x4552bc	printObjectShm
+extern	0x4552d4	materialBoxShm
+extern	0x4552ec	devMaintainShm
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

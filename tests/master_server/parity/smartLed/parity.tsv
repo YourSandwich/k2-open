@@ -1,0 +1,16 @@
+# programs/master_server/Control/smartLed.c against stock master-server 1.1.8.0, 0xe10bc-0xe1528.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/smartLed/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/smartLed.c
+bss	0x455230
+func	0xe10bc	0xe1108	GetUptime
+func	0xe1108	0xe11c8	SetLightState
+func	0xe11c8	0xe124c	SmartLedInit
+func	0xe124c	0xe1298	SmartLedSwitch
+func	0xe1298	0xe132c	SmartLedSetDeviceState
+func	0xe132c	0xe13dc	SmartLedSetErrorState
+func	0xe13dc	0xe14c0	SmartLedCheck
+func	0xe14c0	0xe1528	SmartLedUserSetLightState
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x2453a0	deviceState

@@ -1,0 +1,220 @@
+# programs/master_server/Control/AppFuncModule.c against stock master-server 1.1.8.0, 0xb5bc0-0xdc028.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppFuncModule/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AppFuncModule.c
+func	0xb5bc0	0xb5bf8	ring_clear
+func	0xb5bf8	0xb5c50	ring_put_between
+func	0xb5c50	0xb5c88	ring_put_first
+func	0xb5c88	0xb5cc4	ring_close_gap
+func	0xb5cc4	0xb5d04	ring_take_clear
+func	0xb5d04	0xb5d40	ring_is_empty
+func	0xb5d40	0xb5e08	AiModeName
+func	0xb5e08	0xb5f6c	AiModeFromName
+func	0xb5f6c	0xb5f90	AppFuncModuleGetCancel
+func	0xb5f90	0xb5fc4	AppFuncModuleSetCancel
+func	0xb5fc4	0xb5ff8	AppFuncModuleSetMacroRunning
+func	0xb5ff8	0xb605c	AppFuncModuleNowMs
+func	0xb605c	0xb61fc	SaveFlowDetectPointCloudData
+func	0xb61fc	0xb6308	AppFuncModuleSyncRecv
+func	0xb6308	0xb6360	AppFuncModuleSyncWait
+func	0xb6360	0xb63e8	AppFuncModuleSyncFlush
+func	0xb63e8	0xb6444	AppFuncModuleGcodeScript
+func	0xb6444	0xb65d0	AppFuncModuleConnectAiServer
+func	0xb65d0	0xb6654	AiServerSend
+func	0xb6654	0xb67d8	AiServerRecv
+func	0xb67d8	0xb6a84	AiServerOpenFlow
+func	0xb6a84	0xb6d30	AiServerCloseFlow
+func	0xb6d30	0xb70a8	AiServerGetPointCloud
+func	0xb70a8	0xb74f8	AiServerGetFlowDetection
+func	0xb74f8	0xb788c	AiServerGetFirstFloorDetect
+func	0xb788c	0xb7c2c	AiServerGetFirstFloorDetectNew
+func	0xb7c2c	0xb8058	AiServerGetSelectLine
+func	0xb8058	0xb8404	AiServerGetFlowDetectionNew
+func	0xb8404	0xb8760	AiServerGetLaserAutoTestResult
+func	0xb8760	0xb8a30	AiServerSetLaserExposure
+func	0xb8a30	0xb8d3c	AiServerGetLaserExposure
+func	0xb8d3c	0xb900c	AiServerSetLaserGain
+func	0xb900c	0xb9318	AiServerGetLaserGain
+func	0xb9318	0xb9660	AiServerGetLaserVersion
+func	0xb9660	0xb9930	AiServerSetLaserCoor
+func	0xb9930	0xb9c00	AiServerSetTakeOverModel
+func	0xb9c00	0xb9f1c	AiServerSwitchLaser
+func	0xb9f1c	0xba238	AiServerSwitchFillLight
+func	0xba238	0xba578	AiServerCreateIrImage
+func	0xba578	0xba8ac	AiServerGetIrImage
+func	0xba8ac	0xbaa90	GetGcodeLine
+func	0xbaa90	0xbadd8	GetFlowLineGcodeFromFile
+func	0xbadd8	0xbb0d0	AiServerSetLaserCaliStep
+func	0xbb0d0	0xbb3c8	AiServerSetPointCloudLevel
+func	0xbb3c8	0xbb7a0	AppFuncModuleReadLaserOffset
+func	0xbb7a0	0xbb880	AppFuncModuleGetLaserOffset
+func	0xbb880	0xbbab0	AppFuncModuleReadStickerOffset
+func	0xbbab0	0xbbea0	AiServerGetLaserOffset
+func	0xbbea0	0xbc284	AiServerGetLaserOffsetTwoPoint
+func	0xbc284	0xbc720	AiServerGetLaserOffsetFine
+func	0xbc720	0xbcb2c	AiServerGetLaserOffsetByFile
+func	0xbcb2c	0xbce90	AiServerGetLevelValue
+func	0xbce90	0xbcf1c	SendGcodeLine
+func	0xbcf1c	0xbcfa0	SendDrawFlowLineGcode
+func	0xbcfa0	0xbd000	SetLight
+func	0xbd000	0xbd0cc	DetectMoveXyz
+func	0xbd0cc	0xbd17c	DetectMoveXy
+func	0xbd17c	0xbd210	DetectMoveZ
+func	0xbd210	0xbd22c	MoveToSafePos
+func	0xbd22c	0xbd248	MoveToExtrudePos
+func	0xbd248	0xbd29c	SetPressureAdvanceSwitch
+func	0xbd29c	0xbd6d0	FlushAndCleanNozzle
+func	0xbd6d0	0xbd76c	SwitchBedMesh
+func	0xbd76c	0xbd80c	TrimLineEnd
+func	0xbd80c	0xbdc80	ReadFlowDetectInfo
+func	0xbdc80	0xbdeac	FansControl
+func	0xbdeac	0xbdf50	AppFuncModuleReplyHasError
+func	0xbdf50	0xbe6b8	RapidToTargetTemp
+func	0xbe6b8	0xbf548	AiFlowDetectTestStep1
+func	0xbf548	0xc0530	AiFlowDetectTestStep2
+func	0xc0530	0xc24d0	AiFlowDetectQuick
+func	0xc24d0	0xc2a30	AiFlowImageDetect
+func	0xc2a30	0xc2b74	SortFlowImages
+func	0xc2b74	0xc3370	AdjustFlowPaGcodeParams
+func	0xc3370	0xc3648	AiFlowDetectTakePhotoStep1
+func	0xc3648	0xc4c10	AiFlowDetectTakePhotoStep2
+func	0xc4c10	0xc4fe8	AiFlowDetectNozzleCamStep1
+func	0xc4fe8	0xc6294	AiFlowDetectNozzleCamStep2
+func	0xc6294	0xc62d4	AiFlowRatioDetectTakePhotoStep1
+func	0xc62d4	0xc6314	AiFlowRatioDetectTakePhotoStep2
+func	0xc6314	0xc65b8	AiFlowEmDetect
+func	0xc65b8	0xc6800	EmptyShotThread
+func	0xc6800	0xc8828	AiFlowEmDetectRun
+func	0xc8828	0xca2b4	AiFlowDetectCollect
+func	0xca2b4	0xca730	AppFuncModuleIsNozzleCameraExist
+func	0xca730	0xccb60	AiFlowDetectRun
+func	0xccb60	0xcd22c	LaserCalibrate
+func	0xcd22c	0xce7f4	LaserScanBed
+func	0xce7f4	0xcfdb0	FirstLayerDetect
+func	0xcfdb0	0xd0ad4	LaserOffsetCorrection
+func	0xd0ad4	0xd18c8	LaserOffsetCorrectionTwoPoint
+func	0xd18c8	0xd2850	LaserOffsetCorrectionFine
+func	0xd2850	0xd3b18	LaserOffsetCorrectionByFile
+func	0xd3b18	0xd3cb4	AppFuncModuleGetFilePressureAdvance
+func	0xd3cb4	0xd3df8	AppFuncModuleStartFlowDetect
+func	0xd3df8	0xd3ea0	AppFuncModuleStartFlowEmDetect
+func	0xd3ea0	0xd3f48	AppFuncModuleLaserCalibration
+func	0xd3f48	0xd3ff0	AppFuncModuleLaserScanBed
+func	0xd3ff0	0xd4098	AppFuncModuleLaserOffsetCorrection
+func	0xd4098	0xd4280	ReadScanInfo
+func	0xd4280	0xd48a0	ScanLine
+func	0xd48a0	0xd58c4	LaserDetectLineHeight
+func	0xd58c4	0xd5b10	ReadLaserTestInfo
+func	0xd5b10	0xd66c8	LaserBedSelfTest1
+func	0xd66c8	0xd7444	LaserBedSelfTest2
+func	0xd7444	0xd81e8	LaserBedSelfTest
+func	0xd81e8	0xd90fc	LaserBoardSelfTest
+func	0xd90fc	0xd9d70	LaserPressureTest
+func	0xd9d70	0xd9ef4	SwitchLaserTest
+func	0xd9ef4	0xda118	LaserStep1Thread
+func	0xda118	0xda238	LaserStep2Thread
+func	0xda238	0xda4c8	FlowDetectThread
+func	0xda4c8	0xda5c8	LaserPressureThread
+func	0xda5c8	0xda750	ResetPrintAdjustments
+func	0xda750	0xdacb0	PrepareFlowPressure
+func	0xdacb0	0xdaf44	FlowPressureThread
+func	0xdaf44	0xdb210	FlowRatioThread
+func	0xdb210	0xdb4a8	AppFuncModuleLaserTest
+func	0xdb4a8	0xdb658	AppFuncModuleAiDetectTest
+func	0xdb658	0xdb8b0	AppFuncModuleSendLaserVersion
+func	0xdb8b0	0xdb968	AppFuncModuleFirstLayerDetect
+func	0xdb968	0xdba54	AppFuncModuleAddGcodeMacro
+func	0xdba54	0xdbac4	GcodeMacroFirst
+func	0xdbac4	0xdbb54	GcodeMacroRemove
+func	0xdbb54	0xdbc3c	AppFuncModuleGcodeMacroClear
+func	0xdbc3c	0xdbd08	GcodeMacroNext
+func	0xdbd08	0xdbf48	GcodeMacroThread
+func	0xdbf48	0xdbfd8	AppFuncModuleGcodeMacroInit
+func	0xdbfd8	0xdc004	AppFuncModuleInit
+func	0xdc004	0xdc028	AppFuncModuleReset
+extern	0x26be8	ConfigAnlGetLaserOffset
+extern	0x29088	ring_clear
+extern	0x2a358	GcodePointGetRange
+extern	0x2a6f0	GcodePointGetFirstLayer
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3e578	ring_clear
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3ff04	ShareStateSetPrepareStage
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x49b1c	FlowPa_ExtractAndSetGcodeParams
+extern	0x4b05c	FlowEm_ExtractAndSetGcodeParams
+extern	0x4d7ac	AiDetectFlowImage
+extern	0x4da48	AiDetectFlowImageJob
+extern	0x51e4c	SocketKlipperIsConnected
+extern	0xa33c8	ring_clear
+extern	0xa3504	ring_take_clear
+extern	0xa3544	ring_is_empty
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xe5e24	ControllerSetPhase
+extern	0xe5f84	ControllerGetPhase
+extern	0xee958	ControllerSyncPost
+extern	0xeea30	ControllerSyncRecv
+extern	0xf23bc	AppPrintSetDevState
+extern	0xfa148	AppPrintSetFault
+extern	0x1a4f84	FileManagerGetAiImagePath
+extern	0x1a5284	FileManagerGetDefaultAutoPressureAdvanceTestpadvancePath
+extern	0x1a529c	FileManagerGetDefaultAutoPressureAdvanceTestpadvanceProductTestPath
+extern	0x1a52cc	FileManagerGetLaserOffsetInfoPath
+extern	0x1a52e4	FileManagerGetDeviceStructureConfigPath
+extern	0x1a5314	FileManagerGetMntUDISKPath
+extern	0x1a532c	FileManagerGetDefaultLaserTestLinePath
+extern	0x1a5338	FileManagerGetDefaultAutoLaserTestPath
+extern	0x1a5344	FileManagerGetDefaultLaserOffsetCorrectionPath
+extern	0x1a5350	FileManagerGetDefaultLaserOffsetCorrection02mmPath
+extern	0x1a535c	FileManagerGetDefaultLineWidthHeightPath
+extern	0x1a5434	FileManagerGetPointCloudScanTablePointPath
+extern	0x1a5440	FileManagerGetPointCloudScanFirstLayerPointPath
+extern	0x1a544c	FileManagerGetPointCloudGcodeReductionPointPath
+extern	0x1a5458	FileManagerGetPointCloudLaserOffsetCorrectionPointPath
+extern	0x1a5464	FileManagerGetPointCloudLaserOffsetCorrectionTablePcPath
+extern	0x1a5470	FileManagerGetPointCloudLaserOffsetCorrectionScanPcPath
+extern	0x1a547c	FileManagerGetPointCloudLaserOffsetCorrectionPointExp1000Path
+extern	0x1a5488	FileManagerGetPointCloudLaserOffsetCorrectionPointExp2000Path
+extern	0x1a5494	FileManagerGetPointCloudLaserOffsetTablePointPath
+extern	0x1a54a0	FileManagerGetPointCloudScanFlowTablePointPath
+extern	0x1a54ac	FileManagerGetPointCloudScanFlowLinePointPath
+extern	0x1a54dc	FileManagerGetPointCloudLineHightTablePcPath
+extern	0x1a54e8	FileManagerGetPointCloudLineHightLinePcPath
+extern	0x1a5614	FileManagerGetTmpAiClentUdsPath
+extern	0x1a5620	FileManagerGetTmpAiServerUdsPath
+extern	0x1a78bc	SystemCmdGetClock
+extern	0x1a7dc0	SystemCmdGetLastFileNumber
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1ad3e0	EventSignalInit
+extern	0x1adf3c	ThreadPoolCreate
+extern	0x1adfb4	ThreadTaskCreate
+extern	0x1af4e0	TimeUtilsCreate
+extern	0x1af55c	TimeUtilsDestroy
+extern	0x23f29c	flowPressureAdvances
+extern	0x23f32c	laserTestThread
+extern	0x23f330	aiTestThread
+extern	0x23f334	gcodeMacroThread
+extern	0x23faec	laserOffset
+extern	0x23fb30	unused
+extern	0x24da48	flow
+extern	0x4551fc	appFuncBusy
+extern	0x4551fd	gcodeMacroRunning
+extern	0x4551fe	laserTestRunning
+extern	0x4551ff	aiTestRunning
+extern	0x455200	appFuncCancel
+extern	0x455201	subCameraAbnormal
+extern	0x455204	gcodeMacroList
+extern	0x45520c	gcodeMacroLock
+extern	0x45aa38	aiImagePath
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

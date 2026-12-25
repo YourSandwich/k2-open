@@ -1,0 +1,49 @@
+# Static parity table of programs/master_server/UserMain/Main.c against stock master-server 1.1.8.0 (0x11cb28-0x11d288).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/Main/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/UserMain/Main.c
+func	0x11cb28	0x11cbec	DumpBacktrace
+func	0x11cbec	0x11cd0c	blackbox_handler
+func	0x11cd0c	0x11cdfc	CatchSignals
+func	0x11cdfc	0x11ce50	ClearTmpDir
+func	0x11ce50	0x11cec8	MemoryExceeded
+func	0x11cec8	0x11d288	main
+extern	0x24fd0	AppManagerInit
+extern	0x251d8	AppManagerExceptionHandleSemPost
+extern	0x25c28	AppointmentInit
+extern	0x25d78	AppointmentExceptionHandleSemPost
+extern	0x26884	AudioManagerInit
+extern	0x26a88	AudioManagerExceptionHandleSemPost
+extern	0x3e8f8	ShareStateInit
+extern	0x41718	BurnManagerInit
+extern	0x4191c	BurnManagerExceptionHandleSemPost
+extern	0x5f080	PrintfManagerExceptionHandleSemPost
+extern	0xab640	EmptyPrintDetectStop
+extern	0xe56a4	DataTrackingUpdataKey703
+extern	0xee564	ControllerInit
+extern	0xee6bc	ControllerExceptionHandleSemPost
+extern	0x11520c	DisplayManagerInit
+extern	0x115410	DisplayManagerExceptionHandleSemPost
+extern	0x117308	SysTransferInit
+extern	0x1174f4	SysTransferExceptionHandleSemPost
+extern	0x11c904	UpgradeManagerInit
+extern	0x11cb08	UpgradeManagerExceptionHandleSemPost
+extern	0x127d44	WebManagerInit
+extern	0x127f48	WebManagerExceptionHandleSemPost
+extern	0x129a90	WifiManagerInit
+extern	0x129cdc	WifiManagerExceptionHandleSemPost
+extern	0x1a2f5c	FileManagerInit
+extern	0x1a4a50	FileManagerMakeWorkDirs
+extern	0x1a4f60	FileManagerGetLogPath
+extern	0x1a541c	FileManagerGetCrealityTmpPath
+extern	0x1aeb48	MemCheckStart
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

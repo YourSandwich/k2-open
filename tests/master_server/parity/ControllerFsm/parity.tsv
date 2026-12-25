@@ -1,0 +1,21 @@
+# Static parity table of programs/master_server/Control/ControllerFsm.c against stock master-server 1.1.8.0 (0x9f21c-0x9f6b8).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/ControllerFsm/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/ControllerFsm.c
+func	0x9f21c	0x9f2e4	AiModeName
+func	0x9f2e4	0x9f448	AiModeFromName
+func	0x9f448	0x9f498	FsmSetup
+func	0x9f498	0x9f558	FsmTick
+func	0x9f558	0x9f590	FsmThread
+func	0x9f590	0x9f600	ControllerFsmInit
+func	0x9f600	0x9f6b4	ControllerFsmSetMode
+extern	0x99728	AppModeSdPrintEnter
+extern	0x9985c	AppModeSdPrintRun
+extern	0x99bd0	AppModeSdPrintExit
+extern	0xac0d0	AppModeAutoPrintEnter
+extern	0xac498	AppModeAutoPrintRun
+extern	0xac4b4	AppModeAutoPrintExit
+extern	0x10071c	AppModeIdleEnter
+extern	0x100750	AppModeIdleRun
+extern	0x100774	AppModeIdleExit
+extern	0x250340	fsm
