@@ -1,0 +1,93 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_cfs_consumable_parts_replacement.c against stock display-server 1.1.8.0, 0x190778-0x1923d4.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_cfs_consumable_parts_replacement/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_cfs_consumable_parts_replacement.c
+func	0x190778	0x1907bc	lv_pct
+func	0x1907bc	0x1907ec	lv_color_hex
+func	0x1907ec	0x190850	lv_obj_set_style_pad_all
+func	0x190850	0x190874	lv_scr_act
+func	0x190874	0x1908bc	ui_event_buttonBack
+func	0x1908bc	0x190914	ui_event_screen_cfs_consumable_parts_replacement
+func	0x190914	0x191e58	ui_screen_cfs_consumable_parts_replacement_screen_init
+func	0x191e58	0x191ffc	CfsPartsShowLanguage
+func	0x191ffc	0x192094	TubeReplacedEvent
+func	0x192094	0x1920d0	TubeTipCloseEvent
+func	0x1920d0	0x192170	ui_event_rowTube
+func	0x192170	0x192208	DesiccantReplacedEvent
+func	0x192208	0x192244	DesiccantTipCloseEvent
+func	0x192244	0x1922e4	ui_event_rowDesiccant
+func	0x1922e4	0x19235c	CfsPartsShowTubeDue
+func	0x19235c	0x1923d4	CfsPartsShowDesiccantDue
+extern	0x446cc	IsPrintIdle
+extern	0x46334	CmdClearMaintenance
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x708e8	CloseMaintenanceTip
+extern	0x70950	ShowMaintenanceTip
+extern	0x109220	ShowMsgbox
+extern	0x111da0	ShowSideBar
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x1186f40	ui_img_shared_14x28
+extern	0x12e3030	deviceModel
+extern	0x12e3ac4	textBack
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12eb15c	textCFSConsumableReplacement
+extern	0x12eb314	textReplacementOfCFSPTFETube
+extern	0x12eb340	textReplacementOfCFSDesiccant
+extern	0x137b17c	ui_Screen_CustomerService
+extern	0x1abaff0	panelNavigation
+extern	0x1abaff4	panelBody
+extern	0x1abaff8	panelContent
+extern	0x1abaffc	panelTitle
+extern	0x1abb000	labelTitle
+extern	0x1abb004	buttonBack
+extern	0x1abb008	labelBack
+extern	0x1abb00c	rowTube
+extern	0x1abb010	dotTube
+extern	0x1abb014	labelTube
+extern	0x1abb018	imageTubeMore
+extern	0x1abb01c	rowDesiccant
+extern	0x1abb020	dotDesiccant
+extern	0x1abb024	labelDesiccant
+extern	0x1abb028	imageDesiccantMore
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207a32c	ui_screen_cfs_consumable_parts_replacement
