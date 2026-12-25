@@ -1,0 +1,26 @@
+#!/bin/bash
+# stands for ssh: PLACE is in K2_PRINTER, a command goes to the stand-in printer. PLACE/no_line: the printer does not answer
+set -euo pipefail
+ask='' background=''
+while [ $# -gt 0 ]; do
+	case $1 in
+	-o) shift ;;
+	-O) ask=$2; shift ;;
+	-[Nf]) background=yes ;;
+	*) break ;;
+	esac
+	shift
+done
+echo "$1${ask:+ -O $ask}${background:+ open}" >> "$K2_PRINTER/calls"
+shift
+case $ask in
+check) [ -e "$K2_PRINTER/line" ]; exit ;;
+exit) rm -f "$K2_PRINTER/line"; exit ;;
+esac
+if [ -n "$background" ]; then
+	[ ! -e "$K2_PRINTER/no_line" ] || { echo "ssh: connect to host: Connection refused" >&2; exit 255; }
+	touch "$K2_PRINTER/line"
+	exit
+fi
+[ -e "$K2_PRINTER/line" ] || { echo "no line is open" >&2; exit 255; }
+exec "$(dirname "$(realpath -- "$0")")/printer.sh" "$K2_PRINTER" "$*"

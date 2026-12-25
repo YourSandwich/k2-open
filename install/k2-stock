@@ -1,0 +1,6 @@
+#!/bin/sh
+# A USB stick with an empty file named k2-stock brings Creality's own programs back, without screen, network or Klipper.
+# One long beep: done, switch the printer off and on. Runs after 10-mount, which mounts the stick.
+if [ "$ACTION" = add ] && [ -e /mnt/exUDISK/k2-stock ] && [ -x /usr/bin/k2-own ]; then
+	/usr/bin/k2-own stock > /tmp/k2-own.log 2>&1 && beep.sh 3
+fi

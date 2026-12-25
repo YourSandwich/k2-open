@@ -1,0 +1,181 @@
+#!/bin/sh
+# k2-own: some of Creality's files on this printer are replaced by builds of k2-open. Creality's own lie untouched below /rom.
+# usage: k2-own look          changes nothing: may ours go in? exit 0 yes
+#        k2-own put FOLDER    ours go in, each file whole at once; then switch the printer off and on
+#        k2-own state         whose is each file? exit 0 all ours, 3 all Creality's, 1 mixed or unknown
+#        k2-own stock         Creality's come back and this script goes; then switch the printer off and on
+#                             (run it before every system update: an update leaves our files in place)
+UPPER=/overlay/upper SELF=/usr/bin/k2-own STICK=/etc/hotplug.d/block/90-k2-own
+NEW=/etc/k2-own.new # the ways back are written here first: every file in hotplug.d is run, a half written one too
+PYTHON=/usr/share/klippy-env/bin/python KLIPPY=/usr/share/klipper/klippy BOARDS=/usr/share/klipper/fw
+ROOM=@ROOM@
+# path, sum of Creality's, sum of ours, and "changed" for one that is not meant to be the same as Creality's
+LIST='@LIST@'
+# path, sum: files that are neither, but that install.sh was told to go over
+OVER='@OVER@'
+
+die() { echo "k2-own: STOP: $*"; exit 1; }
+sum() { set -- $(sha256sum "$1" 2> /dev/null); echo "${1:-none}"; }
+refuse() { # before the first exchange: what this put has written goes again, k2-own too if nothing of ours is in
+	while read -r file stock own note; do rm -f "$file.k2new"; done <<EOF
+$LIST
+EOF
+	rm -f "$NEW"
+	whose | grep -q ' ours ' || rm -f "$SELF" "$STICK"
+	die "$*. No program was changed"
+}
+may_go() { printf '%s\n' "$OVER" | grep -qxF "$1 $2"; }
+
+missing() { # what this printer's loader does not find for a file, without starting it
+	case $1 in
+	*.so*) set -- /lib/ld-linux-armhf.so.3 --list "$1" ;;
+	esac
+	LD_TRACE_LOADED_OBJECTS=1 LD_WARN=yes LD_BIND_NOW=yes "$@" > /tmp/k2-own.loads 2>&1 || echo "it does not load"
+	sed -n '/not found/p; s/^.*undefined symbol: \([^ ,	]*\).*/undefined symbol: \1/p' /tmp/k2-own.loads
+}
+loads() { # NEW CREALITY'S: prints what the new file lacks and Creality's does not
+	{ echo -; missing "$2"; } > /tmp/k2-own.theirs # one line at least: to busybox's grep an empty list fits everything
+	missing "$1" | grep -vxF -f /tmp/k2-own.theirs | head -n 1
+	rm -f /tmp/k2-own.loads /tmp/k2-own.theirs
+}
+
+imports() { # a Klipper module has to come up in Klipper's own Python before it takes its place
+	case $1 in
+	*.cpython-39.so) ;;
+	*) return 0 ;;
+	esac
+	set -- "${1#"$KLIPPY/"}" "$2"
+	module=$(echo "${1%.cpython-39.so}" | tr / .)
+	told=$(cd "$KLIPPY" && "$PYTHON" -B -c 'import importlib.machinery as m, importlib.util as u, sys
+name, path = sys.argv[1:]
+sys.path.insert(0, ".")
+__import__(name.rpartition(".")[0])
+spec = u.spec_from_file_location(name, path, loader=m.ExtensionFileLoader(name, path))
+spec.loader.exec_module(u.module_from_spec(spec))' "$module" "$2" 2>&1 < /dev/null) || { echo "$told" | tail -n 1; return 1; }
+}
+
+whose() { # path, word, sum for each file
+	while read -r file stock own note; do
+		now=$(sum "$file") word=other
+		if [ "$now" = "$own" ]; then
+			word=ours
+		elif [ "$now" = "$stock" ] || [ "$now" = "$(sum "/rom$file")" ]; then # the second: another version of Creality's
+			word=creality
+			[ ! -e "$UPPER$file" ] || word=copy
+		fi
+		echo "$file $word $now"
+	done <<EOF
+$LIST
+EOF
+}
+
+state() {
+	whose > /tmp/k2-own.whose
+	ours=$(grep -c ' ours ' /tmp/k2-own.whose) other=$(grep -c ' other ' /tmp/k2-own.whose)
+	theirs=$(grep -cE ' (creality|copy) ' /tmp/k2-own.whose)
+	sed -n 's/ other .*//p' /tmp/k2-own.whose | while read -r file; do echo "unknown, not Creality's: $file"; done
+	rm -f /tmp/k2-own.whose
+	printf '%s\n' "$LIST" | sed -n "s/^\([^ ]*\) .* changed\$/your own version, not compared with Creality's: \1/p"
+	echo "k2-own: files of this build in place: $ours of $((ours + theirs + other)), Creality's: $theirs, unknown: $other"
+	[ "$theirs$other" = 00 ] && return 0
+	[ "$ours$other" = 00 ] && return 3
+	return 1
+}
+
+boards() { # names what is not Creality's in the folder from which a start of the printer writes the boards; it is no reason to stop
+	find "$UPPER$BOARDS" ! -type d 2> /dev/null | while read -r file; do
+		file=${file#"$UPPER"}
+		[ "$(sum "$file")" = "$(sum "/rom$file")" ] || echo "$file"
+	done
+}
+
+look() {
+	grep -q ' / overlay rw' /proc/mounts || die "the system is not mounted as expected"
+	strange=0
+	while read -r file stock own note; do
+		[ "$(sum "/rom$file")" = "$stock" ] || { echo "another version than that of 1.1.8.0: /rom$file"; strange=1; }
+	done <<EOF
+$LIST
+EOF
+	[ "$strange" = 0 ] || die "this printer's system is not 1.1.8.0. If other files fit, name them: put klipper, or single names"
+	while read -r file stock own note; do
+		now=$(sum "$file")
+		[ "$now" != "$own" ] || continue
+		may_go "$file" "$now" && continue
+		[ "$now" = "$stock" ] || die "neither from this build nor Creality's: $file"
+		[ ! -e "$UPPER$file" ] || die "somebody put a copy of Creality's there: $file"
+	done <<EOF
+$LIST
+EOF
+	set -- $(df -k /overlay | tail -n 1)
+	[ "$4" -ge "$ROOM" ] || die "only $4 KB free for the files, $ROOM are needed"
+	room=$4
+	for file in $(boards); do echo "NOTE: not Creality's: $file. From that folder a start of the printer writes the boards"; done
+	echo "k2-own: look: Creality's 1.1.8.0 below, nothing foreign in the way, $room KB free"
+}
+
+put() {
+	look
+	echo "k2-own: put, step 1 of 3: did every file arrive whole?"
+	while read -r file stock own note; do
+		[ "$(sum "$file")" = "$own" ] || [ "$(sum "$1/files$file")" = "$own" ] || die "damaged on the way: $file. Nothing was changed"
+	done <<EOF
+$LIST
+EOF
+	# the ways back first
+	for pair in "k2-own $SELF" "k2-stock $STICK"; do
+		set -- "$1" $pair
+		cp "$1/$2" "$NEW" && chmod 755 "$NEW" && sync && mv -f "$NEW" "$3" || refuse "no way back on the printer: $3"
+	done
+	echo "k2-own: put, step 2 of 3: each file is written beside Creality's, and tried"
+	while read -r file stock own note; do
+		rm -f "$file.k2new" # of a put that was cut off
+		[ "$(sum "$file")" != "$own" ] || continue
+		cp "$1/files$file" "$file.k2new" && chmod 755 "$file.k2new" && [ "$(sum "$file.k2new")" = "$own" ] ||
+			refuse "could not write $file.k2new"
+		told=$(loads "$file.k2new" "/rom$file")
+		[ -z "$told" ] || refuse "$file does not load here: $told"
+		told=$(imports "$file" "$file.k2new") || refuse "Klipper's Python does not take $file: $told"
+	done <<EOF
+$LIST
+EOF
+	sync
+	echo "k2-own: put, step 3 of 3: the files are exchanged"
+	while read -r file stock own note; do
+		[ ! -e "$file.k2new" ] || mv -f "$file.k2new" "$file" || die "could not change $file: run k2-own stock"
+	done <<EOF
+$LIST
+EOF
+	sync
+	echo 3 2> /dev/null > /proc/sys/vm/drop_caches # so that the next read is of the disk
+	state || die "not all new files are in place: run k2-own stock"
+	echo "k2-own: put: the new files are in place and on the disk. Switch off, wait ten seconds, switch on"
+}
+
+# Not over the mounted system but in its upper layer, as Creality's own reset does it: there every file is ours alone, and with it
+# gone the one below shows again. What runs keeps its file until the printer is switched off.
+stock() {
+	while read -r file stock own note; do
+		rm -f "$UPPER$file" "$UPPER$file.k2new"
+	done <<EOF
+$LIST
+EOF
+	sync
+	while read -r file stock own note; do
+		[ ! -e "$UPPER$file" ] || die "still there: $file"
+	done <<EOF
+$LIST
+EOF
+	rm -f "$UPPER$NEW" "$UPPER$STICK" "$UPPER$SELF"
+	sync
+	echo "k2-own: stock: Creality's are back after a restart. Switch off, wait ten seconds, switch on"
+}
+
+case "$#$1" in
+1look) look ;;
+2put) put "$2" ;;
+1whose) whose ;;
+1state) state ;;
+1stock) stock ;;
+*) sed -n '2,7s/^# //p' "$0"; exit 2 ;;
+esac
