@@ -1,0 +1,7 @@
+# programs/display_server/k1_horizontal_ui/language.c against stock display-server 1.1.8.0, 0x4f364-0x4f3d0.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/language/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/language.c
+func	0x4f364	0x4f3ac	SetLanguage
+func	0x4f3ac	0x4f3d0	GetLanguage
+extern	0x137ad8c	current

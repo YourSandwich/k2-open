@@ -1,0 +1,156 @@
+# programs/display_server/k1_horizontal_ui/ui.c against stock display-server 1.1.8.0, 0x4f3d0-0x5036c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui.c
+func	0x4f3d0	0x4f3f4	lv_layer_top
+func	0x4f3f4	0x4f858	UiInit
+func	0x4f858	0x4f890	PrintLvglLog
+func	0x4f890	0x4ff4c	ChangePage
+func	0x4ff4c	0x4ff70	GetCurrentPage
+func	0x4ff70	0x4ffa0	SetMachineBusy
+func	0x4ffa0	0x500c0	CanChangeState
+func	0x500c0	0x501d0	LabelSetValue
+func	0x501d0	0x5028c	LabelSetName
+func	0x5028c	0x502dc	PauseGif
+func	0x502dc	0x5033c	ResumeGif
+func	0x5033c	0x5036c	LoadScreen
+extern	0x13be8	GetDeviceState
+extern	0x345f4	GetPrinterItem
+extern	0x444dc	IsFactoryTest
+extern	0x44568	IsMachineTest
+extern	0x46980	CmdGetFans
+extern	0x46a1c	CmdGetLight
+extern	0x46a50	CmdGetWifi
+extern	0x46a84	CmdGetPrintState
+extern	0x47234	CmdGetLanguage
+extern	0x473f4	CmdGetCfs
+extern	0x47624	CmdGetFileScan
+extern	0x4f3ac	GetLanguage
+extern	0x5073c	ui_Screen_AboutDevice_screen_init
+extern	0x5bdfc	ui_Screen_AutoDrySetting_screen_init
+extern	0x606a4	ui_Screen_SelftestScrews_screen_init
+extern	0x612ec	ui_Screen_SelftestClearArea_screen_init
+extern	0x621a4	GetFirstStartMark
+extern	0x621c4	ui_Screen_Changelanguage_screen_init
+extern	0x6725c	ui_Screen_CustomerService_screen_init
+extern	0x6dbfc	CustomerServiceLoad
+extern	0x7523c	ui_Screen_ExcludeObject_screen_init
+extern	0x79fec	ui_Screen_ExpertMode_screen_init
+extern	0x7b174	ui_Screen_Exportlog_screen_init
+extern	0x83fdc	FactoryTestLoad
+extern	0x8406c	ui_Screen_FactoryTest_screen_init
+extern	0xb94ac	MachineTestLoad
+extern	0xb966c	ui_Screen_MachineTest_screen_init
+extern	0xbd5f4	ui_Screen_ManualDrySetting_screen_init
+extern	0xcbd68	ui_Screen_NetworkInfo_screen_init
+extern	0xcdafc	ui_Screen_OFF_screen_init
+extern	0xcdff8	ui_Screen_ResetMachine_screen_init
+extern	0xd0f80	ui_Screen_RootAccountInfo_screen_init
+extern	0xd2e00	RootAccountInfoLoad
+extern	0xd4468	ui_Screen_RootPolicy_screen_init
+extern	0xd529c	RootPolicyLoad
+extern	0xd5724	ui_Screen_SelftestAll_screen_init
+extern	0xd833c	ui_Screen_SelftestCompleted_screen_init
+extern	0xd9284	ui_Screen_SelftestDevicebinding_screen_init
+extern	0xdd724	ui_Screen_SelftestNetwork_screen_init
+extern	0xe0120	ui_Screen_SelftestPrivacyPolicy_screen_init
+extern	0xe2160	ui_Screen_SelftestTips_screen_init
+extern	0xe3e80	ui_Screen_SelftestVersionCheck_screen_init
+extern	0xe76a0	ui_Screen_Settings_screen_init
+extern	0xf41d8	SettingsLoad
+extern	0xf9f50	ui_Screen_TimezoneSettings_screen_init
+extern	0xfd6c8	ui_Screen_Updateversion_screen_init
+extern	0x1021fc	EnterUpdatePage
+extern	0x1067cc	ui_Screen_VersionCheck_screen_init
+extern	0x108ddc	CreateMsgbox
+extern	0x109220	ShowMsgbox
+extern	0x10c2ac	CreateAppraisalMsgbox
+extern	0x10d564	CreatePrintCompletedMsg
+extern	0x1115f0	CreateSideBar
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x111f80	SelectSideBar
+extern	0x123158	CloseMessagebox
+extern	0x1244b4	HideNumberKeys
+extern	0x12f794	ui_screen_AxisMove_screen_init
+extern	0x141890	AxisMoveLoad
+extern	0x145b0c	AxisMoveSetZDirection
+extern	0x14ca74	ui_screen_CameraList_screen_init
+extern	0x151ea8	DetectionAILoad
+extern	0x157440	ui_screen_ExpertHotPid_screen_init
+extern	0x159c98	ui_screen_ExpertTraffic_screen_init
+extern	0x15b464	ui_screen_ExpertZoffset_screen_init
+extern	0x15cd1c	ui_screen_FileManage_screen_init
+extern	0x160358	FileManageLoad
+extern	0x1643d8	ui_screen_ModuleTest_screen_init
+extern	0x1681e4	ModuleTestLoad
+extern	0x16a508	ui_screen_Preview_screen_init
+extern	0x16d9d8	PreviewLoad
+extern	0x171fec	ui_screen_PrintHistory_screen_init
+extern	0x17498c	PrintHistoryLoad
+extern	0x176614	ui_screen_PrintHome_screen_init
+extern	0x17d780	PrintHomeLoad
+extern	0x183bbc	ui_screen_SubDir_screen_init
+extern	0x186b74	SubDirLoad
+extern	0x18951c	ui_screen_VedioInfo_screen_init
+extern	0x18d610	ui_screen_camera_settings_screen_init
+extern	0x190914	ui_screen_cfs_consumable_parts_replacement_screen_init
+extern	0x192570	ui_screen_consumable_parts_replacement_screen_init
+extern	0x1959b4	ui_screen_daily_maintenance_screen_init
+extern	0x1c2460	ColorDataInit
+extern	0x1cd2d8	ui_screen_smart_light_settings_screen_init
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d7794	lv_disp_set_theme
+extern	0x1d8b30	lv_event_register_id
+extern	0x23d334	lv_theme_default_init
+extern	0x25a038	lv_disp_get_default
+extern	0x25f274	lv_palette_main
+extern	0x26145c	lv_log_register_print_cb
+extern	0x2690f4	lv_timer_pause
+extern	0x269124	lv_timer_resume
+extern	0x2691f0	lv_timer_reset
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27aec0	lv_label_get_text
+extern	0x126fbc8	lv_font_montserrat_14
+extern	0x12e3030	deviceModel
+extern	0x12e5510	textTheMachineIsInOperationPlease
+extern	0x12ebb54	currentPage
+extern	0x137a618	isFirstStart
+extern	0x137a644	systemState
+extern	0x137ad94	checkVersionFlag
+extern	0x137ad98	checkCfsVersionFlag
+extern	0x137ad99	firstUpgradeCheck
+extern	0x137ada0	currentPrint
+extern	0x137b0c0	machine
+extern	0x137b120	ui_Screen_BedMeshAdjust
+extern	0x1ab80a4	ui_Screen_SelftestAll
+extern	0x1ab94dd	settingsVersionFlag
+extern	0x20796fc	ui_Screen_AboutDevice
+extern	0x20797dc	ui_Screen_AutoDrySetting
+extern	0x20799d0	ui_Screen_SelftestScrews
+extern	0x20799f0	ui_Screen_SelftestClearArea
+extern	0x2079a6c	ui_Screen_Changelanguage
+extern	0x2079adc	ui_Screen_Devicebinding
+extern	0x2079ca0	ui_Screen_ExcludeObject
+extern	0x2079d3c	ui_Screen_ExpertMode
+extern	0x2079d8c	ui_Screen_Exportlog
+extern	0x2079da0	ui_Screen_ManualDrySetting
+extern	0x2079de4	ui_Screen_NetworkInfo
+extern	0x2079df4	ui_Screen_ResetMachine
+extern	0x2079e74	ui_Screen_SelftestCompleted
+extern	0x2079e88	ui_Screen_SelftestDevicebinding
+extern	0x2079f1c	ui_Screen_SelftestNetwork
+extern	0x2079f40	ui_Screen_SelftestPrivacyPolicy
+extern	0x2079f8c	ui_Screen_SelftestTips
+extern	0x2079fac	ui_Screen_SelftestVersionCheck
+extern	0x207a170	ui_Screen_TimezoneSettings
+extern	0x207a27c	ui_Screen_VersionCheck
+extern	0x207a2f4	LV_EVENT_GET_COMP_CHILD
+extern	0x207a2fc	ui_screen_CameraList
+extern	0x207a304	ui_screen_VedioInfo
+extern	0x207a318	ui_screen_camera_settings
+extern	0x207a32c	ui_screen_cfs_consumable_parts_replacement
+extern	0x207a330	ui_screen_consumable_parts_replacement
+extern	0x207a334	ui_screen_daily_maintenance
+extern	0x207a348	ui_screen_smart_light_settings

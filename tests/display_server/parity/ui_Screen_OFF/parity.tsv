@@ -1,0 +1,37 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_OFF.c against stock display-server 1.1.8.0, 0xcdaa8-0xcdf60.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_OFF/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_OFF.c
+func	0xcdaa8	0xcdad8	lv_color_hex
+func	0xcdad8	0xcdafc	lv_layer_sys
+func	0xcdafc	0xcdd2c	ui_Screen_OFF_screen_init
+func	0xcdd2c	0xcddc4	ui_event_Screen_OFF
+func	0xcddc4	0xcddec	ShowScreenOff
+func	0xcddec	0xcdef8	CloseScreenOff
+func	0xcdef8	0xcdf60	IsScreenOff
+extern	0x3dd08	SetPrinterItem
+extern	0x1d7720	lv_disp_get_layer_sys
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e859c	lv_obj_is_visible
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f13ac	lv_obj_move_to_index
+extern	0x25a038	lv_disp_get_default
+extern	0x2079de8	ui_Screen_OFF
+extern	0x2079dec	ui_Screen_OFFCover

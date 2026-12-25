@@ -1,0 +1,33 @@
+# programs/master_server/ConfigFile/DiskInfo.c against stock display-server 1.1.8.0, 0x28c008-0x28cce0: the file is master-server's, too.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/DiskInfo/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/master_server/ConfigFile/DiskInfo.c
+bss	0x2078e00
+func	0x28c008	0x28c0c0	CompareChangeTime
+func	0x28c0c0	0x28c18c	IsListed
+func	0x28c18c	0x28c1d8	CompareSizeUp
+func	0x28c1d8	0x28c21c	CompareTypeDown
+func	0x28c21c	0x28c268	CompareTypeUp
+func	0x28c268	0x28c2ac	CompareTimeDown
+func	0x28c2ac	0x28c2f8	CompareTimeUp
+func	0x28c2f8	0x28c33c	CompareSizeDown
+func	0x28c33c	0x28c384	CompareNameDown
+func	0x28c384	0x28c3d4	CompareNameUp
+func	0x28c3d4	0x28c4a4	FindFolder
+func	0x28c4a4	0x28c4b4	DiskInfoInit
+func	0x28c4b4	0x28c50c	DiskInfoGetSize
+func	0x28c50c	0x28c60c	DiskInfoGetUdiskSize
+func	0x28c60c	0x28c670	DiskInfoGetUsedSize
+func	0x28c670	0x28c6cc	DiskInfoGetFreeSize
+func	0x28c6cc	0x28c7f0	DiskInfoGetFolderSize
+func	0x28c7f0	0x28c83c	DiskInfoGetUserData
+func	0x28c83c	0x28c970	DiskInfoGetMemory
+func	0x28c970	0x28caf0	DiskInfoListFolder
+func	0x28caf0	0x28cb28	DiskInfoListFiles
+func	0x28cb28	0x28cce0	DiskInfoGetSortedFolder
+extern	0x28bc44	FileManagerGetMntUDISKPath
+extern	0x28e5c0	SystemCmdEndsWith
+extern	0x294d64	lstat
+extern	0x2078e00	listedPath
+extern	0x2078e04	listLock
+extern	0x294878	__aeabi_d2ulz

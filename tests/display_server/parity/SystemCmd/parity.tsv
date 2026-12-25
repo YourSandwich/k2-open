@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock display-server 1.1.8.0, 0x28d5e8-0x28fb48: the file is master-server's, too.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/SystemCmd/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x28d5e8	0x28d6bc	SystemCmdAesEncrypt
+func	0x28d6bc	0x28d790	SystemCmdAesDecrypt
+func	0x28d790	0x28d7c8	CompareFileTime
+func	0x28d7c8	0x28d7dc	SystemCmdJpegErrorExit
+func	0x28d7dc	0x28d9e8	LoadJPG
+func	0x28d9e8	0x28dcf4	PutPNG
+func	0x28dcf4	0x28e04c	CountProtobufMessageFieldsRecursive
+func	0x28e04c	0x28e1ec	SystemCmdGetOutputTimeout.part.1
+func	0x28e1ec	0x28e218	SystemCmdGetClock
+func	0x28e218	0x28e2b4	SystemCmdEncryptEncode
+func	0x28e2b4	0x28e340	SystemCmdDecodeDecrypt
+func	0x28e340	0x28e388	SystemCmdWriteEncryptedFile
+func	0x28e388	0x28e420	SystemCmdReadEncryptedFile
+func	0x28e420	0x28e544	SystemCmdRegexMatch
+func	0x28e544	0x28e5c0	SystemCmdCopyMatch
+func	0x28e5c0	0x28e624	SystemCmdEndsWith
+func	0x28e624	0x28e6f0	SystemCmdLogMatches
+func	0x28e6f0	0x28e858	SystemCmdGetLastFileNumber
+func	0x28e858	0x28e88c	SystemCmdReverseText
+func	0x28e88c	0x28e8dc	SystemCmdGetOutputTimeout
+func	0x28e8dc	0x28e8e4	SystemCmdGetOutput
+func	0x28e8e4	0x28e988	SystemCmdGetFileMd5
+func	0x28e988	0x28ec38	SystemCmdGetNetInfo
+func	0x28ec38	0x28ec68	SystemCmdJsonGet
+func	0x28ec68	0x28ed7c	SystemCmdJsonRead
+func	0x28ed7c	0x28edb4	SystemCmdFormatTime
+func	0x28edb4	0x28ef54	SystemCmdShmOpen
+func	0x28ef54	0x28eff4	SystemCmdShmClose
+func	0x28eff4	0x28f084	SystemCmdShmWrite
+func	0x28f084	0x28f0f8	SystemCmdShmRead
+func	0x28f0f8	0x28f150	SystemCmdShmRelease
+func	0x28f150	0x28f46c	SystemCmdWriteDeviceInfo
+func	0x28f46c	0x28f508	SystemCmdRemoveLogArchives
+func	0x28f508	0x28f5d8	SystemCmdJpgToPng
+func	0x28f5d8	0x28f714	SystemCmdVersionToNumber
+func	0x28f714	0x28f748	SystemCmdVersionNewer
+func	0x28f748	0x28f7c0	SystemCmdFileContains
+func	0x28f7c0	0x28f8e8	SystemCmdKeepNewestJpg
+func	0x28f8e8	0x28f9fc	ActiveRestartAppServer
+func	0x28f9fc	0x28fa74	ActiveRestartDisplayServer
+func	0x28fa74	0x28faec	ActiveRestartMasterServer
+func	0x28faec	0x28fb24	SystemCmdCountText
+func	0x28fb24	0x28fb48	CountProtobufMessageFields
+extern	0x2941f4	Base64_decode
+extern	0x2942f0	Base64_encode
+extern	0x28b548	FileManagerWriteFile
+extern	0x28b618	FileManagerReadFile
+extern	0x28b708	FileManagerGetFileSize
+extern	0x28b7c4	FileManagerGetSystemConfigPath
+extern	0x28b7d0	FileManagerGetSystemVersionPath
+extern	0x28b7f4	FileManagerGetTbInfoPath
+extern	0x28b80c	FileManagerGetUserInfoPath
+extern	0x28b890	FileManagerGetLogPath
+extern	0x28ba04	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x294d44	stat
+extern	0x294d54	fstat

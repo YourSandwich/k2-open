@@ -1,0 +1,21 @@
+# programs/master_server/ConfigFile/CopyFile.c against stock display-server 1.1.8.0, 0x28cce0-0x28d5e8: the file is master-server's, too.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/CopyFile/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/master_server/ConfigFile/CopyFile.c
+bss	0x2078e1c
+func	0x28cce0	0x28ce54	RemoveFolder
+func	0x28ce54	0x28cfa8	CopyOneFile
+func	0x28cfa8	0x28d1c8	CopyFolder
+func	0x28d1c8	0x28d228	GetPathSize
+func	0x28d228	0x28d304	GetFolderSize
+func	0x28d304	0x28d3e0	ProgressThread
+func	0x28d3e0	0x28d470	CheckFreeSpace
+func	0x28d470	0x28d5d4	CopyFileWithProgress
+func	0x28d5d4	0x28d5e8	CopyFileCancel
+extern	0x28bac4	FileManagerGetMntExUDISKPath
+extern	0x28bc44	FileManagerGetMntUDISKPath
+extern	0x28c670	DiskInfoGetFreeSize
+extern	0x294d44	stat
+extern	0x294d54	fstat
+extern	0x12eca40	stderr
+extern	0x2078e1c	copyTask

@@ -1,0 +1,77 @@
+# programs/display_server/custom/mystyle.c against stock display-server 1.1.8.0, 0x4b270-0x4db1c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/mystyle/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/custom/mystyle.c
+func	0x4b270	0x4b2cc	lv_color_make
+func	0x4b2cc	0x4d428	MyStyleInit
+func	0x4d428	0x4db1c	LoadFonts
+extern	0x213aa0	lv_ft_font_init
+extern	0x266968	lv_style_init
+extern	0x266990	lv_style_reset
+extern	0x267ce8	lv_style_set_pad_top
+extern	0x267d20	lv_style_set_pad_bottom
+extern	0x267d58	lv_style_set_pad_left
+extern	0x267d90	lv_style_set_pad_right
+extern	0x267e38	lv_style_set_bg_color
+extern	0x267e70	lv_style_set_bg_opa
+extern	0x267eac	lv_style_set_bg_grad_color
+extern	0x267ee4	lv_style_set_bg_grad_dir
+extern	0x268128	lv_style_set_border_color
+extern	0x268160	lv_style_set_border_opa
+extern	0x26819c	lv_style_set_border_width
+extern	0x268410	lv_style_set_shadow_color
+extern	0x268448	lv_style_set_shadow_opa
+extern	0x268484	lv_style_set_img_opa
+extern	0x2684c0	lv_style_set_img_recolor
+extern	0x2684f8	lv_style_set_img_recolor_opa
+extern	0x2687ac	lv_style_set_text_color
+extern	0x268820	lv_style_set_text_font
+extern	0x268858	lv_style_set_text_letter_space
+extern	0x268940	lv_style_set_radius
+extern	0x28bc98	FileManagerGetDefaultSourceHanSansCNNormalPath
+extern	0x2ba418	ui_font_26
+extern	0x2e39ec	ui_font_29
+extern	0x2f71f8	ui_font_34
+extern	0x20794fc	styleClear32
+extern	0x2079504	lv_font14
+extern	0x2079518	styleWhite6
+extern	0x2079520	lv_font32
+extern	0x2079534	styleDark34
+extern	0x207953c	styleText34Orange
+extern	0x2079544	styleGreenHalf32
+extern	0x207954c	mystyleStyleImage
+extern	0x2079554	styleDark34Framed
+extern	0x207955c	style_text26
+extern	0x2079564	styleText26Grey
+extern	0x207956c	style_box
+extern	0x2079574	styleText26Green
+extern	0x207957c	styleList
+extern	0x2079584	styleTextBlue
+extern	0x207958c	lv_font30
+extern	0x20795a0	styleListDark
+extern	0x20795a8	styleGreen10
+extern	0x20795b0	styleGreen34
+extern	0x20795b8	styleText26Black
+extern	0x20795c0	lv_font24
+extern	0x20795d4	styleGrey10
+extern	0x20795dc	styleListClear
+extern	0x20795e4	styleText34White
+extern	0x20795ec	lv_font18
+extern	0x2079600	lv_font25
+extern	0x2079614	stylePage
+extern	0x207961c	styleClear5
+extern	0x2079624	styleGrey5
+extern	0x207962c	lv_font22
+extern	0x2079640	styleText29Green
+extern	0x2079648	styleText29White
+extern	0x2079650	styleShade20
+extern	0x2079658	styleSlate10
+extern	0x2079660	styleGrey40
+extern	0x2079668	styleDarkBlue40
+extern	0x2079670	styleImageHalf
+extern	0x2079678	styleText26White
+extern	0x2079680	styleDark10
+extern	0x2079688	styleGreen10Framed
+extern	0x2079690	lv_font20
+extern	0x20796a4	styleBlack20
+extern	0x20796ac	lv_font28

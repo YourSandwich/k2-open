@@ -1,0 +1,87 @@
+# programs/display_server/custom/custom.c against stock display-server 1.1.8.0, 0x43b60-0x44bd0.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/custom/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/custom/custom.c
+func	0x43b60	0x43b90	lv_color_hex
+func	0x43b90	0x43bf4	lv_obj_set_style_pad_all
+func	0x43bf4	0x43c18	lv_layer_top
+func	0x43c18	0x43c7c	CloseReport
+func	0x43c7c	0x44088	ShowTestReport
+func	0x44088	0x444dc	CustomInit
+func	0x444dc	0x44568	IsFactoryTest
+func	0x44568	0x445f4	IsMachineTest
+func	0x445f4	0x44680	IsMachineBeltTest
+func	0x44680	0x446cc	IsPrintActive
+func	0x446cc	0x44740	IsPrintIdle
+func	0x44740	0x44778	IsPrintPaused
+func	0x44778	0x44874	EndMonkeyTest
+func	0x44874	0x44bd0	StartMonkeyTest
+extern	0x153ec	GetConfig
+extern	0x3dd08	SetPrinterItem
+extern	0x4b2cc	MyStyleInit
+extern	0x4f3f4	UiInit
+extern	0x109220	ShowMsgbox
+extern	0x112364	ShowErrorMsgbox
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0e74	lv_obj_del
+extern	0x22e400	lv_qrcode_create
+extern	0x22e478	lv_qrcode_update
+extern	0x237344	lv_monkey_config_init
+extern	0x237390	lv_monkey_create
+extern	0x237538	lv_monkey_set_enable
+extern	0x2375dc	lv_monkey_get_enable
+extern	0x23775c	lv_monkey_del
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x28bac4	FileManagerGetMntExUDISKPath
+extern	0x28bb30	FileManagerGetTmpFactoryTestPath
+extern	0x28bb3c	FileManagerGetTmpMachineTestPath
+extern	0x28bb48	FileManagerGetTmpMachineBeltTestPath
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28ec38	SystemCmdJsonGet
+extern	0x12e3030	deviceModel
+extern	0x137a618	isFirstStart
+extern	0x137a620	isModel1008
+extern	0x137a621	isModel1009
+extern	0x137a622	isModel1007
+extern	0x137a623	isModel1013
+extern	0x137a624	isModel1014
+extern	0x137a625	isModel1015
+extern	0x137a626	isModel1017
+extern	0x137a627	isModel1016
+extern	0x137a628	isModel1018
+extern	0x137a629	hasCfs
+extern	0x137a62c	checkUpdateFlag
+extern	0x137a630	hasBeltTension
+extern	0x137a644	systemState
+extern	0x137a740	aiState
+extern	0x137aae4	uiStart
+extern	0x137abc8	factoryTestRead
+extern	0x137abc9	factoryTest
+extern	0x137abca	machineTestRead
+extern	0x137abcb	machineTest
+extern	0x137abcc	beltTestRead
+extern	0x137abcd	beltTest
+extern	0x137abd0	monkeyTest
+extern	0x2079520	lv_font32

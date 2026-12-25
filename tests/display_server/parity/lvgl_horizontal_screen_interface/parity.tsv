@@ -1,0 +1,259 @@
+# programs/display_server/custom/lvgl_horizontal_screen_interface.c against stock display-server 1.1.8.0, 0x477c8-0x4b270.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/lvgl_horizontal_screen_interface/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/custom/lvgl_horizontal_screen_interface.c
+func	0x477c8	0x477ec	lv_scr_act
+func	0x477ec	0x4788c	ShowNozzleTemp
+func	0x4788c	0x478f4	ShowBedTemp
+func	0x478f4	0x479e8	ShowChamberTemp
+func	0x479e8	0x47a14	ShowChamberCurrentTemp
+func	0x47a14	0x47aa8	ShowFans
+func	0x47aa8	0x47ad4	ShowLight
+func	0x47ad4	0x47b00	ShowBedWait
+func	0x47b00	0x47b24	ShowWifiLevel
+func	0x47b24	0x47b64	ShowPrintTimes
+func	0x47b64	0x47b8c	ShowPrintLayer
+func	0x47b8c	0x47bcc	ShowPrintFileName
+func	0x47bcc	0x47c38	ShowPrintPicture
+func	0x47c38	0x47c68	ShowPrintState
+func	0x47c68	0x47c8c	ShowPowerLoss
+func	0x47c8c	0x47d94	ShowFilamentSensor
+func	0x47d94	0x47dd8	ShowHomedAxes
+func	0x47dd8	0x47e04	ShowHomeResult
+func	0x47e04	0x47e44	ShowNetwork
+func	0x47e44	0x47e70	ShowWifiChanged
+func	0x47e70	0x47e94	ShowZOffset
+func	0x47e94	0x47eb8	ShowPrintSpeed
+func	0x47eb8	0x47edc	ShowPrintFlow
+func	0x47edc	0x47f94	ShowFilamentStep
+func	0x47f94	0x47ff4	ShowFileCount
+func	0x47ff4	0x48020	ShowFilePage
+func	0x48020	0x48058	ShowPrintedPage
+func	0x48058	0x4808c	ShowPrintedFileCount
+func	0x4808c	0x480b8	ShowUdisk
+func	0x480b8	0x480e4	ShowUdiskScan
+func	0x480e4	0x48110	ShowLocalScan
+func	0x48110	0x48134	UnusedInterface48110
+func	0x48134	0x48158	ShowScreenOn
+func	0x48158	0x487ac	ShowFiles
+func	0x487ac	0x48b6c	ShowFileDetails
+func	0x48b6c	0x48f1c	ShowPrintedFiles
+func	0x48f1c	0x48f48	ShowVideoCount
+func	0x48f48	0x48f74	ShowVideoPage
+func	0x48f74	0x49394	ShowVideos
+func	0x49394	0x493d0	GoCalibrate
+func	0x493d0	0x49424	RebootPrinter
+func	0x49424	0x49440	ForgetCalibration
+func	0x49440	0x498b4	AskCalibration
+func	0x498b4	0x498d8	IsMaintenanceDue
+func	0x498d8	0x4a420	ShowMaintenance
+func	0x4a420	0x4a44c	ShowVideoLocation
+func	0x4a44c	0x4a478	ShowVideoInterval
+func	0x4a478	0x4a4a4	ShowVideoSwitch
+func	0x4a4a4	0x4a4d0	ShowVideoFrameRate
+func	0x4a4d0	0x4a600	ShowLanguage
+func	0x4a600	0x4a650	ShowAiSwitches
+func	0x4a650	0x4a67c	ShowAiPausePrint
+func	0x4a67c	0x4a6a8	ShowAiDetection
+func	0x4a6a8	0x4a6d4	ShowCfsFilamentDetect
+func	0x4a6d4	0x4a700	ShowCfsCheckOnStart
+func	0x4a700	0x4a72c	ShowCfsCapacityUpdate
+func	0x4a72c	0x4a758	ShowCfsAutoRefill
+func	0x4a758	0x4a790	ShowCfsHubs
+func	0x4a790	0x4a824	ShowBeltTensionResult
+func	0x4a824	0x4a854	ShowKlipperReady
+func	0x4a854	0x4a868	AskMaintenance
+func	0x4a868	0x4a89c	IsCalibrationDue
+func	0x4a89c	0x4a8d0	IsPartDue
+func	0x4a8d0	0x4a8f4	ShowNozzleDiameter
+func	0x4a8f4	0x4a928	IsNozzleHeating
+func	0x4a928	0x4a95c	IsBedHeating
+func	0x4a95c	0x4a990	IsChamberHeating
+func	0x4a990	0x4aa80	WatchNozzleTemp
+func	0x4aa80	0x4ab70	WatchBedTemp
+func	0x4ab70	0x4ac60	WatchChamberTemp
+func	0x4ac60	0x4acc4	ShowPrepareSteps
+func	0x4acc4	0x4acf0	ShowPrepareStep
+func	0x4acf0	0x4ae04	WatchDownload
+func	0x4ae04	0x4b0c8	ShowDownload
+func	0x4b0c8	0x4b0f4	ShowSmartLight
+func	0x4b0f4	0x4b120	ShowDarkUpgrade
+func	0x4b120	0x4b160	ShowFileChange
+func	0x4b160	0x4b1b4	ShowMesError
+func	0x4b1b4	0x4b270	NowMs
+extern	0x13be8	GetDeviceState
+extern	0x345c8	PlayTouchTone
+extern	0x44568	IsMachineTest
+extern	0x46334	CmdClearMaintenance
+extern	0x473f4	CmdGetCfs
+extern	0x475bc	CmdGetMaintenance
+extern	0x4f364	SetLanguage
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x5d478	AutoDrySettingShowLanguage
+extern	0x610c8	SelftestScrewsShowLanguage
+extern	0x61fdc	SelftestClearAreaShowLanguage
+extern	0x6dcb0	CustomerServiceShowLanguage
+extern	0x70c6c	CustomerServiceShowRoutineDue
+extern	0x70ce4	CustomerServiceShowPartsDue
+extern	0x70d5c	CustomerServiceShowCfsPartsDue
+extern	0x70dd4	CustomerServiceShowMaintenanceDue
+extern	0x70e4c	CustomerServiceShowNozzleDiameter
+extern	0x79478	ExcludeObjectShowLanguage
+extern	0x7af14	ExpertModeShowLanguage
+extern	0x8fb20	MachineBeltAutoTensionShowResult
+extern	0x8fcac	MachineBeltAutoTensionShowRunning
+extern	0x9ed28	MachineCleanNozzleShowTemp
+extern	0x9f598	MachineCleanNozzleShowFilament
+extern	0xac898	MachinePrintRecordsTestShowCount
+extern	0xacf64	MachinePrintRecordsTestShowFiles
+extern	0xc64b8	ManualDrySettingShowLanguage
+extern	0xcddc4	ShowScreenOff
+extern	0xd6c08	SelftestAllShowLanguage
+extern	0xd6ff4	IsSelftestAllShown
+extern	0xd7fcc	SelftestAllCheckDone
+extern	0xe18e0	SelftestPrivacyPolicyShowLanguage
+extern	0xf6ae4	SettingsSelectLanguage
+extern	0xf6b74	SettingsShowLanguage
+extern	0xf8320	SettingsShowDarkUpgrade
+extern	0xf8c18	SettingsSetNetwork
+extern	0xf8d78	SettingsSearchNetworks
+extern	0xfaf8c	TimezoneSettingsShowLanguage
+extern	0x109220	ShowMsgbox
+extern	0x1095d8	CancelMsgbox
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x111f08	ShowSideBarMaintenance
+extern	0x11f750	CountOpenErrors
+extern	0x12ceec	AdjustmentShowZOffset
+extern	0x12cf44	AdjustmentShowPrintSpeed
+extern	0x12cf9c	AdjustmentShowPrintFlow
+extern	0x12cff4	AdjustmentShowLanguage
+extern	0x12d6a4	AxisMoveSelectTab
+extern	0x143aec	AxisMoveShowNozzleTemp
+extern	0x143cdc	AxisMoveShowBedTemp
+extern	0x143ecc	AxisMoveShowChamberCurrentTemp
+extern	0x143fd4	AxisMoveShowChamberTemp
+extern	0x14458c	AxisMoveShowHomedAxes
+extern	0x144ab0	AxisMoveShowHomeResult
+extern	0x145088	AxisMoveShowPrintState
+extern	0x1450a0	AxisMoveShowLanguage
+extern	0x145c08	AxisMoveShowModelFan
+extern	0x145d08	AxisMoveShowAuxiliaryFan
+extern	0x145e08	AxisMoveShowCaseFan
+extern	0x145f08	AxisMoveShowFanLanguage
+extern	0x147b90	AxisMoveNextFilamentStep
+extern	0x147ca0	AxisMoveRefreshFilament
+extern	0x148098	AxisMoveShowFilamentLanguage
+extern	0x149b04	AxisMoveShowAiSwitches
+extern	0x149ec0	AxisMoveShowFanSwitch
+extern	0x149f40	AxisMoveShowBedWait
+extern	0x14b300	AxisMoveCheckBeltTension
+extern	0x14b340	AxisMoveCheckCutter
+extern	0x14b380	AxisMoveCheckInputShaping
+extern	0x14b3c0	AxisMoveUncheckAll
+extern	0x14b724	AxisMoveShowNozzleFilament
+extern	0x14e278	CameraListShowCount
+extern	0x14e41c	CameraListShowVideos
+extern	0x151f08	DetectionAIShowSwitch
+extern	0x151fd0	DetectionAIShowPausePrint
+extern	0x15264c	DetectionAIShowLanguage
+extern	0x161a84	FileManageShowCount
+extern	0x161b00	FileManageShowFiles
+extern	0x161b74	FileManageShowPrintedFiles
+extern	0x161ba0	FileManageShowPrintedCount
+extern	0x162044	FileManageShowUdisk
+extern	0x1621d4	FileManageShowUdiskScan
+extern	0x162424	FileManageShowLocalScan
+extern	0x162664	FileManageShowLanguage
+extern	0x163628	FileManageFilesChanged
+extern	0x168e40	ModuleTestShowNozzleFilament
+extern	0x1694e4	ModuleTestShowNozzleTemp
+extern	0x17019c	PreviewSetPicture
+extern	0x170ef8	PreviewSetPlateCount
+extern	0x1710fc	PreviewIs3mf
+extern	0x171120	PreviewShowPlate
+extern	0x17e730	PrintHomeShowNozzleTemp
+extern	0x17ea98	PrintHomeShowBedTemp
+extern	0x17ee6c	PrintHomeShowChamberTemp
+extern	0x17f138	PrintHomeShowLight
+extern	0x17f240	PrintHomeShowWifiLevel
+extern	0x17fa10	PrintHomeShowTimes
+extern	0x17fbb8	PrintHomeSetFile
+extern	0x180094	PrintHomeShowState
+extern	0x180870	IsPrintNone
+extern	0x180e50	PrintHomeShowPowerLoss
+extern	0x18118c	PrintHomeSetFilamentRunout
+extern	0x1813b4	PrintHomeSetLayer
+extern	0x1828e0	PrintHomeShowLanguage
+extern	0x182bc0	PrintHomeShowPrepareSteps
+extern	0x183168	PrintHomeShowPrepareStep
+extern	0x1901c4	CameraSettingsShowLocation
+extern	0x190280	CameraSettingsShowInterval
+extern	0x1902f4	CameraSettingsShowSwitch
+extern	0x190380	CameraSettingsShowFrameRate
+extern	0x191e58	CfsPartsShowLanguage
+extern	0x1922e4	CfsPartsShowTubeDue
+extern	0x19235c	CfsPartsShowDesiccantDue
+extern	0x194970	PartsShowLanguage
+extern	0x195550	PartsShowTubeDue
+extern	0x1955c8	PartsShowNozzleWiperDue
+extern	0x195640	PartsShowAirFilterDue
+extern	0x1956b8	PartsShowCutterDue
+extern	0x195730	PartsShowNozzleDue
+extern	0x197380	MaintenanceShowLanguage
+extern	0x197ac0	MaintenanceShowLubricationDue
+extern	0x197b38	MaintenanceShowCameraDue
+extern	0x197bb0	MaintenanceShowFanDue
+extern	0x1a6384	ColorBoxShowLanguage
+extern	0x1a6a40	ColorBoxSetStep
+extern	0x1a7270	IsFilamentMoving
+extern	0x1abf2c	ColorBoxShowFilamentDetect
+extern	0x1abfa0	ColorBoxShowCheckOnStart
+extern	0x1ac014	ColorBoxShowCapacityUpdate
+extern	0x1ac088	ColorBoxShowAutoRefill
+extern	0x1acb6c	ColorBoxShowHubs
+extern	0x1be9d8	IsCfsEnabled
+extern	0x1beaa8	SetRackEmpty
+extern	0x1bf13c	IsCfsSlotLoaded
+extern	0x1cea4c	SmartLightShowSwitch
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x25a038	lv_disp_get_default
+extern	0x25b2b8	lv_tick_get
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x294828	__aeabi_uldivmod
+extern	0x12e3030	deviceModel
+extern	0x12e3af0	textCancel_1
+extern	0x12e3ba0	textTips
+extern	0x12e687c	textForget_1
+extern	0x12e6a34	textDownloading
+extern	0x12e6a60	textDownloadSuccessfully
+extern	0x12e6a8c	textDownloadFailed
+extern	0x12eafd0	textForBetterPrintQualityCutterShaping_1
+extern	0x12eaffc	textForBetterPrintQualityBeltTensioning
+extern	0x12eb028	textForBetterPrintQualityInputShaping
+extern	0x12eb054	textForBetterPrintQualityCutterShaping_2
+extern	0x12eb080	textGoCalibrate
+extern	0x137a618	isFirstStart
+extern	0x137a630	hasBeltTension
+extern	0x137abd4	maintenanceDue
+extern	0x137abd5	dueCalibrations
+extern	0x137abd8	calibrationAskedMs
+extern	0x137abdc	dueParts
+extern	0x137abde	nozzleHeating
+extern	0x137abdf	bedHeating
+extern	0x137abe0	chamberHeating
+extern	0x137abe1	downloadPercent
+extern	0x137abe2	lastDownloadPercent
+extern	0x137abe3	downloadWatched
+extern	0x137abe4	nozzleSteady
+extern	0x137abe8	bedSteady
+extern	0x137abec	chamberSteady
+extern	0x207926c	startPixel
+extern	0x2079305	filesShown
+extern	0x2079384	endPixel
+extern	0x20799d0	ui_Screen_SelftestScrews
+extern	0x20799f0	ui_Screen_SelftestClearArea
+extern	0x207a164	ui_Screen_Settings

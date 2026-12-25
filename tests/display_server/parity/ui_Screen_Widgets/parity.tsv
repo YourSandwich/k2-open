@@ -1,0 +1,540 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_Widgets.c against stock display-server 1.1.8.0, 0x108be8-0x11fe00.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_Widgets/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_Widgets.c
+func	0x108be8	0x108c18	lv_color_hex
+func	0x108c18	0x108c54	lv_obj_get_style_radius
+func	0x108c54	0x108cb8	lv_obj_set_style_pad_all
+func	0x108cb8	0x108cdc	lv_scr_act
+func	0x108cdc	0x108d00	lv_layer_top
+func	0x108d00	0x108d80	MsgboxTimeout
+func	0x108d80	0x108da8	KeepSideBarOff
+func	0x108da8	0x108ddc	BlockSideBar
+func	0x108ddc	0x109220	CreateMsgbox
+func	0x109220	0x109508	ShowMsgbox
+func	0x109508	0x10953c	BlockSideBarByDialog
+func	0x10953c	0x1095a8	SetMsgboxPictureColor
+func	0x1095a8	0x1095d8	SetMsgboxClosed
+func	0x1095d8	0x10968c	CancelMsgbox
+func	0x10968c	0x109734	RestartTimeout
+func	0x109734	0x109814	RestartWithoutUpload
+func	0x109814	0x10982c	CloseFault
+func	0x10982c	0x109890	WaitingTimeout
+func	0x109890	0x1098b4	IsWaiting
+func	0x1098b4	0x109dd8	ShowWaiting
+func	0x109dd8	0x109e50	SetWaitingPos
+func	0x109e50	0x109ecc	FitLabel
+func	0x109ecc	0x109f8c	FitButton
+func	0x109f8c	0x10ab9c	CreateFaultReported
+func	0x10ab9c	0x10ad18	ShowFaultReported
+func	0x10ad18	0x10ad44	CloseFaultReported
+func	0x10ad44	0x10adf8	ui_event_reportedOK
+func	0x10adf8	0x10b28c	ShowUploadLogState
+func	0x10b28c	0x10b404	ShowWifiConnect
+func	0x10b404	0x10b5b8	JoinReasons
+func	0x10b5b8	0x10b6b4	AfterAppraisal
+func	0x10b6b4	0x10b734	ui_event_appraisalClose
+func	0x10b734	0x10b7c8	ui_event_reason
+func	0x10b7c8	0x10bb6c	CreateReason
+func	0x10bb6c	0x10bc28	SetReasonText
+func	0x10bc28	0x10bca0	UncheckReason
+func	0x10bca0	0x10bd20	IsReasonChecked
+func	0x10bd20	0x10bfe8	ui_event_submit
+func	0x10bfe8	0x10c128	ui_event_yes
+func	0x10c128	0x10c268	ui_event_no
+func	0x10c268	0x10c2ac	IsAppraisalMsgboxShown
+func	0x10c2ac	0x10d0cc	CreateAppraisalMsgbox
+func	0x10d0cc	0x10d3f0	ShowAppraisal
+func	0x10d3f0	0x10d41c	LeavePrintCompleted
+func	0x10d41c	0x10d4ac	ui_event_labelRateUs
+func	0x10d4ac	0x10d4d4	ui_event_completedOK
+func	0x10d4d4	0x10d564	ui_event_buttonPrintAgain
+func	0x10d564	0x10e654	CreatePrintCompletedMsg
+func	0x10e654	0x10edc4	ShowPrintCompletedMsg
+func	0x10edc4	0x10ee40	ClosePrintCompletedMsg
+func	0x10ee40	0x10ef3c	ui_event_privacyMsgbox
+func	0x10ef3c	0x10f5a4	ShowPrivacyMsgbox
+func	0x10f5a4	0x10f5e8	EnterPrivacyPage
+func	0x10f5e8	0x10f600	PrivacyNothing
+func	0x10f600	0x10f61c	CancelLevel
+func	0x10f61c	0x10f654	GoToLevel
+func	0x10f654	0x10f6f8	TipsUserGoToLevel
+func	0x10f6f8	0x10f71c	ShowNewPrivacyPolicy
+func	0x10f71c	0x10f740	HasNewPrivacyPolicy
+func	0x10f740	0x10f788	ClosePrivacyUpdate
+func	0x10f788	0x10f8d8	ui_event_privacyUpdate
+func	0x10f8d8	0x10ffb8	ShowPrivacyUpdate
+func	0x10ffb8	0x111020	ShowSelftestMsgbox
+func	0x111020	0x1110e0	ui_event_question
+func	0x1110e0	0x1112c0	CloseSelftestMsgbox
+func	0x1112c0	0x1114c8	PaintSideBar
+func	0x1114c8	0x1115f0	ui_event_sideBar
+func	0x1115f0	0x111d40	CreateSideBar
+func	0x111d40	0x111da0	HideSideBar
+func	0x111da0	0x111eb8	ShowSideBar
+func	0x111eb8	0x111ee0	BlockSideBarBySettings
+func	0x111ee0	0x111f08	FreeSideBarFromSettings
+func	0x111f08	0x111f80	ShowSideBarMaintenance
+func	0x111f80	0x112154	SelectSideBar
+func	0x112154	0x11222c	ShowErrorPoint
+func	0x11222c	0x112364	HideErrorPoint
+func	0x112364	0x11330c	ShowErrorMsgbox
+func	0x11330c	0x1133d4	FreeErrorMsgbox
+func	0x1133d4	0x1135a8	ResumePrint
+func	0x1135a8	0x113980	ShowHelpQrcode
+func	0x113980	0x1139ec	ui_event_helpOK
+func	0x1139ec	0x113a28	HideErrorMsgbox
+func	0x113a28	0x113a60	ui_event_errorBackground
+func	0x113a60	0x1140e4	ui_event_errorButton
+func	0x1140e4	0x1148d8	EnterErrorMsgbox
+func	0x1148d8	0x114a38	AddButtons
+func	0x114a38	0x11c814	GetErrorInfo
+func	0x11c814	0x11f750	GetFaultName
+func	0x11f750	0x11f774	CountOpenErrors
+func	0x11f774	0x11fe00	GetFaultLevel
+extern	0x13b70	GetSystemConfig
+extern	0x13c64	GetPrintRecord
+extern	0x153ec	GetConfig
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x444dc	IsFactoryTest
+extern	0x44568	IsMachineTest
+extern	0x446cc	IsPrintIdle
+extern	0x44740	IsPrintPaused
+extern	0x45560	CmdResumePrint
+extern	0x45594	CmdResumeAfterPowerLoss
+extern	0x455c8	CmdStopAfterPowerLoss
+extern	0x45fc0	CmdClearFault
+extern	0x4600c	CmdClearFaultCode
+extern	0x46078	CmdSendFaultText
+extern	0x460a4	CmdRestart
+extern	0x46484	CmdSetAgreePrivacy
+extern	0x464ec	CmdSetDataCollect
+extern	0x498b4	IsMaintenanceDue
+extern	0x4a854	AskMaintenance
+extern	0x4a868	IsCalibrationDue
+extern	0x4a89c	IsPartDue
+extern	0x4e680	TrackFault
+extern	0x4e8ac	TrackAppraisal
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x4ff4c	GetCurrentPage
+extern	0x5028c	PauseGif
+extern	0x502dc	ResumeGif
+extern	0x6eacc	ShowLogCompressed
+extern	0xcddec	CloseScreenOff
+extern	0xcdef8	IsScreenOff
+extern	0xd6ff4	IsSelftestAllShown
+extern	0xf9180	SettingsShowKeyboard
+extern	0x1021fc	EnterUpdatePage
+extern	0x12d6a4	AxisMoveSelectTab
+extern	0x148924	AxisMoveGetFilamentAction
+extern	0x14b340	AxisMoveCheckCutter
+extern	0x14b380	AxisMoveCheckInputShaping
+extern	0x14b3c0	AxisMoveUncheckAll
+extern	0x181094	PrintHomeIsStarting
+extern	0x18118c	PrintHomeSetFilamentRunout
+extern	0x181a10	IsPrintHomeShown
+extern	0x182b34	PrintHomeClearCompleted
+extern	0x182b5c	PrintHomeCloseCompleted
+extern	0x1a7270	IsFilamentMoving
+extern	0x1be934	IsNoFilamentLoaded
+extern	0x1be9d8	IsCfsEnabled
+extern	0x1bed40	CountCfsBoxes
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7158	lv_obj_get_y
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e859c	lv_obj_is_visible
+extern	0x1e8630	lv_obj_set_ext_click_area
+extern	0x1ed1e4	lv_obj_get_style_prop
+extern	0x1ef914	lv_obj_set_style_min_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1efe5c	lv_obj_set_style_bg_grad_color
+extern	0x1efe9c	lv_obj_set_style_bg_grad_dir
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x1f1120	lv_obj_set_parent
+extern	0x1f17cc	lv_obj_get_parent
+extern	0x1f1808	lv_obj_get_child
+extern	0x1f18cc	lv_obj_get_child_cnt
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x216888	lv_gif_create
+extern	0x2168c4	lv_gif_set_src
+extern	0x22e400	lv_qrcode_create
+extern	0x22e478	lv_qrcode_update
+extern	0x24c064	lv_keyboard_set_textarea
+extern	0x25a038	lv_disp_get_default
+extern	0x25b2b8	lv_tick_get
+extern	0x262bf0	lv_mem_free
+extern	0x268f7c	lv_timer_create
+extern	0x2690f4	lv_timer_pause
+extern	0x269124	lv_timer_resume
+extern	0x269154	lv_timer_set_period
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x2691f0	lv_timer_reset
+extern	0x269578	lv_txt_get_size
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x278f34	lv_img_set_zoom
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x286170	lv_textarea_set_text
+extern	0x28b764	FileManagerGetDefaultFileIconPath
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xc441b8	ui_img_shared_23x23
+extern	0x101ee1c	ui_img_shared_40x40
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x103a9ac	ui_img_shared_80x96_2
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10499c4	ui_img_shared_80x96_4
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10589dc	ui_img_shared_80x96_6
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x10679f4	ui_img_shared_80x96_8
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x1076a0c	ui_img_shared_80x96_10
+extern	0x12e3030	deviceModel
+extern	0x12e3200	textPleaseScanWithTheCrealityCloud
+extern	0x12e3308	textFaultReportedSuccessfully
+extern	0x12e3334	textPleaseTakeAPhotoOfThis
+extern	0x12e3360	textWorkOrderNo
+extern	0x12e338c	textCustomerServiceCsCrealityCom
+extern	0x12e33b8	textUploadingTime
+extern	0x12e34ec	textOK_2
+extern	0x12e3a98	textPrintAgain
+extern	0x12e3af0	textCancel_1
+extern	0x12e3ba0	textTips
+extern	0x12e482c	textAfterTheUpgradePleaseRecalibrateBefore
+extern	0x12e4d54	textPrintCompleted
+extern	0x12e4e5c	textDetectedUnfinishedTaskDoYouWish
+extern	0x12e4e88	textOutOfFilamentsPrintingPausedNeed
+extern	0x12e4ee0	textLoadingFilamentPleaseDoNotOperate
+extern	0x12e4f0c	textUnloadingFilamentPleaseDoNotOperate
+extern	0x12e5014	textMotorInitializationFailed
+extern	0x12e5778	textHelp
+extern	0x12e5854	textScanTheQRCodeToView
+extern	0x12e68d4	textRefill
+extern	0x12e6dd0	textUploading
+extern	0x12e6dfc	textUploadSuccessful
+extern	0x12e6f5c	textUploadFailed_2
+extern	0x12e7324	textPrivacyPolicyUpdatedDoYouAgree
+extern	0x12e7350	textAgree
+extern	0x12e73a8	textDisagree
+extern	0x12e78fc	textOK_3
+extern	0x12e7980	textStopPrinting
+extern	0x12e79ac	textPrintingHasBeenCanceled
+extern	0x12e7a04	textResumePrinting
+extern	0x12e7a5c	textError_1
+extern	0x12e7ae0	textMotorDriveException
+extern	0x12e7d74	textFileExceptionPleaseRetry
+extern	0x12e7dcc	textUnknownException
+extern	0x12e7df8	textPleaseHomeInBeforeMovingThe
+extern	0x12e7e50	textCoordinateOverrun
+extern	0x12e7e7c	textPrintTaskPaused
+extern	0x12e7ea8	textCanNotUpdateMCU0Config
+extern	0x12e7f2c	textAPrintQualityIssueHasBeen
+extern	0x12e7f58	textDetectedAIssueWithThePrint_1
+extern	0x12e7f84	textForeignObjectDetectedOnThePrinting
+extern	0x12e7fb0	textAbnormalHeatBreakFan
+extern	0x12e7fdc	textMotherboardConnectionFailure
+extern	0x12e8008	textNozzleConnectionAbnormal
+extern	0x12e8034	textHotbedConnectionAbnormal
+extern	0x12e8060	textCrealityCloudGCodeDownloadException
+extern	0x12e808c	textAModelWarpingIssueHasBeen_1
+extern	0x12e80b8	textDetectedWasteChuteIsBlockPlease
+extern	0x12e80e4	textBeltTensionAbnormalPleaseRerunThe
+extern	0x12e8110	textCFSFilamentInUseIfA
+extern	0x12e813c	textSpoolHolderFilamentInUseIf
+extern	0x12e8168	textDetectedPrintingPlateIsMissingPrinting
+extern	0x12e8194	textDetectedPrintingPlateIsMissingAnd
+extern	0x12e81c0	textTheCurrentVersionDoesntSupportT
+extern	0x12e81ec	textCFSNotDetected
+extern	0x12e8218	textPrintingQualityIssuesDetectedByAI
+extern	0x12e8244	textHeatBreakFanSpeedDetectedTo
+extern	0x12e8270	textMainboardFanException
+extern	0x12e829c	textDetectedAIssueWithThePrint_2
+extern	0x12e82c8	textCurrentFileDoesNotSupportAuto
+extern	0x12e82f4	textAILiDARAnomaly
+extern	0x12e8320	textAILiDARCalibrationFailure
+extern	0x12e834c	textAILiDARAlignmentFailure
+extern	0x12e8378	textCurrentStorageSpaceUsageHasReached
+extern	0x12e83a4	textChamberTempTooHighCameraOff
+extern	0x12e83d0	textCavityCameraFailedToStartTry
+extern	0x12e83fc	textCurrentFileDoesNotSupportFlow
+extern	0x12e8428	textCurrentFilamentDoesNotSupportFlow
+extern	0x12e8454	textAutoPACalibrationImageAnomalyPrinting
+extern	0x12e8480	textAutoPACalibrationFailedPrintingWith_1
+extern	0x12e84ac	textFlowRatioCalibrationImageAnomalyPrinting
+extern	0x12e84d8	textFlowRatioCalibrationFailedPrintingWith
+extern	0x12e8504	textAutoPACalibrationFailedPrintingWith_2
+extern	0x12e8530	textCameraDetectedAsDirtyOrObstructed
+extern	0x12e855c	textAModelWarpingIssueHasBeen_2
+extern	0x12e8588	textModelFanSpeedDetectedToBe
+extern	0x12e85b4	textDetectedWasteChuteIsBlock
+extern	0x12e85e0	textPrinterSeemsToBePrintingWithout
+extern	0x12e860c	textNozzleCameraFailedToStartTry
+extern	0x12e8638	textTheLevelingSensorDataAbnormalPrinting
+extern	0x12e8664	textTheNozzleTemperatureIsBelowThe_2
+extern	0x12e8690	textHotbedFailedToReturnToThe
+extern	0x12e86bc	textMCUTaskSchedulingFailedPossiblyDue
+extern	0x12e86e8	textHotbedFailedToReachTheMaximum
+extern	0x12e8714	textUnableToObtainNozzleTemperatureThe
+extern	0x12e8740	textHotbedThermistorOpenCircuit
+extern	0x12e876c	textTheChamberThermistorMayBeOpen
+extern	0x12e8798	textTheMotherboardTemperatureIsAbnormal
+extern	0x12e87f0	textNozzleTemperatureExceedsLimitThermistorMay
+extern	0x12e881c	textHotbedThermistorShortCircuit
+extern	0x12e8848	textTheChamberThermistorMayBeShort
+extern	0x12e8874	textChamberHeaterFanAbnormalChamberHeating
+extern	0x12e8a84	textZAxisHomingTimeoutPossibleObstruction
+extern	0x12e8ab0	textPrintFileCommandParametersAreAbnormal
+extern	0x12e8b8c	textTheLevelingSensorMayEncounterHardware
+extern	0x12e8bb8	textTheLevelingSensorMayHaveAn
+extern	0x12e8be4	textChamberHeatingIssuePleaseEnsureThe
+extern	0x12e8cc0	textTheNozzleIsNotHeatingAs
+extern	0x12e8cec	textTheHeatBedIsNotHeating
+extern	0x12e8d18	textXAxisMotorDriveAbnormality
+extern	0x12e8d44	textYAxisMotorDriveAbnormality
+extern	0x12e8d70	textZAxisMotorDriveAbnormality
+extern	0x12e8d9c	textPrintFileIsCorrupted
+extern	0x12e8dc8	textXAxisHomingAbnormality
+extern	0x12e8df4	textYAxisHomingAbnormality
+extern	0x12e8e20	textZAxisHomingAbnormality
+extern	0x12e8e4c	textXAxisPrintCoordinatesOutOf
+extern	0x12e8e78	textYAxisPrintCoordinatesOutOf
+extern	0x12e8ea4	textZAxisPrintCoordinatesOutOf
+extern	0x12e8ed0	textZOffsetExceedsLimit
+extern	0x12e8efc	textBeltTensionModuleAbnormal
+extern	0x12e8f28	textAutoBeltTensionFailure
+extern	0x12e8f54	textBeltTensionModuleErrorRightSide_1
+extern	0x12e8f80	textBeltTensionModuleErrorLeftSide_1
+extern	0x12e8fac	textBeltTensionModuleErrorRightSide_2
+extern	0x12e8fd8	textBeltTensionModuleErrorLeftSide_2
+extern	0x12e9004	textBeltTensionModuleErrorPleaseTroubleshoot_1
+extern	0x12e9030	textBeltTensionModuleErrorPleaseTroubleshoot_2
+extern	0x12e905c	textBeltTensionTimeoutFailurePleaseTry_1
+extern	0x12e9088	textBeltTensionTimeoutFailurePleaseTry_2
+extern	0x12e90b4	textAbnormalBeltTensioningModuleRightBelt
+extern	0x12e90e0	textAbnormalBeltTensioningModuleLeftBelt
+extern	0x12e910c	textUnableToReadNozzleLevelingSensor
+extern	0x12e9138	textTheExtruderLevelingSensorMayBe
+extern	0x12e9164	textFailedToReturnToXYAxes
+extern	0x12e9190	textZAxisHomingIssueMayHave
+extern	0x12e91bc	textXYMotorXYMotorSpeedLimit_1
+extern	0x12e91e8	textXYMotorXYMotorSpeedLimit_2
+extern	0x12e9214	textZMotorZMotorSpeedLimit_1
+extern	0x12e9240	textZMotorZMotorSpeedLimit_2
+extern	0x12e926c	textEMotorExtruderSpeedLimitExceeded_1
+extern	0x12e9298	textEMotorExtruderSpeedLimitExceeded_2
+extern	0x12e92c4	textStepServoHardwareAbnormalPleaseTry
+extern	0x12e92f0	textStepServoHardwareAbnormalPrintPlate
+extern	0x12e931c	textAbnormalResistanceInTheAxisMovement
+extern	0x12e9348	textAbnormalResistanceUnderTheHotbedMotor
+extern	0x12e9374	textExtruderExtrusionAnomalyPossibleClogOr
+extern	0x12e94d4	textMotorMotorIdentificationErrorDetectedThe
+extern	0x12e9500	textExtruderMCUTemperatureIsTooHigh
+extern	0x12e952c	textAxisStepServoMotorInitializationError
+extern	0x12e9584	textNoCommunicationIssuePleaseTryAgain
+extern	0x12e95b0	textRetractIssueCheckForFilamentOr
+extern	0x12e95dc	textFeedIssueCheckForFilamentOr
+extern	0x12e9608	textCFSSystemError
+extern	0x12e9634	textFeedIssueFilamentMayBeStuck_1
+extern	0x12e9660	textFeedIssueFilamentMayBeBlocked
+extern	0x12e968c	textFeedIssueFilamentMayBeJammed
+extern	0x12e96b8	textFeedIssueFilamentMayBeStuck_2
+extern	0x12e96e4	textFilamentRunsOutPleaseRefill
+extern	0x12e9710	textCommandFailedCurrentScenarioDoesNot
+extern	0x12e973c	textCutterIssueCutterMightBeJammed
+extern	0x12e9768	textRFIDCannotBeReadPleaseManually
+extern	0x12e9794	textPTFETubeMayHaveDetachedFrom
+extern	0x12e97c0	textExtruderMayBeCloggedClickRetry
+extern	0x12e97ec	textTheFilamentBufferSignalIsAbnormal
+extern	0x12e9818	textFilamentMayTangledPleaseTryAgain
+extern	0x12e9844	textFilamentMayBeBrokenInCFS
+extern	0x12e9870	textRetractIssueFilamentCannotBeReturned
+extern	0x12e989c	textRetractIssueOtherFilamentsMayBe
+extern	0x12e98c8	textRetractIssueFilamentBufferFailurePlease
+extern	0x12e98f4	textFilamentDetectorTriggeredAbnormallyFilamentMay
+extern	0x12e9920	textCFSTemperatureAndHumiditySensorAbnormal
+extern	0x12e994c	textFilamentDetectedInTheExtruderAffecting
+extern	0x12e9978	textCutterCalibratFailedPleaseTryAgain
+extern	0x12e99a4	textCutterIssueTheCutterMayBe
+extern	0x12e99d0	textCFSFeedingMotorOverloadMaybeExcessive
+extern	0x12e99fc	textCFSEEPROMAbnormal
+extern	0x12e9a28	textCFSFilamentOdometryAbnormal
+extern	0x12e9a54	textCFSFilamentBufferAbnormal
+extern	0x12e9a80	textCFSLeftRFIDBoardAbnormal
+extern	0x12e9aac	textCFSRightRFIDBoardAbnormal
+extern	0x12e9ad8	textRetractIssueExtruderFilamentSensorAnomaly
+extern	0x12e9b04	textFeedIssueFilamentBufferFailurePlease
+extern	0x12e9b30	textFeedIssueFilamentFailedToExit
+extern	0x12e9b5c	textCutterNotDetected
+extern	0x12e9b88	textAbnormalHeatingInTheChamberStopped
+extern	0x12e9bb4	textHeatingTemperatureAboveTheMaximumIn
+extern	0x12e9be0	textChamberFanFaultStoppedPleaseCheck
+extern	0x12e9c0c	textTemperatureSensorFaultInTheChamber
+extern	0x12e9c38	textChamberFanFaultIsStoppedPlease
+extern	0x12e9c64	textIndependentDryingPowerDisconnectedPleaseCheck
+extern	0x12e9c90	textAutoDehumidifying
+extern	0x12e9cbc	textActiveDrying
+extern	0x12e9ce8	textL
+extern	0x12e9d14	textR
+extern	0x12e9dc4	textSystemErrorTryRestarting
+extern	0x12eaa24	textExtrusionOfRetractionInProgressUnable
+extern	0x12eab58	textRetry
+extern	0x12eb600	textRateUs
+extern	0x12eb62c	textAreYouSatisfiedWithThePrinted
+extern	0x12eb658	textYes
+extern	0x12eb684	textNo
+extern	0x12eb6b0	textSubmit
+extern	0x12eb6dc	textThanksForYourFeedback
+extern	0x12eb708	textWeAreGladYouAreSatisfied
+extern	0x12eb734	textFirstLayerIssue
+extern	0x12eb760	textPoorDetail
+extern	0x12eb78c	textFailedPrint
+extern	0x12eb7b8	textPoorPrintQuality
+extern	0x12eba20	textTheRFIDTagOfTheFilament
+extern	0x12ec188	pageBeforePrivacy
+extern	0x137a613	filamentSensorState
+extern	0x137a618	isFirstStart
+extern	0x137a629	hasCfs
+extern	0x137a62c	checkUpdateFlag
+extern	0x137a644	systemState
+extern	0x137aae4	uiStart
+extern	0x137ad94	checkVersionFlag
+extern	0x137ad98	checkCfsVersionFlag
+extern	0x1ab80bc	startSelftestUpload
+extern	0x1ab9724	isSideBarKeptOff
+extern	0x1ab9725	isSideBarBlocked
+extern	0x1ab9726	isBlockedBySettings
+extern	0x1ab9727	isBlockedByDialog
+extern	0x1ab9728	openErrors
+extern	0x1ab9730	shownError
+extern	0x1ab9acc	waitingGif
+extern	0x1ab9ad0	hasNewPrivacyPolicy
+extern	0x1ab9ad1	isWaiting
+extern	0x1ab9ad4	privacyUpdate
+extern	0x1ab9ad8	errorMsgbox
+extern	0x1ab9adc	errorPanel
+extern	0x1ab9ae0	errorTitle
+extern	0x1ab9ae4	errorPicture
+extern	0x1ab9ae8	errorText
+extern	0x1ab9aec	errorQrcode
+extern	0x1ab9af0	errorButton1
+extern	0x1ab9af4	errorButton2
+extern	0x1ab9af8	errorButton3
+extern	0x1ab9b00	questionActions
+extern	0x1ab9b08	msgboxClosed
+extern	0x1ab9b0c	waitingSince
+extern	0x1ab9b10	appraisedPrint
+extern	0x1ab9b14	appraisalMsgbox
+extern	0x1ab9b18	appraisalTitle
+extern	0x1ab9b1c	appraisalThanks
+extern	0x1ab9b20	appraisalReasons
+extern	0x1ab9b24	buttonYes
+extern	0x1ab9b28	labelYes
+extern	0x1ab9b2c	buttonNo
+extern	0x1ab9b30	labelNo
+extern	0x1ab9b34	buttonSubmit
+extern	0x1ab9b38	labelSubmit
+extern	0x1ab9b3c	reasons
+extern	0x1ab9b4c	completedMsgbox
+extern	0x1ab9b50	completedPicture
+extern	0x1ab9b54	completedTitle
+extern	0x1ab9b58	completedTime
+extern	0x1ab9b5c	completedUsed
+extern	0x1ab9b60	buttonPrintAgain
+extern	0x1ab9b64	completedOK
+extern	0x1ab9b68	labelRateUs
+extern	0x1ab9b6c	labelCompletedOK
+extern	0x1ab9b70	labelPrintAgain
+extern	0x1ab9b78	selectedPage
+extern	0x1ab9b7c	restartTimer
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x207a004	ui_Screen_SettingsKeyboard
+extern	0x207a038	ui_Screen_SettingsPassword
+extern	0x207a0a8	ui_Screen_SettingsWifiPanel
+extern	0x207a0e8	ui_Screen_SettingsSsid
+extern	0x207a280	questionLeft
+extern	0x207a284	sideBar
+extern	0x207a288	reportedPanel
+extern	0x207a28c	reportedOrder
+extern	0x207a290	maintenancePoint
+extern	0x207a298	labelReportedOK
+extern	0x207a29c	reportedMail
+extern	0x207a2a0	questionPanel
+extern	0x207a2a4	msgboxPicture
+extern	0x207a2a8	reportedTitle
+extern	0x207a2ac	questionRight
+extern	0x207a2b0	msgboxTimer
+extern	0x207a2b4	reportedPhoto
+extern	0x207a2b8	reportedQrcode
+extern	0x207a2bc	questionTitle
+extern	0x207a2c0	faultReported
+extern	0x207a2c4	widgetsMsgbox
+extern	0x207a2c8	msgboxPanel
+extern	0x207a2cc	questionText
+extern	0x207a2d0	waiting
+extern	0x207a2d4	reportedScan
+extern	0x207a2d8	labelQuestionLeft
+extern	0x207a2dc	msgboxText
+extern	0x207a2e4	reportedTime
+extern	0x207a2e8	labelQuestionRight
+extern	0x207a2ec	reportedOK
+extern	0x207a2f0	question

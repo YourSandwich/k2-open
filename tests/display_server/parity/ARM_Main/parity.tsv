@@ -1,0 +1,49 @@
+# programs/display_server/UserMain/ARM_Main.c against stock display-server 1.1.8.0, 0x288d08-0x2896c8.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ARM_Main/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/UserMain/ARM_Main.c
+func	0x288d08	0x288dcc	DumpBacktrace
+func	0x288dcc	0x288ec0	blackbox_handler
+func	0x288ec0	0x288fb0	CatchSignals
+func	0x288fb0	0x28900c	IsQuarterTurned
+func	0x28900c	0x2890c8	NowMs
+func	0x2890c8	0x289168	WatchLoop
+func	0x289168	0x289400	main
+func	0x289400	0x2895bc	InitDrivers
+func	0x2895bc	0x2895dc	EveryMinute
+func	0x2895dc	0x2896c8	custom_tick_get
+extern	0x13a98	ServerMessageLock
+extern	0x13ab4	ServerMessageUnlock
+extern	0x14330	ServerMessageStart
+extern	0x153ec	GetConfig
+extern	0x15428	WaitForDeviceModel
+extern	0x2572c	ServerMessageInit
+extern	0x259ac	ServerMessageRelease
+extern	0x44088	CustomInit
+extern	0xf83e8	StartDropbear
+extern	0x1cf018	fbdev_init
+extern	0x1cf200	fbdev_flush
+extern	0x1cf810	evdev_init
+extern	0x1cf9a4	evdev_read
+extern	0x1e0e8c	lv_init
+extern	0x259704	lv_disp_drv_init
+extern	0x2597e4	lv_disp_draw_buf_init
+extern	0x25984c	lv_disp_drv_register
+extern	0x25abe4	lv_indev_drv_init
+extern	0x25ac60	lv_indev_drv_register
+extern	0x25b268	lv_tick_inc
+extern	0x268c20	lv_timer_handler
+extern	0x268f7c	lv_timer_create
+extern	0x28988c	FileManagerInit
+extern	0x28b380	FileManagerMakeWorkDirs
+extern	0x28b890	FileManagerGetLogPath
+extern	0x294028	MemCheckStart
+extern	0x1d7f340	seenLoops
+extern	0x1d7f344	loops
+extern	0x1d7f348	drawBuffer
+extern	0x1d7f364	pixels1
+extern	0x1ef6364	pixels2
+extern	0x206d364	displayDriver
+extern	0x206d3c0	touchDriver
+extern	0x206d3e0	startMs
+extern	0x207a164	ui_Screen_Settings
