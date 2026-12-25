@@ -1,0 +1,57 @@
+# programs/master_server/Control/FaultCodeFilterManager.c against stock master-server 1.1.8.0, 0x99e28-0x9e470.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/FaultCodeFilterManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/FaultCodeFilterManager.c
+func	0x99e28	0x99ef0	AiModeName
+func	0x99ef0	0x9a054	AiModeFromName
+func	0x9a054	0x9a088	FaultFilterLock
+func	0x9a088	0x9a0bc	FaultFilterUnlock
+func	0x9a0bc	0x9a154	FaultFilterFindRule
+func	0x9a154	0x9a198	FaultFilterNowMs
+func	0x9a198	0x9a330	FaultFilterRecordConversion
+func	0x9a330	0x9a3d8	FaultFilterOriginalCode
+func	0x9a3d8	0x9a63c	FaultFilterTriggerMet
+func	0x9a63c	0x9a694	FaultFilterOnInteraction
+func	0x9a694	0x9a9ac	FaultCodeFilterManagerInit
+func	0x9a9ac	0x9aa98	FaultCodeFilterManagerDeinit
+func	0x9aa98	0x9ad10	FaultFilterShouldShow
+func	0x9ad10	0x9afa0	FaultFilterMarkProcessed
+func	0x9afa0	0x9b0c4	FaultCodeFilterManagerUpdateStatus
+func	0x9b0c4	0x9b24c	FaultFilterResetStatus
+func	0x9b24c	0x9b2b0	FaultFilterOnOtherMessage
+func	0x9b2b0	0x9b3a0	FaultFilterGetStatus
+func	0x9b3a0	0x9b488	FaultCodeFilterManagerResetRules
+func	0x9b488	0x9b66c	FaultCodeFilterManagerExpire
+func	0x9b66c	0x9b734	FaultCodeFilterManagerPowerCycled
+func	0x9b734	0x9b7c8	FaultCodeFilterManagerSelfRecovered
+func	0x9b7c8	0x9b85c	FaultCodeFilterManagerRetried
+func	0x9b85c	0x9b8d8	FaultCodeFilterManagerGetRecovery
+func	0x9b8d8	0x9b9f0	FaultCodeFilterManagerResetRule
+func	0x9b9f0	0x9bb30	FaultCodeFilterManagerSetRule
+func	0x9bb30	0x9c258	FaultFilterConvert
+func	0x9c258	0x9cba8	FaultCodeCheckForErrorManager
+func	0x9cba8	0x9d0c4	UpdateFilterFromDisControl
+func	0x9d0c4	0x9d580	UpdateFilterFromAppControl
+func	0x9d580	0x9da3c	UpdateFilterFromWebControl
+func	0x9da3c	0x9dd34	ProcessTriEndMessageForFilter
+func	0x9dd34	0x9e2e4	FaultFilterLogDebugInfo
+func	0x9e2e4	0x9e3ac	FaultCodeFilterManagerGetLastFault
+func	0x9e3ac	0x9e40c	FaultCodeFilterManagerSetAutoReset
+func	0x9e40c	0x9e470	FaultCodeFilterManagerGetAutoReset
+extern	0x197a8	pthread_mutex_lock
+extern	0x19d54	pthread_mutex_destroy
+extern	0x1a654	pthread_mutex_unlock
+extern	0x1a6e4	pthread_mutex_init
+extern	0xfa148	AppPrintSetFault
+extern	0x1a91f4	CountProtobufMessageFields
+extern	0x1ab038	app_control_print__unpack
+extern	0x1ab050	app_control_print__free_unpacked
+extern	0x1ab510	dis_control_print__unpack
+extern	0x1ab528	dis_control_print__free_unpacked
+extern	0x1acab0	web_control_print__unpack
+extern	0x1acac8	web_control_print__free_unpacked
+extern	0x1ad3e0	EventSignalInit
+extern	0x1af4e0	TimeUtilsCreate
+extern	0x1af55c	TimeUtilsDestroy
+extern	0x1d1458	faultRuleDefaults
+extern	0x24da68	filter

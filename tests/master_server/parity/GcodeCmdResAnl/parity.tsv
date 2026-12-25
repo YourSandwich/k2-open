@@ -1,0 +1,438 @@
+# Static parity table of programs/master_server/Control/GcodeCmdResAnl.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/GcodeCmdResAnl/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/GcodeCmdResAnl.c
+func	0x5f0b0	0x5f178	AiModeName
+func	0x5f178	0x5f2dc	AiModeFromName
+func	0x5f2dc	0x5f480	BoxUuidToText
+func	0x5f480	0x5f4b4	GcodeCmdResAnlSetQueryConfigfile
+func	0x5f4b4	0x5f4d8	GcodeCmdResAnlGetQueryConfigfile
+func	0x5f4d8	0x5f50c	GcodeCmdResAnlSetPowerLossCheck
+func	0x5f50c	0x5f530	GcodeCmdResAnlGetPowerLossCheck
+func	0x5f530	0x5f578	FanPwm
+func	0x5f578	0x5f68c	DropCommentMarks
+func	0x5f68c	0x5f934	ProcessWasteAiDetectResult
+func	0x5f934	0x5fa78	GcodeCmdResAnlGetFanPercent
+func	0x5fa78	0x5faa4	GcodeCmdResAnlResetLevelPoints
+func	0x5faa4	0x5fad8	GcodeCmdResAnlSetPidTime
+func	0x5fad8	0x5faf4	ClearResumeState
+func	0x5faf4	0x5fb1c	ClearPidResult
+func	0x5fb1c	0x5fb58	GcodeCmdResAnlSetImageRange
+func	0x5fb58	0x5fb90	GcodeCmdResAnlGetImageRange
+func	0x5fb90	0x5fbfc	SerialHandshake
+func	0x5fbfc	0x5fc44	SerialSelectFile
+func	0x5fc44	0x600a0	SerialStartPrint
+func	0x600a0	0x604fc	SerialPausePrint
+func	0x604fc	0x60958	SerialResumePrint
+func	0x60958	0x60dc8	SerialStopPrint
+func	0x60dc8	0x60e14	SerialParkHead
+func	0x60e14	0x60e60	SerialBreakContinue
+func	0x60e60	0x612bc	SerialStopTempHeating
+func	0x612bc	0x61718	SerialReturnHome
+func	0x61718	0x61b74	SerialControlXyzMove
+func	0x61b74	0x62004	SerialSetAxisRecoup
+func	0x62004	0x62494	SerialSetHomeOffset
+func	0x62494	0x628f0	SerialMotorLock
+func	0x628f0	0x62d4c	SerialMotorUnlock
+func	0x62d4c	0x631dc	SerialSetNozzleTemp
+func	0x631dc	0x6366c	SerialSetBedTemp
+func	0x6366c	0x63ac8	SerialOpenFan
+func	0x63ac8	0x63f24	SerialStopFan
+func	0x63f24	0x64380	SerialAbsolutePositioning
+func	0x64380	0x647dc	SerialRelativePositioning
+func	0x647dc	0x64d88	SerialAutoLevel
+func	0x64d88	0x65218	SerialSetHotendPid
+func	0x65218	0x656a8	SerialSetBedPid
+func	0x656a8	0x65b04	SerialResetDevice
+func	0x65b04	0x65c08	SerialResetDeviceSave
+func	0x65c08	0x66098	SerialSetStepValue
+func	0x66098	0x66528	SerialSetMaxAcceleration
+func	0x66528	0x669b8	SerialSetMaxSpeed
+func	0x669b8	0x66e48	SerialSetMaxJerk
+func	0x66e48	0x672d8	SerialSetMaterialDetect
+func	0x672d8	0x67768	SerialSetPowerLossSwitch
+func	0x67768	0x67bf8	SerialSetPrintSpeed
+func	0x67bf8	0x68054	SerialSetCrTouch
+func	0x68054	0x68274	SerialHotendAutoPid
+func	0x68274	0x68494	SerialBedAutoPid
+func	0x68494	0x688f0	SerialSaveConfig
+func	0x688f0	0x68994	SerialInsertFilament
+func	0x68994	0x689dc	SerialCxswGetPrintStatus
+func	0x689dc	0x68df8	SerialCxswGetDeviceInfo
+func	0x68df8	0x68e40	SerialCxswSetOffsetAndTime
+func	0x68e40	0x68e88	SerialCxswSetPrintFileInfo
+func	0x68e88	0x691e8	SerialCxswGetPowerLoss
+func	0x691e8	0x69230	SerialCxswStopPrint
+func	0x69230	0x69278	SerialCxswPauseResume
+func	0x69278	0x692c0	SerialCxswStartAutoRecoup
+func	0x692c0	0x695d4	SerialCxswGetLevelPoints
+func	0x695d4	0x69ad0	SerialCxswSetLevelPoints
+func	0x69ad0	0x69b18	SerialCxswSetActivelyAcquire
+func	0x69b18	0x69d98	GcodeCmdResAnlSerialTemps
+func	0x69d98	0x69e0c	KeepGcodeFile
+func	0x69e0c	0x69f1c	KeepGcodeFileOrDir
+func	0x69f1c	0x6a040	CompareChangeTime
+func	0x6a040	0x6a164	CompareSize
+func	0x6a164	0x6a288	CompareMode
+func	0x6a288	0x6a3d4	ComparePlateNumber
+func	0x6a3d4	0x6a9c0	WriteGcodeFileInfo
+func	0x6a9c0	0x6abcc	GcodeCmdResAnlListGcodeFiles
+func	0x6abcc	0x6b0d8	SerialGetGcodeFile
+func	0x6b0d8	0x6b140	SerialGetGcodeFileImage
+func	0x6b140	0x6b188	SerialGetGcodeFilePhoto
+func	0x6b188	0x6ba00	SerialGetPosition
+func	0x6ba00	0x6bc90	ReadHotendPid
+func	0x6bc90	0x6bf20	ReadBedPid
+func	0x6bf20	0x6c1c8	ReadAxisRecoup
+func	0x6c1c8	0x6c470	ReadHomeOffset
+func	0x6c470	0x6c718	ReadStepValue
+func	0x6c718	0x6c9a4	ReadMaxAcceleration
+func	0x6c9a4	0x6cc30	ReadMaxSpeed
+func	0x6cc30	0x6ced8	ReadMaxJerk
+func	0x6ced8	0x6cfac	ReadPowerLossSwitch
+func	0x6cfac	0x6d09c	ReadMaterialDetectSwitch
+func	0x6d09c	0x6d380	ReadLevelPoints
+func	0x6d380	0x6d574	SerialAdvanceSet
+func	0x6d574	0x6d68c	SerialGetPrintSpeed
+func	0x6d68c	0x6dab0	SerialPrintProgress
+func	0x6dab0	0x6db4c	SerialAutoPrintSendGcode
+func	0x6db4c	0x6ebfc	GcodeCmdResAnlSerialReplySwitch
+func	0x6ebfc	0x6ec70	GcodeCmdResAnlSerialPrintLine
+func	0x6ec70	0x6ed44	GcodeCmdResAnlSerialLineRequest
+func	0x6ed44	0x6ede0	GcodeCmdResAnlSerialLineRepeat
+func	0x6ede0	0x6efdc	GcodeCmdResAnlSerialPrintDone
+func	0x6efdc	0x6f558	GcodeCmdResAnlSerialAutoReport
+func	0x6f558	0x6f778	GcodeCmdResAnlSerialAutoLevelProgress
+func	0x6f778	0x6fd54	GcodeCmdResAnlSerialAutoPidProgress
+func	0x6fd54	0x6fee8	GcodeCmdResAnlSerialWaitResume
+func	0x6fee8	0x6ff54	GcodeCmdResAnlSerialWaitFilament
+func	0x6ff54	0x70038	GcodeCmdResAnlSerialWaitHeat
+func	0x70038	0x700a4	GcodeCmdResAnlSerialBoardStart
+func	0x700a4	0x70110	GcodeCmdResAnlSerialBoardHalt
+func	0x70110	0x70840	GcodeCmdResAnlClassifyFault
+func	0x70840	0x70a60	GcodeCmdResAnlAnswerResonance
+func	0x70a60	0x70c80	GcodeCmdResAnlAnswerBeltTension
+func	0x70c80	0x70ea0	GcodeCmdResAnlAnswerCutter
+func	0x70ea0	0x710c0	GcodeCmdResAnlAnswerZCalibrate
+func	0x710c0	0x712e0	GcodeCmdResAnlAnswerBoxRetry
+func	0x712e0	0x71500	GcodeCmdResAnlAnswerAutoLevel
+func	0x71500	0x7170c	AnswerQuietMode
+func	0x7170c	0x71770	GcodeCmdResAnlEndDevState
+func	0x71770	0x725fc	GcodeCmdResAnlProcessGcodeResponse
+func	0x725fc	0x7287c	GcodeCmdResAnlSendPrintFilePath
+func	0x7287c	0x72f3c	GcodeCmdResAnlPrintState
+func	0x72f3c	0x73318	GcodeCmdResAnlKlipperState
+func	0x73318	0x734a8	GcodeCmdResAnlUpdatePrintEstimate
+func	0x734a8	0x73efc	ReadRfid
+func	0x73efc	0x74f40	ReadBoxSlots
+func	0x74f40	0x75b00	ReadBoxUnit
+func	0x75b00	0x75b64	ParseBoxText
+func	0x75b64	0x75cb4	UsedSlotMap
+func	0x75cb4	0x75e18	IsSlotUnused
+func	0x75e18	0x760bc	GcodeCmdResAnlUpdateSlotMap
+func	0x760bc	0x7674c	ParseMaterial
+func	0x7674c	0x76804	KeepBoxText
+func	0x76804	0x76dd8	GcodeCmdResAnlKeepBoxObject
+func	0x76dd8	0x76e28	GcodeCmdResAnlParseMaterial
+func	0x76e28	0x772ec	ParseRackMaterial
+func	0x772ec	0x7736c	GcodeCmdResAnlParseRackMaterial
+func	0x7736c	0x7c06c	GcodeCmdResAnlProcessStatusUpdate
+func	0x7c06c	0x7c470	KlipperInfo
+func	0x7c470	0x7c56c	KlipperShakehands
+func	0x7c56c	0x7c8b4	KlipperObjectsList
+func	0x7c8b4	0x7c920	KlipperPrintStats
+func	0x7c920	0x7c994	KlipperConfigfile
+func	0x7c994	0x7cf14	KlipperStartPrint
+func	0x7cf14	0x7d3d0	KlipperPausePrint
+func	0x7d3d0	0x7d88c	KlipperResumePrint
+func	0x7d88c	0x7dd48	KlipperStopPrint
+func	0x7dd48	0x7e204	KlipperEndPrintPoint
+func	0x7e204	0x7e7b8	KlipperGsensorExist
+func	0x7e7b8	0x7e9f4	KlipperBoxSensors
+func	0x7e9f4	0x7eeb0	KlipperExcludeObject
+func	0x7eeb0	0x7f36c	KlipperMaintainPara
+func	0x7f36c	0x7f828	KlipperHardwareConfig
+func	0x7f828	0x7f998	KlipperMeshInfo
+func	0x7f998	0x7ff3c	KlipperUpdateMesh
+func	0x7ff3c	0x7ffe0	KlipperPrintFirstLayer
+func	0x7ffe0	0x80128	KlipperCheckContinuePrint
+func	0x80128	0x801a4	KlipperCancelContinuePrint
+func	0x801a4	0x80660	KlipperStopTempHeating
+func	0x80660	0x80b28	KlipperReturnHome
+func	0x80b28	0x80fe8	KlipperControlXyzMove
+func	0x80fe8	0x814a8	KlipperAssistLevelMove
+func	0x814a8	0x81964	KlipperSetAxisRecoup
+func	0x81964	0x81e20	KlipperSetHomeOffset
+func	0x81e20	0x822dc	KlipperMotorLock
+func	0x822dc	0x82798	KlipperMotorUnlock
+func	0x82798	0x82c54	KlipperSetNozzleTemp
+func	0x82c54	0x83110	KlipperSetBedTemp
+func	0x83110	0x835cc	KlipperOpenFan
+func	0x835cc	0x83a88	KlipperStopFan
+func	0x83a88	0x83f44	KlipperLightValue
+func	0x83f44	0x84400	KlipperStopAllHeating
+func	0x84400	0x848bc	KlipperAbsolutePositioning
+func	0x848bc	0x84d78	KlipperRelativePositioning
+func	0x84d78	0x84e38	KlipperAutoLevelEnd
+func	0x84e38	0x852f4	KlipperSetHotendPid
+func	0x852f4	0x857b0	KlipperSetBedPid
+func	0x857b0	0x85c6c	KlipperResetDevice
+func	0x85c6c	0x86128	KlipperSetMaxAcceleration
+func	0x86128	0x865e4	KlipperSetMaxSpeed
+func	0x865e4	0x86aa0	KlipperSetMaxJerk
+func	0x86aa0	0x86f5c	KlipperSetMaxCorner
+func	0x86f5c	0x87418	KlipperSetPressureAdvance
+func	0x87418	0x878d4	KlipperSetSmoothTime
+func	0x878d4	0x87d90	KlipperEnablePressureAdvance
+func	0x87d90	0x87ec4	KlipperResetDeviceSave
+func	0x87ec4	0x88380	KlipperSetMaterialDetect
+func	0x88380	0x8883c	KlipperSetPowerLossSwitch
+func	0x8883c	0x88cf8	KlipperSetPrintSpeed
+func	0x88cf8	0x891b4	KlipperSetPrintFlow
+func	0x891b4	0x89670	KlipperSetCrTouch
+func	0x89670	0x89b2c	KlipperRunGcodeMacro
+func	0x89b2c	0x89bd0	KlipperSetConsoleControl
+func	0x89bd0	0x89e8c	KlipperHotendAutoPid
+func	0x89e8c	0x8a148	KlipperBedAutoPid
+func	0x8a148	0x8a604	KlipperSaveConfig
+func	0x8a604	0x8a690	KlipperListEndpoints
+func	0x8a690	0x8a874	KlipperSubscribe
+func	0x8a874	0x8a900	KlipperRegisterRemoteMethod
+func	0x8a900	0x8ade4	KlipperRestartKlipper
+func	0x8ade4	0x8b360	KlipperFirmwareRestart
+func	0x8b360	0x8b418	KlipperResonanceTest
+func	0x8b418	0x8b4d0	KlipperBeltTension
+func	0x8b4d0	0x8b588	KlipperCutterCalibrate
+func	0x8b588	0x8b640	KlipperDoubleZCalibrate
+func	0x8b640	0x8b700	KlipperMotorError
+func	0x8b700	0x8b7d8	KlipperMotorModify
+func	0x8b7d8	0x8b8b0	KlipperMotorDevUuid
+func	0x8b8b0	0x8b960	KlipperRetryMaterialBox
+func	0x8b960	0x8be44	KlipperClearMaterialBox
+func	0x8be44	0x8c328	KlipperRetryMotor
+func	0x8c328	0x8c3d0	KlipperSetQuietMode
+func	0x8c3d0	0x8c9cc	KlipperGetMcuVersion
+func	0x8c9cc	0x8ce88	KlipperMultiColorMatch
+func	0x8ce88	0x8d344	KlipperRefreshMaterial
+func	0x8d344	0x8d3cc	KlipperRefreshMaterialAll
+func	0x8d3cc	0x8d888	KlipperCfsSet
+func	0x8d888	0x8dd44	KlipperSetAiControlPrefer
+func	0x8dd44	0x8e200	KlipperModifyFilament
+func	0x8e200	0x8e248	KlipperBoxManualMaterial
+func	0x8e248	0x8e290	KlipperBoxMeasuring
+func	0x8e290	0x8e74c	KlipperBoxMoveToSafePos
+func	0x8e74c	0x8f224	GcodeCmdResAnlReplySwitch
+func	0x8f224	0x8f350	GcodeCmdResAnlProcessNotification
+func	0x8f350	0x8f490	GcodeCmdResAnlGetPrintLayers
+func	0x8f490	0x8f640	GcodeCmdResAnlGetCurrentLayer
+func	0x8f640	0x8f808	GcodeCmdResAnlGetPrintProgress
+func	0x8f808	0x8fa00	GcodeCmdResAnlGetRemainTime
+func	0x8fa00	0x8fa68	GcodeCmdResAnlGetPrintSpeed
+func	0x8fa68	0x8fc40	GcodeCmdResAnlGetFlowRate
+func	0x8fc40	0x8fea4	GcodeCmdResAnlReadHistoryRecord
+extern	0x1a3e4	alphasort
+extern	0x26b08	ConfigAnlGetExtruder
+extern	0x28e9c	ConfigAnlParseConfigfile
+extern	0x2af00	gcode_cmd_res__pack
+extern	0x2b11c	axis_para__pack
+extern	0x2b8d4	cur_mcu_version__init
+extern	0x2bb90	cur_mcu_version_list__pack
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x368d8	SaveFileGetPowerLossPrefer
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x386f8	SaveFileGetHistoryRecords
+extern	0x38dac	SaveFileFreeHistoryRecords
+extern	0x3c514	SaveFileRackMaterialToJson
+extern	0x3c638	SaveFileBoxMaterialToJson
+extern	0x3c6e0	SaveFileSaveMaterialModifyInfo
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ebf8	ShareStateSetNozzleDiameterReady
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3ecc4	ShareStateSetKlipperReady
+extern	0x3ed08	ShareStateSetConfigReady
+extern	0x3eec0	ShareStateSetDeviceStatus
+extern	0x3f004	ShareStateSetNozzleTemp
+extern	0x3f05c	ShareStateSetNozzleTarget
+extern	0x3f0ac	ShareStateSetNozzlePower
+extern	0x3f104	ShareStateSetExtruderTemperatureWait
+extern	0x3f148	ShareStateSetBedTemp
+extern	0x3f1a0	ShareStateSetBedTarget
+extern	0x3f1f0	ShareStateSetBedPower
+extern	0x3f248	ShareStateSetBedTemperatureWait
+extern	0x3f28c	ShareStateSetChamberHeaterTemp
+extern	0x3f2e4	ShareStateSetChamberTarget
+extern	0x3f33c	ShareStateSetChamberPower
+extern	0x3f394	ShareStateSetChamberTemp
+extern	0x3f3ec	ShareStateSetFanState
+extern	0x3f43c	ShareStateSetFanSpeed
+extern	0x3f48c	ShareStateSetFanPercentage
+extern	0x3f4dc	ShareStateSetMotorReady
+extern	0x3f5a8	ShareStateSetPauseStatus
+extern	0x3f6d8	ShareStateSetPrintSpeed
+extern	0x3f71c	ShareStateSetPrintFlow
+extern	0x3f760	ShareStateSetRealTimeSpeed
+extern	0x3f7a4	ShareStateSetRealTimeFlow
+extern	0x3f7e8	ShareStateSetPrintTime
+extern	0x3f82c	ShareStateSetRemainTime
+extern	0x3f870	ShareStateSetFilamentUsed
+extern	0x3f8b4	ShareStateSetPrintProgress
+extern	0x3f8f8	ShareStateSetCurrentLayer
+extern	0x3f93c	ShareStateSetLayerCount
+extern	0x3fbe4	ShareStateSetLivePosition
+extern	0x3fc38	ShareStateSetPosition
+extern	0x3fc8c	ShareStateSetHomed
+extern	0x3fce0	ShareStateSetAutoLevelProgress
+extern	0x3fd24	ShareStateSetAutoPidProgress
+extern	0x3fd68	ShareStateSetKlipperStatus
+extern	0x3fdb4	ShareStateSetKlipperPrint
+extern	0x3feb8	ShareStateSetQmodeFlag
+extern	0x40130	ShareStateSetBeltCurTension
+extern	0x40180	ShareStateSetCutState
+extern	0x401d0	ShareStateSetCutPosX
+extern	0x40220	ShareStateSetPresState
+extern	0x40270	ShareStateSetPresData
+extern	0x402cc	ShareStateSetZEndstopPin
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x40404	ShareStateClearPowerLossFile
+extern	0x406dc	ShareStateGetColorMatchRefresh
+extern	0x40700	ShareStateSetColorMatchRefresh
+extern	0x411b0	ShareStatePlayAudio
+extern	0x44544	cfs_box_status_changed
+extern	0x44a50	cfs_slot_changed
+extern	0x44bb0	cfs_slots_report_all
+extern	0x455d0	DataTrackingCfsMarkFeedFailed
+extern	0x4c4d4	AiDetectParseLoadAi
+extern	0x4c9a0	AiDetectLogLoadAi
+extern	0x4cfd0	AiDetectWaste
+extern	0x4eef0	DataTrackingPrintControlResumed
+extern	0x4fb34	DataTrackingPrintControlPause
+extern	0x4fca0	DataTrackingPrintControlCancel
+extern	0x4fe00	DataTrackingPrintControlError
+extern	0x4ff64	DataTrackingPrintControlKlipperLost
+extern	0x50fdc	PastaDetectV2GetPaused
+extern	0x52498	SocketKlipperDisconnect
+extern	0x9e7e0	MaterialDetectSetBoxEnable
+extern	0x9e85c	MaterialDetectSetBoxStatus
+extern	0x9e8f8	MaterialDetectSetStatus
+extern	0x9ea0c	MaterialDetectPrintStart
+extern	0xa32f4	MultiColorControlRequestMatch
+extern	0xa38bc	PrintControlClearSerialPending
+extern	0xa38e0	PrintControlSendGcode
+extern	0xa3a60	PrintControlQueueGcode
+extern	0xa3d90	PrintControlQueueGcodeSecond
+extern	0xa40c8	PrintControlDropQueuedTypes
+extern	0xa41fc	PrintControlClearSendList
+extern	0xa5380	PrintControlGetThumbnail
+extern	0xa85ec	PrintControlWriteMsg
+extern	0xa8b58	PrintControlSetFileSum
+extern	0xa8e18	PrintControlGetFileSum
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xaa25c	PrintControlFlushRequests
+extern	0xab544	EmptyPrintDetectStart
+extern	0xab6c8	EmptyPrintDetectSetPos
+extern	0xab7c4	EmptyPrintDetectSetMileage
+extern	0xab8a8	EmptyPrintDetectSetBoxId
+extern	0xab93c	EmptyPrintDetectSetUseUp
+extern	0xab9b8	EmptyPrintDetectGetBoxId
+extern	0xac570	AppModeAutoPrintSendNext
+extern	0xac68c	AppModeAutoPrintSendLine
+extern	0xb00e8	GcodeManagerIsUnpackedDir
+extern	0xb54ac	GcodeManagerRecheckNozzle
+extern	0xdc004	AppFuncModuleReset
+extern	0xe49d8	DataTrackingKey701Proc
+extern	0xe4c2c	DataTrackingPrintStart
+extern	0xe4f68	DataTrackingKey710
+extern	0xe5094	DataTrackingMotorError
+extern	0xe52e4	DataTrackingClearMotorCache
+extern	0xe5310	DataTrackingRequestMotorParam
+extern	0xe5360	DataTrackingRequestMotorUuid
+extern	0xe53b0	DataTrackingUpdataKey713
+extern	0xe56a4	DataTrackingUpdataKey703
+extern	0xe5bac	DataTrackingSendKey714
+extern	0xe8540	ControllerLoadingInProgress
+extern	0xee714	ControllerWriteObjectShm
+extern	0xee758	ControllerReadObjectShm
+extern	0xee790	ControllerWriteMaterialShm
+extern	0xee7d4	ControllerReadMaterialShm
+extern	0xee80c	ControllerWriteMaintainShm
+extern	0xee850	ControllerReadMaintainShm
+extern	0xee888	ControllerReportPowerLossFile
+extern	0xf133c	DataTrackingPrintLifecyclePrintStarted
+extern	0xf168c	DataTrackingPrintLifecycleLayer
+extern	0xf1bc0	DataTrackingPrintLifecycleBoxFault
+extern	0xf1d94	DataTrackingPrintLifecycleCompleted
+extern	0xf2330	AppPrintSetDevMode
+extern	0xf237c	AppPrintGetDevMode
+extern	0xf23bc	AppPrintSetDevState
+extern	0xf2400	AppPrintGetDevState
+extern	0xf26bc	AppPrintSetHandshakePending
+extern	0xf8200	AppPrintQueryObjects
+extern	0xf826c	AppPrintQueryConfigfile
+extern	0xf909c	AppPrintReportPowerLoss
+extern	0xf9498	AppPrintStartupBatch
+extern	0xfa148	AppPrintSetFault
+extern	0xfeed4	AppPrintOnResume
+extern	0xfff54	AppPrintCaptureScreen
+extern	0xfffec	AppPrintGetPhotoInterval
+extern	0x100120	AppPrintCleanLayerImages
+extern	0x19fee0	multicolor_add_task
+extern	0x1a5074	FileManagerGetMaterialBoxInfoPath
+extern	0x1a5098	FileManagerGetMaterialDatabasePath
+extern	0x1a50c8	FileManagerGetTmpCrealityPath
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a51a0	FileManagerGetMntSDCARDPath
+extern	0x1a5644	FileManagerGetKlipperRestartCmd
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7c90	SystemCmdEndsWith
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1aadd8	multi_gsensor__pack
+extern	0x1ab598	auto_pid_result__pack
+extern	0x1ab690	report_auto_level_res__pack
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1b2cb0	lstat
+extern	0x1b606c	gcode_cmd_res__descriptor
+extern	0x1b61a4	axis_para__descriptor
+extern	0x1b66cc	cur_mcu_version_list__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x2047cc	power_loss_prefer__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x204c10	pid_info__descriptor
+extern	0x204f10	multi_gsensor__descriptor
+extern	0x2054d4	auto_pid_result__descriptor
+extern	0x205588	report_auto_level_res__descriptor
+extern	0x205868	history_record_list__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x23f18c	queryConfigfile
+extern	0x23f18d	powerLossCheck
+extern	0x23f190	slotNames
+extern	0x24d9c0	serialReplyHandled
+extern	0x24d9c4	imageRange
+extern	0x24d9d0	pidTime
+extern	0x24d9d4	curAutoPidResult
+extern	0x24d9e0	levelPointCount
+extern	0x24d9e4	aiPhotoInterval
+extern	0x24d9e8	lastVender
+extern	0x24d9f8	materialFileLock
+extern	0x24da10	boxTextLock
+extern	0x24da28	scanPath
+extern	0x24da2c	steps
+extern	0x24da30	started
+extern	0x24da34	lastTime
+extern	0x24da40	lastUsed
+extern	0x24da48	flow
+extern	0x24da50	maxFlow
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle
