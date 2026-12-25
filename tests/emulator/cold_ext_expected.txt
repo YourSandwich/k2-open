@@ -1,0 +1,39 @@
+# run_c_check.py's print for run (a), arms AS (stock's images, cold_ext, ref -) and AO (ours, cold_ext, ref AS), on
+# mot_022's map, written before either arm ran (FRAME's label since, with the judge's delivery gate); <t> masks RESET's
+# two times, <n> WRITES' two counts, each a count of 1 or more: any other difference, or another line count, fails.
+IMAGE AS mot81 92ff31301827406519ccad899125aa7895eeaefef240713b5543011bb7675826 PASS
+IMAGE AS mot82 92ff31301827406519ccad899125aa7895eeaefef240713b5543011bb7675826 PASS
+IMAGE AS mot83 92ff31301827406519ccad899125aa7895eeaefef240713b5543011bb7675826 PASS
+IMAGE AS mot84 92ff31301827406519ccad899125aa7895eeaefef240713b5543011bb7675826 PASS
+IMAGE AS mote 67b364a627c1609727a8add8237ed8e602326997af1866b34f88c7412198b3f7 PASS
+FRAME AS f7ff04000b00cf as written by the host PASS
+STORE AS mote 0x20001ec0 0x8567 PASS
+RESET AS mote PASS  (0xCCCC <t> s past Tf, expired <t> s past Tf)
+QUIET AS mot81 PASS
+QUIET AS mot82 PASS
+QUIET AS mot83 PASS
+QUIET AS mot84 PASS
+IMAGE AO mot81 0f12a6bdb89a8654723e73710f87b0fdfedaddd589c988315d7134c73b035f04 PASS
+IMAGE AO mot82 0f12a6bdb89a8654723e73710f87b0fdfedaddd589c988315d7134c73b035f04 PASS
+IMAGE AO mot83 0f12a6bdb89a8654723e73710f87b0fdfedaddd589c988315d7134c73b035f04 PASS
+IMAGE AO mot84 0f12a6bdb89a8654723e73710f87b0fdfedaddd589c988315d7134c73b035f04 PASS
+IMAGE AO mote 3c5e8cc9c90498556d202bca9fcc5a6105acfc88044fac6931d76bd19459decd PASS
+FRAME AO f7ff04000b00cf as written by the host PASS
+STORE AO mote 0x20001ec0 0x8567 PASS
+RESET AO mote PASS  (0xCCCC <t> s past Tf, expired <t> s past Tf)
+QUIET AO mot81 PASS
+QUIET AO mot82 PASS
+QUIET AO mot83 PASS
+QUIET AO mot84 PASS
+WRITES AO mot81 <n> against AS <n> PASS
+WRITES AO mot82 <n> against AS <n> PASS
+WRITES AO mot83 <n> against AS <n> PASS
+WRITES AO mot84 <n> against AS <n> PASS
+WRITES AO mote <n> against AS <n> PASS
+FLASH AO mot81 against AS PASS
+FLASH AO mot82 against AS PASS
+FLASH AO mot83 against AS PASS
+FLASH AO mot84 against AS PASS
+FLASH AO mote against AS PASS
+run_c_check: lines 34, PASS 34, FAIL 0, UNDECIDED 0
+run_c_check exit 0
