@@ -1,0 +1,9 @@
+# programs/camera/ai_capture/nv21_to_bmp.c against stock libai_capture.so 1.1.8.0, 0x777c-0x7f38.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/nv21_to_bmp.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/nv21_to_bmp.c
+func	0x777c	0x78c4	fill_headers
+func	0x78c4	0x79b4	write_bmp
+func	0x79b4	0x7a0c	get_file_size
+func	0x7a0c	0x7f38	convert_nv21_to_bmp
+extern	0x7f38	stat

@@ -1,0 +1,15 @@
+# programs/camera/ai_capture/g2d_interface.c against stock ai_capture 1.1.8.0, 0x15dd8-0x16a6c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/g2d_interface.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/g2d_interface.c
+bss	0x2910c
+func	0x15dd8	0x15e44	g2d_init
+func	0x15e44	0x15e9c	g2d_exit
+func	0x15e9c	0x16024	g2d_ext_fill
+func	0x16024	0x163d0	g2d_base_blt
+func	0x163d0	0x16780	g2d_base_bld
+func	0x16780	0x167bc	g2d_ext_bld_alpha
+func	0x167bc	0x167f8	g2d_ext_rotate
+func	0x167f8	0x1682c	g2d_ext_blt_conver
+func	0x1682c	0x16a6c	g2d_format_conver
+extern	0x16df4	mem_flush_cache

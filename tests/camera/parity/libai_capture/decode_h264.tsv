@@ -1,0 +1,17 @@
+# programs/camera/ai_capture/decode_h264.c against stock libai_capture.so 1.1.8.0, 0x52d8-0x66f4.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/decode_h264.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/decode_h264.c
+func	0x52d8	0x533c	CdcMemOpen
+func	0x533c	0x539c	CdcMemClose
+func	0x539c	0x540c	CdcMemFlushCache
+func	0x540c	0x5484	GetNowUs
+func	0x5484	0x56f4	initDecoder
+func	0x56f4	0x5924	DecodeThread
+func	0x5924	0x5b5c	savePicture
+func	0x5b5c	0x5d74	displayPictureThreadFunc
+func	0x5d74	0x6170	parserThreadFunc
+func	0x6170	0x62d8	init_params
+func	0x62d8	0x6338	uninit_params
+func	0x6338	0x65b4	ChannelThread
+func	0x65b4	0x66f4	decode_h264_to_nv21

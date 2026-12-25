@@ -1,0 +1,21 @@
+# programs/camera/ai_capture/decode_h264.c against stock ai_capture 1.1.8.0, 0x149bc-0x15dd8.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/decode_h264.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/decode_h264.c
+func	0x149bc	0x14a20	CdcMemOpen
+func	0x14a20	0x14a80	CdcMemClose
+func	0x14a80	0x14af0	CdcMemFlushCache
+func	0x14af0	0x14b68	GetNowUs
+func	0x14b68	0x14dd8	initDecoder
+func	0x14dd8	0x15008	DecodeThread
+func	0x15008	0x15240	savePicture
+func	0x15240	0x15458	displayPictureThreadFunc
+func	0x15458	0x15854	parserThreadFunc
+func	0x15854	0x159bc	init_params
+func	0x159bc	0x15a1c	uninit_params
+func	0x15a1c	0x15c98	ChannelThread
+func	0x15c98	0x15dd8	decode_h264_to_nv21
+extern	0x13b1c	RawParserOpen
+extern	0x13be8	RawParserClose
+extern	0x146cc	RawParserRead
+extern	0x1493c	RawParserPrefetch

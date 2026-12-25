@@ -1,0 +1,18 @@
+# programs/camera/ai_capture/nv21_to_bmp.c against stock ai_capture 1.1.8.0, 0x16e60-0x1761c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/nv21_to_bmp.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/nv21_to_bmp.c
+func	0x16e60	0x16fa8	fill_headers
+func	0x16fa8	0x17098	write_bmp
+func	0x17098	0x170f0	get_file_size
+func	0x170f0	0x1761c	convert_nv21_to_bmp
+extern	0x12d0c	ai_get_main_filename
+extern	0x15dd8	g2d_init
+extern	0x15e44	g2d_exit
+extern	0x1682c	g2d_format_conver
+extern	0x16a6c	mem_init
+extern	0x16ae8	mem_exit
+extern	0x16b5c	mem_palloc
+extern	0x16bcc	mem_pfree
+extern	0x16c34	mem_va2pa
+extern	0x1767c	stat

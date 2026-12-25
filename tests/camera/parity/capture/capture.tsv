@@ -1,0 +1,7 @@
+# programs/camera/capture/capture.c against stock capture 1.1.8.0, 0x1092c-0x10fb4.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/capture/capture.tsv
+stock	usr/bin/capture	616808bf4eeaa859e06206df415ccf863b59f3fd3199a8a039204ab8d4c48042
+source	programs/camera/capture/capture.c
+func	0x1092c	0x10a38	checkThePid
+func	0x10a38	0x10abc	usage
+func	0x10abc	0x10fb4	main

@@ -1,0 +1,15 @@
+# programs/camera/ai_capture/ai_snapshot.c against stock libai_capture.so 1.1.8.0, 0x2350-0x3628.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/ai_snapshot.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/ai_snapshot.c
+func	0x2350	0x2394	my_error_exit
+func	0x2394	0x24a0	checkThePid
+func	0x24a0	0x2510	is_debug_image
+func	0x2510	0x2580	is_group_image
+func	0x2580	0x26fc	next_debug_number
+func	0x26fc	0x2878	next_group_number
+func	0x2878	0x2a54	keep_debug_image
+func	0x2a54	0x2e14	check_group_image
+func	0x2e14	0x34cc	ai_snapshot
+func	0x34cc	0x354c	usage
+func	0x354c	0x3628	main

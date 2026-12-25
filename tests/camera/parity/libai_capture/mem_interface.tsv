@@ -1,0 +1,14 @@
+# programs/camera/ai_capture/mem_interface.c against stock libai_capture.so 1.1.8.0, 0x7388-0x777c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/mem_interface.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/mem_interface.c
+bss	0x1910c
+func	0x7388	0x7404	mem_init
+func	0x7404	0x7478	mem_exit
+func	0x7478	0x74e8	mem_palloc
+func	0x74e8	0x7550	mem_pfree
+func	0x7550	0x75c0	mem_va2pa
+func	0x75c0	0x7630	mem_pa2va
+func	0x7630	0x76a0	mem_fd2va
+func	0x76a0	0x7710	mem_va2fd
+func	0x7710	0x777c	mem_flush_cache

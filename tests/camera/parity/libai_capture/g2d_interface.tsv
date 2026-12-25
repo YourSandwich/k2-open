@@ -1,0 +1,14 @@
+# programs/camera/ai_capture/g2d_interface.c against stock libai_capture.so 1.1.8.0, 0x66f4-0x7388.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/g2d_interface.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/g2d_interface.c
+bss	0x19108
+func	0x66f4	0x6760	g2d_init
+func	0x6760	0x67b8	g2d_exit
+func	0x67b8	0x6940	g2d_ext_fill
+func	0x6940	0x6cec	g2d_base_blt
+func	0x6cec	0x709c	g2d_base_bld
+func	0x709c	0x70d8	g2d_ext_bld_alpha
+func	0x70d8	0x7114	g2d_ext_rotate
+func	0x7114	0x7148	g2d_ext_blt_conver
+func	0x7148	0x7388	g2d_format_conver

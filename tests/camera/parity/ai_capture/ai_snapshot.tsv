@@ -1,0 +1,21 @@
+# programs/camera/ai_capture/ai_snapshot.c against stock ai_capture 1.1.8.0, 0x11a34-0x12d0c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/ai_snapshot.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/ai_snapshot.c
+func	0x11a34	0x11a78	my_error_exit
+func	0x11a78	0x11b84	checkThePid
+func	0x11b84	0x11bf4	is_debug_image
+func	0x11bf4	0x11c64	is_group_image
+func	0x11c64	0x11de0	next_debug_number
+func	0x11de0	0x11f5c	next_group_number
+func	0x11f5c	0x12138	keep_debug_image
+func	0x12138	0x124f8	check_group_image
+func	0x124f8	0x12bb0	ai_snapshot
+func	0x12bb0	0x12c30	usage
+func	0x12c30	0x12d0c	main
+extern	0x12d0c	ai_get_main_filename
+extern	0x12d58	ai_set_main_filename
+extern	0x133d4	is_group_image
+extern	0x13444	next_group_number
+extern	0x15c98	decode_h264_to_nv21
+extern	0x170f0	convert_nv21_to_bmp

@@ -1,0 +1,23 @@
+# programs/camera/ai_capture/raw_stream_parser.c against stock ai_capture 1.1.8.0, 0x13764-0x149bc.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/raw_stream_parser.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/raw_stream_parser.c
+func	0x13764	0x13870	get_obu_type_name
+func	0x13870	0x138b8	readdata
+func	0x138b8	0x138fc	skip
+func	0x138fc	0x1394c	read8
+func	0x1394c	0x13994	readl16
+func	0x13994	0x139dc	readl32
+func	0x139dc	0x13a4c	readl64
+func	0x13a4c	0x13b1c	leb128
+func	0x13b1c	0x13be8	RawParserOpen
+func	0x13be8	0x13c3c	RawParserClose
+func	0x13c3c	0x13cb4	probeH264
+func	0x13cb4	0x13d90	probeH265
+func	0x13d90	0x13f30	RawParserProbe
+func	0x13f30	0x140e8	supplyData
+func	0x140e8	0x14404	prefetchNalu
+func	0x14404	0x146cc	prefetchObu
+func	0x146cc	0x14810	RawParserRead
+func	0x14810	0x1493c	get_obu
+func	0x1493c	0x149bc	RawParserPrefetch

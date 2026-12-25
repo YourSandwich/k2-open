@@ -1,0 +1,23 @@
+# programs/camera/ai_capture/raw_stream_parser.c against stock libai_capture.so 1.1.8.0, 0x4080-0x52d8.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libai_capture/raw_stream_parser.tsv
+stock	usr/lib/libai_capture.so	4921fa2cf6985b9b5e9918449996632b23c1e687559953101df9e73d28d6a4b9
+source	programs/camera/ai_capture/raw_stream_parser.c
+func	0x4080	0x418c	get_obu_type_name
+func	0x418c	0x41d4	readdata
+func	0x41d4	0x4218	skip
+func	0x4218	0x4268	read8
+func	0x4268	0x42b0	readl16
+func	0x42b0	0x42f8	readl32
+func	0x42f8	0x4368	readl64
+func	0x4368	0x4438	leb128
+func	0x4438	0x4504	RawParserOpen
+func	0x4504	0x4558	RawParserClose
+func	0x4558	0x45d0	probeH264
+func	0x45d0	0x46ac	probeH265
+func	0x46ac	0x484c	RawParserProbe
+func	0x484c	0x4a04	supplyData
+func	0x4a04	0x4d20	prefetchNalu
+func	0x4d20	0x4fe8	prefetchObu
+func	0x4fe8	0x512c	RawParserRead
+func	0x512c	0x5258	get_obu
+func	0x5258	0x52d8	RawParserPrefetch

@@ -1,0 +1,14 @@
+# programs/camera/ai_capture/mem_interface.c against stock ai_capture 1.1.8.0, 0x16a6c-0x16e60.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/mem_interface.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/ai_capture/mem_interface.c
+bss	0x29110
+func	0x16a6c	0x16ae8	mem_init
+func	0x16ae8	0x16b5c	mem_exit
+func	0x16b5c	0x16bcc	mem_palloc
+func	0x16bcc	0x16c34	mem_pfree
+func	0x16c34	0x16ca4	mem_va2pa
+func	0x16ca4	0x16d14	mem_pa2va
+func	0x16d14	0x16d84	mem_fd2va
+func	0x16d84	0x16df4	mem_va2fd
+func	0x16df4	0x16e60	mem_flush_cache
