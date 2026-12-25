@@ -1,0 +1,8 @@
+# programs/master_server/Base/jsoncpp/json_extends.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/json_extends/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/jsoncpp/json_extends.cpp
+func	0x129cf8	0x129db0	JsonGetInt(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x129db0	0x129e14	__static_initialization_and_destruction_0(int, int)
+extern	0x23f004	__dso_handle
+extern	0x4585f4	std::__ioinit

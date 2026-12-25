@@ -1,0 +1,22 @@
+# programs/master_server/utils/OrderedMap.c against stock master-server 1.1.8.0, 0x1ad828-0x1adae8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/OrderedMap/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/OrderedMap.c
+func	0x1ad828	0x1ad84c	CompareInts
+func	0x1ad84c	0x1ad85c	OrderedMapInit
+func	0x1ad85c	0x1ad90c	OrderedMapInsert
+func	0x1ad90c	0x1ad954	OrderedMapGet
+func	0x1ad954	0x1ad9c0	OrderedMapErase
+func	0x1ad9c0	0x1ad9f4	OrderedMapClear
+func	0x1ad9f4	0x1ad9fc	OrderedMapCount
+func	0x1ad9fc	0x1ada08	OrderedMapBegin
+func	0x1ada08	0x1ada10	OrderedMapEnd
+func	0x1ada10	0x1ada20	OrderedMapEntryOf
+func	0x1ada20	0x1ada6c	OrderedMapFind
+func	0x1ada6c	0x1ada90	OrderedMapNext
+func	0x1ada90	0x1adacc	OrderedMapCreate
+func	0x1adacc	0x1adae8	OrderedMapDestroy
+extern	0x1b230c	rb_insert_color
+extern	0x1b2458	rb_erase
+extern	0x1b279c	rb_first
+extern	0x1b27dc	rb_next

@@ -1,0 +1,6 @@
+# programs/master_server/utils/interpolate.c against stock master-server 1.1.8.0, 0x1adae8-0x1adb88.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/interpolate/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/interpolate.c
+func	0x1adae8	0x1adb70	InterpolateTable
+func	0x1adb70	0x1adb88	NormalizeDegrees

@@ -1,0 +1,25 @@
+# programs/master_server/utils/linked_queue.c against stock master-server 1.1.8.0, 0x1b28f4-0x1b2c30.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/linked_queue/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/linked_queue.c
+func	0x1b28f4	0x1b2910	ring_take
+func	0x1b2910	0x1b2924	LinkedQueueInit
+func	0x1b2924	0x1b295c	LinkedQueuePutFirst
+func	0x1b295c	0x1b2998	LinkedQueuePutLast
+func	0x1b2998	0x1b29cc	LinkedQueueTakeFirst
+func	0x1b29cc	0x1b2a04	LinkedQueueTakeLast
+func	0x1b2a04	0x1b2a18	LinkedQueueFirst
+func	0x1b2a18	0x1b2a30	LinkedQueueLast
+func	0x1b2a30	0x1b2a38	LinkedQueueCount
+func	0x1b2a38	0x1b2a4c	LinkedQueueIsEmpty
+func	0x1b2a4c	0x1b2a94	LinkedQueueClear
+func	0x1b2a94	0x1b2a98	LinkedQueueDestroy
+func	0x1b2a98	0x1b2ac0	LinkedQueueForEach
+func	0x1b2ac0	0x1b2b04	LinkedQueueFind
+func	0x1b2b04	0x1b2b60	LinkedQueueInsert
+func	0x1b2b60	0x1b2bc8	LinkedQueueRemove
+func	0x1b2bc8	0x1b2c30	LinkedQueueRemoveAll
+extern	0x3e578	ring_clear
+extern	0x3e608	ring_put_first
+extern	0x3e640	ring_put_last
+extern	0xb5d04	ring_is_empty

@@ -1,0 +1,11 @@
+# programs/master_server/utils/std_event_signal.c against stock master-server 1.1.8.0, 0x1ad218-0x1ad48c.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/std_event_signal/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/std_event_signal.c
+func	0x1ad218	0x1ad230	Destroy
+func	0x1ad230	0x1ad32c	Wait
+func	0x1ad32c	0x1ad35c	RaiseOnly
+func	0x1ad35c	0x1ad3a0	RaiseWhenAll
+func	0x1ad3a0	0x1ad3d8	RaiseFlags
+func	0x1ad3d8	0x1ad3e0	Raise
+func	0x1ad3e0	0x1ad48c	EventSignalInit

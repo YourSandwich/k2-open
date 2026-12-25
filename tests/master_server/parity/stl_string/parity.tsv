@@ -1,0 +1,53 @@
+# programs/master_server/utils/stl_string.c against stock master-server 1.1.8.0, 0x1ae01c-0x1ae868.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/stl_string/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/stl_string.c
+func	0x1ae01c	0x1ae074	StlStringGrow
+func	0x1ae074	0x1ae0c4	StlStringCreate
+func	0x1ae0c4	0x1ae130	StlStringCreateFrom
+func	0x1ae130	0x1ae138	StlStringCreateCopy
+func	0x1ae138	0x1ae158	StlStringDestroy
+func	0x1ae158	0x1ae1a4	StlStringAssign
+func	0x1ae1a4	0x1ae1bc	StlStringAt
+func	0x1ae1bc	0x1ae1d4	StlStringFront
+func	0x1ae1d4	0x1ae1f0	StlStringBack
+func	0x1ae1f0	0x1ae1f8	StlStringText
+func	0x1ae1f8	0x1ae200	StlStringBegin
+func	0x1ae200	0x1ae20c	StlStringEnd
+func	0x1ae20c	0x1ae220	StlStringLast
+func	0x1ae220	0x1ae22c	StlStringBeforeBegin
+func	0x1ae22c	0x1ae23c	StlStringIsEmpty
+func	0x1ae23c	0x1ae244	StlStringLength
+func	0x1ae244	0x1ae248	StlStringReserve
+func	0x1ae248	0x1ae250	StlStringCapacity
+func	0x1ae250	0x1ae284	StlStringShrink
+func	0x1ae284	0x1ae298	StlStringClear
+func	0x1ae298	0x1ae314	StlStringInsert
+func	0x1ae314	0x1ae364	StlStringErase
+func	0x1ae364	0x1ae3b4	StlStringPushBack
+func	0x1ae3b4	0x1ae3d8	StlStringPopBack
+func	0x1ae3d8	0x1ae430	StlStringAppend
+func	0x1ae430	0x1ae48c	StlStringResize
+func	0x1ae48c	0x1ae4bc	StlStringSwap
+func	0x1ae4bc	0x1ae564	StlStringReplace
+func	0x1ae564	0x1ae5cc	StlStringTransform
+func	0x1ae5cc	0x1ae5ec	StlStringFind
+func	0x1ae5ec	0x1ae650	StlStringFindLast
+func	0x1ae650	0x1ae698	StlStringFindFirstOf
+func	0x1ae698	0x1ae6dc	StlStringFindLastOf
+func	0x1ae6dc	0x1ae724	StlStringFindFirstNotOf
+func	0x1ae724	0x1ae768	StlStringFindLastNotOf
+func	0x1ae768	0x1ae770	StlStringCompare
+func	0x1ae770	0x1ae790	StlStringConcat
+func	0x1ae790	0x1ae79c	StlStringCompareString
+func	0x1ae79c	0x1ae7a4	StlStringToInt
+func	0x1ae7a4	0x1ae7ac	StlStringToLong
+func	0x1ae7ac	0x1ae7b4	StlStringToLongLong
+func	0x1ae7b4	0x1ae7c4	StlStringToUnsignedLong
+func	0x1ae7c4	0x1ae7d4	StlStringToUnsignedLongLong
+func	0x1ae7d4	0x1ae7e0	StlStringToFloat
+func	0x1ae7e0	0x1ae7ec	StlStringToDouble
+func	0x1ae7ec	0x1ae7f8	StlStringToLongDouble
+func	0x1ae7f8	0x1ae830	StlStringFromInt
+func	0x1ae830	0x1ae868	StlStringLog
+extern	0x23f9d0	stderr

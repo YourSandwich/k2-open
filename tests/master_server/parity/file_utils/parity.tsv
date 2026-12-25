@@ -1,0 +1,6 @@
+# programs/master_server/utils/file_utils.cpp against stock master-server 1.1.8.0, 0x1b20ac-0x1b2230.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/file_utils/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/file_utils.cpp
+func	0x1b20ac	0x1b2230	delete_files_with_prefix
+extern	0x1b2c90	stat

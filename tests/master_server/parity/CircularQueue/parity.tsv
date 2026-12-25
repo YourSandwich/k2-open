@@ -1,0 +1,8 @@
+# programs/master_server/Base/Queue/CircularQueue.c against stock master-server 1.1.8.0, 0x2bd04-0x2bf68.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/CircularQueue/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/Queue/CircularQueue.c
+func	0x2bd04	0x2bd60	CircularQueueInit
+func	0x2bd60	0x2bdd8	CircularQueueFreeSpace
+func	0x2bdd8	0x2bec8	CircularQueuePush
+func	0x2bec8	0x2bf68	CircularQueuePop

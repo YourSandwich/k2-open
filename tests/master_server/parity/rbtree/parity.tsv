@@ -1,0 +1,13 @@
+# programs/master_server/utils/rbtree.c against stock master-server 1.1.8.0, 0x1b2230-0x1b28f4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/rbtree/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/rbtree.c
+func	0x1b2230	0x1b229c	__rb_rotate_left.isra.2
+func	0x1b229c	0x1b230c	__rb_rotate_right.isra.3
+func	0x1b230c	0x1b2458	rb_insert_color
+func	0x1b2458	0x1b279c	rb_erase
+func	0x1b279c	0x1b27bc	rb_first
+func	0x1b27bc	0x1b27dc	rb_last
+func	0x1b27dc	0x1b2838	rb_next
+func	0x1b2838	0x1b2894	rb_prev
+func	0x1b2894	0x1b28f4	rb_replace_node

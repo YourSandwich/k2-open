@@ -1,0 +1,18 @@
+# programs/master_server/utils/IniFile.cpp against stock master-server 1.1.8.0, 0x1af914-0x1afdfc.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/IniFile/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/IniFile.cpp
+func	0x1af914	0x1af950	Close(IniFile*)
+func	0x1afb14	0x1afb94	Open(char const*)
+func	0x1afb94	0x1afbdc	Create()
+func	0x1afbdc	0x1afbe4	Generate(IniFile*, IniStructure*, bool)
+func	0x1afbe4	0x1afc60	IniToolCreate
+func	0x1afc60	0x1afc68	IniToolDestroy
+func	0x1afc68	0x1afc94	Destroy(IniStructure*)
+func	0x1afc94	0x1afd10	Set(IniStructure*, char const*, char const*, char const*)
+func	0x1afd10	0x1afd94	Get(IniStructure*, char const*, char const*)
+func	0x1afd94	0x1afd9c	Read(IniFile*, IniStructure*)
+func	0x1afd9c	0x1afdfc	Write(IniFile*, IniStructure*, bool)
+extern	0x1b2c90	stat
+extern	0x1fcf00	vtable for std::_Sp_counted_ptr_inplace<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, (__gnu_cxx::_Lock_policy)2>
+extern	0x1fcf1c	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>

@@ -1,0 +1,16 @@
+# programs/master_server/Base/jsoncpp/jsoncpp_utility.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/jsoncpp_utility/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Base/jsoncpp/jsoncpp_utility.cpp
+func	0x12a0f0	0x12a378	JsonCppUtility::writeJsonToString(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x12a378	0x12a4f4	JsonCppUtility::readJsonFromString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Json::Value&)
+func	0x12a4f4	0x12a6c0	JsonCppUtility::readJsonFromFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Json::Value&)
+func	0x12a6c0	0x12a988	JsonCppUtility::writeJsonToFile(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x12a988	0x12aa68	JsonCppUtility::fromJsonC(json_object*)
+func	0x12aa68	0x12ab1c	JsonCppUtility::toJsonC(Json::Value const&)
+func	0x12ab1c	0x12ab40	JsonCppUtility::JsonCppUtility()
+func	0x12ab40	0x12ab64	JsonCppUtility::~JsonCppUtility()
+func	0x12ab64	0x12abc8	__static_initialization_and_destruction_0(int, int)
+extern	0x23e574	vtable for Json::StyledWriter
+extern	0x23f004	__dso_handle
+extern	0x4585f8	std::__ioinit

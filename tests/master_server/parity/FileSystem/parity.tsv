@@ -1,0 +1,45 @@
+# programs/master_server/utils/FileSystem.cpp against stock master-server 1.1.8.0, 0x1aebcc-0x1af380.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/FileSystem/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/utils/FileSystem.cpp
+func	0x1aebcc	0x1aebd0	WriteFileAdapter(char const*, void const*, unsigned int, bool)
+func	0x1aebd0	0x1aebd4	AppendFileAdapter(char const*, void const*, unsigned int, bool)
+func	0x1aebd4	0x1aebd8	IsDirectoryEmptyAdapter(char const*)
+func	0x1aebd8	0x1aebdc	CountFilesAdapter(char const*, char const*)
+func	0x1aec74	0x1aecb8	FileExistsAdapter(char const*)
+func	0x1aecb8	0x1aed48	ReadTextFileAdapter(char const*, char**)
+func	0x1aed48	0x1aedbc	WriteTextFileAdapter(char const*, char const*, bool)
+func	0x1aedbc	0x1aee30	AppendTextFileAdapter(char const*, char const*, bool)
+func	0x1aee30	0x1aeec0	ReadBinaryFileAdapter(char const*, char**)
+func	0x1aeec0	0x1aef34	WriteBinaryFileAdapter(char const*, char const*, bool)
+func	0x1aef34	0x1aef7c	RemoveFileAdapter(char const*)
+func	0x1aef7c	0x1aefec	CreateSymbolicLinkAdapter(char const*, char const*)
+func	0x1aefec	0x1af05c	CreateHardLinkAdapter(char const*, char const*)
+func	0x1af05c	0x1af0a0	IsDirectoryAdapter(char const*)
+func	0x1af0a0	0x1af0e8	CreateDirectoriesAdapter(char const*)
+func	0x1af0e8	0x1af130	RemoveDirectoryAdapter(char const*)
+func	0x1af130	0x1af19c	GetFileNameAdapter(char const*)
+func	0x1af19c	0x1af208	GetDirectoryNameAdapter(char const*)
+func	0x1af208	0x1af284	ReadEachLineFromTextFileAdapter(char const*, void (*)(char const*))
+func	0x1af284	0x1af378	FileSystemCreate
+func	0x1af378	0x1af380	FileSystemDestroy
+extern	0x1b10e4	FileExists
+extern	0x1b1100	ReadEachLineFromTextFile
+extern	0x1b1240	RemoveFile
+extern	0x1b12ac	CreateSymbolicLink
+extern	0x1b1314	CreateHardLink
+extern	0x1b137c	IsDirectory
+extern	0x1b13b4	CreateDirectories
+extern	0x1b15f4	GetFileName
+extern	0x1b162c	GetDirectoryName
+extern	0x1b16ac	IsDirectoryEmpty
+extern	0x1b1754	CountFiles
+extern	0x1b17d4	WriteFile
+extern	0x1b191c	WriteTextFile
+extern	0x1b192c	WriteBinaryFile
+extern	0x1b1930	AppendFile
+extern	0x1b1a78	AppendTextFile
+extern	0x1b1a88	RemoveDirectory
+extern	0x1b1d54	ReadTextFile
+extern	0x1b1e80	ReadBinaryFile
+extern	0x23e544	vtable for __cxxabiv1::__class_type_info

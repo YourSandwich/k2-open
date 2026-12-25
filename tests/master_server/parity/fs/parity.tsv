@@ -1,0 +1,25 @@
+# programs/master_server/cpp_tool/fs.cpp against stock master-server 1.1.8.0, 0x1b10e4-0x1b1e84.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/fs/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/cpp_tool/fs.cpp
+func	0x1b10e4	0x1b1100	FileExists
+func	0x1b1100	0x1b1240	ReadEachLineFromTextFile
+func	0x1b1240	0x1b12ac	RemoveFile
+func	0x1b12ac	0x1b1314	CreateSymbolicLink
+func	0x1b1314	0x1b137c	CreateHardLink
+func	0x1b137c	0x1b13b4	IsDirectory
+func	0x1b13b4	0x1b15f4	CreateDirectories
+func	0x1b15f4	0x1b162c	GetFileName
+func	0x1b162c	0x1b16ac	GetDirectoryName
+func	0x1b16ac	0x1b1754	IsDirectoryEmpty
+func	0x1b1754	0x1b17d4	CountFiles
+func	0x1b17d4	0x1b191c	WriteFile
+func	0x1b191c	0x1b192c	WriteTextFile
+func	0x1b192c	0x1b1930	WriteBinaryFile
+func	0x1b1930	0x1b1a78	AppendFile
+func	0x1b1a78	0x1b1a88	AppendTextFile
+func	0x1b1a88	0x1b1d54	RemoveDirectory
+func	0x1b1d54	0x1b1e80	ReadTextFile
+func	0x1b1e80	0x1b1e84	ReadBinaryFile
+extern	0x1b2c90	stat
+extern	0x23e544	vtable for __cxxabiv1::__class_type_info

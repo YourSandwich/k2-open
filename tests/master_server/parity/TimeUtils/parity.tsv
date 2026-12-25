@@ -1,0 +1,26 @@
+# programs/master_server/cpp_tool/time_utils_c.cpp and time_utils.cpp against stock master-server 1.1.8.0, 0x1af380-0x1af7a8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/TimeUtils/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/cpp_tool/time_utils_c.cpp
+source	programs/master_server/cpp_tool/time_utils.cpp
+func	0x1af380	0x1af3a0	Elapsed(TimeUtils*, unsigned long, unsigned long)
+func	0x1af3a0	0x1af3a4	Start(TimeUtils*)
+func	0x1af3a4	0x1af3a8	NowMs(TimeUtils*)
+func	0x1af3a8	0x1af3ac	SteadySeconds(TimeUtils*)
+func	0x1af3ac	0x1af3b0	SteadyUs(TimeUtils*)
+func	0x1af3b0	0x1af3b4	SystemUs(TimeUtils*)
+func	0x1af3b4	0x1af3b8	SystemMs(TimeUtils*)
+func	0x1af3b8	0x1af3bc	SystemSeconds(TimeUtils*)
+func	0x1af3bc	0x1af4e0	Text(TimeUtils*, long long, char const*)
+func	0x1af4e0	0x1af55c	TimeUtilsCreate
+func	0x1af55c	0x1af564	TimeUtilsDestroy
+func	0x1af568	0x1af598	TimeTool::systemSeconds()
+func	0x1af598	0x1af5c0	TimeTool::systemMs()
+func	0x1af5c0	0x1af5e4	TimeTool::systemUs()
+func	0x1af5e4	0x1af608	TimeTool::steadyUs()
+func	0x1af608	0x1af638	TimeTool::steadySeconds()
+func	0x1af638	0x1af660	TimeTool::steadyMs()
+func	0x1af660	0x1af664	TimeTool::start()
+func	0x1af664	0x1af684	TimeTool::elapsed(unsigned long const&, unsigned long const&)
+func	0x1af684	0x1af7a8	TimeTool::text(long long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x23f004	__dso_handle
