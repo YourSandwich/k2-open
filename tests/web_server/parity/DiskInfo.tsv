@@ -1,0 +1,30 @@
+# programs/master_server/ConfigFile/DiskInfo.c against stock web-server 1.1.8.0, 0xe8a58-0xe9730. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/DiskInfo.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/master_server/ConfigFile/DiskInfo.c
+func	0xe8a58	0xe8b10	CompareChangeTime
+func	0xe8b10	0xe8bdc	IsListed
+func	0xe8bdc	0xe8c28	CompareSizeUp
+func	0xe8c28	0xe8c6c	CompareTypeDown
+func	0xe8c6c	0xe8cb8	CompareTypeUp
+func	0xe8cb8	0xe8cfc	CompareTimeDown
+func	0xe8cfc	0xe8d48	CompareTimeUp
+func	0xe8d48	0xe8d8c	CompareSizeDown
+func	0xe8d8c	0xe8dd4	CompareNameDown
+func	0xe8dd4	0xe8e24	CompareNameUp
+func	0xe8e24	0xe8ef4	FindFolder
+func	0xe8ef4	0xe8f04	DiskInfoInit
+func	0xe8f04	0xe8f5c	DiskInfoGetSize
+func	0xe8f5c	0xe905c	DiskInfoGetUdiskSize
+func	0xe905c	0xe90c0	DiskInfoGetUsedSize
+func	0xe90c0	0xe911c	DiskInfoGetFreeSize
+func	0xe911c	0xe9240	DiskInfoGetFolderSize
+func	0xe9240	0xe928c	DiskInfoGetUserData
+func	0xe928c	0xe93c0	DiskInfoGetMemory
+func	0xe93c0	0xe9540	DiskInfoListFolder
+func	0xe9540	0xe9578	DiskInfoListFiles
+func	0xe9578	0xe9730	DiskInfoGetSortedFolder
+extern	0xe8694	FileManagerGetMntUDISKPath
+extern	0xea708	SystemCmdEndsWith
+extern	0xf03d0	lstat
+bss	0x14f430

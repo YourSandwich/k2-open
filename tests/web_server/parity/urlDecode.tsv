@@ -1,0 +1,5 @@
+# programs/web_server/Base/Url/urlDecode.c against stock web-server 1.1.8.0, 0x1f700-0x1f920. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/urlDecode.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/Base/Url/urlDecode.c
+func	0x1f700	0x1f920	urlDecode

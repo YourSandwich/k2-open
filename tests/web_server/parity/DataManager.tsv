@@ -1,0 +1,20 @@
+# programs/web_server/DataManager/DataManager.cpp against stock web-server 1.1.8.0, 0x73288-0x73f88. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/DataManager.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/DataManager.cpp
+func	0x73288	0x732bc	__gthread_active_p()
+func	0x732bc	0x732e0	DataManager::DataManager()
+func	0x732e0	0x73304	DataManager::~DataManager()
+func	0x73304	0x73408	DataManager::setResonanceResult(int)
+func	0x73408	0x73948	DataManager::setPrintObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)
+func	0x73948	0x73af0	DataManager::sumFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x73af0	0x73ea8	DataManager::setOtaInfo(_UpgradeInfoList const*)
+func	0x73ea8	0x73f0c	DataManager::sendJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x73f0c	0x73f70	__static_initialization_and_destruction_0(int, int)
+func	0x73f70	0x73f88	_GLOBAL__sub_I__ZN11DataManager10m_instanceE
+extern	0x29428	CommondProc::CommondProc()
+extern	0xcf8e0	WebSocket::sendAll(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x143004	__dso_handle
+extern	0x14371c	CommondProc::m_instance
+extern	0x143a04	WebSocket::m_instance
+bss	0x143840

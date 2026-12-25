@@ -1,0 +1,26 @@
+# The source files of web-server in the order in which stock linked them; build.sh reads this list. Those that are not
+# here lie in programs/master_server or programs/app_server.
+Base/Url/urlDecode.c
+Base/Proto/WebServer.pb-c.c
+Client/factoryData.cpp
+DataManager/DataParser.cpp
+DataManager/CommondProc.cpp
+DataManager/AttributeProc.cpp
+DataManager/DataManager.cpp
+DataManager/token.cpp
+DataManager/multiColor/multiColor.cpp
+Message/ServerMessage.cpp
+Server/HttpdHandler.cpp
+Server/Httpd.cpp
+Server/WebSocket.cpp
+Server/Router.cpp
+UserMain/Main.cpp
+utils/base64.c
+ConfigFile/compress_file.c
+ConfigFile/FileManager.c
+ConfigFile/DiskInfo.c
+SystemCmd/SystemCmd.c
+SystemProto/SystemServer.pb-c.c
+utils/common.c
+utils/memCheck.c
+utils/file_utils.cpp

@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock web-server 1.1.8.0, 0xe9730-0xebc90. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/SystemCmd.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0xe9730	0xe9804	SystemCmdAesEncrypt
+func	0xe9804	0xe98d8	SystemCmdAesDecrypt
+func	0xe98d8	0xe9910	CompareFileTime
+func	0xe9910	0xe9924	SystemCmdJpegErrorExit
+func	0xe9924	0xe9b30	LoadJPG
+func	0xe9b30	0xe9e3c	PutPNG
+func	0xe9e3c	0xea194	CountProtobufMessageFieldsRecursive
+func	0xea194	0xea334	SystemCmdGetOutputTimeout.part.1
+func	0xea334	0xea360	SystemCmdGetClock
+func	0xea360	0xea3fc	SystemCmdEncryptEncode
+func	0xea3fc	0xea488	SystemCmdDecodeDecrypt
+func	0xea488	0xea4d0	SystemCmdWriteEncryptedFile
+func	0xea4d0	0xea568	SystemCmdReadEncryptedFile
+func	0xea568	0xea68c	SystemCmdRegexMatch
+func	0xea68c	0xea708	SystemCmdCopyMatch
+func	0xea708	0xea76c	SystemCmdEndsWith
+func	0xea76c	0xea838	SystemCmdLogMatches
+func	0xea838	0xea9a0	SystemCmdGetLastFileNumber
+func	0xea9a0	0xea9d4	SystemCmdReverseText
+func	0xea9d4	0xeaa24	SystemCmdGetOutputTimeout
+func	0xeaa24	0xeaa2c	SystemCmdGetOutput
+func	0xeaa2c	0xeaad0	SystemCmdGetFileMd5
+func	0xeaad0	0xead80	SystemCmdGetNetInfo
+func	0xead80	0xeadb0	SystemCmdJsonGet
+func	0xeadb0	0xeaec4	SystemCmdJsonRead
+func	0xeaec4	0xeaefc	SystemCmdFormatTime
+func	0xeaefc	0xeb09c	SystemCmdShmOpen
+func	0xeb09c	0xeb13c	SystemCmdShmClose
+func	0xeb13c	0xeb1cc	SystemCmdShmWrite
+func	0xeb1cc	0xeb240	SystemCmdShmRead
+func	0xeb240	0xeb298	SystemCmdShmRelease
+func	0xeb298	0xeb5b4	SystemCmdWriteDeviceInfo
+func	0xeb5b4	0xeb650	SystemCmdRemoveLogArchives
+func	0xeb650	0xeb720	SystemCmdJpgToPng
+func	0xeb720	0xeb85c	SystemCmdVersionToNumber
+func	0xeb85c	0xeb890	SystemCmdVersionNewer
+func	0xeb890	0xeb908	SystemCmdFileContains
+func	0xeb908	0xeba30	SystemCmdKeepNewestJpg
+func	0xeba30	0xebb44	ActiveRestartAppServer
+func	0xebb44	0xebbbc	ActiveRestartDisplayServer
+func	0xebbbc	0xebc34	ActiveRestartMasterServer
+func	0xebc34	0xebc6c	SystemCmdCountText
+func	0xebc6c	0xebc90	CountProtobufMessageFields
+extern	0xe5ea4	Base64_decode
+extern	0xe5fa0	Base64_encode
+extern	0xe7f98	FileManagerWriteFile
+extern	0xe8068	FileManagerReadFile
+extern	0xe8158	FileManagerGetFileSize
+extern	0xe8214	FileManagerGetSystemConfigPath
+extern	0xe8220	FileManagerGetSystemVersionPath
+extern	0xe8244	FileManagerGetTbInfoPath
+extern	0xe825c	FileManagerGetUserInfoPath
+extern	0xe82e0	FileManagerGetLogPath
+extern	0xe8454	FileManagerGetTmpMonitorExecuteRunPath
+extern	0xe86a0	FileManagerGetMachineProductionInfoPath
+extern	0xf03b0	stat
+extern	0xf03c0	fstat

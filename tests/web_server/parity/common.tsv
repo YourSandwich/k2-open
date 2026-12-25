@@ -1,0 +1,13 @@
+# programs/master_server/utils/common.c against stock web-server 1.1.8.0, 0xefc90-0xf002c. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/common.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/master_server/utils/common.c
+func	0xefc90	0xefe30	AICaptureThenEncodeInJPEG
+func	0xefe30	0xefed0	CfsTypeToModel
+func	0xefed0	0xefef8	CaptureCamera
+func	0xefef8	0xeff34	CommonNowMs
+func	0xeff34	0xf002c	CommonCameraCapture
+extern	0xe8340	FileManagerGetAiImageCapturePath
+extern	0xeaa24	SystemCmdGetOutput
+extern	0xf01b8	delete_files_with_prefix
+bss	0x14f44c

@@ -1,0 +1,64 @@
+# programs/web_server/DataManager/token.cpp against stock web-server 1.1.8.0, 0x73fbc-0x747d8. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/token.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/token.cpp
+func	0x73fbc	0x73ff0	__gthread_active_p()
+func	0x73ff0	0x742b0	createToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x742b0	0x744cc	verifyToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x744cc	0x746ac	testToken()
+func	0x746ac	0x747c0	__static_initialization_and_destruction_0(int, int)
+func	0x747c0	0x747d8	_GLOBAL__sub_I__Z11createTokenRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_i
+extern	0xf3784	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0xf5690	jwt::alphabet::base64url::data()::data
+extern	0xf56d0	vtable for std::_Sp_counted_ptr_inplace<jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::algo<jwt::algorithm::hs256>, std::allocator<jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::algo<jwt::algorithm::hs256> >, (__gnu_cxx::_Lock_policy)2>
+extern	0xf56ec	vtable for jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::algo<jwt::algorithm::hs256>
+extern	0xf5700	vtable for jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::algo_base
+extern	0xf5714	vtable for jwt::error::claim_not_present_exception
+extern	0xf5728	vtable for jwt::error::invalid_json_exception
+extern	0xf573c	vtable for jwt::error::token_verification_error_category()::token_verification_error_cat
+extern	0xf5764	vtable for jwt::error::signature_generation_error_category()::signature_generation_error_cat
+extern	0xf578c	vtable for jwt::error::signature_verification_error_category()::verification_error_cat
+extern	0xf57b4	vtable for jwt::error::ecdsa_error_category()::ecdsa_error_cat
+extern	0xf57dc	vtable for jwt::error::rsa_error_category()::rsa_error_cat
+extern	0xf5804	vtable for jwt::error::token_verification_exception
+extern	0xf5818	vtable for jwt::error::ecdsa_exception
+extern	0xf582c	vtable for jwt::error::rsa_exception
+extern	0xf5840	vtable for jwt::error::signature_generation_exception
+extern	0xf5854	vtable for jwt::error::signature_verification_exception
+extern	0xf5914	typeinfo for jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::verifier(jwt::default_clock)::{lambda(jwt::verify_ops::verify_context<jwt::traits::kazuho_picojson> const&, std::error_code&)#3}
+extern	0xf59a0	typeinfo for jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::verifier(jwt::default_clock)::{lambda(jwt::verify_ops::verify_context<jwt::traits::kazuho_picojson> const&, std::error_code&)#2}
+extern	0xf5a2c	typeinfo for jwt::verifier<jwt::default_clock, jwt::traits::kazuho_picojson>::verifier(jwt::default_clock)::{lambda(jwt::verify_ops::verify_context<jwt::traits::kazuho_picojson> const&, std::error_code&)#1}
+extern	0xf5ab8	typeinfo for jwt::verify_ops::equals_claim<jwt::traits::kazuho_picojson, false>
+extern	0xf5bc0	typeinfo for jwt::error::claim_not_present_exception
+extern	0xf5bf8	typeinfo for jwt::error::invalid_json_exception
+extern	0xf5dd0	typeinfo for jwt::error::token_verification_exception
+extern	0xf5e08	typeinfo for jwt::error::ecdsa_exception
+extern	0xf5e34	typeinfo for jwt::error::rsa_exception
+extern	0xf5e5c	typeinfo for jwt::error::signature_generation_exception
+extern	0xf5e98	typeinfo for jwt::error::signature_verification_exception
+extern	0x142658	vtable for std::bad_cast
+extern	0x14266c	vtable for std::exception
+extern	0x1426c0	typeinfo for std::invalid_argument
+extern	0x1426f0	vtable for std::system_error
+extern	0x142704	typeinfo for std::bad_cast
+extern	0x14274c	typeinfo for std::runtime_error
+extern	0x142774	typeinfo for std::logic_error
+extern	0x14278c	typeinfo for std::overflow_error
+extern	0x143004	__dso_handle
+extern	0x14301c	jwt::error::rsa_error_category()::cat
+extern	0x143020	jwt::error::ecdsa_error_category()::cat
+extern	0x143024	jwt::error::signature_verification_error_category()::cat
+extern	0x143028	jwt::error::signature_generation_error_category()::cat
+extern	0x14302c	jwt::error::token_verification_error_category()::cat
+extern	0x143068	std::cout
+extern	0x143680	std::cerr
+extern	0x143864	jwt::alphabet::base64url::fill[abi:cxx11]()::fill
+extern	0x14387c	guard variable for jwt::alphabet::base64url::fill[abi:cxx11]()::fill
+extern	0x143880	guard variable for jwt::error::rsa_error_category()::cat
+extern	0x143884	guard variable for jwt::error::ecdsa_error_category()::cat
+extern	0x143888	guard variable for jwt::error::signature_verification_error_category()::cat
+extern	0x14388c	guard variable for jwt::error::signature_generation_error_category()::cat
+extern	0x143890	guard variable for jwt::error::token_verification_error_category()::cat
+extern	0x143894	picojson::last_error_t<bool>::s[abi:cxx11]
+extern	0x1438ac	guard variable for picojson::last_error_t<bool>::s[abi:cxx11]
+bss	0x143848

@@ -1,0 +1,8 @@
+# programs/master_server/utils/memCheck.c against stock web-server 1.1.8.0, 0xf002c-0xf01b8. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/memCheck.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/master_server/utils/memCheck.c
+func	0xf002c	0xf00d4	MemCheckReadKb
+func	0xf00d4	0xf0170	Watch
+func	0xf0170	0xf01b8	MemCheckStart
+bss	0x14f74c

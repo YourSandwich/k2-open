@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock web-server 1.1.8.0, 0xe5ea4-0xe6118. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/base64.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/master_server/utils/base64.c
+func	0xe5ea4	0xe5fa0	Base64_decode
+func	0xe5fa0	0xe6098	Base64_encode
+func	0xe6098	0xe6100	Base64_decodeLength
+func	0xe6100	0xe6118	Base64_encodeLength

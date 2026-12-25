@@ -1,0 +1,16 @@
+# programs/web_server/DataManager/DataParser.cpp against stock web-server 1.1.8.0, 0x2881c-0x29074. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/DataParser.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/DataParser.cpp
+func	0x2881c	0x28928	DataParser::proc(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x28928	0x289e4	DataParser::procResp(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x289e4	0x28fbc	DataParser::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x28fbc	0x28ff8	DataParser::recv(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x28ff8	0x2905c	__static_initialization_and_destruction_0(int, int)
+func	0x2905c	0x29074	_GLOBAL__sub_I__ZN10DataParser8m_nextIdE
+extern	0x29428	CommondProc::CommondProc()
+extern	0x2e6ec	CommondProc::GetCmdProc(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+extern	0x2e824	CommondProc::SetCmdProc(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+extern	0x143004	__dso_handle
+extern	0x14371c	CommondProc::m_instance
+bss	0x143714

@@ -1,0 +1,9 @@
+# What the build takes out of the user's own image, never written here: see tests/display_server/stock_data.py.
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+secret	0xf0610	FACTORY_SERVER
+secret	0xf0630	FACTORY_SERVER_TEST_1
+secret	0xf064c	FACTORY_SERVER_TEST_2
+secret	0xf06a8	FACTORY_TOKEN_REQUEST
+secret	0xf1368	LOG_ARCHIVE_PASSWORD
+secret	0xf5528	TOKEN_TEST_SERIAL
+secret	0xf5680	TOKEN_KEY

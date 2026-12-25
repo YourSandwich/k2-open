@@ -1,0 +1,62 @@
+# programs/web_server/DataManager/AttributeProc.cpp against stock web-server 1.1.8.0, 0x66388-0x6f0b4. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/AttributeProc.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/DataManager/AttributeProc.cpp
+func	0x66388	0x663bc	__gthread_active_p()
+func	0x663bc	0x66468	AttributeProc::initState()
+func	0x66468	0x6656c	AttributeProc::addFeatures()
+func	0x6656c	0x69a64	AttributeProc::AttributeProc()
+func	0x69a64	0x69b00	AttributeProc::addAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)
+func	0x69b00	0x69b9c	AttributeProc::addAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x69b9c	0x69c38	AttributeProc::addAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, JsonObject const&, int)
+func	0x69c38	0x69cf8	AttributeProc::setAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void const*)
+func	0x69cf8	0x69d98	AttributeProc::findAttribute(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x69d98	0x69e10	AttributeProc::newChanges()
+func	0x69e10	0x69f28	AttributeProc::getChanged[abi:cxx11]()
+func	0x69f28	0x6a060	AttributeProc::getAll[abi:cxx11]()
+func	0x6a060	0x6a8f0	AttributeProc::setSystemConfig(SystemConfig)
+func	0x6a8f0	0x6b0ec	AttributeProc::setUpdataPara(UpdataPara)
+func	0x6b0ec	0x6b1e4	AttributeProc::setFault(int, char const*)
+func	0x6b1e4	0x6d6b8	AttributeProc::setDeviceState(DeviceState)
+func	0x6d6b8	0x6d788	AttributeProc::setPrintId(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x6d788	0x6d858	AttributeProc::setClientNum(int)
+func	0x6d858	0x6da9c	AttributeProc::setPrintWork(_PrintWorkInfo const*)
+func	0x6da9c	0x6ddf8	AttributeProc::setDelayImagePrefer(_DelayImagePrefer const*)
+func	0x6ddf8	0x6e108	AttributeProc::setUpgradeState(_UpgradeInfoList const*)
+func	0x6e108	0x6e210	AttributeProc::setPowerLossPrefer(_PowerLossPrefer const*)
+func	0x6e210	0x6e408	AttributeProc::setAutoPidPrefer(_TempAutoPidPreferList const*)
+func	0x6e408	0x6e6d0	AttributeProc::setAutoLevelResult(_ReportAutoLevelRes const*)
+func	0x6e6d0	0x6ea5c	AttributeProc::setAiControlPrefer(_AiControlPrefer const*)
+func	0x6ea5c	0x6ecf0	AttributeProc::setPosition(_AxisPositionInfo const*)
+func	0x6ecf0	0x6edf4	AttributeProc::sendChanges(json_object*)
+func	0x6edf4	0x6efe4	AttributeProc::getFeedState(int, int)
+func	0x6efe4	0x6f09c	__static_initialization_and_destruction_0(int, int)
+func	0x6f09c	0x6f0b4	_GLOBAL__sub_I__ZN13AttributeProc10m_instanceE
+extern	0x2127c	FactoryData::printStart(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x21540	FactoryData::printEnd(bool)
+extern	0x21ac0	FactoryData::fault()
+extern	0x222fc	FactoryData::setType(int)
+extern	0x29428	CommondProc::CommondProc()
+extern	0x44030	CommondProc::getProbedMatrix[abi:cxx11]()
+extern	0x455b4	CommondProc::positionToJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0xcf8e0	WebSocket::sendAll(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0xf039c	atexit
+extern	0xf0a20	vtable for FactoryData
+extern	0xf0a6c	vtable for condTask
+extern	0xf3784	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0xf4660	vtable for std::_Sp_counted_ptr<AttrAll<JsonObject>*, (__gnu_cxx::_Lock_policy)2>
+extern	0xf467c	vtable for std::_Sp_counted_ptr<AttrAll<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >*, (__gnu_cxx::_Lock_policy)2>
+extern	0xf4698	vtable for std::_Sp_counted_ptr<AttrAll<int>*, (__gnu_cxx::_Lock_policy)2>
+extern	0xf46b4	vtable for std::_Sp_counted_ptr<AttributeProc*, (__gnu_cxx::_Lock_policy)2>
+extern	0xf46d0	vtable for AttrAll<JsonObject>
+extern	0xf46e4	vtable for AttrAll<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0xf46f8	vtable for AttrAll<int>
+extern	0xf470c	vtable for Attribute
+extern	0x143004	__dso_handle
+extern	0x14371c	CommondProc::m_instance
+extern	0x143830	FactoryData::GetInstance()::instance
+extern	0x143834	guard variable for FactoryData::GetInstance()::instance
+extern	0x143838	FactoryData::GetInstance()::atEnd
+extern	0x14383c	guard variable for FactoryData::GetInstance()::atEnd
+extern	0x143a04	WebSocket::m_instance
+bss	0x143824

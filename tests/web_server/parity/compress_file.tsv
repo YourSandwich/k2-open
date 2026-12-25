@@ -1,0 +1,5 @@
+# programs/app_server/ConfigFile/compress_file.c against stock web-server 1.1.8.0, 0xe6118-0xe62dc. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/compress_file.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/app_server/ConfigFile/compress_file.c
+func	0xe6118	0xe62dc	CompressFile

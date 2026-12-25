@@ -1,0 +1,21 @@
+# programs/web_server/UserMain/Main.cpp against stock web-server 1.1.8.0, 0xe5a28-0xe5ea4. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/Main.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/UserMain/Main.cpp
+func	0xe5a28	0xe5aec	dumpBacktrace(int)
+func	0xe5aec	0xe5be4	blackbox_handler(int)
+func	0xe5be4	0xe5cd4	InitSignals()
+func	0xe5cd4	0xe5da0	main
+func	0xe5da0	0xe5e28	MakeConfigFolder()
+func	0xe5e28	0xe5e8c	__static_initialization_and_destruction_0(int, int)
+func	0xe5e8c	0xe5ea4	_GLOBAL__sub_I_main
+extern	0x8b704	multiColorRelease()
+extern	0xa3490	ServerMessageInit(void*)
+extern	0xa37c8	ServerMessageRelease()
+extern	0xe62dc	FileManagerInit
+extern	0xe7dd0	FileManagerMakeWorkDirs
+extern	0xe82bc	FileManagerGetConfigPath
+extern	0xe82e0	FileManagerGetLogPath
+extern	0xf0170	MemCheckStart
+extern	0x143004	__dso_handle
+bss	0x143a14

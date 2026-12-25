@@ -1,0 +1,39 @@
+# programs/web_server/Client/factoryData.cpp against stock web-server 1.1.8.0, 0x1fb58-0x2244c. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/factoryData.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/Client/factoryData.cpp
+func	0x1fb58	0x1fb8c	__gthread_active_p()
+func	0x1fb8c	0x1ff38	FactoryReport::toJson()
+func	0x1ff38	0x200b8	FactoryReport::FactoryReport(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x200b8	0x20180	FactoryReport::toText[abi:cxx11]()
+func	0x20180	0x20284	FactoryData::serverAddrByType[abi:cxx11]()
+func	0x20284	0x205ac	FactoryData::getToken()
+func	0x205ac	0x20e28	FactoryData::report(FactoryReport*)
+func	0x20e28	0x20f04	FactoryData::takeReport()
+func	0x20f04	0x21024	FactoryData::taskRun()
+func	0x21024	0x21088	FactoryData::taskInit()
+func	0x21088	0x210d8	FactoryData::getSn[abi:cxx11]()
+func	0x210d8	0x211b8	FactoryData::clearReports()
+func	0x211b8	0x2127c	FactoryData::timeText[abi:cxx11]()
+func	0x2127c	0x21540	FactoryData::printStart(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x21540	0x21ac0	FactoryData::printEnd(bool)
+func	0x21ac0	0x21ddc	FactoryData::fault()
+func	0x21ddc	0x21f64	FactoryData::pausePrint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x21f64	0x22164	FactoryData::stopPrint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x22164	0x222fc	FactoryData::showText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x222fc	0x22384	FactoryData::setType(int)
+func	0x22384	0x223d0	FactoryData::isOn()
+func	0x223d0	0x22434	__static_initialization_and_destruction_0(int, int)
+func	0x22434	0x2244c	_GLOBAL__sub_I__ZN13FactoryReport6toJsonEv
+extern	0xa3658	sendToMaster(MsgHeadBuf_t const*, unsigned int)
+extern	0xec68c	send_string__pack
+extern	0xef4b0	web_control_print__pack
+extern	0xf0a58	vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (condTask::*)(), condTask*> > >
+extern	0x106330	send_string__descriptor
+extern	0x1084ac	web_control_print__descriptor
+extern	0x142644	vtable for std::thread::_State
+extern	0x14275c	vtable for HttpResponse
+extern	0x142798	vtable for HttpRequest
+extern	0x143004	__dso_handle
+extern	0x143824	AttributeProc::m_instance
+bss	0x143710

@@ -1,0 +1,135 @@
+# programs/web_server/Message/ServerMessage.cpp against stock web-server 1.1.8.0, 0xa0874-0xa3870. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/ServerMessage.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/Message/ServerMessage.cpp
+func	0xa0874	0xa08a8	__gthread_active_p()
+func	0xa08a8	0xa0a88	procServerTest(MsgHeadBuf_t*)
+func	0xa0a88	0xa0d34	procLocalGcode(MsgHeadBuf_t*)
+func	0xa0d34	0xa0ed8	procGcodeInfo(MsgHeadBuf_t*)
+func	0xa0ed8	0xa0f68	procAxisPosition(MsgHeadBuf_t*)
+func	0xa0f68	0xa1004	procOtaInfo(MsgHeadBuf_t*)
+func	0xa1004	0xa113c	procSystemConfig(MsgHeadBuf_t*)
+func	0xa113c	0xa1270	procUpdataPara(MsgHeadBuf_t*)
+func	0xa1270	0xa12f4	procRfidResult(MsgHeadBuf_t*)
+func	0xa12f4	0xa151c	logTemperatures(DeviceState)
+func	0xa151c	0xa1744	logPowers(DeviceState)
+func	0xa1744	0xa1828	faultToJson[abi:cxx11](DeviceState)
+func	0xa1828	0xa1948	procDeviceState(MsgHeadBuf_t*)
+func	0xa1948	0xa19f8	procPrintWork(MsgHeadBuf_t*)
+func	0xa19f8	0xa1adc	procPrintId(MsgHeadBuf_t*)
+func	0xa1adc	0xa1bb0	procMaterials(MsgHeadBuf_t*)
+func	0xa1bb0	0xa1c40	procManagerTest(MsgHeadBuf_t*)
+func	0xa1c40	0xa1cd0	procDelayImagePrefer(MsgHeadBuf_t*)
+func	0xa1cd0	0xa1d60	procAutoPidPrefer(MsgHeadBuf_t*)
+func	0xa1d60	0xa1df0	procAutoLevelResult(MsgHeadBuf_t*)
+func	0xa1df0	0xa1e80	procUpgradeState(MsgHeadBuf_t*)
+func	0xa1e80	0xa1f10	procPowerLossPrefer(MsgHeadBuf_t*)
+func	0xa1f10	0xa1fa0	procAiControlPrefer(MsgHeadBuf_t*)
+func	0xa1fa0	0xa204c	procResonanceResult(MsgHeadBuf_t*)
+func	0xa204c	0xa21e8	procPrintObjects(MsgHeadBuf_t*)
+func	0xa21e8	0xa2224	procWebrtc(MsgHeadBuf_t*)
+func	0xa2224	0xa2308	procFault(MsgHeadBuf_t*)
+func	0xa2308	0xa27b8	procMessage()
+func	0xa27b8	0xa2830	emptyQueue()
+func	0xa2830	0xa28d8	askSystemConfig()
+func	0xa28d8	0xa2980	askUpdataPara()
+func	0xa2980	0xa2a28	askDeviceState()
+func	0xa2a28	0xa2be8	askPrefers()
+func	0xa2be8	0xa2d40	askAutoPidPrefer(int)
+func	0xa2d40	0xa2efc	messageThread(void*)
+func	0xa2efc	0xa2f58	httpThread(void*)
+func	0xa2f58	0xa3490	watchThread(void*)
+func	0xa3490	0xa35a0	ServerMessageInit(void*)
+func	0xa35a0	0xa3658	sendToSelf(MsgHeadBuf_t const*, unsigned int)
+func	0xa3658	0xa3710	sendToMaster(MsgHeadBuf_t const*, unsigned int)
+func	0xa3710	0xa37c8	sendMsgToWebrtc(MsgHeadBuf_t const*, unsigned int)
+func	0xa37c8	0xa37f4	ServerMessageRelease()
+func	0xa37f4	0xa3858	__static_initialization_and_destruction_0(int, int)
+func	0xa3858	0xa3870	_GLOBAL__sub_I__Z15logTemperatures11DeviceState
+extern	0x1faa4	manager_test__unpack
+extern	0x1fae4	manager_test__free_unpacked
+extern	0x29428	CommondProc::CommondProc()
+extern	0x45778	CommondProc::getMaterials[abi:cxx11]()
+extern	0x45be0	CommondProc::getGcodeFiles(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0x46790	CommondProc::getHistory[abi:cxx11]()
+extern	0x46aa0	CommondProc::getElapseVideos[abi:cxx11]()
+extern	0x50d90	CommondProc::setRfidResult(_WebControlPrint const*)
+extern	0x6a060	AttributeProc::setSystemConfig(SystemConfig)
+extern	0x6a8f0	AttributeProc::setUpdataPara(UpdataPara)
+extern	0x6b0ec	AttributeProc::setFault(int, char const*)
+extern	0x6b1e4	AttributeProc::setDeviceState(DeviceState)
+extern	0x6d6b8	AttributeProc::setPrintId(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x6d858	AttributeProc::setPrintWork(_PrintWorkInfo const*)
+extern	0x6da9c	AttributeProc::setDelayImagePrefer(_DelayImagePrefer const*)
+extern	0x6ddf8	AttributeProc::setUpgradeState(_UpgradeInfoList const*)
+extern	0x6e108	AttributeProc::setPowerLossPrefer(_PowerLossPrefer const*)
+extern	0x6e210	AttributeProc::setAutoPidPrefer(_TempAutoPidPreferList const*)
+extern	0x6e408	AttributeProc::setAutoLevelResult(_ReportAutoLevelRes const*)
+extern	0x6e6d0	AttributeProc::setAiControlPrefer(_AiControlPrefer const*)
+extern	0x6ea5c	AttributeProc::setPosition(_AxisPositionInfo const*)
+extern	0x732bc	DataManager::DataManager()
+extern	0x73304	DataManager::setResonanceResult(int)
+extern	0x73408	DataManager::setPrintObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)
+extern	0x73948	DataManager::sumFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0x73af0	DataManager::setOtaInfo(_UpgradeInfoList const*)
+extern	0x8b664	multiColorInit()
+extern	0x8b784	UserGetMaterialBoxsResult(MsgHeadBuf_t*)
+extern	0x8bb10	procModifyMaterial(MsgHeadBuf_t*)
+extern	0x907bc	procBoxConfig(MsgHeadBuf_t*)
+extern	0xcb220	Httpd::Httpd()
+extern	0xcb284	Httpd::~Httpd()
+extern	0xcd038	Httpd::start()
+extern	0xcf8e0	WebSocket::sendAll(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0xe8298	FileManagerGetPrintHistoryRecordPath
+extern	0xe837c	FileManagerGetDelayImageInfoPath
+extern	0xe84a8	FileManagerGetLocalGcodePath
+extern	0xe84b4	FileManagerGetLocalGcodeFileInfoPath
+extern	0xeaefc	SystemCmdShmOpen
+extern	0xeb1cc	SystemCmdShmRead
+extern	0xeb240	SystemCmdShmRelease
+extern	0xec484	server_test__pack
+extern	0xec4fc	server_test__unpack
+extern	0xec514	server_test__free_unpacked
+extern	0xec600	general_res__unpack
+extern	0xec618	general_res__free_unpacked
+extern	0xec6fc	send_string__unpack
+extern	0xec714	send_string__free_unpacked
+extern	0xecb8c	temp_auto_pid_prefer_list__pack
+extern	0xecbfc	temp_auto_pid_prefer_list__unpack
+extern	0xecc14	temp_auto_pid_prefer_list__free_unpacked
+extern	0xecd00	delay_image_prefer__unpack
+extern	0xecd18	delay_image_prefer__free_unpacked
+extern	0xece00	power_loss_prefer__unpack
+extern	0xece18	power_loss_prefer__free_unpacked
+extern	0xecefc	ai_control_prefer__unpack
+extern	0xecf14	ai_control_prefer__free_unpacked
+extern	0xed2f0	axis_position_info__unpack
+extern	0xed308	axis_position_info__free_unpacked
+extern	0xed9b8	print_work_info__unpack
+extern	0xed9d0	print_work_info__free_unpacked
+extern	0xedc30	local_gcode_info__pack
+extern	0xedca0	local_gcode_info__unpack
+extern	0xedcb8	local_gcode_info__free_unpacked
+extern	0xee178	report_auto_level_res__unpack
+extern	0xee190	report_auto_level_res__free_unpacked
+extern	0xee368	upgrade_info_list__unpack
+extern	0xee380	upgrade_info_list__free_unpacked
+extern	0xef528	web_control_print__unpack
+extern	0xef540	web_control_print__free_unpacked
+extern	0xf0af4	nlohmann::detail::static_const<nlohmann::detail::to_json_fn>::value
+extern	0xf9370	vtable for nlohmann::detail::other_error
+extern	0xf9384	vtable for nlohmann::detail::type_error
+extern	0xf9398	vtable for nlohmann::detail::exception
+extern	0xf93ac	typeinfo for nlohmann::detail::other_error
+extern	0xf93d8	typeinfo for nlohmann::detail::type_error
+extern	0x1061e8	server_test__descriptor
+extern	0x1066c8	temp_auto_pid_prefer_list__descriptor
+extern	0x107288	local_gcode_info__descriptor
+extern	0x14266c	vtable for std::exception
+extern	0x143004	__dso_handle
+extern	0x14371c	CommondProc::m_instance
+extern	0x143824	AttributeProc::m_instance
+extern	0x143840	DataManager::m_instance
+extern	0x143978	WebrtcMsg::m_instance
+extern	0x143a04	WebSocket::m_instance
+bss	0x14393c

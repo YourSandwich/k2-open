@@ -1,0 +1,48 @@
+# Objects of web-server 1.1.8.0 in address order; tools/decompile/ms_files.py checks and counts them.
+# A row runs from its start to the next row's. kind: own (Creality's code), instances (C++ templates and functions of
+# headers that this object was the first to bring), generated (protobuf-c), library.
+# start_by, how the start is known: proof (the file's table in tests/web_server/parity/ begins or ends there), init (the object's static initialiser), assert (file name in a protobuf-c assertion), section.
+# An untagged object leaves no name in the program: here they are Base/Url/urlDecode.c, DataManager/token.cpp, Server/Router.cpp
+# and master-server's utils/base64.c.
+# numbers: 1000000, which a function of the json library uses and which is also the address of a text.
+numbers	0xf4240
+start	file	kind	start_by
+0x1f610	(C start code)	library	section
+0x1f700	(untagged: decoding of web addresses)	own	proof
+0x1f920	Base/Proto/WebServer.pb-c.c	generated	assert
+0x1fb58	Client/factoryData.cpp	own	proof
+0x22434	Client/factoryData.cpp	instances	init
+0x2881c	DataManager/DataParser.cpp	own	proof
+0x2905c	DataManager/DataParser.cpp	instances	init
+0x291b8	DataManager/CommondProc.cpp	own	proof
+0x519a4	DataManager/CommondProc.cpp	instances	init
+0x66388	DataManager/AttributeProc.cpp	own	proof
+0x6f09c	DataManager/AttributeProc.cpp	instances	init
+0x73288	DataManager/DataManager.cpp	own	proof
+0x73f70	DataManager/DataManager.cpp	instances	init
+0x73fbc	(untagged: the token of the live picture)	own	proof
+0x747c0	(untagged: the token of the live picture)	instances	init
+0x8b630	DataManager/multiColor/multiColor.cpp	own	proof
+0x917cc	DataManager/multiColor/multiColor.cpp	instances	init
+0xa0874	Message/ServerMessage.cpp	own	proof
+0xa3858	Message/ServerMessage.cpp	instances	init
+0xb0178	Server/HttpdHandler.cpp	own	proof
+0xb5244	Server/HttpdHandler.cpp	instances	init
+0xcb1d0	Server/Httpd.cpp	own	proof
+0xcd154	Server/Httpd.cpp	instances	init
+0xcee0c	Server/WebSocket.cpp	own	proof
+0xd1284	Server/WebSocket.cpp	instances	init
+0xd6558	(untagged: the web addresses)	own	proof
+0xda9bc	(untagged: the web addresses)	instances	init
+0xe5a28	UserMain/Main.cpp	own	proof
+0xe5e8c	UserMain/Main.cpp	instances	init
+0xe5ea4	(untagged: Base64)	own	proof
+0xe6118	ConfigFile/compress_file.c	own	proof
+0xe62dc	ConfigFile/FileManager.c	own	proof
+0xe8a58	ConfigFile/DiskInfo.c	own	proof
+0xe9730	SystemCmd/SystemCmd.c	own	proof
+0xebc90	SystemProto/SystemServer.pb-c.c	generated	assert
+0xefc90	utils/common.c	own	proof
+0xf002c	utils/memCheck.c	own	proof
+0xf01b8	utils/file_utils.cpp	own	proof
+0xf033c	(C library, static part)	library	section
