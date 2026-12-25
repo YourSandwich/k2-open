@@ -1,0 +1,19 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+BreakBeforeBraces: Linux
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+BreakStringLiterals: false
+SortIncludes: Never
+SpaceAfterCStyleCast: false
+IndentCaseLabels: false
+IndentCaseBlocks: false
+AlignTrailingComments: true
+ReflowComments: false
+MaxEmptyLinesToKeep: 1
+PenaltyBreakAssignment: 100
+ForEachMacros: [RING_EACH_LINK, RING_EACH, RING_EACH_TAKING]
+SpaceBeforeParens: ControlStatementsExceptForEachMacros
