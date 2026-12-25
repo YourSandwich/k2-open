@@ -1,0 +1,220 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_Updateversion.c against stock display-server 1.1.8.0, 0xfd5a8-0x105a2c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_Updateversion/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_Updateversion.c
+func	0xfd5a8	0xfd5ec	lv_pct
+func	0xfd5ec	0xfd61c	lv_color_hex
+func	0xfd61c	0xfd680	lv_obj_set_style_pad_all
+func	0xfd680	0xfd6a4	lv_scr_act
+func	0xfd6a4	0xfd6c8	lv_layer_top
+func	0xfd6c8	0x101444	ui_Screen_Updateversion_screen_init
+func	0x101444	0x10195c	ui_event_buttonUpgrade
+func	0x10195c	0x101d04	ui_event_buttonUsbUpgrade
+func	0x101d04	0x101f7c	ui_event_buttonOnlineDownload
+func	0x101f7c	0x10205c	ui_event_boxDismiss
+func	0x10205c	0x10217c	ui_event_buttonDismiss
+func	0x10217c	0x1021bc	ui_event_buttonOk
+func	0x1021bc	0x1021fc	ui_event_buttonNothingDismiss
+func	0x1021fc	0x10231c	EnterUpdatePage
+func	0x10231c	0x1030ac	UpdateversionShowProgress
+func	0x1030ac	0x104470	UpdateversionShowNew
+func	0x104470	0x104af8	UpdateversionShowLanguage
+func	0x104af8	0x104c60	ClearUsbBoxes
+func	0x104c60	0x104d1c	EndUsbWait
+func	0x104d1c	0x104d54	UpdateversionUsbReady
+func	0x104d54	0x104d8c	EndUsbWaitByTimer
+func	0x104d8c	0x104e00	UpdateversionUsbBooting
+func	0x104e00	0x104e8c	EndOnlineWait
+func	0x104e8c	0x104ec4	UpdateversionOnlineReady
+func	0x104ec4	0x104f38	UpdateversionOnlineBooting
+func	0x104f38	0x104fe4	CloseAfterUpdate
+func	0x104fe4	0x105014	AskVersions
+func	0x105014	0x105048	UpdateversionSetFromCheck
+func	0x105048	0x105334	UpdateversionShowUsbBoxVersion
+func	0x105334	0x1054b0	UpdateversionShowOnlineBoxVersion
+func	0x1054b0	0x1056a4	LockUpdatedBoxes
+func	0x1056a4	0x105930	ShowAutoNote
+func	0x105930	0x1059c8	HideDismiss
+func	0x1059c8	0x105a04	CloseUpdate
+func	0x105a04	0x105a2c	UpdateversionGetDismissTime
+extern	0x13b70	GetSystemConfig
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x459d4	CmdSetLanguage
+extern	0x461f8	CmdUpgradeBoxesFromUsb
+extern	0x46260	CmdUpgradeBoxesOnline
+extern	0x473f4	CmdGetCfs
+extern	0x474b4	CmdGetBoxUpgradeUsb
+extern	0x47538	CmdGetBoxUpgradeOnline
+extern	0x4b1b4	NowMs
+extern	0x4dcac	NowMs
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x5033c	LoadScreen
+extern	0xcddec	CloseScreenOff
+extern	0xcdef8	IsScreenOff
+extern	0xe60bc	SelftestVersionCheckIsRunning
+extern	0x108bac	IsVersionCheckShown
+extern	0x109220	ShowMsgbox
+extern	0x1098b4	ShowWaiting
+extern	0x109e50	FitLabel
+extern	0x109ecc	FitButton
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x18076c	IsNotPrinting
+extern	0x1acca4	ColorBoxIsBusy
+extern	0x1c1cbc	FindBoxText
+extern	0x1c1d60	GetBoxText
+extern	0x1c1dc0	GetCfsBoxVersion
+extern	0x1c1ec4	GetCfsBoxMask
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e859c	lv_obj_is_visible
+extern	0x1ea5f8	lv_obj_scroll_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f1120	lv_obj_set_parent
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26d868	lv_bar_create
+extern	0x26d8a4	lv_bar_set_value
+extern	0x26ee5c	lv_btn_create
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x274ba0	lv_checkbox_get_text
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27aec0	lv_label_get_text
+extern	0x28900c	NowMs
+extern	0x28f5d8	SystemCmdVersionToNumber
+extern	0x12e34ec	textOK_2
+extern	0x12e3b1c	textDismiss
+extern	0x12e3ba0	textTips
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12e4960	textYourVersion
+extern	0x12e6984	textLatestVersion
+extern	0x12e69b0	textUpgrade
+extern	0x12e69dc	textNotNow_1
+extern	0x12e6a08	textDownload
+extern	0x12e6a34	textDownloading
+extern	0x12e6a60	textDownloadSuccessfully
+extern	0x12e6a8c	textDownloadFailed
+extern	0x12e6ab8	textUnzipping
+extern	0x12e6ae4	textUnzippingCompleted
+extern	0x12e6b10	textUnzipFailed
+extern	0x12e6b3c	textInstalling
+extern	0x12e6b68	textInstallationCompleted
+extern	0x12e6b94	textInstallationFailed
+extern	0x12e6bc0	textYouAreRunningTheLatestVersion
+extern	0x12e6c18	textNewCFSVersionAvailable
+extern	0x12e6c44	textNewPrinterVersionAvailable
+extern	0x12e6c70	textWillAutoUpgradeTheSystemBetween
+extern	0x12e6c9c	textAnUpdateIsRequiredToContinue
+extern	0x12e6cc8	textPleaseSelectTheCFSToUpgrade
+extern	0x12e6da4	textOopsUSBDriveNotDetected
+extern	0x12e7ed4	textBootingUpThePrinter
+extern	0x12eaa7c	textPreloadingOfRetractionInProgressUnable
+extern	0x12ec185	shownOffer
+extern	0x137a644	systemState
+extern	0x1ab95e0	panelPrinter
+extern	0x1ab95e4	buttonUpgrade
+extern	0x1ab95e8	labelUpgrade
+extern	0x1ab95ec	buttonDismiss
+extern	0x1ab95f0	labelDismiss
+extern	0x1ab95f4	labelTitle
+extern	0x1ab95f8	labelAuto
+extern	0x1ab95fc	labelYours
+extern	0x1ab9600	labelLatest
+extern	0x1ab9604	labelSize
+extern	0x1ab9608	panelNotes
+extern	0x1ab960c	labelNotes
+extern	0x1ab9610	labelProgress
+extern	0x1ab9614	barProgress
+extern	0x1ab9618	panelNothing
+extern	0x1ab961c	labelNothingTitle
+extern	0x1ab9620	labelNothing
+extern	0x1ab9624	buttonOk
+extern	0x1ab9628	labelOk
+extern	0x1ab962c	buttonNothingDismiss
+extern	0x1ab9630	labelNothingDismiss
+extern	0x1ab9634	panelUsb
+extern	0x1ab9638	buttonUsbDismiss
+extern	0x1ab963c	labelUsbDismiss
+extern	0x1ab9640	labelUsbTitle
+extern	0x1ab9644	labelUsbLatest
+extern	0x1ab9648	labelUsbSize
+extern	0x1ab964c	labelUsbProgress
+extern	0x1ab9650	buttonUsbUpgrade
+extern	0x1ab9654	labelUsbUpgrade
+extern	0x1ab9658	labelUsbSelect
+extern	0x1ab965c	panelUsbBoxes
+extern	0x1ab9660	usbBoxes
+extern	0x1ab9670	usbVersions
+extern	0x1ab9680	panelOnline
+extern	0x1ab9684	buttonOnlineDownload
+extern	0x1ab9688	labelOnlineDownload
+extern	0x1ab968c	buttonOnlineDismiss
+extern	0x1ab9690	labelOnlineDismiss
+extern	0x1ab9694	labelOnlineTitle
+extern	0x1ab9698	labelOnlineYours
+extern	0x1ab969c	labelOnlineLatest
+extern	0x1ab96a0	labelOnlineSize
+extern	0x1ab96a4	panelOnlineNotes
+extern	0x1ab96a8	labelOnlineNotes
+extern	0x1ab96ac	labelOnlineProgress
+extern	0x1ab96b0	barOnline
+extern	0x1ab96b4	isBoxUpdating
+extern	0x1ab96b5	waitsAfterUsb
+extern	0x1ab96b6	waitsAfterOnline
+extern	0x1ab96b7	asksVersions
+extern	0x1ab96b8	checkedBox
+extern	0x1ab96b9	boxesOffered
+extern	0x1ab96ba	boxesShown
+extern	0x1ab96bb	boxesAwaited
+extern	0x1ab96bc	failures
+extern	0x1ab96bd	isRequired
+extern	0x1ab96c0	dismissTime
+extern	0x20795c0	lv_font24
+extern	0x207962c	lv_font22
+extern	0x207a164	ui_Screen_Settings
+extern	0x207a278	panelUpdate
+extern	0x207a27c	ui_Screen_VersionCheck

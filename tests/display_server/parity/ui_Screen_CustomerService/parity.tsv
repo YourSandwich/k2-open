@@ -1,0 +1,348 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_CustomerService.c against stock display-server 1.1.8.0, 0x65710-0x7128c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_CustomerService/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_CustomerService.c
+func	0x65710	0x65754	lv_pct
+func	0x65754	0x657b0	lv_color_make
+func	0x657b0	0x657e0	lv_color_hex
+func	0x657e0	0x65844	lv_obj_set_style_pad_all
+func	0x65844	0x65868	lv_scr_act
+func	0x65868	0x6588c	lv_layer_top
+func	0x6588c	0x658d4	ui_event_buttonHome
+func	0x658d4	0x6591c	ui_event_buttonFiles
+func	0x6591c	0x65964	ui_event_buttonSettings
+func	0x65964	0x659ac	ui_event_buttonAxisMove
+func	0x659ac	0x65a04	ui_event_qrcodeSupport
+func	0x65a04	0x65a38	AskForState
+func	0x65a38	0x65aa0	ui_event_Screen_CustomerService
+func	0x65aa0	0x65bdc	ui_event_tab
+func	0x65bdc	0x65bf8	CustomerServiceCloseQuestion
+func	0x65bf8	0x65d90	CustomerServiceUploadLog
+func	0x65d90	0x65df0	ui_event_closeFault
+func	0x65df0	0x66468	ShowFaultDetails
+func	0x66468	0x667bc	ui_event_solution
+func	0x667bc	0x66d80	CreateFaultRow
+func	0x66d80	0x6725c	CreateFaultCard
+func	0x6725c	0x6d9d8	ui_Screen_CustomerService_screen_init
+func	0x6d9d8	0x6da90	textarea_event_handler
+func	0x6da90	0x6db44	ui_event_codeKeys
+func	0x6db44	0x6db94	ui_event_codeClear
+func	0x6db94	0x6dbfc	ui_event_codeBack
+func	0x6dbfc	0x6dc20	CustomerServiceLoad
+func	0x6dc20	0x6dc44	GoHome
+func	0x6dc44	0x6dc68	GoToFiles
+func	0x6dc68	0x6dc8c	GoToSettings
+func	0x6dc8c	0x6dcb0	GoToAxisMove
+func	0x6dcb0	0x6e654	CustomerServiceShowLanguage
+func	0x6e654	0x6e688	CustomerServiceShowUpload
+func	0x6e688	0x6eacc	ShowFaultHistory
+func	0x6eacc	0x6ecd8	ShowLogCompressed
+func	0x6ecd8	0x6ee00	ui_event_buttonCancel
+func	0x6ee00	0x6ee84	ui_event_logButton
+func	0x6ee84	0x6f07c	UploadLog
+func	0x6f07c	0x6f65c	ShowUpload
+func	0x6f65c	0x6f690	CustomerServiceOpenLogs
+func	0x6f690	0x6fae4	ShowTab
+func	0x6fae4	0x6fbb8	PlaceCareRows
+func	0x6fbb8	0x6fc34	FitCareRow
+func	0x6fc34	0x700d4	ui_event_dropdownNozzle
+func	0x700d4	0x70124	ui_event_panelRoutine
+func	0x70124	0x70174	ui_event_panelParts
+func	0x70174	0x701c4	ui_event_panelCfsParts
+func	0x701c4	0x708e8	CreateTip
+func	0x708e8	0x70950	CloseMaintenanceTip
+func	0x70950	0x70c6c	ShowMaintenanceTip
+func	0x70c6c	0x70ce4	CustomerServiceShowRoutineDue
+func	0x70ce4	0x70d5c	CustomerServiceShowPartsDue
+func	0x70d5c	0x70dd4	CustomerServiceShowCfsPartsDue
+func	0x70dd4	0x70e4c	CustomerServiceShowMaintenanceDue
+func	0x70e4c	0x70f68	CustomerServiceShowNozzleDiameter
+func	0x70f68	0x7128c	ShowSupportLink
+extern	0x13b70	GetSystemConfig
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x446cc	IsPrintIdle
+extern	0x46410	CmdSetNozzleDiameter
+extern	0x475f0	CmdGetNozzleDiameter
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x109220	ShowMsgbox
+extern	0x1095d8	CancelMsgbox
+extern	0x109e50	FitLabel
+extern	0x109ecc	FitButton
+extern	0x10ab9c	ShowFaultReported
+extern	0x10ef3c	ShowPrivacyMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x1140e4	EnterErrorMsgbox
+extern	0x114a38	GetErrorInfo
+extern	0x11c814	GetFaultName
+extern	0x11f750	CountOpenErrors
+extern	0x11f774	GetFaultLevel
+extern	0x18076c	IsNotPrinting
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8848	lv_event_send
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1d8dd8	lv_obj_remove_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1e9728	lv_obj_set_scrollbar_mode
+extern	0x1ec90c	lv_obj_add_style
+extern	0x1ef914	lv_obj_set_style_min_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0504	lv_obj_set_style_img_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0960	lv_obj_set_style_text_letter_space
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0aec	lv_obj_set_style_opa
+extern	0x1f0cb4	lv_obj_set_style_blend_mode
+extern	0x1f0e74	lv_obj_del
+extern	0x1f0f9c	lv_obj_clean
+extern	0x1f1120	lv_obj_set_parent
+extern	0x1f1808	lv_obj_get_child
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x22e400	lv_qrcode_create
+extern	0x22e478	lv_qrcode_update
+extern	0x25a038	lv_disp_get_default
+extern	0x26148c	_lv_log_add
+extern	0x266968	lv_style_init
+extern	0x266990	lv_style_reset
+extern	0x267a44	lv_style_set_max_height
+extern	0x267e38	lv_style_set_bg_color
+extern	0x267e70	lv_style_set_bg_opa
+extern	0x267eac	lv_style_set_bg_grad_color
+extern	0x267ee4	lv_style_set_bg_grad_dir
+extern	0x268128	lv_style_set_border_color
+extern	0x26819c	lv_style_set_border_width
+extern	0x2687ac	lv_style_set_text_color
+extern	0x268820	lv_style_set_text_font
+extern	0x268940	lv_style_set_radius
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x26f14c	lv_btnmatrix_create
+extern	0x26f188	lv_btnmatrix_set_map
+extern	0x26fa90	lv_btnmatrix_get_selected_btn
+extern	0x26fac0	lv_btnmatrix_get_btn_text
+extern	0x27545c	lv_dropdown_create
+extern	0x2754ec	lv_dropdown_set_options
+extern	0x275e0c	lv_dropdown_set_selected
+extern	0x275f10	lv_dropdown_set_symbol
+extern	0x275fac	lv_dropdown_get_list
+extern	0x276058	lv_dropdown_get_selected
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x285964	lv_textarea_create
+extern	0x285c24	lv_textarea_add_text
+extern	0x285f0c	lv_textarea_del_char
+extern	0x286170	lv_textarea_set_text
+extern	0x286b64	lv_textarea_set_one_line
+extern	0x286e98	lv_textarea_get_text
+extern	0x28b95c	FileManagerGetFaultCodeInfoPath
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xd50c3c	ui_img_shared_21x18
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10679f4	ui_img_shared_80x96_8
+extern	0x106f200	ui_img_shared_80x96_9
+extern	0x1186f40	ui_img_shared_14x28
+extern	0x12e3030	deviceModel
+extern	0x12e30cc	textOK_1
+extern	0x12e32b0	textErrorReporting
+extern	0x12e32dc	textPleaseSelectAReportingMethod
+extern	0x12e33b8	textUploadingTime
+extern	0x12e3410	textScanToViewWiki
+extern	0x12e343c	textScanToContactCustomerService
+extern	0x12e34ec	textOK_2
+extern	0x12e3af0	textCancel_1
+extern	0x12e3c7c	textPrompt
+extern	0x12e3eb8	textPrintingPleaseDoNotOperate
+extern	0x12e40c8	textNothingHere_1
+extern	0x12e4858	textLogs
+extern	0x12e49b8	textSaveTheLogToAUSB
+extern	0x12e5720	textSolution
+extern	0x12e57a4	textErrorHistory
+extern	0x12e57d0	textWiki
+extern	0x12e57fc	textSupport
+extern	0x12e5fe4	textSN
+extern	0x12e6d20	textCompressing
+extern	0x12e6dd0	textUploading
+extern	0x12e6dfc	textUploadSuccessful
+extern	0x12e6f04	textYouNeedToBindTheCreality
+extern	0x12e6f30	textYouNeedToConnectToThe
+extern	0x12e6f5c	textUploadFailed_2
+extern	0x12e72f8	textYourConsentToThePrivacyPolicy
+extern	0x12e7350	textAgree
+extern	0x12e737c	textReconsider
+extern	0x12e7878	textErrorCode
+extern	0x12e78a4	textTimeOfOccurrence
+extern	0x12e78d0	textViewAll
+extern	0x12eb0ac	textMaintenance
+extern	0x12eb0d8	textPrinterAndCFS
+extern	0x12eb104	textRoutineMaintenance
+extern	0x12eb130	textPrinterConsumableReplacement
+extern	0x12eb15c	textCFSConsumableReplacement
+extern	0x12eb188	textAccessories
+extern	0x12eb1b4	textNozzle
+extern	0x12eb1e0	textHardenedSteel
+extern	0x12eb36c	textNotNow_2
+extern	0x12eb398	textAlreadyDone
+extern	0x12eb3f0	textScanToViewTutorial
+extern	0x12ebb94	nozzleDiameters
+extern	0x12ebba4	isLinkStale
+extern	0x12ebba8	codeKeys
+extern	0x137a622	isModel1007
+extern	0x137a644	systemState
+extern	0x137aae4	uiStart
+extern	0x137b170	isUploading
+extern	0x137b174	chosenTab
+extern	0x137b178	isUploadingFromQuestion
+extern	0x137b17c	ui_Screen_CustomerService
+extern	0x137b180	panelNavigation
+extern	0x137b184	buttonHome
+extern	0x137b188	imageService
+extern	0x137b18c	buttonFiles
+extern	0x137b190	buttonSettings
+extern	0x137b194	buttonAxisMove
+extern	0x137b198	panelTabs
+extern	0x137b19c	tabSupport
+extern	0x137b1a0	labelSupport
+extern	0x137b1a4	imageSupportLeft
+extern	0x137b1a8	imageSupportRight
+extern	0x137b1ac	tabErrors
+extern	0x137b1b0	labelErrors
+extern	0x137b1b4	imageErrorsLeft
+extern	0x137b1b8	imageErrorsRight
+extern	0x137b1bc	tabLogs
+extern	0x137b1c0	labelLogs
+extern	0x137b1c4	imageLogsLeft
+extern	0x137b1c8	imageLogsRight
+extern	0x137b1cc	tabMaintenance
+extern	0x137b1d0	labelMaintenance
+extern	0x137b1d4	dotMaintenance
+extern	0x137b1d8	imageMaintenanceLeft
+extern	0x137b1dc	imageMaintenanceRight
+extern	0x137b1e0	panelBody
+extern	0x137b1e4	panelSupport
+extern	0x137b1e8	qrcodeSupport
+extern	0x137b1ec	labelScan
+extern	0x137b1f0	panelErrors
+extern	0x137b1f4	panelErrorsHead
+extern	0x137b1f8	labelErrorCode
+extern	0x137b1fc	labelErrorTime
+extern	0x137b200	labelErrorSolution
+extern	0x137b204	panelErrorList
+extern	0x137b208	labelNoErrors
+extern	0x137b20c	panelLogs
+extern	0x137b210	labelSelectWay
+extern	0x137b224	buttonUploadLog
+extern	0x137b228	imageUploadLog
+extern	0x137b22c	labelUploadLog
+extern	0x137b230	buttonSaveLog
+extern	0x137b234	imageSaveLog
+extern	0x137b238	labelSaveLog
+extern	0x137b23c	panelUploadShade
+extern	0x137b240	panelUpload
+extern	0x137b244	labelUploadState
+extern	0x137b248	labelUploadPercent
+extern	0x137b24c	labelUploadRest
+extern	0x137b250	buttonCancel
+extern	0x137b254	labelCancel
+extern	0x137b258	panelMaintenance
+extern	0x137b25c	panelCare
+extern	0x137b260	labelCare
+extern	0x137b264	panelCareLine
+extern	0x137b268	panelRoutine
+extern	0x137b26c	imageRoutine
+extern	0x137b270	dotRoutine
+extern	0x137b274	labelRoutine
+extern	0x137b278	panelParts
+extern	0x137b27c	imageParts
+extern	0x137b280	dotParts
+extern	0x137b284	labelParts
+extern	0x137b288	panelCfsParts
+extern	0x137b28c	imageCfsParts
+extern	0x137b290	dotCfsParts
+extern	0x137b294	labelCfsParts
+extern	0x137b298	panelAccessories
+extern	0x137b29c	labelAccessories
+extern	0x137b2a0	panelAccessoriesLine
+extern	0x137b2a4	labelNozzle
+extern	0x137b2a8	labelNozzleMaterial
+extern	0x137b2ac	dropdownNozzle
+extern	0x137b2b0	tipShade
+extern	0x137b2b4	tipTitle
+extern	0x137b2b8	tipQrcode
+extern	0x137b2bc	tipScan
+extern	0x137b2c0	tipLaterButton
+extern	0x137b2c4	tipLater
+extern	0x137b2c8	tipDoneButton
+extern	0x137b2cc	tipDone
+extern	0x137b2d0	tipDonePressed
+extern	0x137b2d4	tipLaterPressed
+extern	0x137b2d8	shownPanel
+extern	0x137b2dc	shownTab
+extern	0x137b2e0	shownLabel
+extern	0x137b2e4	shownLeft
+extern	0x137b2e8	shownRight
+extern	0x137b2ec	isCompressShown
+extern	0x137b2ed	nozzleIndex
+extern	0x137b2ee	isNozzleListStyled
+extern	0x137b2f0	styleSelected
+extern	0x137b2f8	styleList
+extern	0x137b300	styleScrollbar
+extern	0x14dac1c	startExportLogToLocal
+extern	0x1ab80bc	startSelftestUpload
+extern	0x2079270	wiredState
+extern	0x20794b4	wifiState
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x20796ac	lv_font28
+extern	0x2079a7c	panelCodeTest
