@@ -1,0 +1,693 @@
+syntax = "proto2";
+
+message ServerTest {
+  required string dialogue = 1;
+}
+
+message GeneralRes {
+  required uint32 result = 1;
+}
+
+message SendString {
+  required bytes str = 1;
+}
+
+message VoiceCommands {
+  optional bytes Audio = 1;
+  repeated float beep = 2;
+}
+
+message MaterialPrefer {
+  required int32 id = 1;
+  optional bytes name = 2;
+  optional int32 hotendTemp = 3;
+  optional int32 bedTemp = 4;
+}
+
+message MaterialPreferList {
+  repeated MaterialPrefer list = 1;
+}
+
+message TempAutoPidPrefer {
+  required int32 id = 1;
+  optional bytes name = 2;
+  optional int32 temp = 3;
+  optional int32 time = 4;
+}
+
+message TempAutoPidPreferList {
+  repeated TempAutoPidPrefer list = 1;
+}
+
+message DelayImagePrefer {
+  optional int32 sw = 1;
+  optional int32 location = 2;
+  optional int32 frame = 3;
+  optional int32 interval = 4;
+  optional int32 minTime = 5;
+}
+
+message PowerLossPrefer {
+  optional int32 sw = 1;
+}
+
+message AiControlPrefer {
+  optional int32 sw = 1;
+  optional int32 waste_Switch = 2;
+  optional int32 detection = 3;
+  optional int32 pausePrint = 4;
+  optional int32 firstFloor = 5;
+  optional int32 pastaTime = 6;
+  optional float pastaTruth = 7;
+  optional float wasteTruth = 8;
+  optional int32 dataCollect = 9;
+  optional float sundriesTruth = 10;
+  optional float plateMissing_Truth = 11;
+  optional int32 flowDetect = 12;
+  optional int32 flow_Detect_Mode = 13;
+  optional int32 flow_Em_Detect = 14;
+  optional int32 optimalHeight = 15;
+  optional int32 plateMissing_Optimal_Height = 16;
+  optional int32 aiMode = 17;
+}
+
+message WifiInfo {
+  optional bytes bssid = 1;
+  optional bytes frequer = 2;
+  optional bytes signal = 3;
+  optional bytes flags = 4;
+  optional bytes ssid = 5;
+  optional uint32 wifiUsage = 6;
+  optional uint32 encrypt = 7;
+  optional uint32 encryptType = 8;
+}
+
+message NetworksInfo {
+  optional uint32 status = 1;
+  optional bytes ip = 2;
+  optional bytes ssid = 3;
+  optional bytes pass = 4;
+  optional int32 signal = 5;
+  repeated WifiInfo list = 6;
+  optional uint32 encryptType = 7;
+}
+
+message SystemConfigProto {
+  optional bytes sys_version = 1;
+  optional bytes fw_version = 2;
+  optional bytes hw_version = 3;
+  optional bytes hw1_version = 4;
+  optional bytes website = 5;
+  optional int32 model = 6;
+  optional bytes model_str = 7;
+  optional int32 bed_length = 8;
+  optional int32 bed_width = 9;
+  optional int32 bed_hight = 10;
+  optional int32 swap_way = 11;
+  optional int32 customer = 12;
+  optional int32 language = 13;
+  optional int32 sound_size = 14;
+  optional int32 sound_sw = 15;
+  optional int32 light_sw = 16;
+  optional int32 wifi_sw = 17;
+  optional int32 theme_mode = 18;
+  optional int32 self_test_sw = 19;
+  optional int32 screensaver = 20;
+  optional int32 screen_value = 21;
+  optional int32 auto_power_off = 22;
+  optional int32 ui_direction = 23;
+  optional bytes device_sn = 24;
+  optional bytes device_mac = 25;
+  optional uint32 total_time = 26;
+  optional int32 deploy_setting = 28;
+  optional int32 sounde_ffect = 29;
+  optional int32 full_screen = 30;
+  optional int32 light_value = 31;
+  optional int32 z_direction = 32;
+  optional int32 enableselftest = 33;
+  optional bytes time_zone = 34;
+  optional int32 server_config = 35;
+  optional int32 upgrade_remind = 36;
+  optional int32 server_local = 37;
+  optional int32 agree_privacy = 38;
+  optional int32 creality_num = 39;
+  optional bytes host_name = 40;
+  optional int32 data_collect = 41;
+  optional bytes st_version = 42;
+  optional bytes device_name = 43;
+  optional uint32 total_material = 44;
+  optional int32 smart_light_sw = 45;
+  optional int32 hotbed_wait_sw = 46;
+  optional int32 dark_upgrade_sw = 47;
+  optional int32 server_opt = 48;
+  optional int32 factory_test_type = 53;
+}
+
+message AxisPositionInfo {
+  required int32 x = 1;
+  required int32 y = 2;
+  required int32 z = 3;
+  required int32 e = 4;
+}
+
+message PidInfo {
+  required int32 p = 1;
+  required int32 i = 2;
+  required int32 d = 3;
+}
+
+message Extruder {
+  optional int32 extruder = 1;
+}
+
+message Chamber {
+  optional int32 chamber = 1;
+}
+
+message HeaterBed {
+  optional int32 heater_bed = 1;
+  optional int32 heater_bed_0 = 2;
+  optional int32 heater_bed_1 = 3;
+  optional int32 heater_bed_2 = 4;
+}
+
+message MultiFan {
+  optional int32 multi_fan_model = 1;
+  optional int32 multi_fan_case = 2;
+  optional int32 multi_fan_auxiliary = 3;
+}
+
+message MultiGsensor {
+  optional bool multi_gsensor_all = 1;
+  optional bool multi_gsensor_x = 2;
+  optional bool multi_gsensor_y = 3;
+}
+
+message PrintWorkInfo {
+  required int32 id = 1;
+  required bytes fileName = 2;
+  required int32 size = 3;
+  required int32 cTime = 4;
+  required int32 startTime = 5;
+  required int32 totalTime = 6;
+  required uint32 consumables = 7;
+  required int32 startWay = 8;
+  required bytes thumbnail = 9;
+  required bytes photo = 10;
+  required uint32 startPixel = 11;
+  required uint32 endPixel = 12;
+  required uint32 modelHeight = 13;
+  required uint32 layerHeight = 14;
+  required bytes software = 15;
+  required bytes printId = 16;
+  optional bytes gcodePrintId = 17;
+}
+
+message AppControlPrint {
+  optional int32 result = 1;
+  optional bytes print = 2;
+  optional int32 pause = 3;
+  optional int32 stop = 4;
+  optional Extruder nozzleTemp = 5;
+  optional HeaterBed bedTemp = 6;
+  optional MultiFan fan = 7;
+  optional int32 powerLoss = 8;
+  optional int32 autohome = 9;
+  optional bytes opGcodeFile = 10;
+  optional bytes setPosition = 11;
+  optional bytes setFeedratePct = 12;
+  optional bytes setFlowratePct = 13;
+  optional bytes gcodeCmd = 14;
+  optional int32 videoElapse = 15;
+  optional int32 nozzleMoveSnapshot = 16;
+  optional int32 powerLossSwitch = 17;
+  optional AiControlPrefer aiPre = 18;
+  optional int32 lightSw = 19;
+  optional int32 chatteringOpt = 20;
+  optional int32 autoLeveling = 21;
+  optional int32 withSelfTest = 22;
+  optional int32 enableSelfTest = 23;
+  optional LoadQuitMaterial loadMaterial = 26;
+  optional LoadQuitMaterial quitMaterial = 27;
+  optional int32 speedMode = 28;
+  optional int32 clearFaultCode = 29;
+  optional MutableTypeData excludeObject = 30;
+  optional bytes setHostname = 31;
+  optional Chamber chamberTargetTemp = 32;
+  optional LoadQuitMaterial loadMultiColorMaterial = 33;
+  optional LoadQuitMaterial quitMultiColorMaterial = 34;
+  optional bytes multiColorAutoMatch = 35;
+  optional MutableTypeData modifyMaterial = 36;
+  optional RefreshRfidMaterial refreshMaterial = 38;
+  optional MaterialBoxConfig materialBoxConfig = 39;
+  optional bytes beltTension = 40;
+  optional bytes retryMaterialBox = 41;
+  optional bytes clearMaterialBox = 42;
+  optional bytes retryMotor = 43;
+  optional int32 enableCFS = 44;
+  optional bytes cutterCalibrate = 45;
+  optional bytes setDeviceName = 46;
+  optional int32 smartLightSw = 47;
+  optional int32 hotbedWaitSw = 48;
+  optional int32 darkUpgradeSw = 49;
+  optional DryBox dryBoxProc = 50;
+  optional bytes printId = 51;
+}
+
+message GetGcodeFIleList {
+  optional bytes path = 1;
+  optional uint32 sort = 2;
+  optional uint32 type = 3;
+}
+
+message LocalGcodeInfo {
+  optional uint32 result = 1;
+  optional uint32 sum = 2;
+  optional bytes cachePath = 3;
+  optional uint32 optStart = 4;
+  optional uint32 optEnd = 5;
+  optional uint32 optFileId = 6;
+  optional bytes photoPath = 7;
+  optional uint32 startPixel = 8;
+  optional uint32 endPixel = 9;
+  optional uint32 modelHeight = 10;
+  optional uint32 layerHeight = 11;
+}
+
+message SystemSetting {
+  optional int32 autoOff = 1;
+  optional int32 selfTest = 2;
+  optional int32 soundSw = 3;
+  optional int32 screensaver = 4;
+  optional int32 themeMode = 5;
+  optional int32 language = 6;
+  optional int32 screenValue = 7;
+  optional int32 uiDirection = 8;
+  optional int32 soundSize = 9;
+  optional int32 soundEffect = 10;
+  optional int32 fullScreen = 11;
+  optional int32 lightSw = 12;
+  optional int32 lightValue = 13;
+  optional bytes timeZone = 14;
+  optional int32 serverConfig = 15;
+  optional int32 upgradeRemind = 16;
+  optional int32 serverLocal = 17;
+  optional int32 agreePrivacy = 18;
+  optional bytes hostName = 19;
+  optional int32 dataCollect = 20;
+  optional bytes setDeviceName = 21;
+  optional int32 smartLightSw = 22;
+  optional int32 hotbedWaitSw = 23;
+  optional int32 darkUpgradeSw = 24;
+  optional int32 serverOpt = 25;
+  optional int32 factoryTestType = 30;
+}
+
+message LoadQuitMaterial {
+  optional int32 targetTemp = 1;
+  optional int32 length = 2;
+  optional int32 readyLength = 3;
+  optional int32 speed = 4;
+  optional bytes materiaId = 5;
+  optional int32 loadMode = 6;
+}
+
+message DisControlPrint {
+  optional int32 result = 1;
+  optional Extruder nozzleTemp = 2;
+  optional HeaterBed bedTemp = 3;
+  optional bytes speedMultiple = 4;
+  optional bytes axisRecoup = 5;
+  optional MutableTypeData print = 6;
+  optional int32 printCtr = 7;
+  optional bytes returnHome = 8;
+  optional bytes axisMove = 9;
+  optional int32 motorLock = 10;
+  optional MultiFan fanControl = 11;
+  optional bytes materialDelect = 12;
+  optional bytes powerLossSw = 13;
+  optional bytes stepValue = 14;
+  optional bytes acceleration = 15;
+  optional bytes maxJerk = 16;
+  optional bytes maxSpeed = 17;
+  optional bytes hotendPid = 18;
+  optional bytes bedPid = 19;
+  optional bytes axisOffset = 20;
+  optional bytes manualLevel = 21;
+  optional int32 autoLevel = 22;
+  optional bytes autoLevelPoints = 23;
+  optional bytes setCrTouch = 24;
+  optional int32 savePara = 25;
+  optional int32 insertFilament = 26;
+  optional bytes flowMultiple = 27;
+  optional bytes gcodeMacro = 28;
+  optional bytes consoleCtl = 29;
+  optional bytes restartKlipper = 30;
+  optional bytes firmwareRestart = 31;
+  optional bytes resonanceTest = 32;
+  optional bytes stopAllHeating = 33;
+  optional bytes maxCorner = 34;
+  optional bytes pressureAdvance = 35;
+  optional bytes smoothTime = 36;
+  optional MutableTypeData excludeObject = 37;
+  optional MutableTypeData bedMeshInfo = 38;
+  optional bytes beltTension = 39;
+  optional bytes retryMaterialBox = 40;
+  optional bytes clearMaterialBox = 41;
+  optional bytes retryMotor = 42;
+  optional bytes cutterCalibrate = 43;
+  optional SetMaintainItem devMaintain = 44;
+  optional ModifyHwConfig hwConfig = 45;
+  optional int32 SystemReset = 50;
+  optional SystemSetting SysSetting = 51;
+  optional UpgradeInfoList startUpgrade = 52;
+  optional UpgradeInfoList cancelUpgrade = 53;
+  optional int32 clearFaultCode = 54;
+  optional int32 Popup_Fault_Code = 55;
+  optional bytes doubleZCalibrate = 56;
+  optional MaterialPrefer materialPre = 80;
+  optional int32 startWarmUp = 81;
+  optional TempAutoPidPrefer tempPidPre = 82;
+  optional int32 startAutoPid = 83;
+  optional DelayImagePrefer delayImagePre = 84;
+  optional PowerLossPrefer powerLossPre = 85;
+  optional AiControlPrefer aiPre = 86;
+  optional NetworksInfo connectWifi = 100;
+  optional NetworksInfo connectSaveWifi = 101;
+  optional NetworksInfo disconnectWifi = 102;
+  optional NetworksInfo removeWifi = 103;
+  optional int32 quietMode = 104;
+  optional LoadQuitMaterial loadMaterial = 105;
+  optional LoadQuitMaterial quitMaterial = 106;
+  optional bytes uploadLocalVideo = 107;
+  optional bytes uploadLocalLog = 108;
+  optional int32 updateUserCxyInfo = 109;
+  optional int32 laserCalibration = 110;
+  optional bytes multiColorAutoMatch = 111;
+  optional Chamber chamberTargetTemp = 112;
+  optional MultiColorPrint multiColorPrint = 113;
+  optional MutableTypeData modifyMaterial = 114;
+  optional LoadQuitMaterial loadMultiColorMaterial = 115;
+  optional LoadQuitMaterial quitMultiColorMaterial = 116;
+  optional RefreshRfidMaterial refreshMaterial = 117;
+  optional MaterialBoxConfig materialBoxConfig = 118;
+  optional int32 enableCFS = 119;
+  optional DryBox dryBoxProc = 120;
+}
+
+message AutoPidResult {
+  optional PidInfo hotEnd = 1;
+  optional PidInfo hotBed = 2;
+}
+
+message ReportAutoLevelRes {
+  optional int32 result = 1;
+  optional int32 num = 2;
+  optional int32 pointX = 3;
+  optional int32 pointY = 4;
+  optional int32 value = 5;
+}
+
+message UpgradeInfo {
+  required int32 deviceType = 1;
+  optional int32 force = 2;
+  optional bytes version = 3;
+  optional bytes name = 4;
+  optional int32 size = 5;
+  optional bytes manual = 6;
+  optional bytes url = 7;
+  optional int32 progress = 8;
+  optional bytes imagePath = 9;
+  optional int32 state = 10;
+  optional bytes uuid = 11;
+  optional int32 dark = 12;
+}
+
+message UpgradeInfoList {
+  repeated UpgradeInfo ota = 1;
+  repeated UpgradeInfo local = 2;
+}
+
+message HistoryRecord {
+  required int32 id = 1;
+  required bytes fileName = 2;
+  required int32 size = 3;
+  required int32 cTime = 4;
+  required int32 startTime = 5;
+  required int32 startWay = 6;
+  required int32 usageTime = 7;
+  required double usageMaterial = 8;
+  required int32 printFinish = 9;
+  required bytes thumbnail = 10;
+  required bytes fileMd5 = 11;
+  required bool isMultiColor = 12;
+  required bool isWaitBedSteady = 13;
+}
+
+message HistoryRecordList {
+  repeated HistoryRecord list = 1;
+}
+
+message DelayImageInfo {
+  required bytes name = 1;
+  required int32 id = 2;
+  required bytes video = 3;
+  required int32 size = 4;
+  required int32 duration = 5;
+  required bytes cover = 6;
+  required int32 startTime = 7;
+  required int32 printTime = 8;
+  required int32 location = 9;
+  required int32 interval = 10;
+  required int32 render = 11;
+}
+
+message DelayImageInfoList {
+  repeated DelayImageInfo list = 1;
+}
+
+message MutableTypeData {
+  optional bool bool_v = 1;
+  optional int32 int_v = 2;
+  optional double double_v = 3;
+  optional bytes bytes_v = 4;
+  optional bytes extension = 5;
+}
+
+message UpdataErrorInfo {
+  required int32 code = 1;
+  required int32 error = 2;
+  required bytes msg = 3;
+  required bytes values = 4;
+}
+
+message MultipleBedTemp {
+  optional int32 bedTemp0 = 1;
+  optional int32 bedTemp1 = 2;
+  optional int32 bedTemp2 = 3;
+}
+
+message MultiColor {
+  required bytes color = 1;
+  required int32 boxId = 2;
+  required int32 materialId = 3;
+}
+
+message MultiColorList {
+  repeated MultiColor list = 1;
+}
+
+message MaterialInfo {
+  required int32 id = 1;
+  optional int32 color = 2;
+  optional bytes vender = 3;
+  optional bytes type = 4;
+  optional bytes name = 5;
+  optional bytes colorName = 6;
+  optional double diameter = 7;
+  optional double density = 8;
+  optional int32 length = 9;
+  optional double weight = 10;
+  optional double minTemp = 11;
+  optional double maxTemp = 12;
+  optional double pressure = 13;
+  optional double boxTemp = 14;
+  optional double bedTemp = 15;
+  optional int32 rfid = 16;
+  optional int32 percent = 17;
+  optional int32 state = 18;
+  optional int32 connect_state = 19;
+}
+
+message MaterialBox {
+  required int32 id = 1;
+  optional int32 state = 2;
+  optional int32 type = 3;
+  optional double temp = 4;
+  optional double humidity = 5;
+  optional int32 dryPercent = 6;
+  repeated MaterialInfo materiala = 7;
+}
+
+message RefreshRfidMaterial {
+  optional int32 boxId = 1;
+  optional bytes MaterialId = 2;
+  optional int32 allRefresh = 3;
+}
+
+message MaterialBoxList {
+  required int32 currentBoxId = 1;
+  required int32 currentMaterialId = 2;
+  repeated MaterialBox list = 3;
+}
+
+message MaterialBoxConfig {
+  optional int32 filament_detect = 1;
+  optional int32 filament_check_on_start = 2;
+  optional int32 filament_capacity_update = 3;
+  optional int32 filament_auto_refill = 4;
+}
+
+message ModifyMaterialInfo {
+  required int32 boxid = 1;
+  required MaterialInfo material = 2;
+}
+
+message MultiColorPrint {
+  required bytes gcode = 1;
+  required int32 selftest = 2;
+  required int32 boxid = 3;
+  required int32 materialId = 4;
+}
+
+message FeedInOrOut {
+  required int32 feed = 1;
+  required int32 temp = 2;
+  required int32 boxid = 3;
+  required int32 materialId = 4;
+}
+
+message WebControlPrint {
+  optional int32 result = 1;
+  optional bytes print = 2;
+  optional int32 pause = 3;
+  optional int32 stop = 4;
+  optional Extruder nozzleTemp = 5;
+  optional HeaterBed bedTemp = 6;
+  optional MultiFan fan = 7;
+  optional int32 offContinue = 8;
+  optional bytes autohome = 9;
+  optional bytes opGcodeFile = 10;
+  optional bytes setPosition = 11;
+  optional bytes setFeedratePct = 12;
+  optional bytes setFlowratePct = 13;
+  optional bytes gcodeCmd = 14;
+  optional bytes axisrecoup = 15;
+  optional int32 motorLock = 16;
+  optional int32 heatersOff = 17;
+  optional bytes velocitylimits = 18;
+  optional bytes accelerationlimits = 19;
+  optional bytes delete = 20;
+  optional bytes reName = 21;
+  optional int32 videoElapse = 22;
+  optional int32 nozzleMoveSnapshot = 23;
+  optional int32 videoElapseFrame = 24;
+  optional int32 videoElapseInterval = 25;
+  optional bytes materialDetect = 26;
+  optional int32 powerLossSw = 27;
+  optional bytes cornerVelocityLimits = 28;
+  optional bytes accelToDecelLimits = 29;
+  optional bytes pressureAdvance = 30;
+  optional bytes smoothTime = 31;
+  optional int32 bedTempAutoPid = 32;
+  optional int32 nozzleTempAutoPid = 33;
+  optional int32 startAutoPid = 34;
+  optional bytes resonanceTest = 35;
+  optional bytes manualLevel = 36;
+  optional int32 autoLevel = 37;
+  optional int32 restartKlipper = 38;
+  optional int32 restartFirmware = 39;
+  optional int32 restartSystem = 40;
+  optional int32 resetSystem = 41;
+  optional UpgradeInfoList upgrade = 42;
+  optional int32 lightSw = 43;
+  optional int32 savePara = 44;
+  optional AiControlPrefer aiPre = 45;
+  optional int32 clearFaultCode = 46;
+  optional int32 enableSelfTest = 47;
+  optional MutableTypeData excludeObject = 48;
+  optional bytes setHostname = 49;
+  optional int32 drybox = 50;
+  optional MultiColorList colorMatch = 51;
+  optional MutableTypeData modifyMaterial = 52;
+  optional MultiColorPrint multiColorPrint = 53;
+  optional Chamber chamberTargetTemp = 55;
+  optional bytes multiColorAutoMatch = 56;
+  optional RefreshRfidMaterial refreshMaterial = 57;
+  optional LoadQuitMaterial loadMultiColorMaterial = 58;
+  optional LoadQuitMaterial quitMultiColorMaterial = 59;
+  optional MaterialBoxConfig materialBoxConfig = 60;
+  optional bytes beltTension = 61;
+  optional bytes retryMaterialBox = 62;
+  optional bytes clearMaterialBox = 63;
+  optional bytes retryMotor = 64;
+  optional int32 enableCFS = 65;
+  optional LoadQuitMaterial loadMaterial = 66;
+  optional LoadQuitMaterial quitMaterial = 67;
+  optional bytes cutterCalibrate = 68;
+  optional bytes printId = 69;
+  optional int32 speedMode = 70;
+  optional bytes setDeviceName = 71;
+  optional int32 smartLightSw = 72;
+  optional int32 hotbedWaitSw = 73;
+  optional int32 darkUpgradeSw = 74;
+  optional DryBox dryBoxProc = 75;
+  optional int32 factoryTestType = 86;
+}
+
+message FileControl {
+  optional int32 cmd = 1;
+  optional bytes file = 2;
+  optional bytes printid = 3;
+  optional bytes param1 = 4;
+  optional bytes param2 = 5;
+}
+
+message DownloadGcode {
+  optional int32 state = 1;
+  optional int32 progress = 2;
+}
+
+message UpgradeRebootSync {
+  required int32 state = 1;
+  required bytes oldVersion = 2;
+  optional int32 type = 3;
+  optional int32 dark = 4;
+}
+
+message ExportLogState {
+  required int32 state = 1;
+  required int32 progress = 2;
+}
+
+message SetMaintainItem {
+  required bytes title_1 = 1;
+  required bytes title_2 = 2;
+  required int32 value = 3;
+}
+
+message ModifyHwConfig {
+  optional double nozzleDiameter = 1;
+}
+
+message DryBox {
+  required int32 boxId = 1;
+  optional int32 storeId = 2;
+  required int32 mode = 3;
+  optional int32 autoSw = 4;
+  optional int32 autoDehumidifySw = 5;
+  optional int32 temp = 6;
+  optional int32 time = 7;
+  optional int32 humidity = 8;
+  optional bytes materialtype = 9;
+}

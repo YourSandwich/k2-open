@@ -1,0 +1,50 @@
+syntax = "proto2";
+
+message ManagerTest {
+  required string dialogue = 1;
+}
+
+message GcodeCmd {
+  optional bytes cmdStr = 1;
+}
+
+message GcodeCmdRes {
+  required uint32 result = 1;
+  optional bytes resStr = 2;
+}
+
+message AxisPara {
+  optional int32 X = 1;
+  optional int32 Y = 2;
+  optional int32 Z = 3;
+  optional int32 E = 4;
+}
+
+message AudioNum {
+  required uint32 data = 1;
+}
+
+message ControlRange {
+  optional uint32 result = 1;
+  optional uint32 start = 2;
+  optional uint32 end = 3;
+}
+
+message GcodePhotoInfoRes {
+  required uint32 result = 1;
+  required uint32 start_pixel = 2;
+  required uint32 end_pixel = 3;
+  required uint32 model_height = 4;
+  required uint32 layer_height = 5;
+  required bytes path = 6;
+}
+
+message CurMcuVersion {
+  required int32 deviceType = 1;
+  optional bytes software = 2;
+  optional bytes hardware = 3;
+}
+
+message CurMcuVersionList {
+  repeated CurMcuVersion version = 1;
+}

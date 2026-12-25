@@ -1,0 +1,23 @@
+# debian:bullseye linux/amd64 sha256:c0a2ad73611131275b0e9a2e7544cfe3725f4268d4085d8c6f61fdd55aef7917, pulled 2026-11-17
+# protoc-c 1.3.3, the generator matching the protobuf-c runtime stock links (rootfs libprotobuf-c.so, 1.3.3), from
+# the release tarball (sha256 equal to Debian's protobuf-c_1.3.3.orig.tar.gz) against bullseye's libprotoc.
+# Build: podman build --arch amd64 -t localhost/k2-protoc-c tests/protobuf
+FROM docker.io/library/debian@sha256:c0a2ad73611131275b0e9a2e7544cfe3725f4268d4085d8c6f61fdd55aef7917
+RUN printf '%s\n' \
+      'deb http://snapshot.debian.org/archive/debian/20260824T000000Z bullseye main' \
+      'deb http://snapshot.debian.org/archive/debian-security/20260824T000000Z bullseye-security main' \
+      > /etc/apt/sources.list \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && apt-get install -y --no-install-recommends g++ make pkg-config libprotobuf-dev libprotoc-dev protobuf-compiler \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg-query -W g++ libprotoc-dev protobuf-compiler
+ADD --checksum=sha256:22956606ef50c60de1fabc13a78fbc50830a0447d780467d3c519f84ad527e78 \
+    https://github.com/protobuf-c/protobuf-c/releases/download/v1.3.3/protobuf-c-1.3.3.tar.gz /src/
+# protoc-gen-c runs as the standalone compiler (--c_out) when invoked as protoc-c (protoc-c/main.cc)
+RUN cd /src && tar xzf protobuf-c-1.3.3.tar.gz && cd protobuf-c-1.3.3 \
+ && ./configure --disable-dependency-tracking \
+ && make -j4 protoc-c/protoc-gen-c \
+ && install -m 755 protoc-c/protoc-gen-c /usr/local/bin/ \
+ && ln -s protoc-gen-c /usr/local/bin/protoc-c \
+ && install -D -m 644 protobuf-c/protobuf-c.h /usr/local/include/protobuf-c/protobuf-c.h \
+ && rm -rf /src

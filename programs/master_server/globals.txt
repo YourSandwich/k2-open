@@ -1,0 +1,14 @@
+# ld lays out global variables that have no value by a hash of their names, and stock's names are unknown. For the
+# link alone these twelve get a number behind their name that leads to stock's order.
+md md77
+epd epd99
+mainUpgradeHandle mainUpgradeHandle15
+mainControllerHandle mainControllerHandle55
+mainAppHandle mainAppHandle74
+mainWebHandle mainWebHandle31
+mainSysTransferHandle mainSysTransferHandle74
+mainWifiHandle mainWifiHandle86
+mainBurnHandle mainBurnHandle76
+mainDisplayHandle mainDisplayHandle19
+mainAppointmentHandle mainAppointmentHandle49
+mainAudioHandle mainAudioHandle39
