@@ -1,0 +1,19 @@
+# programs/app_server/Method/objectsProto.cpp against stock app-server 1.1.8.0, 0x6fa58-0x70b30.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/objectsProto.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Method/objectsProto.cpp
+func	0x6fa58	0x6fd44	LogPackedObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x6fd44	0x6fdac	FreeObject(_ExclusionObject*)
+func	0x6fdac	0x6ff0c	FreeObjects(_ExclusionObjectData*)
+func	0x6ff0c	0x70330	FillObject(json_object*, bool, _ExclusionObject*)
+func	0x70330	0x704bc	FillHead(_ExclusionObjectData*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, json_object*)
+func	0x704bc	0x70b30	PackPrintObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, int)
+extern	0x18618	exclusion_object__get_packed_size
+extern	0x18834	exclusion_object_data__get_packed_size
+extern	0x18894	exclusion_object_data__pack
+extern	0x18964	exclusion_object_data__unpack
+extern	0x189a4	exclusion_object_data__free_unpacked
+extern	0x78b8c	Base64_encode
+extern	0x78cec	Base64_encodeLength
+extern	0x82c10	exclusion_object__descriptor
+extern	0x82d28	exclusion_object_data__descriptor

@@ -1,0 +1,197 @@
+# programs/app_server/Method/getmethod.cpp against stock app-server 1.1.8.0, 0x70b30-0x77b04.
+# Run: python3 -I tests/master_server/static_parity.py tests/app_server/parity/getmethod.tsv
+stock	usr/bin/app-server	f416eb196a24acc9d9de2f897d8b4a6c1d9a6256d7850b3e60ccd80b1bf865a7
+source	programs/app_server/Method/getmethod.cpp
+bss	0xb9bb4
+func	0x70b30	0x70cf8	ReportTotalPrintTime(int)
+func	0x70cf8	0x710c0	CopyFileInfo(json_object*, json_object*)
+func	0x710c0	0x712c4	SplitWeights(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)
+func	0x712c4	0x71f28	AddFile(json_object*, json_object*, bool)
+func	0x71f28	0x72284	AddFiles(json_object*, json_object*, bool)
+func	0x72284	0x72338	GetGcodeInfo(char const*, json_object*)
+func	0x72338	0x726e0	ReportFiles(int, int, int, int)
+func	0x726e0	0x727f8	GetFileName(char const*)
+func	0x727f8	0x7327c	ReportVideoFilesInfo(int, int)
+func	0x7327c	0x736fc	ReportSpaceInfo(int)
+func	0x736fc	0x73cb8	CutPrintObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, int)
+func	0x73cb8	0x74038	UpdatePrintObjects()
+func	0x74038	0x74284	ReportPrintObjects(int, int)
+func	0x74284	0x74340	GetMethod_Init()::{lambda(int, json_object*, void*)#1}::operator()(int, json_object*, void*) const
+func	0x74340	0x74484	GetMethod_Init()::{lambda(int, json_object*, void*)#2}::operator()(int, json_object*, void*) const
+func	0x74484	0x745c8	GetMethod_Init()::{lambda(int, json_object*, void*)#3}::operator()(int, json_object*, void*) const
+func	0x745c8	0x74688	GetMethod_Init()::{lambda(int, json_object*, void*)#4}::operator()(int, json_object*, void*) const
+func	0x74688	0x74748	GetMethod_Init()::{lambda(int, json_object*, void*)#5}::operator()(int, json_object*, void*) const
+func	0x74748	0x7488c	GetMethod_Init()::{lambda(int, json_object*, void*)#6}::operator()(int, json_object*, void*) const
+func	0x7488c	0x74964	GetMethod_Init()::{lambda(int, json_object*, void*)#7}::operator()(int, json_object*, void*) const
+func	0x74964	0x74994	GetMethod_Init()::{lambda(int, json_object*, void*)#8}::operator()(int, json_object*, void*) const
+func	0x74994	0x749c4	GetMethod_Init()::{lambda(int, json_object*, void*)#9}::operator()(int, json_object*, void*) const
+func	0x749c4	0x74a84	GetMethod_Init()::{lambda(int, json_object*, void*)#10}::operator()(int, json_object*, void*) const
+func	0x74a84	0x754c4	GetMethod_Init()
+func	0x754c4	0x754e0	ReleasePrintObjects()
+func	0x754e0	0x75504	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#1}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#1}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#1}&)
+func	0x75504	0x755a0	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#1}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#1})
+func	0x755a0	0x755c4	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#2}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#2}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#2}&)
+func	0x755c4	0x75660	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#2}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#2})
+func	0x75660	0x75684	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#3}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#3}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#3}&)
+func	0x75684	0x75720	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#3}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#3})
+func	0x75720	0x75744	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#4}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#4}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#4}&)
+func	0x75744	0x757e0	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#4}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#4})
+func	0x757e0	0x75804	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#5}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#5}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#5}&)
+func	0x75804	0x758a0	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#5}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#5})
+func	0x758a0	0x758c4	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#6}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#6}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#6}&)
+func	0x758c4	0x75960	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#6}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#6})
+func	0x75960	0x75984	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#7}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#7}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#7}&)
+func	0x75984	0x75a20	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#7}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#7})
+func	0x75a20	0x75a44	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#8}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#8}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#8}&)
+func	0x75a44	0x75ae0	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#8}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#8})
+func	0x75ae0	0x75b04	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#9}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#9}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#9}&)
+func	0x75b04	0x75ba0	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#9}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#9})
+func	0x75ba0	0x75bc4	std::remove_reference<GetMethod_Init()::{lambda(int, json_object*, void*)#10}&>::type&& std::move<GetMethod_Init()::{lambda(int, json_object*, void*)#10}&>(GetMethod_Init()::{lambda(int, json_object*, void*)#10}&)
+func	0x75bc4	0x75c60	std::function<int (int, json_object*, void*)>::function<GetMethod_Init()::{lambda(int, json_object*, void*)#10}, void, void>(GetMethod_Init()::{lambda(int, json_object*, void*)#10})
+func	0x75c60	0x75c84	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>(GetMethod_Init()::{lambda(int, json_object*, void*)#1} const&)
+func	0x75c84	0x75cc0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#1}&&)
+func	0x75cc0	0x75d38	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x75d38	0x75de0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x75de0	0x75e04	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>(GetMethod_Init()::{lambda(int, json_object*, void*)#2} const&)
+func	0x75e04	0x75e40	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#2}&&)
+func	0x75e40	0x75eb8	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x75eb8	0x75f60	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x75f60	0x75f84	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>(GetMethod_Init()::{lambda(int, json_object*, void*)#3} const&)
+func	0x75f84	0x75fc0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#3}&&)
+func	0x75fc0	0x76038	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x76038	0x760e0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x760e0	0x76104	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>(GetMethod_Init()::{lambda(int, json_object*, void*)#4} const&)
+func	0x76104	0x76140	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#4}&&)
+func	0x76140	0x761b8	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x761b8	0x76260	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x76260	0x76284	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>(GetMethod_Init()::{lambda(int, json_object*, void*)#5} const&)
+func	0x76284	0x762c0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#5}&&)
+func	0x762c0	0x76338	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x76338	0x763e0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x763e0	0x76404	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>(GetMethod_Init()::{lambda(int, json_object*, void*)#6} const&)
+func	0x76404	0x76440	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#6}&&)
+func	0x76440	0x764b8	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x764b8	0x76560	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x76560	0x76584	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>(GetMethod_Init()::{lambda(int, json_object*, void*)#7} const&)
+func	0x76584	0x765c0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#7}&&)
+func	0x765c0	0x76638	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x76638	0x766e0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x766e0	0x76704	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>(GetMethod_Init()::{lambda(int, json_object*, void*)#8} const&)
+func	0x76704	0x76740	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#8}&&)
+func	0x76740	0x767b8	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x767b8	0x76860	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x76860	0x76884	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>(GetMethod_Init()::{lambda(int, json_object*, void*)#9} const&)
+func	0x76884	0x768c0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#9}&&)
+func	0x768c0	0x76938	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x76938	0x769e0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x769e0	0x76a04	bool std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_not_empty_function<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>(GetMethod_Init()::{lambda(int, json_object*, void*)#10} const&)
+func	0x76a04	0x76a40	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#10}&&)
+func	0x76a40	0x76ab8	std::_Function_handler<int (int, json_object*, void*), GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_invoke(std::_Any_data const&, int&&, json_object*&&, void*&&)
+func	0x76ab8	0x76b60	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x76b60	0x76ba4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#1}&&, std::integral_constant<bool, true>)
+func	0x76ba4	0x76bdc	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0x76bdc	0x76c04	GetMethod_Init()::{lambda(int, json_object*, void*)#1}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#1}*>()
+func	0x76c04	0x76c48	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x76c48	0x76c70	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x76c70	0x76cb4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#2}&&, std::integral_constant<bool, true>)
+func	0x76cb4	0x76cec	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_get_pointer(std::_Any_data const&)
+func	0x76cec	0x76d14	GetMethod_Init()::{lambda(int, json_object*, void*)#2}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#2}*>()
+func	0x76d14	0x76d58	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x76d58	0x76d80	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x76d80	0x76dc4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#3}&&, std::integral_constant<bool, true>)
+func	0x76dc4	0x76dfc	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_get_pointer(std::_Any_data const&)
+func	0x76dfc	0x76e24	GetMethod_Init()::{lambda(int, json_object*, void*)#3}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#3}*>()
+func	0x76e24	0x76e68	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x76e68	0x76e90	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x76e90	0x76ed4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#4}&&, std::integral_constant<bool, true>)
+func	0x76ed4	0x76f0c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_get_pointer(std::_Any_data const&)
+func	0x76f0c	0x76f34	GetMethod_Init()::{lambda(int, json_object*, void*)#4}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#4}*>()
+func	0x76f34	0x76f78	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x76f78	0x76fa0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x76fa0	0x76fe4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#5}&&, std::integral_constant<bool, true>)
+func	0x76fe4	0x7701c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_get_pointer(std::_Any_data const&)
+func	0x7701c	0x77044	GetMethod_Init()::{lambda(int, json_object*, void*)#5}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#5}*>()
+func	0x77044	0x77088	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x77088	0x770b0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x770b0	0x770f4	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#6}&&, std::integral_constant<bool, true>)
+func	0x770f4	0x7712c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_get_pointer(std::_Any_data const&)
+func	0x7712c	0x77154	GetMethod_Init()::{lambda(int, json_object*, void*)#6}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#6}*>()
+func	0x77154	0x77198	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x77198	0x771c0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x771c0	0x77204	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#7}&&, std::integral_constant<bool, true>)
+func	0x77204	0x7723c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_get_pointer(std::_Any_data const&)
+func	0x7723c	0x77264	GetMethod_Init()::{lambda(int, json_object*, void*)#7}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#7}*>()
+func	0x77264	0x772a8	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x772a8	0x772d0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x772d0	0x77314	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#8}&&, std::integral_constant<bool, true>)
+func	0x77314	0x7734c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_get_pointer(std::_Any_data const&)
+func	0x7734c	0x77374	GetMethod_Init()::{lambda(int, json_object*, void*)#8}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#8}*>()
+func	0x77374	0x773b8	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x773b8	0x773e0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x773e0	0x77424	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#9}&&, std::integral_constant<bool, true>)
+func	0x77424	0x7745c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_get_pointer(std::_Any_data const&)
+func	0x7745c	0x77484	GetMethod_Init()::{lambda(int, json_object*, void*)#9}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#9}*>()
+func	0x77484	0x774c8	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x774c8	0x774f0	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x774f0	0x77534	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_init_functor(std::_Any_data&, GetMethod_Init()::{lambda(int, json_object*, void*)#10}&&, std::integral_constant<bool, true>)
+func	0x77534	0x7756c	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_get_pointer(std::_Any_data const&)
+func	0x7756c	0x77594	GetMethod_Init()::{lambda(int, json_object*, void*)#10}*& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#10}*>()
+func	0x77594	0x775d8	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, true>)
+func	0x775d8	0x77600	std::_Function_base::_Base_manager<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, true>)
+func	0x77600	0x77628	GetMethod_Init()::{lambda(int, json_object*, void*)#1} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>() const
+func	0x77628	0x7764c	GetMethod_Init()::{lambda(int, json_object*, void*)#1} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#1} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#1} const&)
+func	0x7764c	0x77674	GetMethod_Init()::{lambda(int, json_object*, void*)#1}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#1}>()
+func	0x77674	0x7769c	GetMethod_Init()::{lambda(int, json_object*, void*)#2} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>() const
+func	0x7769c	0x776c0	GetMethod_Init()::{lambda(int, json_object*, void*)#2} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#2} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#2} const&)
+func	0x776c0	0x776e8	GetMethod_Init()::{lambda(int, json_object*, void*)#2}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#2}>()
+func	0x776e8	0x77710	GetMethod_Init()::{lambda(int, json_object*, void*)#3} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>() const
+func	0x77710	0x77734	GetMethod_Init()::{lambda(int, json_object*, void*)#3} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#3} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#3} const&)
+func	0x77734	0x7775c	GetMethod_Init()::{lambda(int, json_object*, void*)#3}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#3}>()
+func	0x7775c	0x77784	GetMethod_Init()::{lambda(int, json_object*, void*)#4} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>() const
+func	0x77784	0x777a8	GetMethod_Init()::{lambda(int, json_object*, void*)#4} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#4} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#4} const&)
+func	0x777a8	0x777d0	GetMethod_Init()::{lambda(int, json_object*, void*)#4}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#4}>()
+func	0x777d0	0x777f8	GetMethod_Init()::{lambda(int, json_object*, void*)#5} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>() const
+func	0x777f8	0x7781c	GetMethod_Init()::{lambda(int, json_object*, void*)#5} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#5} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#5} const&)
+func	0x7781c	0x77844	GetMethod_Init()::{lambda(int, json_object*, void*)#5}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#5}>()
+func	0x77844	0x7786c	GetMethod_Init()::{lambda(int, json_object*, void*)#6} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>() const
+func	0x7786c	0x77890	GetMethod_Init()::{lambda(int, json_object*, void*)#6} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#6} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#6} const&)
+func	0x77890	0x778b8	GetMethod_Init()::{lambda(int, json_object*, void*)#6}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#6}>()
+func	0x778b8	0x778e0	GetMethod_Init()::{lambda(int, json_object*, void*)#7} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>() const
+func	0x778e0	0x77904	GetMethod_Init()::{lambda(int, json_object*, void*)#7} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#7} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#7} const&)
+func	0x77904	0x7792c	GetMethod_Init()::{lambda(int, json_object*, void*)#7}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#7}>()
+func	0x7792c	0x77954	GetMethod_Init()::{lambda(int, json_object*, void*)#8} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>() const
+func	0x77954	0x77978	GetMethod_Init()::{lambda(int, json_object*, void*)#8} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#8} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#8} const&)
+func	0x77978	0x779a0	GetMethod_Init()::{lambda(int, json_object*, void*)#8}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#8}>()
+func	0x779a0	0x779c8	GetMethod_Init()::{lambda(int, json_object*, void*)#9} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>() const
+func	0x779c8	0x779ec	GetMethod_Init()::{lambda(int, json_object*, void*)#9} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#9} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#9} const&)
+func	0x779ec	0x77a14	GetMethod_Init()::{lambda(int, json_object*, void*)#9}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#9}>()
+func	0x77a14	0x77a3c	GetMethod_Init()::{lambda(int, json_object*, void*)#10} const& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>() const
+func	0x77a3c	0x77a60	GetMethod_Init()::{lambda(int, json_object*, void*)#10} const* std::__addressof<GetMethod_Init()::{lambda(int, json_object*, void*)#10} const>(GetMethod_Init()::{lambda(int, json_object*, void*)#10} const&)
+func	0x77a60	0x77a88	GetMethod_Init()::{lambda(int, json_object*, void*)#10}& std::_Any_data::_M_access<GetMethod_Init()::{lambda(int, json_object*, void*)#10}>()
+func	0x77a88	0x77aec	__static_initialization_and_destruction_0(int, int)
+func	0x77aec	0x77b04	_GLOBAL__sub_I__Z15CutPrintObjectsRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEii
+extern	0x313c8	get_cfsList(int, json_object*, void*)
+extern	0x318a0	get_cfsInfo(int, json_object*, void*)
+extern	0x31c98	get_cfsDetail(int, json_object*, void*)
+extern	0x31fdc	get_queryParseGCode(int, json_object*, void*)
+extern	0x58edc	GetSdPath()
+extern	0x5b270	GetModel()
+extern	0x5b6e4	GetTotalTime()
+extern	0x704bc	PackPrintObjects(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, int)
+extern	0x7aecc	FileManagerGetLogPath
+extern	0x7af5c	FileManagerGetDelayImagePath
+extern	0x7af68	FileManagerGetDelayImageInfoPath
+extern	0x7b0a0	FileManagerGetLocalGcodeFileInfoPath
+extern	0x7b0d0	FileManagerGetUdiskGcodeFileInfoPath
+extern	0x7b280	FileManagerGetMntUDISKPath
+extern	0x7bca8	DiskInfoGetFreeSize
+extern	0x7bd04	DiskInfoGetFolderSize
+extern	0x7be28	DiskInfoGetUserData
+extern	0x7dae4	SystemCmdShmOpen
+extern	0x7ddb4	SystemCmdShmRead
+extern	0x7de28	SystemCmdShmRelease
+extern	0x84764	typeinfo for int (*)(int, json_object*, void*)
+extern	0xb88b4	vtable for __cxxabiv1::__pointer_type_info
+extern	0xb88ec	vtable for __cxxabiv1::__class_type_info
+extern	0xb8918	vtable for __cxxabiv1::__function_type_info
+extern	0xb9004	__dso_handle
