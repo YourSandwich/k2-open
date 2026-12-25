@@ -1,0 +1,33 @@
+/*
+ * What linux/test_disk.sh adds to the tree of QEMU's `virt` machine: the picture that the printer's boot loader leaves in memory, at
+ * the same place and in the same form as in OpenK2OS's tree, and the buzzer of k2plus.dts on a pin that this machine has.
+ */
+/ {
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		picture: framebuffer@5c91f000 {
+			reg = <0 0x5c91f000 0 0x00177000>;
+			no-map;
+		};
+	};
+
+	chosen {
+		framebuffer {
+			compatible = "simple-framebuffer";
+			memory-region = <&picture>;
+			width = <480>;
+			height = <800>;
+			stride = <1920>;
+			format = "a8r8g8b8";
+		};
+	};
+
+	buzzer {
+		compatible = "pwm-gpio";
+		#pwm-cells = <3>;
+		gpios = <&{/pl061@9030000} 5 0>;
+	};
+};

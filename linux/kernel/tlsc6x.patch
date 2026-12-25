@@ -1,0 +1,21 @@
+SPDX-License-Identifier: GPL-2.0-only
+The touch chip of some K2 Plus, Chipsemi's tlsc6x, sends its touches in the form of FocalTech's chips, so Linux's driver for those takes
+them. In Chipsemi's own driver (programs/touch-drivers) a count of 0 ends every touch; here it does the same. Written for this project.
+
+--- a/drivers/input/touchscreen/edt-ft5x06.c
++++ b/drivers/input/touchscreen/edt-ft5x06.c
+@@ -339,6 +339,14 @@
+ 					       x, y, true);
+ 	}
+ 
++	/* Chipsemi's tlsc6x: no finger left is a count of 0, whatever the events say */
++	if (tsdata->version == GENERIC_FT && !(rdbuf[2] & 0x07)) {
++		for (i = 0; i < tsdata->max_support_points; i++) {
++			input_mt_slot(tsdata->input, i);
++			input_mt_report_slot_inactive(tsdata->input);
++		}
++	}
++
+ 	input_mt_report_pointer_emulation(tsdata->input, true);
+ 	input_sync(tsdata->input);
+ 

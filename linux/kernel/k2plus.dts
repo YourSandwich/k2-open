@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/*
+ * The K2 Plus for a current kernel: OpenK2OS's device tree, unchanged, and below it what this Debian needs otherwise.
+ * tree_check.py holds the result against the tree in Creality's own kernel. build.sh makes one file for each slot of it.
+ */
+#include "sun8i-t113i-creality-k2plus.dts" /* openk2os/ */
+
+/ {
+	/* Klipper finds the EEPROM on /dev/i2c-1, as on Creality's kernel; without a number here that is the touch panel's bus */
+	aliases {
+		i2c1 = &i2c1;
+		i2c3 = &i2c3;
+	};
+
+	/* the socket for a USB stick; Creality's usb_host_5v.sh switches it on at each start */
+	reg_usb1_vbus: regulator-usb1-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "usb1-vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 6 18 GPIO_ACTIVE_LOW>; /* PG18 */
+		vin-supply = <&reg_vcc5v>;
+	};
+
+	/* the nozzle camera is off until a check wants it: services/nozzle_cam_power.sh writes to the switch below */
+	reg_nozzle_camera: regulator-nozzle-camera {
+		compatible = "regulator-fixed";
+		regulator-name = "nozzle-camera";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 5 2 GPIO_ACTIVE_LOW>; /* PF2 */
+		vin-supply = <&reg_vcc5v>;
+	};
+
+	nozzle-camera-power {
+		compatible = "regulator-output";
+		vout-supply = <&reg_nozzle_camera>;
+	};
+
+	/*
+	 * The buzzer on PF4. Creality uses the chip's PWM 6 and turns the pin into an input after each beep; what the pin does
+	 * while an open driver leaves that PWM off is not known. Here Linux switches the pin itself, and off is low.
+	 */
+	buzzer {
+		compatible = "pwm-gpio";
+		#pwm-cells = <3>;
+		gpios = <&pio 5 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+	};
+};
+
+/*
+ * Creality's table knows two grades of this chip. Only one of them may run at 1200 MHz, and the other one needs 0.95 V at the
+ * low steps too. Which one a printer has stands in the chip and is not read here: so the values that are right for both.
+ */
+&cpu_opp_table {
+	/delete-node/ opp-1200000000;
+
+	opp-480000000 {
+		opp-microvolt = <950000>;
+	};
+
+	opp-720000000 {
+		opp-microvolt = <950000>;
+	};
+};
+
+/*
+ * Some printers have a touch panel with a Chipsemi tlsc6x in place of the Goodix one, on the same pins. As on Creality's kernel both
+ * drivers look for their chip, and the one that finds it keeps the pins. FocalTech's registers are Chipsemi's too (tlsc6x.patch).
+ */
+&i2c3 {
+	touchscreen@2e {
+		compatible = "focaltech,ft6236";
+		reg = <0x2e>;
+		interrupt-parent = <&pio>;
+		interrupts = <4 15 IRQ_TYPE_EDGE_FALLING>; /* PE15 */
+		reset-gpios = <&pio 4 14 GPIO_ACTIVE_LOW>; /* PE14 */
+		touchscreen-size-x = <480>;
+		touchscreen-size-y = <800>;
+	};
+};
+
+&pio {
+	/* the hub of the nozzle camera and the stick: low lets it run, as in usb_host_5v.sh */
+	usb-hub-reset-hog {
+		gpio-hog;
+		gpios = <5 5 GPIO_ACTIVE_HIGH>; /* PF5 */
+		output-low;
+		line-name = "usb-hub-reset";
+	};
+};
+
+&usbphy {
+	usb1_vbus-supply = <&reg_usb1_vbus>;
+};

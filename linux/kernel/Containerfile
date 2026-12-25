@@ -1,0 +1,10 @@
+# The compiler for linux/kernel/build.sh: Debian 12's own cross compiler for the printer's processor.
+FROM docker.io/library/debian@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+RUN rm /etc/apt/sources.list.d/debian.sources \
+ && printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/%s\n' \
+      'debian/20261215T000000Z bookworm main' \
+      'debian-security/20261215T000000Z bookworm-security main' > /etc/apt/sources.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      bc bison flex gcc gcc-arm-linux-gnueabihf libc6-dev libssl-dev lz4 make patch perl python3 \
+ && rm -rf /var/lib/apt/lists/*
