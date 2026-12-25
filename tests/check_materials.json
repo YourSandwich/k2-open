@@ -1,0 +1,6 @@
+{"result": {"list": [
+  {"base": {"id": "01001", "meterialType": "PLA", "maxTemp": 240},
+   "kvParam": {"nozzle_temperature": "220", "filament_max_volumetric_speed": "23"}},
+  {"base": {"id": "06002", "meterialType": "PETG", "maxTemp": 270},
+   "kvParam": {"nozzle_temperature": "250", "filament_max_volumetric_speed": "23"}}
+]}}

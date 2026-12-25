@@ -1,0 +1,178 @@
+# The differences between our source on a PC's Python and stock's records that are known, each group with its reason.
+# tests/check.py reads this file: a scenario's name, then, indented, the lines our record has and stock's has not.
+# A scenario may also be as stock, where an older Python or NumPy still behaves as the printer's. Any other line is red.
+
+# The interpreter's own text of an exception: compiled Cython words it one way, Python another, and Python changes it from
+# version to version (klipper/deviations.md 1). No lines stand here: the type and the place of the exception are compared.
+Serialhdl_485.__init__/get_ffi_short
+RemainMaterial.init/material_str
+FilamentRackWrapper.check_rfid_valid/rfid_None
+FilamentRackWrapper.send_data/reply_str
+FilamentRackWrapper.send_data/reply_int
+FilamentRackWrapper.beep/didi_str
+FilamentRackWrapper.get_material_target_temp/type_int
+FilamentRackWrapper.get_material_target_speed/type_int
+FilamentRackWrapper.get_material_type/type_int
+FilamentRackWrapper.get_material_target_temp/max_without_maxTemp
+FilamentRackWrapper.get_material_target_speed/speed_list
+FilamentRackWrapper.is_different_type_material/type_not_str
+FilamentRackWrapper.get_status/no_eventtime
+FilamentRackWrapper.quickly_wait_heating/set_temp_None
+FilamentRackWrapper.quickly_wait_heating/set_temp_str
+Motor_Control.motor_flash_param/write_int32_negative
+Motor_Control.motor_sys_param/write_int32_negative
+PrtouchPres.get_bst_time/flat
+PrtouchStep.get_bst_zoft/empty_buffer
+error.__init__/msg_none
+error.__init__/one_argument
+ParseData.__init__/extra_argument
+ParseData.__init__/keyword
+ParseData.get_key_from_value/triples
+ParseData.get_remain_len/msg_none
+ParseData.get_remain_len/msg_none_no_slots
+ParseData.get_measuring_wheel/str_request
+DryRunInfo.__init__/no_num
+DryRunInfo.__init__/too_many
+DryRunInfo.__init__/unknown_keyword
+BoxAction.get_slot_mask/unhashable
+BoxCfg.__init__/bus_missing
+BoxState.__init__/file_number
+BoxState.update_same_material_list/type_not_str
+BoxAction.get_material_target_temp/type_int
+BoxAction.get_material_type/type_int
+MultiColorMeterialBoxWrapper.load_dry_state/info_null
+MultiColorMeterialBoxWrapper.load_dry_state/info_unknown_key
+BoxAction.check_rfid_valid/none
+BoxAction.communication_extrude_process/v2
+BoxAction.power_loss_clean/corrupt
+BoxAction.extrusion_all_materials/speed_zero
+BoxAction.is_use_ending_material_flush/extrusion_false_no_keywords
+BoxError.handle_event/as_registered
+BoxError.handle_event/message_None_after_other
+MultiColorMeterialBoxWrapper.cmd_show_Tnn_data/colour_not_str
+
+# Cython puts type checks on annotated arguments when it compiles a function. Plain Python has none and goes on
+# (klipper/deviations.md 14).
+Motor_Control.motor_init.MotorFlashParam.__init__/value_type_int
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('int', 1), 'tolerance': ('float', 1e-06), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/value_type_bytes
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('bytes', b'uint16_t'), 'tolerance': ('float', 1e-06), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/value_type_str_subclass
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('Text', 'uint16_t'), 'tolerance': ('float', 1e-06), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/tolerance_int
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('str', 'uint16_t'), 'tolerance': ('int', 1), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/tolerance_bool
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('str', 'uint16_t'), 'tolerance': ('bool', True), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/tolerance_none
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('str', 'uint16_t'), 'tolerance': ('NoneType', None), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/tolerance_str
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('str', 'uint16_t'), 'tolerance': ('str', '1e-06'), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+Motor_Control.motor_init.MotorFlashParam.__init__/tolerance_float_subclass
+  => {'value_id': ('int', 0), 'value': ('int', 518), 'min_value': ('NoneType', None), 'max_value': ('NoneType', None), 'value_type': ('str', 'uint16_t'), 'tolerance': ('Real', 0.001), 'configurable': ('bool', False), 'scope': ('tuple', (-inf, inf)), 'reference_value': ('NoneType', None), 'override': ('bool', False)}
+
+# The same checks on check_reise's arguments (klipper/deviations.md 17). Python 3.12 prints an OrderedDict in another
+# form, so that scenario stands here in both.
+PRTouchEndstopWrapper.check_reise/title_int_not_raised
+  <- PRTouchEndstopWrapper.check_reise => None
+  => None
+PRTouchEndstopWrapper.check_reise/title_int
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg(1, "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}", True)
+      logging.INFO: '[%s] %s' % (1, "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}")
+    <- PRTouchEndstopWrapper.print_msg !! TypeError: argument of type 'int' is not a container or iterable
+  <- PRTouchEndstopWrapper.check_reise !! TypeError: argument of type 'int' is not a container or iterable
+  !! TypeError: argument of type 'int' is not a container or iterable
+PRTouchEndstopWrapper.check_reise/title_str_subclass
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}", True)
+      logging.INFO: '[%s] %s' % ('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}")
+      gcode.respond_info("[PRES]{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}") -> <gcode.respond_info()>
+    <- PRTouchEndstopWrapper.print_msg => None
+    printer.command_error("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}") -> RuntimeError("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}")
+  <- PRTouchEndstopWrapper.check_reise !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}
+  !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': []}
+PRTouchEndstopWrapper.check_reise/err_code_tuple
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+  <- PRTouchEndstopWrapper.check_reise !! TypeError: tuple indices must be integers or slices, not str
+  !! TypeError: tuple indices must be integers or slices, not str
+PRTouchEndstopWrapper.check_reise/err_code_dict_subclass
+  -> PRTouchEndstopWrapper.check_reise(True, 'PRES', OrderedDict({'code': 'key762', 'msg': 'm', 'values': []}))
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg('PRES', "OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})", True)
+      logging.INFO: '[%s] %s' % ('PRES', "OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})")
+      gcode.respond_info("[PRES]OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})") -> <gcode.respond_info()>
+    <- PRTouchEndstopWrapper.print_msg => None
+    printer.command_error("OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})") -> RuntimeError("OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})")
+  <- PRTouchEndstopWrapper.check_reise !! RuntimeError: OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})
+  !! RuntimeError: OrderedDict({'code': 'key762', 'msg': 'Shutdown due to m', 'values': []})
+PRTouchEndstopWrapper.check_reise/vals_tuple
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}", True)
+      logging.INFO: '[%s] %s' % ('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}")
+      gcode.respond_info("[PRES]{'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}") -> <gcode.respond_info()>
+    <- PRTouchEndstopWrapper.print_msg => None
+    printer.command_error("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}") -> RuntimeError("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}")
+  <- PRTouchEndstopWrapper.check_reise !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}
+  !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': (1,)}
+PRTouchEndstopWrapper.check_reise/vals_list_subclass
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}", True)
+      logging.INFO: '[%s] %s' % ('PRES', "{'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}")
+      gcode.respond_info("[PRES]{'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}") -> <gcode.respond_info()>
+    <- PRTouchEndstopWrapper.print_msg => None
+    printer.command_error("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}") -> RuntimeError("{'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}")
+  <- PRTouchEndstopWrapper.check_reise !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}
+  !! RuntimeError: {'code': 'key762', 'msg': 'Shutdown due to m', 'values': [1]}
+PRTouchEndstopWrapper.check_reise/err_code_dict_subclass
+    -> PRTouchEndstopWrapper.disturb_ctl(False)
+    <- PRTouchEndstopWrapper.disturb_ctl => None
+    -> PRTouchEndstopWrapper.print_msg('PRES', "OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])", True)
+      logging.INFO: '[%s] %s' % ('PRES', "OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])")
+      gcode.respond_info("[PRES]OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])") -> <gcode.respond_info()>
+    <- PRTouchEndstopWrapper.print_msg => None
+    printer.command_error("OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])") -> RuntimeError("OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])")
+  <- PRTouchEndstopWrapper.check_reise !! RuntimeError: OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])
+  !! RuntimeError: OrderedDict([('code', 'key762'), ('msg', 'Shutdown due to m'), ('values', [])])
+
+# Inside a compiled function eval() does not see the variables of the function around it. In plain Python it does
+# (klipper/deviations.md 15).
+Motor_Control.motor_init/eval_closure_self
+  <- Motor_Control.motor_init => None
+  => ('str', 'Motor_Control')
+Motor_Control.motor_init/eval_closure_config
+  <- Motor_Control.motor_init => None
+  => ('str', 'ConfigWrapper')
+
+# A class made at run time takes its module's name from the calling Python code, and a compiled caller is not seen
+# (klipper/deviations.md 18).
+ParseData.get_box_status/result_type
+  => ('extras.box_wrapper', 'BoxStatus', ('temperature', 'dry_and_humidity', 'jam_status', 'mode', 'photoelectric_status', 'rfid_scrap_status', 'ac_connected', 'left_humidity_fan_on', 'right_humidity_fan_on', 'temp_left', 'humidity_left', 'fault_left', 'temp_right', 'humidity_right', 'fault_right'))
+
+# From version 2 on NumPy prints the type around a number. The numbers are stock's.
+MultiColorMeterialBoxWrapper.get_flush_length_from_gcode/multiplier_None
+    -> BoxAction.material_volume_to_length(np.int64(120))
+    <- BoxAction.material_volume_to_length => np.float64(50.0)
+  <- MultiColorMeterialBoxWrapper.get_flush_length_from_gcode => np.float64(50.0)
+  => np.float64(50.0)
+MultiColorMeterialBoxWrapper.get_flush_length_from_gcode/multiplied
+    -> BoxAction.material_volume_to_length(np.int64(250))
+    <- BoxAction.material_volume_to_length => np.float64(104.16666666666667)
+  <- MultiColorMeterialBoxWrapper.get_flush_length_from_gcode => np.float64(156.25)
+  => np.float64(156.25)
+MultiColorMeterialBoxWrapper.get_flush_length_from_gcode/remapped
+    -> BoxAction.material_volume_to_length(np.int64(120))
+    <- BoxAction.material_volume_to_length => np.float64(50.0)
+  <- MultiColorMeterialBoxWrapper.get_flush_length_from_gcode => np.float64(50.0)
+  => np.float64(50.0)
+
+# From version 3.12 on Python's sum() rounds floats once at the end, stock's 3.9 after each step: the last digit.
+PRTouchEndstopWrapper.__init__/prth_gas_calr_0.5
+  + gas_calm: [[0.011343736558495075, 0.011343736558495075, 0.011343736558495075], [0.011343736558495075, 0.011343736558495075, 0.011343736558495075], [0.011343736558495075, 0.011343736558495075, 0.011343736558495075]]
+PRTouchEndstopWrapper.__init__/prth_gas_calr_7.3
+  + gas_calm: [[0.1104161087752277, 0.1104161087752277, 0.1104161087752277], [0.1104161087752277, 0.1104161087752277, 0.1104161087752277], [0.1104161087752277, 0.1104161087752277, 0.1104161087752277]]
