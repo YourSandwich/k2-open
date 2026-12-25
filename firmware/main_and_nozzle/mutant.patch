@@ -1,0 +1,11 @@
+--- a/src/basecmd.c
++++ b/src/basecmd.c
+@@ -207,7 +207,7 @@
+ oid_lookup(uint8_t oid, void *type)
+ {
+     if (oid >= oid_count || type != oids[oid].type)
+-        shutdown("Invalid oid type");
++        shutdown("Invalid oid typf");
+     return oids[oid].data;
+ }
+ 

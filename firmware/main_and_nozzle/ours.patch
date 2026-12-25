@@ -1,0 +1,14 @@
+--- a/src/gd32/Makefile
++++ b/src/gd32/Makefile
+@@ -86,11 +86,7 @@
+ #	$(Q)$(OBJCOPY) -l binary -O ihex $< $@
+ 
+ ifeq ($(CONFIG_MACH_GD32F30X),y)
+-$(OUT)src/prtouch_v3.o:
+-	$(Q)cp src/prtouch_v3.o $@
+ 
+-$(OUT)src/z_align.o:
+-	$(Q)cp src/z_align.o $@
+ endif
+ 
+ # ifeq ($(CONFIG_MACH_GD32E23X),y)

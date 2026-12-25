@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pins the version in stock's dictionary: answers only scripts/buildcommands.py's git_version() call with stock's
+# describe string; any other call fails loudly so an unexpected use shows in the build log.
+if [ "$*" = "describe --always --tags --long --dirty" ]; then
+  echo "1.1.0.48-293-g493f9a0f-dirty"
+  exit 0
+fi
+echo "git shim: unexpected call: $*" >&2
+exit 1
