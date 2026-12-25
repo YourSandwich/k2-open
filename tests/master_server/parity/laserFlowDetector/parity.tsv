@@ -1,0 +1,24 @@
+# programs/master_server/Control/CppModule/laserFlowDetector.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/laserFlowDetector/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/laserFlowDetector.cpp
+func	0x17e340	0x17e3b8	LaserFlowDetector::LaserFlowDetector()
+func	0x17e3b8	0x17e404	LaserFlowDetector::~LaserFlowDetector()
+func	0x17e404	0x17e438	LaserFlowDetector::~LaserFlowDetector() [deleting]
+func	0x17e438	0x17e45c	LaserFlowDetector::flowDetectTestStep1()
+func	0x17e45c	0x17e484	LaserFlowDetector::flowDetectTestStep2(int)
+func	0x17e484	0x17e4b8	LaserFlowDetector::flowDetectQuick(_AiControlPrefer*, bool, double*)
+func	0x17e4b8	0x17e4dc	LaserFlowDetector::unused4()
+func	0x17e4dc	0x17e500	LaserFlowDetector::unused5()
+func	0x17e500	0x17e524	LaserFlowDetector::unused6()
+func	0x17e524	0x17e548	LaserFlowDetector::unused7()
+func	0x17e548	0x17e56c	LaserFlowDetector::unused8()
+func	0x17e56c	0x17e590	LaserFlowDetector::unused9()
+func	0x17e590	0x17e5f4	__static_initialization_and_destruction_0(int, int)
+extern	0x1352e0	AiServer::AiServer()
+extern	0x135310	AiServer::~AiServer()
+extern	0x17f834	FlowDetector::FlowDetector()
+extern	0x17f874	FlowDetector::~FlowDetector()
+extern	0x1feae4	vtable for LaserFlowDetector
+extern	0x23f004	__dso_handle
+extern	0x458650	std::__ioinit

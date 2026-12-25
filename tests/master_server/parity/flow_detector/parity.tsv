@@ -1,0 +1,29 @@
+# programs/master_server/Control/CppModule/flow_detector.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/flow_detector/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/flow_detector.cpp
+func	0x17f834	0x17f874	FlowDetector::FlowDetector()
+func	0x17f874	0x17f8a8	FlowDetector::~FlowDetector()
+func	0x17f8a8	0x17f8dc	FlowDetector::~FlowDetector() [deleting]
+func	0x17f8dc	0x17f99c	FlowDetector::syncRecv()
+func	0x17f99c	0x17fa0c	FlowDetector::syncWait()
+func	0x17fa0c	0x17fab0	FlowDetector::syncFlush()
+func	0x17fab0	0x17fb20	FlowDetector::gcodeScript(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x17fb20	0x17fbcc	FlowDetector::trimLineEnd(char*)
+func	0x17fbcc	0x1800a4	FlowDetector::readFlowDetectInfo(_IO_FILE*, FlowDetectInfo*)
+func	0x1800a4	0x180508	FlowDetector::readLaserOffset()
+func	0x180508	0x180618	FlowDetector::detectMoveXy(float, float, float)
+func	0x180618	0x18070c	FlowDetector::detectMoveZ(float, float)
+func	0x18070c	0x180778	FlowDetector::sendDrawFlowLineGcode(_IO_FILE*)
+func	0x180778	0x180b90	FlowDetector::getFlowLineGcodeFromFile(_IO_FILE*)
+func	0x180b90	0x180c2c	FlowDetector::replyHasError(char const*)
+func	0x180c2c	0x180c90	__static_initialization_and_destruction_0(int, int)
+extern	0x26be8	ConfigAnlGetLaserOffset
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xeea30	ControllerSyncRecv
+extern	0x1a52cc	FileManagerGetLaserOffsetInfoPath
+extern	0x1a52e4	FileManagerGetDeviceStructureConfigPath
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1ff208	vtable for FlowDetector
+extern	0x23f004	__dso_handle
+extern	0x45869c	std::__ioinit
