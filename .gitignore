@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# Creality's files: images, compiled modules, unpacked trees
+reference/
+*.cpython-39.so
+*.img
+*.core
+# what build.sh makes
+/build/
