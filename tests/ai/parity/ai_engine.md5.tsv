@@ -1,0 +1,9 @@
+# ai_engine/util/md5.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.md5.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/md5.cpp
+func	0x25f28	0x26044	util::encode(unsigned char*, unsigned int const*, unsigned int)
+func	0x26044	0x26128	util::decode(unsigned int*, unsigned char const*, unsigned int)
+func	0x26128	0x277c0	util::transform(unsigned int*, unsigned char const*)
+func	0x277c0	0x27848	util::Md5::Md5()
+func	0x27848	0x279cc	util::Md5::update(void const*, unsigned int)
+func	0x279cc	0x27a8c	util::Md5::finish(unsigned char*)

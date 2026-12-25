@@ -1,0 +1,5 @@
+# ai_engine/util/checksum.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.checksum.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/checksum.cpp
+func	0x27a8c	0x27b4c	util::checksum8(void const*, unsigned int)
+func	0x27b4c	0x27c7c	util::checksum16(void const*, unsigned int)

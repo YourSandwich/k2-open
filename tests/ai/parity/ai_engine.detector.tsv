@@ -1,0 +1,118 @@
+# ai_engine/detector.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.detector.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/detector.cpp
+bss	0xb83a4
+func	0x4c89c	0x4c8d4	__gthread_active_p()
+func	0x4c8d4	0x4c9c4	ai_mode_name(int)
+func	0x4c9c4	0x4cb70	ai_mode_from_name(char const*)
+func	0x4cb70	0x4cd2c	nlohmann::detail::unescape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x4cd2c	0x4cea8	Detector::Detector(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x4cea8	0x4d300	Detector::last_flow_picture(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x4d300	0x4d33c	Detector::parse_param_file()::{lambda(char)#1}::operator()(char) const
+func	0x4d33c	0x4d51c	Detector::parse_param_file()
+func	0x4d51c	0x4dd24	Detector::detect(int, int, Results*, int*, char*)
+func	0x4dd24	0x4e550	Detector::detect_picture(char const*, int, Results*, int*, char const*)
+func	0x4e550	0x4e6fc	Detector::cut_blob(char const*, float, cv::Mat&)
+func	0x4e6fc	0x4e7a0	void std::replace_if<__gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Detector::parse_param_file()::{lambda(char)#1}, char>(__gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, __gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Detector::parse_param_file()::{lambda(char)#1}, char const&)
+func	0x4e7a0	0x4eb90	__static_initialization_and_destruction_0(int, int)
+func	0x4eb90	0x4eba8	_GLOBAL__sub_I_detector.cpp
+func	0x4ecb4	0x4ed00	__gnu_cxx::__exchange_and_add(int volatile*, int)
+func	0x4ed00	0x4ed48	__gnu_cxx::__atomic_add(int volatile*, int)
+func	0x4ed48	0x4ed94	__gnu_cxx::__exchange_and_add_single(int*, int)
+func	0x4ed94	0x4edd0	__gnu_cxx::__atomic_add_single(int*, int)
+func	0x4edd0	0x4ee38	__gnu_cxx::__exchange_and_add_dispatch(int*, int)
+func	0x4ee38	0x4ee94	__gnu_cxx::__atomic_add_dispatch(int*, int)
+extern	0x21a58	util::file::exists(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x256a4	util::system::run(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+extern	0x285b0	util::json::parse_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x7ee64	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+extern	0x7ef0c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+extern	0x7efd0	std::experimental::filesystem::v1::__cxx11::recursive_directory_iterator::~recursive_directory_iterator()
+extern	0x7f164	std::experimental::filesystem::v1::__cxx11::recursive_directory_iterator::operator*() const
+extern	0x80744	std::experimental::filesystem::v1::__cxx11::recursive_directory_iterator::operator++()
+extern	0x8081c	std::experimental::filesystem::v1::__cxx11::recursive_directory_iterator::recursive_directory_iterator(std::experimental::filesystem::v1::__cxx11::path const&, std::experimental::filesystem::v1::directory_options, std::error_code*)
+extern	0x842ac	std::experimental::filesystem::v1::status(std::experimental::filesystem::v1::__cxx11::path const&)
+extern	0x86620	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+extern	0x86774	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x86d1c	std::experimental::filesystem::v1::__cxx11::path::_M_split_cmpts()
+extern	0x8ef64	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*)
+extern	0x97458	nlohmann::detail::static_const<nlohmann::detail::from_json_fn>::value
+extern	0x99f98	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const::__s
+extern	0x99f9c	std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_is_word(char) const::__s
+extern	0xb6d9c	std::__cxx11::regex_traits<char>::lookup_classname<char const*>(char const*, char const*, bool) const::__classnames
+extern	0xb6f0c	vtable for nlohmann::detail::other_error
+extern	0xb6f34	vtable for nlohmann::detail::type_error
+extern	0xb6f70	vtable for nlohmann::detail::exception
+extern	0xb6fac	typeinfo for nlohmann::detail::other_error
+extern	0xb6fc4	typeinfo for nlohmann::detail::type_error
+extern	0xb7014	vtable for cvflann::anyimpl::small_any_policy<unsigned int>
+extern	0xb7048	vtable for cvflann::anyimpl::typed_base_any_policy<unsigned int>
+extern	0xb707c	vtable for cvflann::anyimpl::small_any_policy<bool>
+extern	0xb70b0	vtable for cvflann::anyimpl::typed_base_any_policy<bool>
+extern	0xb70e4	vtable for cvflann::anyimpl::small_any_policy<float>
+extern	0xb7118	vtable for cvflann::anyimpl::typed_base_any_policy<float>
+extern	0xb714c	vtable for cvflann::anyimpl::small_any_policy<int>
+extern	0xb7180	vtable for cvflann::anyimpl::typed_base_any_policy<int>
+extern	0xb71b4	vtable for cvflann::anyimpl::small_any_policy<char const*>
+extern	0xb71e8	vtable for cvflann::anyimpl::typed_base_any_policy<char const*>
+extern	0xb721c	vtable for cvflann::anyimpl::big_any_policy<cvflann::anyimpl::empty_any>
+extern	0xb7250	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::anyimpl::empty_any>
+extern	0xb7284	vtable for cvflann::anyimpl::big_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0xb72b8	vtable for cvflann::anyimpl::typed_base_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0xb72ec	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_algorithm_t>
+extern	0xb7320	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_algorithm_t>
+extern	0xb7354	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_centers_init_t>
+extern	0xb7388	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_centers_init_t>
+extern	0xb73bc	vtable for cvflann::anyimpl::base_any_policy
+extern	0xb74f8	vtable for std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::__cxx11::regex_traits<char> >, std::allocator<std::__detail::_NFA<std::__cxx11::regex_traits<char> > >, (__gnu_cxx::_Lock_policy)2>
+extern	0xb7514	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0xb7530	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0xb7538	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0xb7540	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0xb7548	typeinfo for std::__detail::_BracketMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0xb7550	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, true>
+extern	0xb7558	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, true, false>
+extern	0xb7560	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, true>
+extern	0xb7568	typeinfo for std::__detail::_CharMatcher<std::__cxx11::regex_traits<char>, false, false>
+extern	0xb7570	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, true>
+extern	0xb7578	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, true, false>
+extern	0xb7580	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, true>
+extern	0xb7588	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, true, false, false>
+extern	0xb7590	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>
+extern	0xb7598	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>
+extern	0xb75a0	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>
+extern	0xb75a8	typeinfo for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>
+extern	0xb8004	__dso_handle
+extern	0xb804c	FLAGS_gcode_path
+extern	0xb8050	FLAGS_print_id
+extern	0xb8054	FLAGS_gcode_print_id
+extern	0xb8058	FLAGS_cloud_print_task_id
+extern	0xb805c	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0xb8060	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0xb8064	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0xb8068	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0xb806c	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0xb8070	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0xb8074	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0xb8078	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0xb807c	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0xb8084	std::__cxx11::regex_traits<char>::lookup_collatename<char const*>(char const*, char const*) const::__collatenames
+extern	0xb8370	FLAGS_z_height
+extern	0xb8378	FLAGS_current_layer
+extern	0xb8380	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0xb8384	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0xb8388	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0xb838c	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0xb8390	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0xb8394	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0xb8398	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0xb839c	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0xb83a0	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0xb83a5	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul
+extern	0xb83a8	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, false>::operator()(char) const::__nul
+extern	0xb83ac	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0xb83b0	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, false, true>::operator()(char) const::__nul
+extern	0xb83b4	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0xb83b8	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, false>::operator()(char) const::__nul
+extern	0xb83bc	std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul
+extern	0xb83c0	guard variable for std::__detail::_AnyMatcher<std::__cxx11::regex_traits<char>, false, true, true>::operator()(char) const::__nul

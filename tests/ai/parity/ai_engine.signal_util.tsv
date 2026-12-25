@@ -1,0 +1,10 @@
+# ai_engine/util/signal_util.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.signal_util.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/signal_util.cpp
+bss	0xb835c
+func	0x2582c	0x25b90	util::backtrace_text[abi:cxx11](unsigned int)
+func	0x25b90	0x25ca0	util::SignalHandler(int, siginfo_t*, void*)
+func	0x25ca0	0x25ddc	util::handle_signals()
+func	0x25ddc	0x25e6c	__static_initialization_and_destruction_0(int, int)
+func	0x25e6c	0x25e84	_GLOBAL__sub_I_signal_util.cpp
+extern	0xb8004	__dso_handle

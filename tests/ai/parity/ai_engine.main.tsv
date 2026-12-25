@@ -1,0 +1,72 @@
+# ai_engine/main.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.main.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/main.cpp
+bss	0xb8360
+func	0x49978	0x49a68	ai_mode_name(int)
+func	0x49a68	0x49c14	ai_mode_from_name(char const*)
+func	0x49c14	0x49dd0	nlohmann::detail::unescape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x49dd0	0x49e18	cflags_add_debug()
+func	0x49e18	0x49e60	cflags_add_cam_type()
+func	0x49e60	0x49ea8	cflags_add_mode()
+func	0x49ea8	0x49ef0	cflags_add_user_data_dir()
+func	0x49ef0	0x49f38	cflags_add_gcode_path()
+func	0x49f38	0x49f80	cflags_add_z_height()
+func	0x49f80	0x49fc8	cflags_add_current_layer()
+func	0x49fc8	0x4a010	cflags_add_print_id()
+func	0x4a010	0x4a058	cflags_add_gcode_print_id()
+func	0x4a058	0x4a0a0	cflags_add_cloud_print_task_id()
+func	0x4a0a0	0x4a1ac	detect(int, int, Results*, int*, char*)
+func	0x4a1ac	0x4a1f4	is_number(char const*)
+func	0x4a1f4	0x4a3b8	print_usage(char const*)
+func	0x4a3b8	0x4a928	main
+func	0x4a928	0x4ad18	__static_initialization_and_destruction_0(int, int)
+func	0x4ad18	0x4ad30	_GLOBAL__sub_I_main.cpp
+extern	0x25ca0	util::handle_signals()
+extern	0x4cd2c	Detector::Detector(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x4d51c	Detector::detect(int, int, Results*, int*, char*)
+extern	0x7dcdc	cflags_add
+extern	0x7e050	cflags_set_usage
+extern	0x7e3ec	cflags_parse
+extern	0xb7014	vtable for cvflann::anyimpl::small_any_policy<unsigned int>
+extern	0xb7048	vtable for cvflann::anyimpl::typed_base_any_policy<unsigned int>
+extern	0xb707c	vtable for cvflann::anyimpl::small_any_policy<bool>
+extern	0xb70b0	vtable for cvflann::anyimpl::typed_base_any_policy<bool>
+extern	0xb70e4	vtable for cvflann::anyimpl::small_any_policy<float>
+extern	0xb7118	vtable for cvflann::anyimpl::typed_base_any_policy<float>
+extern	0xb714c	vtable for cvflann::anyimpl::small_any_policy<int>
+extern	0xb7180	vtable for cvflann::anyimpl::typed_base_any_policy<int>
+extern	0xb71b4	vtable for cvflann::anyimpl::small_any_policy<char const*>
+extern	0xb71e8	vtable for cvflann::anyimpl::typed_base_any_policy<char const*>
+extern	0xb721c	vtable for cvflann::anyimpl::big_any_policy<cvflann::anyimpl::empty_any>
+extern	0xb7250	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::anyimpl::empty_any>
+extern	0xb7284	vtable for cvflann::anyimpl::big_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0xb72b8	vtable for cvflann::anyimpl::typed_base_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0xb72ec	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_algorithm_t>
+extern	0xb7320	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_algorithm_t>
+extern	0xb7354	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_centers_init_t>
+extern	0xb7388	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_centers_init_t>
+extern	0xb73bc	vtable for cvflann::anyimpl::base_any_policy
+extern	0xb8004	__dso_handle
+extern	0xb8048	FLAGS_user_data_dir
+extern	0xb804c	FLAGS_gcode_path
+extern	0xb8050	FLAGS_print_id
+extern	0xb8054	FLAGS_gcode_print_id
+extern	0xb8058	FLAGS_cloud_print_task_id
+extern	0xb805c	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0xb8060	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0xb8064	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0xb8068	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0xb806c	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0xb8070	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0xb8074	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0xb8078	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0xb807c	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0xb8380	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0xb8384	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0xb8388	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0xb838c	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0xb8390	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0xb8394	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0xb8398	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0xb839c	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0xb83a0	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy

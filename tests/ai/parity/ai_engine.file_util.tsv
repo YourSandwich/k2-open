@@ -1,0 +1,26 @@
+# ai_engine/util/file_util.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.file_util.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/file_util.cpp
+func	0x21a58	0x21aa4	util::file::exists(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x21aa4	0x21c6c	util::file::read_text(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x21c6c	0x21e24	util::file::read_lines(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&)
+func	0x21e24	0x21e84	util::file::write_text(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x21e84	0x21ee4	util::file::append_text(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x21ee4	0x21f14	util::file::read_binary(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x21f14	0x21f74	util::file::write_binary(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x21f74	0x220cc	util::file::write(char const*, void const*, unsigned int, bool)
+func	0x220cc	0x22224	util::file::append(char const*, void const*, unsigned int, bool)
+func	0x22224	0x222d8	util::file::remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x222d8	0x2238c	util::file::create_symbolic_link(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x2238c	0x22440	util::file::create_hard_link(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x22440	0x224a0	util::file::is_directory(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x224a0	0x228c0	util::file::create_directories(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x228c0	0x22d10	util::file::remove_directory(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool) [clone .localalias.0]
+func	0x22d10	0x22d5c	util::file::file_name(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x22d5c	0x22e90	util::file::directory_name(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x7ee64	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+extern	0x7ef0c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+extern	0x7ef20	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned int)
+extern	0x86774	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x86940	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+extern	0x92158	stat

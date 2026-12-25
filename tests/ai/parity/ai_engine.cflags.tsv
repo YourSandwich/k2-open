@@ -1,0 +1,18 @@
+# ai_engine/cflags/cflags.c against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.cflags.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/cflags/cflags.c
+bss	0xb83c4
+func	0x7dcdc	0x7de14	cflags_add
+func	0x7de14	0x7e050	print_help
+func	0x7e050	0x7e084	cflags_set_usage
+func	0x7e084	0x7e14c	matches
+func	0x7e14c	0x7e334	is_valid
+func	0x7e334	0x7e3ec	cflags_print_arguments
+func	0x7e3ec	0x7ea60	cflags_parse
+func	0x7ea60	0x7eb18	set_validator
+func	0x7eb18	0x7eb48	cflags_validate_int32
+func	0x7eb48	0x7eb78	cflags_validate_uint32
+func	0x7eb78	0x7eba8	cflags_validate_int64
+func	0x7eba8	0x7ebd8	cflags_validate_uint64
+func	0x7ebd8	0x7ec08	cflags_validate_double
+func	0x7ec08	0x7ec38	cflags_validate_string

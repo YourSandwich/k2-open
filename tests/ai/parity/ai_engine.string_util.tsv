@@ -1,0 +1,22 @@
+# ai_engine/util/string_util.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.string_util.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/string_util.cpp
+func	0x236b8	0x237a0	util::string::split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&)
+func	0x237a0	0x238a8	util::string::split_at_blanks(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&)
+func	0x238a8	0x23908	util::string::trim_left(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x23908	0x2397c	util::string::trim_right(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2397c	0x23a14	util::string::trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x23a14	0x23ab4	util::string::unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x23ab4	0x23c4c	util::string::to_hex(unsigned char const*, unsigned short, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x23c4c	0x23d38	util::string::hex_value(char)
+func	0x23d38	0x23e90	util::string::from_hex(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void*, unsigned short)
+func	0x23e90	0x24040	util::string::from_hex_with_separator(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x24040	0x24184	util::string::from_hex_without_separator(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> >&)
+func	0x24184	0x241f0	util::string::from_hex(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x241f0	0x242c0	util::string::replace(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, int)
+extern	0x7ee64	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+extern	0x86774	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0xb6ec4	vtable for util::string::MoreThan2CharException
+extern	0xb6ed8	vtable for util::string::NotAZaz09Exception
+extern	0xb6eec	typeinfo for util::string::MoreThan2CharException
+extern	0xb6ef8	typeinfo for util::string::NotAZaz09Exception

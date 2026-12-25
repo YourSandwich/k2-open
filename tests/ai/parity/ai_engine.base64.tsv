@@ -1,0 +1,13 @@
+# ai_engine/util/base64.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.base64.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/base64.cpp
+func	0x1ff00	0x1ffb0	util::base64::decoded_size(char const*, unsigned int)
+func	0x1ffb0	0x1ffe8	util::base64::decoded_size(char const*)
+func	0x1ffe8	0x2002c	util::base64::decoded_size(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2002c	0x20304	util::base64::encode(void const*, unsigned int, char*, unsigned int)
+func	0x20304	0x20548	util::base64::encode[abi:cxx11](void const*, unsigned int)
+func	0x20548	0x20590	util::base64::encode[abi:cxx11](std::vector<unsigned char, std::allocator<unsigned char> > const&)
+func	0x20590	0x207c8	util::base64::decode(char const*, unsigned int, void*, unsigned int)
+func	0x207c8	0x2080c	util::base64::decode(char const*, void*, unsigned int)
+func	0x2080c	0x20a34	util::base64::decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> >&)
+extern	0x86940	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)

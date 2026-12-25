@@ -1,0 +1,7 @@
+# ai_engine/util/system_util.cpp against stock ai_engine 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/ai_engine.system_util.tsv
+stock	usr/bin/ai_engine	fe6415ed9a476d745d4ada2102bc15ae4c5e50cdd692c2c087acf3ff070a0ab2
+source	programs/ai/ai_engine/util/system_util.cpp
+func	0x255e0	0x2561c	util::system::run(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x2561c	0x256a4	util::system::run(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&)
+func	0x256a4	0x256e8	util::system::run(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x256e8	0x2582c	util::system::run(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int&)
