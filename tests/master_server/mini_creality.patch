@@ -1,0 +1,242 @@
+mINI is (c) 2018 Danijel Durakovic, under the MIT licence, whose text stands at the top of its ini.h; this patch is under it too.
+Creality's fork of mINI as master-server 1.1.8.0 links it, against upstream tag 0.9.14, as read: parseLine (0x1419f4)
+takes printer.cfg's form ('#*#' dropped, '#' comments, 'key: value', 'key = value' on '#*#' lines), INIFile::read
+keeps line data (0x142d88), INIReader >> joins '#*# key =' continuation lines (0x142748). INIGenerator (0x1afe3c) and
+INIWriter (0x1b02d8) write 'key: value' too, 'key = value' only over a line with '#*#', and keep lines of no known form.
+--- a/src/mini/ini.h
++++ b/src/mini/ini.h
+@@ -282,19 +282,21 @@
+ 		{
+ 			parseData.first.clear();
+ 			parseData.second.clear();
++			auto rawLine = line;
++			INIStringUtil::replace(line, "#*#", "");
+ 			INIStringUtil::trim(line);
+ 			if (line.empty())
+ 			{
+ 				return PDataType::PDATA_NONE;
+ 			}
+ 			char firstCharacter = line[0];
+-			if (firstCharacter == ';')
++			if (firstCharacter == '#')
+ 			{
+ 				return PDataType::PDATA_COMMENT;
+ 			}
+ 			if (firstCharacter == '[')
+ 			{
+-				auto commentAt = line.find_first_of(';');
++				auto commentAt = line.find_first_of('#');
+ 				if (commentAt != std::string::npos)
+ 				{
+ 					line = line.substr(0, commentAt);
+@@ -308,19 +310,49 @@
+ 					return PDataType::PDATA_SECTION;
+ 				}
+ 			}
+-			auto lineNorm = line;
+-			INIStringUtil::replace(lineNorm, "\\=", "  ");
+-			auto equalsAt = lineNorm.find_first_of('=');
+-			if (equalsAt != std::string::npos)
+-			{
+-				auto key = line.substr(0, equalsAt);
+-				INIStringUtil::trim(key);
+-				INIStringUtil::replace(key, "\\=", "=");
+-				auto value = line.substr(equalsAt + 1);
+-				INIStringUtil::trim(value);
+-				parseData.first = key;
+-				parseData.second = value;
+-				return PDataType::PDATA_KEYVALUE;
++			if (rawLine.find("#*#") == std::string::npos)
++			{
++				auto colonAt = line.find_first_of(':');
++				if (colonAt == std::string::npos)
++				{
++					return PDataType::PDATA_UNKNOWN;
++				}
++				auto lineNorm = line;
++				INIStringUtil::replace(lineNorm, "\\:", "  ");
++				auto delimiterAt = lineNorm.find_first_of(':');
++				if (delimiterAt != std::string::npos)
++				{
++					auto key = line.substr(0, delimiterAt);
++					INIStringUtil::trim(key);
++					INIStringUtil::replace(key, "\\:", ":");
++					auto value = line.substr(delimiterAt + 1);
++					INIStringUtil::trim(value);
++					parseData.first = key;
++					parseData.second = value;
++					return PDataType::PDATA_KEYVALUE;
++				}
++			}
++			else
++			{
++				auto equalsAt = line.find_first_of('=');
++				if (equalsAt == std::string::npos)
++				{
++					return PDataType::PDATA_UNKNOWN;
++				}
++				auto lineNorm = line;
++				INIStringUtil::replace(lineNorm, "\\=", "  ");
++				auto delimiterAt = lineNorm.find_first_of('=');
++				if (delimiterAt != std::string::npos)
++				{
++					auto key = line.substr(0, delimiterAt);
++					INIStringUtil::trim(key);
++					INIStringUtil::replace(key, "\\=", "=");
++					auto value = line.substr(delimiterAt + 1);
++					INIStringUtil::trim(value);
++					parseData.first = key;
++					parseData.second = value;
++					return PDataType::PDATA_KEYVALUE;
++				}
+ 			}
+ 			return PDataType::PDATA_UNKNOWN;
+ 		}
+@@ -407,7 +439,10 @@
+ 			}
+ 			T_LineData fileLines = readFile();
+ 			std::string section;
++			std::string multilineKey;
++			bool inMultiline = false;
+ 			bool inSection = false;
++			bool isContinuation = false;
+ 			INIParser::T_ParseValues parseData;
+ 			for (auto const& line : fileLines)
+ 			{
+@@ -419,11 +454,23 @@
+ 				}
+ 				else if (inSection && parseResult == INIParser::PDataType::PDATA_KEYVALUE)
+ 				{
++					inMultiline = false;
++					isContinuation = false;
+ 					auto const& key = parseData.first;
+ 					auto const& value = parseData.second;
+ 					data[section][key] = value;
++					if (value == "" && line.find("#*#") != std::string::npos)
++					{
++						inMultiline = true;
++						multilineKey = parseData.first;
++					}
+ 				}
+-				if (lineData && parseResult != INIParser::PDataType::PDATA_UNKNOWN)
++				else if (inMultiline && parseResult == INIParser::PDataType::PDATA_UNKNOWN)
++				{
++					isContinuation = true;
++					data[section][multilineKey] += "\n" + line;
++				}
++				if (lineData && !isContinuation)
+ 				{
+ 					if (parseResult == INIParser::PDataType::PDATA_KEYVALUE && !inSection)
+ 					{
+@@ -480,12 +527,12 @@
+ 					for (;;)
+ 					{
+ 						auto key = it2->first;
+-						INIStringUtil::replace(key, "=", "\\=");
++						INIStringUtil::replace(key, ":", "\\:");
+ 						auto value = it2->second;
+ 						INIStringUtil::trim(value);
+ 						fileWriteStream
+ 							<< key
+-							<< ((prettyPrint) ? " = " : "=")
++							<< ((prettyPrint) ? " : " : ":")
+ 							<< value;
+ 						if (++it2 == collection.end())
+ 						{
+@@ -576,21 +623,40 @@
+ 								}
+ 								else
+ 								{
+-									INIStringUtil::trim(outputValue);
+ 									auto lineNorm = *line;
+-									INIStringUtil::replace(lineNorm, "\\=", "  ");
+-									auto equalsAt = lineNorm.find_first_of('=');
+-									auto valueAt = lineNorm.find_first_not_of(
+-										INIStringUtil::whitespaceDelimiters,
+-										equalsAt + 1
+-									);
+-									std::string outputLine = line->substr(0, valueAt);
+-									if (prettyPrint && equalsAt + 1 == valueAt)
++									if (lineNorm.find("#*#") == std::string::npos)
++									{
++										INIStringUtil::trim(outputValue);
++										INIStringUtil::replace(lineNorm, "\\:", "  ");
++										auto colonAt = lineNorm.find_first_of(':');
++										auto valueAt = lineNorm.find_first_not_of(
++											INIStringUtil::whitespaceDelimiters,
++											colonAt + 1
++										);
++										std::string outputLine = line->substr(0, valueAt);
++										if (prettyPrint && colonAt + 1 == valueAt)
++										{
++											outputLine += " ";
++										}
++										outputLine += outputValue;
++										output.emplace_back(outputLine);
++									}
++									else
+ 									{
+-										outputLine += " ";
++										INIStringUtil::replace(lineNorm, "\\=", "  ");
++										auto equalsAt = lineNorm.find_first_of('=');
++										auto valueAt = lineNorm.find_first_not_of(
++											INIStringUtil::whitespaceDelimiters,
++											equalsAt + 1
++										);
++										std::string outputLine = line->substr(0, valueAt);
++										if (prettyPrint && equalsAt + 1 == valueAt)
++										{
++											outputLine += " ";
++										}
++										outputLine += outputValue;
++										output.emplace_back(outputLine);
+ 									}
+-									outputLine += outputValue;
+-									output.emplace_back(outputLine);
+ 								}
+ 								lastKeyLine = output.size();
+ 							}
+@@ -602,7 +668,7 @@
+ 						{
+ 							discardNextEmpty = false;
+ 						}
+-						else if (parseResult != INIParser::PDataType::PDATA_UNKNOWN)
++						else
+ 						{
+ 							output.emplace_back(*line);
+ 						}
+@@ -623,10 +689,10 @@
+ 								continue;
+ 							}
+ 							auto value = it.second;
+-							INIStringUtil::replace(key, "=", "\\=");
++							INIStringUtil::replace(key, ":", "\\:");
+ 							INIStringUtil::trim(value);
+ 							linesToAdd.emplace_back(
+-								key + ((prettyPrint) ? " = " : "=") + value
++								key + ((prettyPrint) ? " : " : ":") + value
+ 							);
+ 						}
+ 					}
+@@ -662,10 +728,10 @@
+ 				{
+ 					auto key = it2.first;
+ 					auto value = it2.second;
+-					INIStringUtil::replace(key, "=", "\\=");
++					INIStringUtil::replace(key, ":", "\\:");
+ 					INIStringUtil::trim(value);
+ 					output.emplace_back(
+-						key + ((prettyPrint) ? " = " : "=") + value
++						key + ((prettyPrint) ? " : " : ":") + value
+ 					);
+ 				}
+ 			}
+@@ -760,7 +826,7 @@
+ 			{
+ 				return false;
+ 			}
+-			INIReader reader(filename);
++			INIReader reader(filename, true);
+ 			return reader >> data;
+ 		}
+ 		bool generate(INIStructure const& data, bool pretty = false) const

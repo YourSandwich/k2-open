@@ -1,0 +1,141 @@
+# Objects of stock 1.1.8.0's master-server in address order; tools/decompile/ms_files.py checks and counts them.
+# A row runs from its start to the next row's. kind: own (Creality's code), instances (C++ templates and header
+# inlines the object was first to emit), generated (protobuf-c), library.
+# start_by, how the start is known: tag (a log tag in the row's first function), header (the two helpers of the AI
+# mode header open the object), init (static initialiser), proof (range of our matched file), assert (file name in a
+# protobuf-c assertion), constants (the constants of our two files, compiled, lie whole in .rodata on both sides of it
+# and at no other place), alignment (the code before does not end at a multiple of 8, and this object needs one), callers (called only from that file, or shares its globals), section, inferred.
+# helpers: one copy of each function of that header.
+helpers	0x41938	0x41a00
+start	file	kind	start_by
+0x1a7f8	(C start code)	library	section
+0x1a8e8	App/AppManager.c	own	tag
+0x251f4	App/UdpTestServer.c	own	tag
+0x259d4	Appointment/Appointment.c	own	tag
+0x25d94	Audio/AudioManager.c	own	callers
+0x26aa8	Base/KlipperConfig/ConfigAnl.c	own	proof
+0x29088	Base/PluginGcode/gcode_point.c	own	proof
+0x2aa40	Base/Proto/MasterServer.pb-c.c	generated	assert
+0x2bd04	(untagged: ring of gcode blocks)	own	alignment
+0x2bf68	Base/SaveFile/SaveFile.c	own	alignment
+0x3df58	Base/SaveFile/PrintStatusIniFile.c	own	proof
+0x3e578	Base/ShareState/ShareState.c	own	proof
+0x41334	Burn/BurnManager.c	own	proof
+0x41938	Control/PastaDetectV2Adapter.c	own	header
+0x42178	Control/DataTrackingCFS.c	own	callers
+0x47a18	Control/AiDetectModule.c	own	header
+0x4dae8	Control/DataTrackingHeartbeat.c	own	header
+0x4eb68	(untagged: make a file and its folders)	own	inferred
+0x4ee00	Control/DataTrackingPrintControl.c	own	proof
+0x4fff8	Control/PastaDetectV2.c	own	header
+0x51e4c	Control/SocketKlipper.c	own	proof
+0x52f04	Control/DataTrackingActivation.c	own	callers
+0x53bc8	Control/PrintfManager.c	own	header
+0x5f0b0	Control/GcodeCmdResAnl.c	own	header
+0x8fea8	Control/AppModeSdPrint.c	own	header
+0x99e28	Control/FaultCodeFilterManager.c	own	header
+0x9e470	Control/MaterialDetect.c	own	header
+0x9eba4	Control/DataTrackingSelfTest.c	own	callers
+0x9f21c	Control/ControllerFsm.c	own	header
+0x9f6b8	Control/MultiColorControl.c	own	header
+0xa33c8	Control/PrintControl.c	own	callers
+0xaace4	Control/EmptyPrintDetect.c	own	header
+0xaba00	Control/AppModeAutoPrint.c	own	header
+0xad708	Control/SerialPort.c	own	proof
+0xae4f8	Control/DataTrackingFirmware.c	own	callers
+0xaf7c4	Control/DataTrackingUtils.c	own	inferred
+0xafe98	Control/GcodeManager.c	own	header
+0xb5bc0	Control/AppFuncModule.c	own	callers
+0xdc028	Control/GcodEmetadata.c	own	header
+0xe10bc	Control/smartLed.c	own	callers
+0xe1528	Control/DataTracking.c	own	proof
+0xe5bf8	Control/Controller.c	own	header
+0xeea80	Control/DataTrackingPrintLifecycle.c	own	header
+0xf2008	Control/AppPrint.c	own	header
+0x1004f0	Control/AppModeIdle.c	own	header
+0x1007a4	(untagged: gcode parser, Prusa family)	own	header
+0x101350	(untagged: gcode parser, Simplify3D)	own	header
+0x101b54	(untagged: gcode parser, Cura)	own	header
+0x101db8	(untagged: gcode parser, Creality and shared readers)	own	header
+0x103958	Control/GcodeParser/GcodeParser.c	own	header
+0x103f40	(untagged: colour distance)	own	proof
+0x104e98	Display/DisplayManager.c	own	proof
+0x11542c	SysTransfer/SysTransfer.c	own	callers
+0x117510	Upgrade/UpgradeManager.c	own	proof
+0x11cb28	UserMain/Main.c	own	tag
+0x11d288	Web/WebManager.c	own	tag
+0x127f64	Wifi/WifiManager.c	own	tag
+0x129cf8	(untagged: json-c to jsoncpp, header json_extends.h)	own	init
+0x129e14	(untagged: json-c to jsoncpp, header json_extends.h)	instances	init
+0x12a0f0	Base/jsoncpp/jsoncpp_utility.cpp	own	inferred
+0x12abc8	Base/jsoncpp/jsoncpp_utility.cpp	instances	init
+0x12c230	Control/powerLossPrepare.cpp	own	callers
+0x12da8c	Control/powerLossPrepare.cpp	instances	init
+0x12f5b8	(untagged: tracking record builders, key500 to key583)	own	callers
+0x134b04	(untagged: tracking record builders, key500 to key583)	instances	inferred
+0x1352e0	Control/CppModule/ai_server.cpp	own	callers
+0x13fdfc	Control/CppModule/ai_server.cpp	instances	init
+0x13fe14	Control/CppModule/printer_config_loader.cpp	own	proof
+0x141498	Control/CppModule/printer_config_loader.cpp	instances	init
+0x149dac	Control/CppModule/tn_data_parser.cpp	own	proof
+0x14b1d4	Control/CppModule/tn_data_parser.cpp	instances	init
+0x14f868	(untagged: material database reader)	own	proof
+0x1500f0	(untagged: material database reader)	instances	init
+0x151f0c	Control/CppModule/gcode_parser.cpp	own	proof
+0x152a00	Control/CppModule/gcode_parser.cpp	instances	init
+0x17e340	(untagged: laser flow detector)	own	callers
+0x17e5f4	(untagged: laser flow detector)	instances	init
+0x17e60c	(untagged: C bridge to the C++ readers)	own	proof
+0x17f5b4	(untagged: C bridge to the C++ readers)	instances	init
+0x17f834	Control/CppModule/flow_detector.cpp	own	callers
+0x180c90	Control/CppModule/flow_detector.cpp	instances	init
+0x180ca8	(untagged: file of the slots a person changed)	own	constants
+0x181ce4	Control/MultiColor/materialManager.cpp	own	constants
+0x1827a0	Control/MultiColor/materialManager.cpp	instances	proof
+0x187da0	Control/MultiColor/rfidMaterial.cpp	own	proof
+0x188aa0	(untagged: materials in the waste bin)	own	constants
+0x189074	(untagged: materials in the waste bin)	instances	proof
+0x18cc2c	Control/MultiColor/colorMatch.cpp	own	proof
+0x18e7cc	Control/MultiColor/colorMatch.cpp	instances	proof
+0x194b00	Control/MultiColor/box.cpp	own	proof
+0x19854c	Control/MultiColor/box.cpp	instances	proof
+0x19a778	Control/MultiColor/rackMaterial.cpp	own	proof
+0x19b26c	Control/MultiColor/rackMaterial.cpp	instances	proof
+0x19b32c	Control/MultiColor/boxList.cpp	own	proof
+0x19d400	Control/MultiColor/boxList.cpp	instances	proof
+0x19efcc	Control/MultiColor/slot.cpp	own	proof
+0x19fe90	Control/MultiColor/slot.cpp	instances	proof
+0x19fec4	Control/MultiColor/multiColor.cpp	own	proof
+0x1a0488	Control/MultiColor/multiColor.cpp	instances	init
+0x1a215c	Control/MultiColor/filament.cpp	own	proof
+0x1a2ce8	(untagged: base64)	own	proof
+0x1a2f5c	ConfigFile/FileManager.c	own	proof
+0x1a56d8	ConfigFile/DiskInfo.c	own	proof
+0x1a63b0	ConfigFile/CopyFile.c	own	proof
+0x1a6cb8	SystemCmd/SystemCmd.c	own	proof
+0x1a9218	SystemProto/SystemServer.pb-c.c	generated	assert
+0x1ad218	utils/std_event_signal.c	own	proof
+0x1ad48c	utils/common.c	own	proof
+0x1ad828	(untagged: ordered map)	own	proof
+0x1adae8	(untagged: table interpolation)	own	callers
+0x1adb88	utils/std_thread_pool_task.c	own	callers
+0x1ae01c	utils/stl_string.c	own	tag
+0x1ae868	(untagged: regular expression match)	own	proof
+0x1aea04	utils/memCheck.c	own	callers
+0x1aeb90	(untagged: C bridge to fs.cpp)	instances	inferred
+0x1aebcc	(untagged: C bridge to fs.cpp)	own	proof
+0x1aebdc	(untagged: C bridge to fs.cpp)	instances	inferred
+0x1aec74	(untagged: C bridge to fs.cpp)	own	proof
+0x1af380	(untagged: clock and time text)	own	proof
+0x1af7a8	(untagged: clock and time text)	instances	proof
+0x1af914	(untagged: C bridge to an ini file)	own	proof
+0x1af950	(untagged: C bridge to an ini file)	instances	inferred
+0x1afb14	(untagged: C bridge to an ini file)	own	proof
+0x1afdfc	(untagged: C bridge to an ini file)	instances	inferred
+0x1b0fa4	cpp_tool/fs.cpp	instances	inferred
+0x1b10e4	cpp_tool/fs.cpp	own	proof
+0x1b1e84	cpp_tool/fs.cpp	instances	inferred
+0x1b20ac	utils/file_utils.cpp	own	tag
+0x1b2230	(untagged: red-black tree)	library	proof
+0x1b28f4	(untagged: linked queue)	own	callers
+0x1b2c30	(C library glue)	library	section

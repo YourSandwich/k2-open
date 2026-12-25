@@ -1,0 +1,45 @@
+# Programs compared as one file, every loaded byte (tests/master_server/whole_parity.py), so also the code no parity table has.
+# program, the check, and the start of each function it still finds different; read by tools/decompile/coverage.py.
+usr/bin/master-server	programs/master_server/build.sh, then whole_parity.py
+usr/bin/display-server	programs/display_server/build.sh, then whole_parity.py
+usr/bin/web-server	programs/web_server/build.sh, then whole_parity.py
+usr/bin/audio-server	tests/services/parity.sh
+usr/bin/Monitor	tests/services/parity.sh	0x120ac
+usr/bin/wifi-server	tests/services/parity.sh	0x12ba8	0x13b34	0x14684
+usr/bin/upgrade-server	tests/services/parity.sh	0x139a8
+usr/bin/device_manager	tests/services/parity.sh
+usr/bin/ubus_call	tests/services/parity.sh
+usr/bin/device_query	tests/services/parity.sh
+usr/bin/burn-server	tests/services/parity.sh
+usr/bin/mdns	tests/services/parity.sh
+usr/bin/wipe_data	tests/services/parity.sh
+usr/bin/calc_psd	tests/services/parity.sh
+sbin/boot-play	tests/services/parity.sh
+usr/bin/app-server	tests/services/parity.sh
+usr/lib/libCrLog.so	tests/services/parity.sh
+usr/bin/capture	tests/camera/parity.sh
+usr/bin/cam_app	tests/camera/parity.sh
+usr/bin/cam_sub_app	tests/camera/parity.sh
+usr/bin/cam_util	tests/camera/parity.sh
+usr/bin/ai_capture	tests/camera/parity.sh
+usr/bin/webrtc	tests/camera/parity.sh
+usr/bin/webrtc_local	tests/camera/parity.sh
+usr/lib/libai_capture.so	tests/camera/parity.sh
+usr/lib/libshm.so	tests/camera/parity.sh
+usr/lib/libdelivery.so	tests/camera/parity.sh
+usr/lib/libcrealitycloud.so	programs/cloud/build.sh, then whole_parity.py
+usr/lib/libfmtlog-wrapper.so	tests/fmtlog/parity.sh	0xe790
+usr/bin/ai_engine	tests/ai/parity.sh
+usr/bin/yolo_attention	tests/ai/parity.sh
+usr/bin/detection	tests/ai/parity.sh
+usr/bin/EMdetection	tests/ai/parity.sh
+usr/lib/libncnn_yolov5.so	tests/ai/parity.sh
+lib/libwifimg-v2.0.so	tests/vendor-tools/parity.sh
+lib/libwirelesscom.so	tests/vendor-tools/parity.sh
+usr/lib/libuapi.so	tests/vendor-tools/parity.sh
+lib/libtinymp3.so	tests/vendor-tools/parity.sh
+bin/tinyplayer	tests/vendor-tools/parity.sh
+lib/libsetlbf.so	tests/vendor-tools/parity.sh
+lib/libota-burnboot.so	tests/vendor-tools/parity.sh
+sbin/ota-burnboot0	tests/vendor-tools/parity.sh
+sbin/ota-burnuboot	tests/vendor-tools/parity.sh
