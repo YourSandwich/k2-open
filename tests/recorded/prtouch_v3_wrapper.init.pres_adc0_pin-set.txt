@@ -1,0 +1,394 @@
+== PrtouchPres
+    not driven, needs prtouch
+== PrtouchStep
+    not driven, needs prtouch
+== PrtouchApax
+    not driven, needs prtouch
+== PRTouchEndstopWrapper
+    -> PRTouchEndstopWrapper.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    config.get_prefix_sections('prtouch') -> [<config>]
+    printer.lookup_object('pins') -> <pins.PrinterPins object>
+    config.get('step_swap_pin') -> '!PC7'
+    mcu.create_oid() -> <mcu.create_oid()>
+    mcu.register_config_callback(<bound method PRTouchEndstopWrapper._build_config of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <mcu.register_config_callback()>
+    mcu.get_printer() -> <mcu.get_printer()>
+    mcu.get_printer().get_reactor() -> <mcu.get_printer().get_reactor()>
+    mcu.create_oid() -> <mcu.create_oid()>
+    mcu.alloc_command_queue() -> <mcu.alloc_command_queue()>
+    mcu.register_config_callback(<bound method MCU_trsync._build_config of <mcu.MCU_trsync object>>) -> <mcu.register_config_callback()>
+    mcu.get_printer() -> <mcu.get_printer()>
+    mcu.get_printer().register_event_handler('klippy:shutdown', <bound method MCU_trsync._shutdown of <mcu.MCU_trsync object>>) -> <mcu.get_printer().register_event_handler()>
+    -> PrtouchStep.__init__(<config>, <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>)
+    config.get_printer() -> <printer>
+    config.getfloat('speed', default=1.0, above=0.0) -> 1.0
+    config.getsection('bed_mesh') -> <config[bed_mesh]>
+    config[bed_mesh].getfloat('speed', default=100) -> 100
+    config.has_section('tmc2209 stepper_z') -> False
+    config.getfloat('step_stp_base', default=1) -> 1
+    printer.lookup_object('pins') -> <pins.PrinterPins object>
+    config.get('step_swap_pin') -> '!PC7'
+    mcu.create_oid() -> <mcu.create_oid()>
+    mcu.register_config_callback(<bound method PrtouchStep.build_config of <extras.prtouch_v3_wrapper.PrtouchStep object>>) -> <mcu.register_config_callback()>
+    <- PrtouchStep.__init__
+    -> PrtouchPres.__init__(<config>, <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>)
+    config.get_printer() -> <printer>
+    config.get('pres_adc0_pin', default=None) -> 'nozzle_mcu:PA0'
+    config.getlist('pres_cs0_pin', default=None, sep=',', count=2) -> ('nozzle_mcu:PB13', 'nozzle_mcu:PB14')
+    config.get('pres_adc1_pin', default=None) -> None
+    config.getlist('pres_cs1_pin', default=None, sep=',', count=2) -> None
+    config.get('pres_adc2_pin', default=None) -> None
+    config.getlist('pres_cs2_pin', default=None, sep=',', count=2) -> None
+    config.get('pres_adc3_pin', default=None) -> None
+    config.getlist('pres_cs3_pin', default=None, sep=',', count=2) -> None
+    config.get('pres_swap_pin') -> 'nozzle_mcu:PA15'
+    printer.lookup_object('pins') -> <pins.PrinterPins object>
+    mcu nozzle_mcu.create_oid() -> <mcu nozzle_mcu.create_oid()>
+    config.getboolean('pres_use_hx711', default=False) -> False
+    config.getint('pres_cfg_regs', default=60) -> 60
+    config.getfloat('pres_acq_tkms', default=1.0, minval=0.1, maxval=1000) -> 1.0
+    config.getintlist('pres_tri_hold', default=(3, 3072, 0)) -> (3, 3072, 0)
+    config.getfloatlist('pres_tri_fter', sep=',', default=(5, 1, 0.8), count=3) -> (5, 1, 0.8)
+    config.getfloatlist('pres_cal_fter', sep=',', default=(5, 1, 0), count=3) -> (5, 1, 0)
+    config.getfloat('pres_ded_tkms', default=128.0, minval=0, maxval=2000) -> 128.0
+    config.getint('pres_chk_hold', default=15000, minval=0) -> 15000
+    config.getint('TEST_PRES_AMPLITUDE_CNT', default=20) -> 20
+    config.getint('TEST_PRES_AMPLITUDE_THRESHLD', default=3000) -> 3000
+    config.getint('TEST_PRES_AMPLITUDE_SCALE', default=60) -> 60
+    config.getint('TEST_PRES_AMPLITUDE_READ_CNT', default=128) -> 128
+    mcu nozzle_mcu.register_config_callback(<bound method PrtouchPres._build_config of <extras.prtouch_v3_wrapper.PrtouchPres object>>) -> <mcu nozzle_mcu.register_config_callback()>
+    mcu nozzle_mcu.register_response(<bound method PrtouchPres._handle_resault of <extras.prtouch_v3_wrapper.PrtouchPres object>>, 'resault_prtouch_pres', <mcu nozzle_mcu.create_oid()>) -> <mcu nozzle_mcu.register_response()>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('TEST_PRES', <bound method PrtouchPres.cmd_TEST_PRES of <extras.prtouch_v3_wrapper.PrtouchPres object>>, desc='Test the pres for trigger.') -> <gcode.register_command()>
+    gcode.register_command('READ_PRES', <bound method PrtouchPres.cmd_READ_PRES of <extras.prtouch_v3_wrapper.PrtouchPres object>>, desc='Read the pres data.') -> <gcode.register_command()>
+    gcode.register_command('TEST_PRES_AMPLITUDE', <bound method PrtouchPres.cmd_TEST_PRES_AMPLITUDE of <extras.prtouch_v3_wrapper.PrtouchPres object>>, desc='Product mode test of pressure sensor amplitude,when open the E motor fan and the heating fan.') -> <gcode.register_command()>
+    <- PrtouchPres.__init__
+    -> PrtouchApax.__init__(<config>, <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>)
+    config.get_printer() -> <printer>
+    config.getfloatlist('apax_run_limt', default=[5000, 5000, 500, 5]) -> [5000, 5000, 500, 5]
+    config.getfloatlist('apax_apa_limt', default=[20, 180]) -> [20, 180]
+    config.getint('apax_run_cont', default=51, minval=3, maxval=100) -> 51
+    config.getfloatlist('apax_pos_star', default=[10.8, 20, 0.28, 180]) -> [10.8, 20, 0.28, 180]
+    config.getfloat('apax_run_frdo', default=1.0, minval=1.0, maxval=5.0) -> 1.0
+    config.getfloatlist('apax_max_pavl', default=[0.1, 0.16]) -> [0.1, 0.16]
+    config.getint('apax_ned_hold', default=50000, minval=6000, maxval=100000) -> 50000
+    config.getfloat('apax_oft_rest', default=0.0, minval=-0.1, maxval=0.1) -> 0.0
+    config.has_section('tmc2209 extruder') -> False
+    config.getfloat('apax_stp_base', default=1) -> 1
+    config.getint('apax_spx_cont', default=3, minval=3, maxval=10) -> 3
+    config.getfloatlist('apax_cal_fter', sep=',', default=(1, 0), count=2) -> (1, 0)
+    config.getint('pres_cfg_regs', default=60) -> 60
+    config.getfloat('apax_acq_tkms', default=1.0, minval=0.1, maxval=1000) -> 1.0
+    config.getsection('bed_mesh') -> <config[bed_mesh]>
+    config[bed_mesh].getfloat('speed', default=100) -> 100
+    mcu nozzle_mcu.register_config_callback(<bound method PrtouchApax._build_config of <extras.prtouch_v3_wrapper.PrtouchApax object>>) -> <mcu nozzle_mcu.register_config_callback()>
+    mcu nozzle_mcu.register_response(<bound method PrtouchApax._handle_resault of <extras.prtouch_v3_wrapper.PrtouchApax object>>, 'resault_prtouch_apax', <mcu nozzle_mcu.create_oid()>) -> <mcu nozzle_mcu.register_response()>
+    printer.lookup_object('pins') -> <pins.PrinterPins object>
+    config.getsection('extruder') -> <config[extruder]>
+    config[extruder].get('step_pin') -> 'nozzle_mcu:PB5'
+    mcu nozzle_mcu == <mcu nozzle_mcu> -> True
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('WAVE_APAX', <bound method PrtouchApax.cmd_WAVE_APAX of <extras.prtouch_v3_wrapper.PrtouchApax object>>, desc='Real-time reading and drawing pressure waveform on the host computer.') -> <gcode.register_command()>
+    gcode.register_command('AUTO_APAX', <bound method PrtouchApax.cmd_AUTO_APAX of <extras.prtouch_v3_wrapper.PrtouchApax object>>, desc='The dynamic pa detection starts(RUN_TYPE=0:Stop, =1:Only run e before print, =2:Run xyze before print, =3:Run in printing)') -> <gcode.register_command()>
+    gcode.register_command('TEST_APAX', <bound method PrtouchApax.cmd_TEST_APAX of <extras.prtouch_v3_wrapper.PrtouchApax object>>, desc='Test the apax and save data!') -> <gcode.register_command()>
+    gcode.register_command('PRES_CHECK', <bound method PrtouchApax.cmd_PRES_CHECK of <extras.prtouch_v3_wrapper.PrtouchApax object>>, desc='Dynamic detection of strain gauge.') -> <gcode.register_command()>
+    <- PrtouchApax.__init__
+    printer.lookup_object('webhooks') -> <webhooks>
+    config.getsection('bed_mesh') -> <config[bed_mesh]>
+    config[bed_mesh].getfloat('horizontal_move_z', 5) -> 5
+    config.getsection('bed_mesh') -> <config[bed_mesh]>
+    config[bed_mesh].getfloat('speed', default=100) -> 100
+    config.getfloat('z_offset', default=0.0, minval=-2.0, maxval=2.0) -> 0.0
+    config.getboolean('enable_bedmesh_offset', default=False) -> False
+    config.getboolean('enable_accu_g28', default=True) -> True
+    config.getboolean('prth_msg_show', default=False) -> False
+    config.get('prth_dbg_ippt', default=None) -> None
+    config.getsection('printer') -> <config[printer]>
+    config[printer].getfloat('max_z_accel', 50) -> 50
+    config.getfloat('prth_tri_zacc', default=25.0, minval=1, maxval=1000) -> 25.0
+    config.getfloatlist('prth_tmp_comp', sep=',', default=(26, 300, 0, 0.135), count=4) -> (26, 300, 0, 0.135)
+    config.get('prth_nag_zend', default=None) -> None
+    config.getfloat('prth_nag_zspd', default=10, minval=1, maxval=50) -> 10
+    config.getfloat('prth_min_fans', default=None, minval=0.01, maxval=1.0) -> None
+    config.getfloat('prth_gas_calr', default=None, minval=0.001, maxval=10) -> None
+    config.getint('prth_err_trys', default=8, minval=0, maxval=99999) -> 8
+    config.getfloat('prth_err_rhld', default=1, minval=1.0, maxval=5.0) -> 1
+    config.getfloat('prth_err_dead', default=0.2, minval=-1.0, maxval=1.0) -> 0.2
+    config.getfloat('prth_err_vari', default=3, minval=0, maxval=10.0) -> 3
+    config.getint('prth_max_chps', default=None, minval=3, maxval=999) -> None
+    config.getfloat('prth_g28_ahig', default=1, minval=0.1, maxval=5.0) -> 1
+    config.getfloat('prth_g28_prec', default=0.006, minval=0.001, maxval=0.1) -> 0.006
+    config.getint('accu_g28_retry_times', default=3, minval=1, maxval=10) -> 3
+    config.getint('g28_retry_times', default=20, minval=1, maxval=50) -> 20
+    config.getfloat('g28_retry_zthr', default=0.1, minval=0.001, maxval=1) -> 0.1
+    config.getint('g28_retry_okthr', default=0, minval=0, maxval=20) -> 0
+    config.getfloatlist('prth_clr_brush_pos', default=[162, 378]) -> [162, 378]
+    config.getfloatlist('prth_clr_probe_pos', default=[185, 345]) -> [185, 345]
+    config.getfloatlist('prth_clr_pose', default=[185, 355.5, 10]) -> [185, 355.5, 10]
+    config.getfloatlist('prth_clr_tnoz', default=[140, 180]) -> [140, 180]
+    config.getfloat('prth_clr_zpre', default=-0.6, minval=-1, maxval=5) -> -0.6
+    config.getfloat('prth_clr_rhld', default=2, minval=1.0, maxval=5.0) -> 2
+    config.getfloat('prtouch_clr_sped', default=200, minval=1, maxval=300) -> 200
+    config.getint('prtouch_clr_cnt', default=14, minval=1, maxval=50) -> 14
+    config.getfloat('horizontal_move_z_quick', default=5) -> 5
+    config.getboolean('regional_prtouch_switch', default=True) -> True
+    config.getboolean('high_low_temp_leveling', default=False) -> False
+    config.getfloat('quick_lift_speed', default=5.0, minval=1.0, maxval=100.0) -> 5.0
+    config.getfloat('temp_non_linaer_a', default=5.1e-06) -> 5.1e-06
+    config.getfloat('temp_non_linaer_b', default=0.0) -> 0.0
+    config.getfloat('temp_non_linaer_c', default=0.017316) -> 0.017316
+    config.getboolean('enable_not_linear_comp', default=True) -> True
+    config.getintlist('cumulative_heating_time', sep=',', default=None) -> None
+    config.getfloatlist('temp_non_linaer_a_list', sep=',', default=None) -> None
+    config.getfloatlist('temp_non_linaer_b_list', sep=',', default=None) -> None
+    config.getfloatlist('temp_non_linaer_c_list', sep=',', default=None) -> None
+    config.getfloatlist('slot_height_range', sep=',', default=(0.55, 2.2), count=2) -> (0.55, 2.2)
+    config.getint('platform_det_retry', default=3, minval=0, maxval=20) -> 3
+    config.getfloat('slot_depth', default=2.5, minval=0, maxval=3) -> 2.5
+    config.getint('slot_left_pos', default=225, minval=0, maxval=350) -> 225
+    config.getint('slot_mid_pos', default=190, minval=0, maxval=225) -> 190
+    config.getboolean('elevated_chamber_temp', default=False) -> False
+    config.getboolean('chamber_temp_comp_status', default=False) -> False
+    config.getfloat('chamber_temp_max', default=35.0, minval=0.0, maxval=50.0) -> 35.0
+    config.getfloat('chamber_comp_value', default=0.005, minval=0.005, maxval=0.02) -> 0.005
+    config.getfloat('chamber_temp_max', default=1.0, minval=0.0, maxval=5.0) -> 1.0
+    config.getfloat('regional_prtouch_percentage', default=-1, minval=0.0, maxval=1.0) -> -1
+    config.getfloat('need_steady_regional', default=0.0, minval=0.0, maxval=1.0) -> 0.0
+    config.getlist('bed_mesh_fall_comp_diagonal', default=None, sep=',') -> None
+    config.getlist('bed_mesh_fall_comp_axis', default=None, sep=',') -> None
+    printer.register_event_handler('homing:homing_move_begin', <bound method PRTouchEndstopWrapper._handle_homing_move_begin of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('homing:homing_move_end', <bound method PRTouchEndstopWrapper._handle_homing_move_end of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('homing:home_rails_begin', <bound method PRTouchEndstopWrapper._handle_home_rails_begin of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('homing:home_rails_end', <bound method PRTouchEndstopWrapper._handle_home_rails_end of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('stepper_enable:motor_off', <bound method PRTouchEndstopWrapper._handle_motor_off of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    webhooks.register_endpoint('platform_board_state_get', <bound method PRTouchEndstopWrapper.platform_board_state_get of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <webhooks.register_endpoint()>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('SET_TEMP_NOT_LINEAR', <bound method PRTouchEndstopWrapper.cmd_SET_TEMP_NOT_LINEAR of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='set temp not linear') -> <gcode.register_command()>
+    gcode.register_command('TEST_BED_MESH_CAL', <bound method PRTouchEndstopWrapper.cmd_TEST_BED_MESH_CAL of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Test bed mesh calibration') -> <gcode.register_command()>
+    gcode.register_command('TEST_REPROBE', <bound method PRTouchEndstopWrapper.cmd_TEST_REPROBE of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Test after toolhead move xy,g28 z reprobe accuracy') -> <gcode.register_command()>
+    gcode.register_command('TEST_SWAP', <bound method PRTouchEndstopWrapper.cmd_TEST_SWAP of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Test The Swap Pin.') -> <gcode.register_command()>
+    gcode.register_command('NOZZLE_CLEAR', <bound method PRTouchEndstopWrapper.cmd_NOZZLE_CLEAR of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Clear the nozzle on bed.') -> <gcode.register_command()>
+    gcode.register_command('SAFE_MOVE_Z', <bound method PRTouchEndstopWrapper.cmd_SAFE_MOVE_Z of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Safe measurement and can be stopped at any time.') -> <gcode.register_command()>
+    gcode.register_command('TEST_PRTOUCH', <bound method PRTouchEndstopWrapper.cmd_TEST_PRTOUCH of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc=None) -> <gcode.register_command()>
+    gcode.register_command('NEXT_HOMEZ_NACCU', <bound method PRTouchEndstopWrapper.cmd_NEXT_HOMEZ_NACCU of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='next Z-axis reset, using accuracy detection mode..') -> <gcode.register_command()>
+    gcode.register_command('BED_MESH_CAL_LOOP', <bound method PRTouchEndstopWrapper.cmd_BED_MESH_CAL_LOOP of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Test bed mesh calibration') -> <gcode.register_command()>
+    gcode.register_command('PRTOUCH_PLATFORM_DET', <bound method PRTouchEndstopWrapper.cmd_PRTOUCH_PLATFORM_DET of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc='Use Prtouch to probe the platform panel') -> <gcode.register_command()>
+    gcode.register_command('SET_CUMULATIVE_HEATING_TIME', <bound method PRTouchEndstopWrapper.cmd_SET_CUMULATIVE_HEATING_TIME of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>, desc=None) -> <gcode.register_command()>
+    printer.register_event_handler('klippy:ready', <bound method PRTouchEndstopWrapper.register_chamber_temp_comp of <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>>) -> <printer.register_event_handler()>
+    <- PRTouchEndstopWrapper.__init__
+  -- attributes
+    printer: Stub = <printer>
+    config: Stub = <config>
+    g28_adjz: int = 0
+    g29_adjz: int = 0
+    g28_temp: int = 0
+    bak_zacc: list = []
+    bak_fans: int = 0
+    pro_idxs: list = []
+    lst_temp: int = 0
+    now_comp: int = 0
+    g28_nacc: bool = False
+    toolhead: NoneType = None
+    bed_mesh: NoneType = None
+    heater: NoneType = None
+    print_stats: NoneType = None
+    vir_sdcd: NoneType = None
+    probe: NoneType = None
+    g28_stat: bool = False
+    pos_home: NoneType = None
+    g29_stat: bool = False
+    adj_matx: NoneType = None
+    on_turb: bool = False
+    zmesh_calc_z: NoneType = None
+    lst_mesh: NoneType = None
+    bed_mesh_probe_finalize: NoneType = None
+    heater_fan: NoneType = None
+    std_prfs: NoneType = None
+    z_full_movement_flag: bool = False
+    isCalibrateFlg: bool = False
+    g28_ing: bool = False
+    bed_mesh_save_file: NoneType = None
+    bed_mesh_save_file_conut: int = 0
+    platform_board_status: bool = False
+    platform_det_status: bool = False
+    suspended_det_status: bool = False
+    start_print_temp: int = 0
+    chamber_temp_now: int = 0
+    comp_value: int = 0
+    prtouch_state: dict = {'on_turb': False, 'pres_state': True, 'pres_data': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'g28_nacc': False}
+    ppins: PrinterPins = <pins.PrinterPins object>
+        chips: dict = {'mcu': <mcu>, 'nozzle_mcu': <mcu nozzle_mcu>}
+        active_pins: dict = {}
+        pin_resolvers: dict = {'mcu': <pins.PinResolver object>, 'nozzle_mcu': <pins.PinResolver object>}
+        allow_multi_use_pins: dict = {}
+    _mcu: Stub = <mcu>
+    _pin: str = 'PC7'
+    _pullup: int = 0
+    _invert: int = 1
+    _oid: Stub = <mcu.create_oid()>
+    _home_cmd: NoneType = None
+    _query_cmd: NoneType = None
+    _trigger_completion: NoneType = None
+    _rest_ticks: int = 0
+    _trdispatch: __CDataGCP = <cdata 'struct trdispatch *'>
+    _trsyncs: list = [<mcu.MCU_trsync object>]
+    step: PrtouchStep = <extras.prtouch_v3_wrapper.PrtouchStep object>
+        printer: Stub = <printer>
+        config: Stub = <config>
+        prtouch: PRTouchEndstopWrapper = <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>
+        toolhead: NoneType = None
+        cmd_start: NoneType = None
+        cmd_stop: NoneType = None
+        cmd_read: NoneType = None
+        cmd_cnt: NoneType = None
+        per_step_mm: int = 0
+        mcu_freq: int = 0
+        acq_tkms: float = 1.0
+        steppers: list = [None, None, None]
+        tri_sped: float = 1.0
+        rdy_sped: int = 100
+        stp_base: int = 1
+        ppins: PrinterPins = <pins.PrinterPins object>
+        swap_pin: dict = {'chip': <mcu>, 'chip_name': 'mcu', 'pin': 'PC7', 'invert': 1, 'pullup': 0}
+        mcu: Stub = <mcu>
+        oid: Stub = <mcu.create_oid()>
+    pres: PrtouchPres = <extras.prtouch_v3_wrapper.PrtouchPres object>
+        printer: Stub = <printer>
+        prtouch: PRTouchEndstopWrapper = <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>
+        cmd_start: NoneType = None
+        cmd_stop: NoneType = None
+        cmd_read: NoneType = None
+        mcu_freq: int = 0
+        pres_time: list = [[], [], [], []]
+        pres_data: list = [[], [], [], []]
+        adc_pins: list = ['nozzle_mcu:PA0']
+        csx_pins: list = [('nozzle_mcu:PB13', 'nozzle_mcu:PB14')]
+        use_adcx: bool = True
+        sen_cout: int = 1
+        swap_pin: str = 'nozzle_mcu:PA15'
+        ppins: PrinterPins = <pins.PrinterPins object>
+        mcu: Stub = <mcu nozzle_mcu>
+        oid: Stub = <mcu nozzle_mcu.create_oid()>
+        use_hx711: bool = False
+        cfg_regs: int = 60
+        acq_tkms: float = 1.0
+        tri_hold: list = [3, 3072, 0]
+        tri_fter: tuple = (5, 1, 0.8)
+        cal_fter: tuple = (5, 1, 0)
+        ded_tkms: float = 128.0
+        chk_hold: int = 15000
+        test_pres_amplitude_cnt: int = 20
+        test_pres_amplitude_threshold: int = 3000
+        test_pres_amplitude_scale: int = 60
+        test_pres_amplitude_read_cnt: int = 128
+        gcode: Stub = <gcode>
+        cmd_test: NoneType = None
+        test_pres_amplitude_file: NoneType = None
+        test_pres_amplitude_loop_cnt: int = 0
+        pres_data_amplitude: list = [[], [], [], []]
+        pres_diff_isOK_cnt: list = [0, 0, 0, 0]
+    apax: PrtouchApax = <extras.prtouch_v3_wrapper.PrtouchApax object>
+        printer: Stub = <printer>
+        prtouch: PRTouchEndstopWrapper = <extras.prtouch_v3_wrapper.PRTouchEndstopWrapper object>
+        cmd_start: NoneType = None
+        cmd_stop: NoneType = None
+        toolhead: NoneType = None
+        mcu_freq: NoneType = None
+        oid_estp: NoneType = None
+        mcu: Stub = <mcu nozzle_mcu>
+        oid: Stub = <mcu nozzle_mcu.create_oid()>
+        per_step_mm: int = 0
+        activate: bool = True
+        chk_info: list = [[268435455, -268435455, 0, 0, 0, False, []]]
+        apax_time: list = [[], [], [], []]
+        apax_data: list = [[], [], [], []]
+        apax_espd: list = [[], [], [], []]
+        dbg_file: list = []
+        sys_limt: list = []
+        pas_fila: dict = {}
+        run_limt: list = [5000, 5000, 500, 5]
+        apa_limt: list = [20, 180]
+        run_cont: int = 51
+        run_pose: list = [10.8, 20, 0.28, 180]
+        run_frdo: float = 1.0
+        max_pavl: list = [0.1, 0.16]
+        ned_hold: int = 50000
+        oft_rest: float = 0.0
+        stp_base: int = 1
+        spx_cont: int = 3
+        sys_pavl: float = 0.04
+        cal_fter: tuple = (1, 0)
+        cfg_regs: int = 60
+        acq_tkms: float = 1.0
+        rdy_sped: int = 100
+        ppins: PrinterPins = <pins.PrinterPins object>
+        gcode: Stub = <gcode>
+    webhooks: Stub = <webhooks>
+    def_hmvz: int = 5
+    rdy_sped: int = 100
+    pos_zoft: float = 0.0
+    enable_bedmesh_offset: bool = False
+    enable_accu_g28: bool = True
+    msg_show: bool = False
+    dbg_ippt: NoneType = None
+    tri_zacc: float = 25.0
+    tmp_comp: tuple = (26, 300, 0, 0.135)
+    nag_zend: NoneType = None
+    nag_zspd: int = 10
+    nag_zpos: NoneType = None
+    min_fans: NoneType = None
+    gas_calr: NoneType = None
+    err_trys: int = 8
+    err_rhld: int = 1
+    err_dead: float = 0.2
+    err_vari: int = 3
+    max_chps: NoneType = None
+    g2x_ahig: int = 1
+    g28_prec: float = 0.006
+    accu_g28_retry_times: int = 3
+    g28_retry_times: int = 20
+    g28_retry_zthr: float = 0.1
+    g28_retry_okthr: int = 0
+    clr_brush_pos: list = [162, 378]
+    clr_probe_pos: list = [185, 345]
+    clr_pose: list = [185, 355.5, 10]
+    clr_tnoz: list = [140, 180]
+    clr_zpre: float = -0.6
+    clr_rhld: int = 2
+    clr_sped: int = 200
+    clr_cnt: int = 14
+    def_hmvz_quick: int = 5
+    regional_prtouch_switch: bool = True
+    high_low_temp_leveling: bool = False
+    quick_lift_speed: float = 5.0
+    temp_non_linaer_a: float = 5.1e-06
+    temp_non_linaer_b: float = 0.0
+    temp_non_linaer_c: float = 0.017316
+    enable_not_linear_comp: bool = True
+    cumulative_heating_time: NoneType = None
+    temp_non_linaer_a_list: NoneType = None
+    temp_non_linaer_b_list: NoneType = None
+    temp_non_linaer_c_list: NoneType = None
+    slot_height_range: tuple = (0.55, 2.2)
+    platform_det_retry: int = 3
+    slot_depth: float = 2.5
+    slot_left_pos: int = 225
+    slot_mid_pos: int = 190
+    elevated_chamber_temp: bool = False
+    chamber_temp_comp_status: bool = False
+    chamber_temp_max: float = 35.0
+    chamber_comp_value: float = 0.005
+    chamber_comp_inc: float = 1.0
+    reg_prtouch_percentage: int = -1
+    need_steady_regional: float = 0.0
+    fall_comp_diagonal_value: NoneType = None
+    fall_comp_axis_value: NoneType = None
+    gcode: Stub = <gcode>
+    get_z_compensation_value: cython_function_or_method = <cyfunction PRTouchEndstopWrapper.__init__.<locals>.<lambda>>
+    get_position_endstop: cython_function_or_method = <cyfunction PRTouchEndstopWrapper.__init__.<locals>.<lambda>>
+    str_round: cython_function_or_method = <cyfunction PRTouchEndstopWrapper.__init__.<locals>.<lambda>>
+  -- get_status(1000.0)
+    on_turb: bool = False
+    pres_state: bool = True
+    pres_data: list = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    g28_nacc: bool = False

@@ -1,0 +1,198 @@
+import builtins as __builtins__
+import sys as sys
+import logging as logging
+import statistics as statistics
+import time as time
+import socket as socket
+import math as math
+import datetime as datetime
+import random as random
+import extras.bed_mesh as bed_mesh
+import extras.homing as homing
+import extras.heaters as heaters
+import extras.print_stats as print_stats
+import extras.virtual_sdcard as virtual_sdcard
+import extras.manual_probe as manual_probe
+import extras.probe as probes
+import copy as copy
+import os as os
+import zlib as zlib
+import serialhdl as serialhdl
+import msgproto as msgproto
+import pins as pins
+import chelper as chelper
+import clocksync as clocksync
+error = <class 'configparser.Error'>
+MCU_trsync = <class 'mcu.MCU_trsync'>
+TRSYNC_TIMEOUT = 0.025
+TRSYNC_SINGLE_MCU_TIMEOUT = 0.25
+MCU_endstop = <class 'mcu.MCU_endstop'>
+MCU_digital_out = <class 'mcu.MCU_digital_out'>
+MCU_pwm = <class 'mcu.MCU_pwm'>
+MCU_adc = <class 'mcu.MCU_adc'>
+RetryAsyncCommand = <class 'mcu.RetryAsyncCommand'>
+ExtruderRetryAsyncCommand = <class 'mcu.ExtruderRetryAsyncCommand'>
+CommandQueryWrapper = <class 'mcu.CommandQueryWrapper'>
+CommandWrapper = <class 'mcu.CommandWrapper'>
+MCU = <class 'mcu.MCU'>
+Common_MCU_errors = {('Timer too close',): '\nThis often indicates the host computer is overloaded. Check\nfor other processes consuming excessive CPU time, high swap\nusage, disk errors, overheating, unstable voltage, or\nsimilar system problems on the host computer.', ('Missed scheduling of next ',): '\nThis is generally indicative of an intermittent\ncommunication failure between micro-controller and host.', ('ADC out of range',): '\nThis generally occurs when a heater temperature exceeds\nits configured min_temp or max_temp.', ('Rescheduled timer in the past', 'Stepper too far in past'): '\nThis generally occurs when the micro-controller has been\nrequested to step at a rate higher than it is capable of\nobtaining.', ('Command request',): '\nThis generally occurs in response to an M112 G-Code command\nor in response to an internal error in the host software.'}
+def error_help(msg)  # from mcu
+def add_printer_objects(config)  # from toolhead
+def get_printer_mcu(printer, name)  # from mcu
+import re as re
+import collections as collections
+import shlex as shlex
+import json as json
+import typing as typing
+import warnings as warnings
+base_dir = '/mnt/UDISK'
+import cProfile as cProfile
+import pstats as pstats
+CommandWarning = <class 'gcode.CommandWarning'>
+CommandError = <class 'gcode.CommandError'>
+CancelError = <class 'gcode.CancelError'>
+ModuleCommandError = <class 'gcode.ModuleCommandError'>
+Coord = <class 'gcode.Coord'>
+GCodeCommand = <class 'gcode.GCodeCommand'>
+GCodeDispatch = <class 'gcode.GCodeDispatch'>
+GCodeIO = <class 'gcode.GCodeIO'>
+def add_early_printer_objects(printer)  # from gcode
+import importlib as importlib
+import mcu as mcu
+import kinematics as kinematics
+import inspect as inspect
+import mymodule.mymovie as mymovie
+import numpy as np
+import ctypes as ctypes
+LOOKAHEAD_FLUSH_TIME = 0.25
+MoveQueue = <class 'toolhead.MoveQueue'>
+MIN_KIN_TIME = 0.1
+MOVE_BATCH_TIME = 0.5
+SDS_CHECK_TIME = 0.001
+DRIP_SEGMENT_TIME = 0.05
+DRIP_TIME = 0.1
+DripModeEndSignal = <class 'toolhead.DripModeEndSignal'>
+ToolHead = <class 'toolhead.ToolHead'>
+MIN_BOTH_EDGE_DURATION = 2e-07
+MCU_stepper = <class 'stepper.MCU_stepper'>
+def PrinterStepper(config, units_in_radians=False)  # from stepper
+def parse_gear_ratio(config, note_valid)  # from stepper
+def parse_step_distance(config, units_in_radians=None, note_valid=False)  # from stepper
+PrinterRail = <class 'stepper.PrinterRail'>
+def LookupMultiRail(config, need_position_minmax=True, default_position_endstop=None, units_in_radians=False)  # from stepper
+import glob as glob
+import configparser as configparser
+import io as io
+sentinel = <class 'configfile.sentinel'>
+ConfigWrapper = <class 'configfile.ConfigWrapper'>
+AUTOSAVE_HEADER = '\n#*# <---------------------- SAVE_CONFIG ---------------------->\n#*# DO NOT EDIT THIS BLOCK OR BELOW. The contents are auto-generated.\n#*#\n'
+PrinterConfig = <class 'configfile.PrinterConfig'>
+import gc as gc
+import select as select
+import queue as queue
+import greenlet as greenlet
+import util as util
+ReactorError = <class 'reactor.ReactorError'>
+ReactorTimer = <class 'reactor.ReactorTimer'>
+ReactorCompletion = <class 'reactor.ReactorCompletion'>
+ReactorCallback = <class 'reactor.ReactorCallback'>
+ReactorFileHandler = <class 'reactor.ReactorFileHandler'>
+ReactorGreenlet = <class 'reactor.ReactorGreenlet'>
+ReactorMutex = <class 'reactor.ReactorMutex'>
+SelectReactor = <class 'reactor.SelectReactor'>
+PollReactor = <class 'reactor.PollReactor'>
+EPollReactor = <class 'reactor.EPollReactor'>
+Reactor = <class 'reactor.PollReactor'>
+PRTOUCH_V3_VERSION = 78
+PR_ERR_CODE_SWAP_PIN_DETECTI = {'code': 'key761', 'msg': 'PR_ERR_CODE_SWAP_PIN_DETECTI: The synchronization pin test failed, pres_swap_pin={0}, step_swap_pin={1}.', 'values': []}
+PR_ERR_CODE_PRES_NOT_BE_SENSED = {'code': 'key762', 'msg': 'PR_ERR_CODE_PRES_NOT_BE_SENSED: The pressure data in channel={0} cannot be properly sensed.', 'values': []}
+PR_ERR_CODE_REGION_G29 = {'code': 'key763', 'msg': 'PR_ERR_CODE_REGION_G29: Failed to read the file during area leveling. Procedure.', 'values': []}
+PR_ERR_CODE_OUT_MAX_TILT = {'code': 'key764', 'msg': 'PR_ERR_CODE_OUT_MAX_TILT: Scraper warning, horizontal_move_z value is too small, or the hot bed tilt Angle is too large.', 'values': []}
+PR_ERR_CODE_G28_ACCU_FAILE = {'code': 'key765', 'msg': 'PR_ERR_CODE_G28_ACCU_FAILE: 精归零失败：传感器灵敏度或线性度异常；或结构刚性异常；或喷头清洁度异常；或请修改测量精度', 'values': []}
+PR_ERR_CODE_NEED_RESET_XYZ = {'code': 'key766', 'msg': 'PR_ERR_CODE_NEED_RESET_XYZ: G28 XYZ FAIL,Need to Retry G28!!', 'values': []}
+PR_ERR_CODE_G28_Z_DETECTION_TIMEOUT = {'code': 'key768', 'msg': 'PR_ERR_CODE_G28_Z_DETECTION_TIMEOUT: G28 Z try probe out of times.', 'values': []}
+PR_ERR_CODE_PLATFORM_DETECTI = {'code': 'key769', 'msg': 'PR_ERR_CODE_PLATFORM_DETECTI: 平台板检测过程中，数据无法达到判断需求，请清理喷嘴后重试!', 'values': []}
+class PrtouchPres(object)
+    def __init__(self, config: configfile.ConfigWrapper, prtouch)
+    def _build_config(self)
+    def _handle_resault(self, params)
+    def get_bst_time(self)
+    cmd_READ_PRES_help = 'Read the pres data.'
+    def cmd_READ_PRES(self, gcmd: gcode.GCodeCommand)
+    cmd_TEST_PRES_AMPLITUDE_help = 'Product mode test of pressure sensor amplitude,when open the E motor fan and the heating fan.'
+    def cmd_TEST_PRES_AMPLITUDE(self, gcmd)
+    cmd_TEST_PRES_help = 'Test the pres for trigger.'
+    def cmd_TEST_PRES(self, gcmd: gcode.GCodeCommand)
+class PrtouchStep(object)
+    def __init__(self, config: configfile.ConfigWrapper, prtouch)
+    def build_config(self)
+    def get_bst_zoft(self, pres_bst_time)
+class PrtouchApax(object)
+    def __init__(self, config: configfile.ConfigWrapper, prtouch)
+    def _build_config(self)
+    def _handle_resault(self, params)
+    cmd_PRES_CHECK_help = 'Dynamic detection of strain gauge.'
+    def cmd_PRES_CHECK(self, gcmd: gcode.GCodeCommand)
+    cmd_WAVE_APAX_help = 'Real-time reading and drawing pressure waveform on the host computer.'
+    def cmd_WAVE_APAX(self, gcmd: gcode.GCodeCommand)
+    cmd_AUTO_APAX_help = 'The dynamic pa detection starts(RUN_TYPE=0:Stop, =1:Only run e before print, =2:Run xyze before print, =3:Run in printing)'
+    def cmd_AUTO_APAX(self, gcmd: gcode.GCodeCommand)
+    cmd_TEST_APAX_help = 'Test the apax and save data!'
+    def cmd_TEST_APAX(self, gcmd: gcode.GCodeCommand)
+class PRTouchEndstopWrapper(MCU_endstop)
+    def __init__(self, config: configfile.ConfigWrapper)
+    def _build_config(self)
+    def _handle_homing_move_begin(self, hmove)
+    def _handle_homing_move_end(self, hmove)
+    def _handle_home_rails_begin(self, homing_state, rails)
+    def _handle_home_rails_end(self, homing_state, rails)
+    def _handle_motor_off(self, print_time)
+    def multi_probe_begin(self)
+    def probe_prepare(self, hmove)
+    def probe_finish(self, hmove)
+    def probe_outlier_check(self, src_matx)
+    def multi_probe_end(self)
+    def disturb_ctl(self, is_set: bool)
+    def register_chamber_temp_comp(self)
+    def _handle_check_chamber_temp_comp(self, eventtime)
+    def get_status(self, eventtime)
+    def unzip_data(self, data, signed: bool = True)
+    def get_temperature_compensate(self, noz_temp)
+    def get_temp_compensate(self, noz_temp, start_temp)
+    def run_script_from_command(self, cmd_line, showlog=True)
+    def delay_s(self, delay_s)
+    def print_msg(self, title, msg, force=False)
+    def check_reise(self, ck: bool, title: 'str', err_code: 'dict', vals: 'list' = [])
+    def wait_moves(self)
+    def gcode_move(self, pos, speed, wait=True, showlog=True)
+    def calc_z(self, x, y)
+    def get_z_now_comp(self)
+    def prec_get_zeor_z(self, max_try=5)
+    cmd_SET_TEMP_NOT_LINEAR_help = 'set temp not linear'
+    def cmd_SET_TEMP_NOT_LINEAR(self, gcmd: gcode.GCodeCommand)
+    cmd_TEST_BED_MESH_CAL_help = 'Test bed mesh calibration'
+    def cmd_TEST_BED_MESH_CAL(self, gcmd: gcode.GCodeCommand)
+    cmd_TEST_REPROBE_help = 'Test after toolhead move xy,g28 z reprobe accuracy'
+    def cmd_TEST_REPROBE(self, gcmd: gcode.GCodeCommand)
+    cmd_TEST_SWAP_help = 'Test The Swap Pin.'
+    def cmd_TEST_SWAP(self, gcmd: gcode.GCodeCommand)
+    def platform_board_state_get(self, web_request)
+    def get_suspended_det_status(self)
+    cmd_PRTOUCH_PLATFORM_DET_help = 'Use Prtouch to probe the platform panel'
+    def cmd_PRTOUCH_PLATFORM_DET(self, gcmd)
+    cmd_NOZZLE_CLEAR_help = 'Clear the nozzle on bed.'
+    def cmd_NOZZLE_CLEAR(self, gcmd)
+    cmd_SAFE_MOVE_Z_help = 'Safe measurement and can be stopped at any time.'
+    def cmd_SAFE_MOVE_Z(self, gcmd: gcode.GCodeCommand)
+    cmd_BED_MESH_CALIBRATE_help = 'Perform Mesh Bed Leveling by prtouch.'
+    def cmd_BED_MESH_CALIBRATE(self, gcmd: gcode.GCodeCommand)
+    cmd_BED_MESH_PROFILE_help = 'Bed Mesh Persistent Storage management by prtouch.'
+    def cmd_BED_MESH_PROFILE(self, gcmd)
+    def cmd_TEST_PRTOUCH(self, gcmd)
+    cmd_NEXT_HOMEZ_NACCU_help = 'next Z-axis reset, using accuracy detection mode..'
+    def cmd_NEXT_HOMEZ_NACCU(self, gcmd)
+    def cmd_SET_CUMULATIVE_HEATING_TIME(self, gcmd)
+    def bed_mesh_fall_comp_axis(self, matrix, comp_value)
+    def bed_mesh_fall_comp_diagonal(self, matrix, comp_value)
+    cmd_BED_MESH_CAL_LOOP_help = 'Test bed mesh calibration'
+    def cmd_BED_MESH_CAL_LOOP(self, gcmd: gcode.GCodeCommand)
