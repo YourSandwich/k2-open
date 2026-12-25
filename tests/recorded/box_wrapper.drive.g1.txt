@@ -1,0 +1,1405 @@
+== error.__init__/first
+  -> error.__init__('!! {"code":"key831"}', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: !! {"code":"key831"}
+    gcode.respond_raw('!! {"code":"key831"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key831"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/same_key890
+  -> error.__init__('!! {"code":"key890"}', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: !! {"code":"key890"}
+    gcode.respond_raw('!! {"code":"key890"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key890"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/same_other
+  -> error.__init__('!! {"code":"key831"}', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.WARNING: 'the same err, last_err: %s' % ('!! {"code":"key831"}',)
+  <- error.__init__ => None
+  => None
+  -- attributes
+== error.__init__/early_key843
+  -> error.__init__('!! {"code":"key843"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key843"}
+    gcode.respond_raw('!! {"code":"key843"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key843"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key853
+  -> error.__init__('!! {"code":"key853"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key853"}
+    gcode.respond_raw('!! {"code":"key853"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key853"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key858
+  -> error.__init__('!! {"code":"key858"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key858"}
+    gcode.respond_raw('!! {"code":"key858"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key858"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key859
+  -> error.__init__('!! {"code":"key859"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key859"}
+    gcode.respond_raw('!! {"code":"key859"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key859"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key860
+  -> error.__init__('!! {"code":"key860"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key860"}
+    gcode.respond_raw('!! {"code":"key860"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key860"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key861
+  -> error.__init__('!! {"code":"key861"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key861"}
+    gcode.respond_raw('!! {"code":"key861"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key861"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_key862
+  -> error.__init__('!! {"code":"key862"}', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: !! {"code":"key862"}
+    gcode.respond_raw('!! {"code":"key862"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key862"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/early_substring
+  -> error.__init__('!! {"code":"key8430"}', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: !! {"code":"key8430"}
+    gcode.respond_raw('!! {"code":"key8430"}') -> <gcode.respond_raw()>
+    box_save.last_err = '!! {"code":"key8430"}'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/move_z
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.run_script_from_command('G91') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Z-3.00 F600') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G90') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('BOX_MOVE_TO_SAFE_POS') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    box_save.move_z = 0.0
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/move_z_negative
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.run_script_from_command('G91') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Z--3.00 F600') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G90') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('BOX_MOVE_TO_SAFE_POS') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    box_save.move_z = 0.0
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/limits
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.respond_info('max_velocity = 300.0') -> <gcode.respond_info()>
+    gcode.run_script_from_command('G0 F300.00') -> <gcode.run_script_from_command()>
+    box_save.max_velocity = None
+    gcode.respond_info('max_accel = 20000.7') -> <gcode.respond_info()>
+    gcode.run_script_from_command('M204 S20000') -> <gcode.run_script_from_command()>
+    box_save.max_accel = None
+    gcode.respond_info('speed_factor = 1.0') -> <gcode.respond_info()>
+    gcode.run_script_from_command('M220 S1.0') -> <gcode.run_script_from_command()>
+    box_save.speed_factor = None
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/max_velocity_str
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.respond_info('max_velocity = fast') -> <gcode.respond_info()>
+  <- error.__init__ !! TypeError: must be real number, not str
+  !! TypeError: must be real number, not str
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/paused
+  -> error.__init__('m', <gcode>, <reactor>, 'paused', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.run_script_from_command('M104 S140') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('BOX_MOVE_TO_SAFE_POS') -> <gcode.run_script_from_command()>
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/printing
+  -> error.__init__('m', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.printer.lookup_object('pause_resume') -> <pause_resume>
+    gcode.run_script_from_command('PAUSE') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/printing_pausing
+  -> error.__init__('m', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.printer.lookup_object('pause_resume') -> <pause_resume>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/printing_pause_start_none
+  -> error.__init__('m', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.printer.lookup_object('pause_resume') -> <pause_resume>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/printing_pause_start_zero
+  -> error.__init__('m', <gcode>, <reactor>, 'printing', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.printer.lookup_object('pause_resume') -> <pause_resume>
+    gcode.run_script_from_command('PAUSE') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/stats_none
+  -> error.__init__('m', <gcode>, <reactor>, None, <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+  <- error.__init__ => None
+  => None
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/msg_none
+  -> error.__init__(None, <gcode>, <reactor>, 'standby', <box_save>)
+  <- error.__init__ !! TypeError: argument of type 'NoneType' is not iterable
+  !! TypeError: argument of type 'NoneType' is not iterable
+  -- attributes
+== error.__init__/msg_bytes_same
+  -> error.__init__(b'm', <gcode>, <reactor>, 'standby', <box_save>)
+  <- error.__init__ !! TypeError: a bytes-like object is required, not 'str'
+  !! TypeError: a bytes-like object is required, not 'str'
+  -- attributes
+== error.__init__/script_raises
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+    gcode.run_script_from_command('G91') -> None
+    gcode.run_script_from_command('G0 Z-3.00 F600') !! ValueError: bad move
+  <- error.__init__ !! ValueError: bad move
+  !! ValueError: bad move
+  -- attributes
+  ~ gcode: <gcode0> -> <gcode>
+  ~ reactor: <reactor0> -> <reactor>
+== error.__init__/one_argument
+  -> error.__init__('m')
+  <- error.__init__ !! TypeError: __init__() takes exactly 6 positional arguments (2 given)
+  !! TypeError: __init__() takes exactly 6 positional arguments (2 given)
+  -- attributes
+== error.__str__/args
+  => ''
+  -- attributes
+== error.__str__/positional
+  -> error.__init__('m', <gcode>, <reactor>, 'standby', <box_save>)
+    logging.INFO: m
+    gcode.respond_raw('m') -> <gcode.respond_raw()>
+    box_save.last_err = 'm'
+  <- error.__init__ => None
+  => ('m', 5, "('m', <gcode>, <reac")
+  -- attributes
+== ParseData.__init__/extra_argument
+  -> ParseData.__init__(1)
+  <- ParseData.__init__ !! TypeError: __init__() takes exactly one argument (2 given)
+  !! TypeError: __init__() takes exactly one argument (2 given)
+  -- attributes
+== ParseData.__init__/keyword
+  -> ParseData.__init__(x=1)
+  <- ParseData.__init__ !! TypeError: __init__() takes no keyword arguments
+  !! TypeError: __init__() takes no keyword arguments
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/0x1234
+  -> ParseData.parse_uint16_num_to_byte(4660)
+  <- ParseData.parse_uint16_num_to_byte => b'\x124'
+  => b'\x124'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/0x12345
+  -> ParseData.parse_uint16_num_to_byte(74565)
+  <- ParseData.parse_uint16_num_to_byte => b'#E'
+  => b'#E'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/minus_1
+  -> ParseData.parse_uint16_num_to_byte(-1)
+  <- ParseData.parse_uint16_num_to_byte => b'\xff\xff'
+  => b'\xff\xff'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/true
+  -> ParseData.parse_uint16_num_to_byte(True)
+  <- ParseData.parse_uint16_num_to_byte => b'\x00\x01'
+  => b'\x00\x01'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/zero
+  -> ParseData.parse_uint16_num_to_byte(0)
+  <- ParseData.parse_uint16_num_to_byte => b'\x00\x00'
+  => b'\x00\x00'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/str
+  -> ParseData.parse_uint16_num_to_byte('x')
+  <- ParseData.parse_uint16_num_to_byte !! TypeError: unsupported operand type(s) for >>: 'str' and 'int'
+  !! TypeError: unsupported operand type(s) for >>: 'str' and 'int'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/none
+  -> ParseData.parse_uint16_num_to_byte(None)
+  <- ParseData.parse_uint16_num_to_byte !! TypeError: unsupported operand type(s) for >>: 'NoneType' and 'int'
+  !! TypeError: unsupported operand type(s) for >>: 'NoneType' and 'int'
+  -- attributes
+== ParseData.parse_uint16_num_to_byte/float
+  -> ParseData.parse_uint16_num_to_byte(1.5)
+  <- ParseData.parse_uint16_num_to_byte !! TypeError: unsupported operand type(s) for >>: 'float' and 'int'
+  !! TypeError: unsupported operand type(s) for >>: 'float' and 'int'
+  -- attributes
+== ParseData.parse_num_string_to_byte/digits
+  -> ParseData.parse_num_string_to_byte('012')
+  <- ParseData.parse_num_string_to_byte => b'\x00\x01\x02'
+  => b'\x00\x01\x02'
+  -- attributes
+== ParseData.parse_num_string_to_byte/empty
+  -> ParseData.parse_num_string_to_byte('')
+  <- ParseData.parse_num_string_to_byte => b''
+  => b''
+  -- attributes
+== ParseData.parse_num_string_to_byte/letter
+  -> ParseData.parse_num_string_to_byte('1a')
+  <- ParseData.parse_num_string_to_byte !! ValueError: invalid literal for int() with base 10: 'a'
+  !! ValueError: invalid literal for int() with base 10: 'a'
+  -- attributes
+== ParseData.parse_num_string_to_byte/256_str
+  -> ParseData.parse_num_string_to_byte('256')
+  <- ParseData.parse_num_string_to_byte => b'\x02\x05\x06'
+  => b'\x02\x05\x06'
+  -- attributes
+== ParseData.parse_num_string_to_byte/list
+  -> ParseData.parse_num_string_to_byte(['255', '1'])
+  <- ParseData.parse_num_string_to_byte => b'\xff\x01'
+  => b'\xff\x01'
+  -- attributes
+== ParseData.parse_num_string_to_byte/list_256
+  -> ParseData.parse_num_string_to_byte(['256'])
+  <- ParseData.parse_num_string_to_byte !! ValueError: bytes must be in range(0, 256)
+  !! ValueError: bytes must be in range(0, 256)
+  -- attributes
+== ParseData.parse_num_string_to_byte/list_minus_1
+  -> ParseData.parse_num_string_to_byte([-1])
+  <- ParseData.parse_num_string_to_byte !! ValueError: bytes must be in range(0, 256)
+  !! ValueError: bytes must be in range(0, 256)
+  -- attributes
+== ParseData.parse_num_string_to_byte/bytes
+  -> ParseData.parse_num_string_to_byte(b'12')
+  <- ParseData.parse_num_string_to_byte => b'12'
+  => b'12'
+  -- attributes
+== ParseData.parse_num_string_to_byte/int
+  -> ParseData.parse_num_string_to_byte(5)
+  <- ParseData.parse_num_string_to_byte !! TypeError: 'int' object is not iterable
+  !! TypeError: 'int' object is not iterable
+  -- attributes
+== ParseData.parse_num_string_to_byte/none
+  -> ParseData.parse_num_string_to_byte(None)
+  <- ParseData.parse_num_string_to_byte !! TypeError: 'NoneType' object is not iterable
+  !! TypeError: 'NoneType' object is not iterable
+  -- attributes
+== ParseData.parse_num_to_byte/0
+  -> ParseData.parse_num_to_byte(0)
+  <- ParseData.parse_num_to_byte => b'\x00'
+  => b'\x00'
+  -- attributes
+== ParseData.parse_num_to_byte/255
+  -> ParseData.parse_num_to_byte(255)
+  <- ParseData.parse_num_to_byte => b'\xff'
+  => b'\xff'
+  -- attributes
+== ParseData.parse_num_to_byte/256
+  -> ParseData.parse_num_to_byte(256)
+  <- ParseData.parse_num_to_byte !! ValueError: bytes must be in range(0, 256)
+  !! ValueError: bytes must be in range(0, 256)
+  -- attributes
+== ParseData.parse_num_to_byte/minus_1
+  -> ParseData.parse_num_to_byte(-1)
+  <- ParseData.parse_num_to_byte !! ValueError: bytes must be in range(0, 256)
+  !! ValueError: bytes must be in range(0, 256)
+  -- attributes
+== ParseData.parse_num_to_byte/true
+  -> ParseData.parse_num_to_byte(True)
+  <- ParseData.parse_num_to_byte => b'\x01'
+  => b'\x01'
+  -- attributes
+== ParseData.parse_num_to_byte/str
+  -> ParseData.parse_num_to_byte('1')
+  <- ParseData.parse_num_to_byte !! TypeError: 'str' object cannot be interpreted as an integer
+  !! TypeError: 'str' object cannot be interpreted as an integer
+  -- attributes
+== ParseData.parse_num_to_byte/bytes
+  -> ParseData.parse_num_to_byte(b'\x01')
+  <- ParseData.parse_num_to_byte !! TypeError: 'bytes' object cannot be interpreted as an integer
+  !! TypeError: 'bytes' object cannot be interpreted as an integer
+  -- attributes
+== ParseData.parse_num_to_byte/float
+  -> ParseData.parse_num_to_byte(1.0)
+  <- ParseData.parse_num_to_byte !! TypeError: 'float' object cannot be interpreted as an integer
+  !! TypeError: 'float' object cannot be interpreted as an integer
+  -- attributes
+== ParseData.parse_num_to_byte/none
+  -> ParseData.parse_num_to_byte(None)
+  <- ParseData.parse_num_to_byte !! TypeError: 'NoneType' object cannot be interpreted as an integer
+  !! TypeError: 'NoneType' object cannot be interpreted as an integer
+  -- attributes
+== ParseData.get_key_from_value/first_of_equal_values
+  -> ParseData.get_key_from_value({'GET_FILAMENT_SENSOR_STATE': b'\x08', 'GET_FILAMENT_AND_BUFFER_STATE': b'\x08'}, b'\x08')
+  <- ParseData.get_key_from_value => 'GET_FILAMENT_SENSOR_STATE'
+  => 'GET_FILAMENT_SENSOR_STATE'
+  -- attributes
+== ParseData.get_key_from_value/int_against_bytes
+  -> ParseData.get_key_from_value({'GET_FILAMENT_SENSOR_STATE': b'\x08'}, 8)
+  <- ParseData.get_key_from_value => None
+  => None
+  -- attributes
+== ParseData.get_key_from_value/state_zero
+  -> ParseData.get_key_from_value({'OK': 0, 'PARAMS_ERR': 1}, 0)
+  <- ParseData.get_key_from_value => 'OK'
+  => 'OK'
+  -- attributes
+== ParseData.get_key_from_value/no_match
+  -> ParseData.get_key_from_value({'OK': 0}, 7)
+  <- ParseData.get_key_from_value => None
+  => None
+  -- attributes
+== ParseData.get_key_from_value/empty
+  -> ParseData.get_key_from_value({}, 0)
+  <- ParseData.get_key_from_value => None
+  => None
+  -- attributes
+== ParseData.get_key_from_value/list
+  -> ParseData.get_key_from_value([1, 2], 1)
+  <- ParseData.get_key_from_value !! AttributeError: 'list' object has no attribute 'items'
+  !! AttributeError: 'list' object has no attribute 'items'
+  -- attributes
+== ParseData.get_key_from_value/none
+  -> ParseData.get_key_from_value(None, 1)
+  <- ParseData.get_key_from_value !! AttributeError: 'NoneType' object has no attribute 'items'
+  !! AttributeError: 'NoneType' object has no attribute 'items'
+  -- attributes
+== ParseData.get_key_from_value/triples
+  -> ParseData.get_key_from_value(<d>, 1)
+    d.items() -> [(1, 2, 3)]
+  <- ParseData.get_key_from_value !! ValueError: too many values to unpack (expected 2)
+  !! ValueError: too many values to unpack (expected 2)
+  -- attributes
+== ParseData.get_cmd_num/CHAR_0
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'CHAR')
+  <- ParseData.get_cmd_num => []
+  => []
+  -- attributes
+== ParseData.get_cmd_num/CHAR_1
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x01', 'CHAR')
+  <- ParseData.get_cmd_num => ['A']
+  => ['A']
+  -- attributes
+== ParseData.get_cmd_num/CHAR_5
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x05', 'CHAR')
+  <- ParseData.get_cmd_num => ['A', 'C']
+  => ['A', 'C']
+  -- attributes
+== ParseData.get_cmd_num/CHAR_15
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'CHAR')
+  <- ParseData.get_cmd_num => ['A', 'B', 'C', 'D']
+  => ['A', 'B', 'C', 'D']
+  -- attributes
+== ParseData.get_cmd_num/CHAR_31
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x1f', 'CHAR')
+  <- ParseData.get_cmd_num => ['A', 'B', 'C', 'D']
+  => ['A', 'B', 'C', 'D']
+  -- attributes
+== ParseData.get_cmd_num/NUM_0
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'NUM')
+  <- ParseData.get_cmd_num => []
+  => []
+  -- attributes
+== ParseData.get_cmd_num/NUM_1
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x01', 'NUM')
+  <- ParseData.get_cmd_num => [1]
+  => [1]
+  -- attributes
+== ParseData.get_cmd_num/NUM_5
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x05', 'NUM')
+  <- ParseData.get_cmd_num => [1, 3]
+  => [1, 3]
+  -- attributes
+== ParseData.get_cmd_num/NUM_15
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'NUM')
+  <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  => [1, 2, 3, 4]
+  -- attributes
+== ParseData.get_cmd_num/NUM_31
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x1f', 'NUM')
+  <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  => [1, 2, 3, 4]
+  -- attributes
+== ParseData.get_cmd_num/lowercase
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'char')
+  <- ParseData.get_cmd_num => []
+  => []
+  -- attributes
+== ParseData.get_cmd_num/bytes_method
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', b'CHAR')
+  <- ParseData.get_cmd_num => []
+  => []
+  -- attributes
+== ParseData.get_cmd_num/none_method
+  -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', None)
+  <- ParseData.get_cmd_num => []
+  => []
+  -- attributes
+== ParseData.get_cmd_num/mask_minus_1
+  -> ParseData.get_cmd_num([1, 3, 0, 2, -1], 'NUM')
+  <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  => [1, 2, 3, 4]
+  -- attributes
+== ParseData.get_cmd_num/short
+  -> ParseData.get_cmd_num(b'\x01\x02\x00\x02', 'CHAR')
+  <- ParseData.get_cmd_num !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_cmd_num/none
+  -> ParseData.get_cmd_num(None, 'CHAR')
+  <- ParseData.get_cmd_num !! TypeError: 'NoneType' object is not subscriptable
+  !! TypeError: 'NoneType' object is not subscriptable
+  -- attributes
+== ParseData.get_cmd_num/str
+  -> ParseData.get_cmd_num('abcde', 'CHAR')
+  <- ParseData.get_cmd_num !! TypeError: unsupported operand type(s) for &: 'str' and 'int'
+  !! TypeError: unsupported operand type(s) for &: 'str' and 'int'
+  -- attributes
+== ParseData.get_rfid/two_slots
+  -> ParseData.get_rfid(b'\xf7\x01\x11\x00\x02A:1234;B:5678;\xcc')
+    logging.INFO: ret: {'A': '1234', 'B': '5678'}
+  <- ParseData.get_rfid => {'A': '1234', 'B': '5678'}
+  => {'A': '1234', 'B': '5678'}
+  -- attributes
+== ParseData.get_rfid/empty_value
+  -> ParseData.get_rfid(b'\xf7\x01\x06\x00\x02A:;\xcc')
+    logging.INFO: ret: {'A': ''}
+  <- ParseData.get_rfid => {'A': ''}
+  => {'A': ''}
+  -- attributes
+== ParseData.get_rfid/repeated_slot
+  -> ParseData.get_rfid(b'\xf7\x01\x0b\x00\x02A:1;A:2;\xcc')
+    logging.INFO: ret: {'A': '2'}
+  <- ParseData.get_rfid => {'A': '2'}
+  => {'A': '2'}
+  -- attributes
+== ParseData.get_rfid/slot_e
+  -> ParseData.get_rfid(b'\xf7\x01\x08\x00\x02E:12;\xcc')
+    logging.INFO: ret: {}
+  <- ParseData.get_rfid => {}
+  => {}
+  -- attributes
+== ParseData.get_rfid/colon_first_func_2
+  -> ParseData.get_rfid(b'\xf7\x01\x07\x00\x02:12;\xcc')
+    logging.INFO: ret: {}
+  <- ParseData.get_rfid => {}
+  => {}
+  -- attributes
+== ParseData.get_rfid/colon_first_func_A
+  -> ParseData.get_rfid(b'\xf7\x01\x07\x00A:12;\xcc')
+    logging.INFO: ret: {'A': '12'}
+  <- ParseData.get_rfid => {'A': '12'}
+  => {'A': '12'}
+  -- attributes
+== ParseData.get_rfid/no_semicolon
+  -> ParseData.get_rfid(b'\xf7\x01\x07\x00\x02A:12\xcc')
+  <- ParseData.get_rfid => None
+  => None
+  -- attributes
+== ParseData.get_rfid/no_semicolon_crc_3b
+  -> ParseData.get_rfid(b'\xf7\x01\x07\x00\x02A:12;')
+    logging.INFO: ret: {'A': '12'}
+  <- ParseData.get_rfid => {'A': '12'}
+  => {'A': '12'}
+  -- attributes
+== ParseData.get_rfid/high_bytes
+  -> ParseData.get_rfid(b'\xf7\x01\x08\x00\x02A:\x80\xff;\xcc')
+    logging.INFO: ret: {'A': '\x80ÿ'}
+  <- ParseData.get_rfid => {'A': '\x80ÿ'}
+  => {'A': '\x80ÿ'}
+  -- attributes
+== ParseData.get_rfid/no_data
+  -> ParseData.get_rfid(b'\xf7\x01\x03\x00\x02\xcc')
+    logging.INFO: ret: {}
+  <- ParseData.get_rfid => {}
+  => {}
+  -- attributes
+== ParseData.get_rfid/len_too_big
+  -> ParseData.get_rfid(b'\xf7\x01\x14\x00\x02A:1;\xcc')
+  <- ParseData.get_rfid !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_rfid/short
+  -> ParseData.get_rfid(b'\xf7\x01')
+  <- ParseData.get_rfid !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_rfid/none
+  -> ParseData.get_rfid(None)
+  <- ParseData.get_rfid !! TypeError: 'NoneType' object is not subscriptable
+  !! TypeError: 'NoneType' object is not subscriptable
+  -- attributes
+== ParseData.get_rfid/str
+  -> ParseData.get_rfid('f7010a')
+  <- ParseData.get_rfid !! TypeError: can only concatenate str (not "int") to str
+  !! TypeError: can only concatenate str (not "int") to str
+  -- attributes
+== ParseData.get_rfid/list
+  -> ParseData.get_rfid([247, 1, 10, 0, 2, 65, 58, 49, 50, 51, 52, 59, 204])
+    logging.INFO: ret: {'A': '1234'}
+  <- ParseData.get_rfid => {'A': '1234'}
+  => {'A': '1234'}
+  -- attributes
+== ParseData.get_remain_len/all_slots
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x0f', b'\xf7\x01\x07\x00\x02\n\x14\x1e(\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'CHAR')
+    <- ParseData.get_cmd_num => ['A', 'B', 'C', 'D']
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'NUM')
+    <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  <- ParseData.get_remain_len => {'A': '10', 'B': '20', 'C': '30', 'D': '40'}
+  => {'A': '10', 'B': '20', 'C': '30', 'D': '40'}
+  -- attributes
+== ParseData.get_remain_len/slots_a_c
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x05', b'\xf7\x01\x07\x00\x02\n\x14\x1e(\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x05', 'CHAR')
+    <- ParseData.get_cmd_num => ['A', 'C']
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x05', 'NUM')
+    <- ParseData.get_cmd_num => [1, 3]
+  <- ParseData.get_remain_len => {'A': '10', 'C': '30'}
+  => {'A': '10', 'C': '30'}
+  -- attributes
+== ParseData.get_remain_len/no_slots
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x00', b'\xf7\x01\x07\x00\x02\n\x14\x1e(\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'CHAR')
+    <- ParseData.get_cmd_num => []
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'NUM')
+    <- ParseData.get_cmd_num => []
+  <- ParseData.get_remain_len => {}
+  => {}
+  -- attributes
+== ParseData.get_remain_len/one_data_byte
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x0f', b'\xf7\x01\x04\x00\x02\n\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'CHAR')
+    <- ParseData.get_cmd_num => ['A', 'B', 'C', 'D']
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'NUM')
+    <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  <- ParseData.get_remain_len !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_remain_len/one_data_byte_slots_a_b
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x03', b'\xf7\x01\x04\x00\x02\n\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x03', 'CHAR')
+    <- ParseData.get_cmd_num => ['A', 'B']
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x03', 'NUM')
+    <- ParseData.get_cmd_num => [1, 2]
+  <- ParseData.get_remain_len => {'A': '10', 'B': '204'}
+  => {'A': '10', 'B': '204'}
+  -- attributes
+== ParseData.get_remain_len/msg_none
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x0f', None)
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'CHAR')
+    <- ParseData.get_cmd_num => ['A', 'B', 'C', 'D']
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x0f', 'NUM')
+    <- ParseData.get_cmd_num => [1, 2, 3, 4]
+  <- ParseData.get_remain_len !! TypeError: 'NoneType' object is unsliceable
+  !! TypeError: 'NoneType' object is unsliceable
+  -- attributes
+== ParseData.get_remain_len/msg_none_no_slots
+  -> ParseData.get_remain_len(b'\x01\x03\x00\x02\x00', None)
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'CHAR')
+    <- ParseData.get_cmd_num => []
+    -> ParseData.get_cmd_num(b'\x01\x03\x00\x02\x00', 'NUM')
+    <- ParseData.get_cmd_num => []
+  <- ParseData.get_remain_len !! TypeError: 'NoneType' object is unsliceable
+  !! TypeError: 'NoneType' object is unsliceable
+  -- attributes
+== ParseData.get_remain_len/short_request
+  -> ParseData.get_remain_len(b'\x01\x02\x00\x02', b'\xf7\x01\x07\x00\x02\n\x14\x1e(\xcc')
+    -> ParseData.get_cmd_num(b'\x01\x02\x00\x02', 'CHAR')
+    <- ParseData.get_cmd_num !! IndexError: index out of range
+  <- ParseData.get_remain_len !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_measuring_wheel/one
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x01', b'\xf7\x01\x07\x00\x02?\x80\x00\x00\xcc')
+    logging.INFO: sub_cmd_msg: 1
+    logging.INFO: [get_measuring_wheel] data_hex: 0x3f800000, data:1.0
+  <- ParseData.get_measuring_wheel => 1.0
+  => 1.0
+  -- attributes
+== ParseData.get_measuring_wheel/nan
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x01', b'\xf7\x01\x07\x00\x02\x7f\xc0\x00\x00\xcc')
+    logging.INFO: sub_cmd_msg: 1
+    logging.INFO: [get_measuring_wheel] data_hex: 0x7fc00000, data:nan
+  <- ParseData.get_measuring_wheel => nan
+  => nan
+  -- attributes
+== ParseData.get_measuring_wheel/other_sub_command
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x00', None)
+    logging.INFO: sub_cmd_msg: 0
+  <- ParseData.get_measuring_wheel => 0
+  => 0
+  -- attributes
+== ParseData.get_measuring_wheel/true_sub_command
+  -> ParseData.get_measuring_wheel([1, 3, 0, 2, True], b'\xf7\x01\x07\x00\x02@\x00\x00\x00\xcc')
+    logging.INFO: sub_cmd_msg: 1
+    logging.INFO: [get_measuring_wheel] data_hex: 0x40000000, data:2.0
+  <- ParseData.get_measuring_wheel => 2.0
+  => 2.0
+  -- attributes
+== ParseData.get_measuring_wheel/msg_none
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x01', None)
+    logging.INFO: sub_cmd_msg: 1
+  <- ParseData.get_measuring_wheel !! TypeError: 'NoneType' object is not subscriptable
+  !! TypeError: 'NoneType' object is not subscriptable
+  -- attributes
+== ParseData.get_measuring_wheel/three_data_bytes
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x01', b'\xf7\x01\x06\x00\x02?\x80\x00\xcc')
+    logging.INFO: sub_cmd_msg: 1
+    logging.INFO: [get_measuring_wheel] data_hex: 0x3f8000cc, data:1.0000243186950684
+  <- ParseData.get_measuring_wheel => 1.0000243186950684
+  => 1.0000243186950684
+  -- attributes
+== ParseData.get_measuring_wheel/short_msg
+  -> ParseData.get_measuring_wheel(b'\x01\x03\x00\x02\x01', b'\xf7\x01\x03\x00\x02\xcc')
+    logging.INFO: sub_cmd_msg: 1
+  <- ParseData.get_measuring_wheel !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_measuring_wheel/str_request
+  -> ParseData.get_measuring_wheel('abcde', None)
+  <- ParseData.get_measuring_wheel !! TypeError: %d format: a number is required, not str
+  !! TypeError: %d format: a number is required, not str
+  -- attributes
+== ParseData.get_measuring_wheel/none_request
+  -> ParseData.get_measuring_wheel(None, None)
+  <- ParseData.get_measuring_wheel !! TypeError: 'NoneType' object is not subscriptable
+  !! TypeError: 'NoneType' object is not subscriptable
+  -- attributes
+== DryRunInfo.__init__/ignored_arguments
+  -> DryRunInfo.__init__('2', is_running=True, running_mode=[1, 1], keep_temp=50)
+  <- DryRunInfo.__init__ => None
+  => None
+  -- attributes
+  ~ num: '1' -> '2'
+  ~ keep_temp: None -> 50
+== DryRunInfo.__init__/bin_list_empty
+  -> DryRunInfo.__init__('2', keep_dry_bin_list=[])
+  <- DryRunInfo.__init__ => None
+  => None
+  -- attributes
+  ~ num: '1' -> '2'
+== DryRunInfo.__init__/bin_list_zero
+  -> DryRunInfo.__init__('2', keep_dry_bin_list=0)
+  <- DryRunInfo.__init__ => None
+  => None
+  -- attributes
+  ~ num: '1' -> '2'
+  ~ keep_dry_bin_list: [] -> 0
+== DryRunInfo.__init__/bin_list_given
+  -> DryRunInfo.__init__('2', keep_dry_bin_list=[1, 2])
+  <- DryRunInfo.__init__ => None
+  => None
+  -- attributes
+  ~ num: '1' -> '2'
+  ~ keep_dry_bin_list: [] -> [1, 2]
+== DryRunInfo.__init__/no_num
+  -> DryRunInfo.__init__()
+  <- DryRunInfo.__init__ !! TypeError: __init__() takes at least 2 positional arguments (1 given)
+  !! TypeError: __init__() takes at least 2 positional arguments (1 given)
+  -- attributes
+== DryRunInfo.__init__/too_many
+  -> DryRunInfo.__init__(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+  <- DryRunInfo.__init__ !! TypeError: __init__() takes at most 12 positional arguments (13 given)
+  !! TypeError: __init__() takes at most 12 positional arguments (13 given)
+  -- attributes
+== DryRunInfo.__init__/unknown_keyword
+  -> DryRunInfo.__init__('2', colour=1)
+  <- DryRunInfo.__init__ !! TypeError: __init__() got an unexpected keyword argument 'colour'
+  !! TypeError: __init__() got an unexpected keyword argument 'colour'
+  -- attributes
+== DryRunInfo.to_dict/fresh
+  -> DryRunInfo.to_dict()
+  <- DryRunInfo.to_dict => {'num': '1', 'is_running': False, 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+  => {'num': '1', 'is_running': False, 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+  -- attributes
+== DryRunInfo.__repr__/fresh
+  -> DryRunInfo.__repr__()
+  <- DryRunInfo.__repr__ => 'DryRunInfo(num=1, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0]'
+  => 'DryRunInfo(num=1, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0]'
+  -- attributes
+== DryRunInfo.__repr__/set
+  -> DryRunInfo.__repr__()
+  <- DryRunInfo.__repr__ => 'DryRunInfo(num=1, is_running:True, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=45.5, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[1, 2]), running_mode=[0, 0]'
+  => 'DryRunInfo(num=1, is_running:True, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=45.5, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[1, 2]), running_mode=[0, 0]'
+  -- attributes
+== BoxAction.get_slot_mask/a_and_unknown
+  -> BoxAction.get_slot_mask(['A', 'x'])
+  <- BoxAction.get_slot_mask => 1
+  => 1
+  -- attributes
+== BoxAction.get_slot_mask/str_ab
+  -> BoxAction.get_slot_mask('AB')
+  <- BoxAction.get_slot_mask => 3
+  => 3
+  -- attributes
+== BoxAction.get_slot_mask/str_abcd
+  -> BoxAction.get_slot_mask('ABCD')
+  <- BoxAction.get_slot_mask => 15
+  => 15
+  -- attributes
+== BoxAction.get_slot_mask/empty
+  -> BoxAction.get_slot_mask([])
+  <- BoxAction.get_slot_mask => 0
+  => 0
+  -- attributes
+== BoxAction.get_slot_mask/duplicates
+  -> BoxAction.get_slot_mask(['A', 'A'])
+  <- BoxAction.get_slot_mask => 1
+  => 1
+  -- attributes
+== BoxAction.get_slot_mask/lowercase
+  -> BoxAction.get_slot_mask(['a'])
+  <- BoxAction.get_slot_mask => 0
+  => 0
+  -- attributes
+== BoxAction.get_slot_mask/other_types
+  -> BoxAction.get_slot_mask([1, None, 'E'])
+  <- BoxAction.get_slot_mask => 0
+  => 0
+  -- attributes
+== BoxAction.get_slot_mask/unhashable
+  -> BoxAction.get_slot_mask([['A']])
+  <- BoxAction.get_slot_mask !! TypeError: unhashable type: 'list'
+  !! TypeError: unhashable type: 'list'
+  -- attributes
+== BoxAction.get_slot_mask/none
+  -> BoxAction.get_slot_mask(None)
+  <- BoxAction.get_slot_mask !! TypeError: 'NoneType' object is not iterable
+  !! TypeError: 'NoneType' object is not iterable
+  -- attributes
+== BoxAction.convert_scv/list
+  -> BoxAction.convert_scv([255, 128, 0])
+  <- BoxAction.convert_scv => True
+  => (True, 255, 128, 0)
+  -- attributes
+== BoxAction.convert_scv/tuple
+  -> BoxAction.convert_scv((1, 2, 3))
+  <- BoxAction.convert_scv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_scv/bytes
+  -> BoxAction.convert_scv(b'\xff\x00\x01')
+  <- BoxAction.convert_scv => True
+  => (True, 255, 0, 1)
+  -- attributes
+== BoxAction.convert_scv/bytearray
+  -> BoxAction.convert_scv(bytearray(b'\x01\x02\x03'))
+  <- BoxAction.convert_scv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_scv/dict
+  -> BoxAction.convert_scv({0: 1, 1: 2, 2: 3})
+  <- BoxAction.convert_scv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_scv/longer
+  -> BoxAction.convert_scv([1, 2, 3, 4])
+  <- BoxAction.convert_scv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_scv/hex
+  -> BoxAction.convert_scv('FF0000')
+    logging.WARNING: convert_scv err, cv: FF0000
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/hash_hex
+  -> BoxAction.convert_scv('#FF0000')
+    logging.WARNING: convert_scv err, cv: #FF0000
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/empty_str
+  -> BoxAction.convert_scv('')
+    logging.WARNING: convert_scv err, cv: 
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/empty_list
+  -> BoxAction.convert_scv([])
+    logging.WARNING: convert_scv err, cv: []
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/short_list
+  -> BoxAction.convert_scv([1, 2])
+    logging.WARNING: convert_scv err, cv: [1, 2]
+  <- BoxAction.convert_scv => False
+  => (False, 1, 2, 0)
+  -- attributes
+== BoxAction.convert_scv/tuple_1
+  -> BoxAction.convert_scv((7,))
+    logging.WARNING: convert_scv err, cv: 7
+  <- BoxAction.convert_scv => False
+  => (False, 7, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/tuple_0
+  -> BoxAction.convert_scv(())
+  <- BoxAction.convert_scv !! TypeError: not enough arguments for format string
+  !! TypeError: not enough arguments for format string
+  -- attributes
+== BoxAction.convert_scv/tuple_2
+  -> BoxAction.convert_scv((1, 2))
+  <- BoxAction.convert_scv !! TypeError: not all arguments converted during string formatting
+  !! TypeError: not all arguments converted during string formatting
+  -- attributes
+== BoxAction.convert_scv/over
+  -> BoxAction.convert_scv([256, 0, 0])
+    logging.WARNING: convert_scv err, cv: [256, 0, 0]
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/negative
+  -> BoxAction.convert_scv([-1, 0, 0])
+    logging.WARNING: convert_scv err, cv: [-1, 0, 0]
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/float
+  -> BoxAction.convert_scv([255.0, 0, 0])
+    logging.WARNING: convert_scv err, cv: [255.0, 0, 0]
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/bool
+  -> BoxAction.convert_scv([True, 0, 0])
+  <- BoxAction.convert_scv => True
+  => (True, 1, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/none
+  -> BoxAction.convert_scv(None)
+    logging.WARNING: convert_scv err, cv: None
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/int
+  -> BoxAction.convert_scv(16711680)
+    logging.WARNING: convert_scv err, cv: 16711680
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_scv/dict_missing
+  -> BoxAction.convert_scv({'a': 1})
+    logging.WARNING: convert_scv err, cv: {'a': 1}
+  <- BoxAction.convert_scv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/list
+  -> BoxAction.convert_tcv([255, 128, 0])
+  <- BoxAction.convert_tcv => True
+  => (True, 255, 128, 0)
+  -- attributes
+== BoxAction.convert_tcv/tuple
+  -> BoxAction.convert_tcv((1, 2, 3))
+  <- BoxAction.convert_tcv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_tcv/bytes
+  -> BoxAction.convert_tcv(b'\xff\x00\x01')
+  <- BoxAction.convert_tcv => True
+  => (True, 255, 0, 1)
+  -- attributes
+== BoxAction.convert_tcv/bytearray
+  -> BoxAction.convert_tcv(bytearray(b'\x01\x02\x03'))
+  <- BoxAction.convert_tcv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_tcv/dict
+  -> BoxAction.convert_tcv({0: 1, 1: 2, 2: 3})
+  <- BoxAction.convert_tcv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_tcv/longer
+  -> BoxAction.convert_tcv([1, 2, 3, 4])
+  <- BoxAction.convert_tcv => True
+  => (True, 1, 2, 3)
+  -- attributes
+== BoxAction.convert_tcv/hex
+  -> BoxAction.convert_tcv('FF0000')
+    logging.WARNING: convert_tcv err, cv: FF0000
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/hash_hex
+  -> BoxAction.convert_tcv('#FF0000')
+    logging.WARNING: convert_tcv err, cv: #FF0000
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/empty_str
+  -> BoxAction.convert_tcv('')
+    logging.WARNING: convert_tcv err, cv: 
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/empty_list
+  -> BoxAction.convert_tcv([])
+    logging.WARNING: convert_tcv err, cv: []
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/short_list
+  -> BoxAction.convert_tcv([1, 2])
+    logging.WARNING: convert_tcv err, cv: [1, 2]
+  <- BoxAction.convert_tcv => False
+  => (False, 1, 2, 0)
+  -- attributes
+== BoxAction.convert_tcv/tuple_1
+  -> BoxAction.convert_tcv((7,))
+    logging.WARNING: convert_tcv err, cv: 7
+  <- BoxAction.convert_tcv => False
+  => (False, 7, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/tuple_0
+  -> BoxAction.convert_tcv(())
+  <- BoxAction.convert_tcv !! TypeError: not enough arguments for format string
+  !! TypeError: not enough arguments for format string
+  -- attributes
+== BoxAction.convert_tcv/tuple_2
+  -> BoxAction.convert_tcv((1, 2))
+  <- BoxAction.convert_tcv !! TypeError: not all arguments converted during string formatting
+  !! TypeError: not all arguments converted during string formatting
+  -- attributes
+== BoxAction.convert_tcv/over
+  -> BoxAction.convert_tcv([256, 0, 0])
+    logging.WARNING: convert_tcv err, cv: [256, 0, 0]
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/negative
+  -> BoxAction.convert_tcv([-1, 0, 0])
+    logging.WARNING: convert_tcv err, cv: [-1, 0, 0]
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/float
+  -> BoxAction.convert_tcv([255.0, 0, 0])
+    logging.WARNING: convert_tcv err, cv: [255.0, 0, 0]
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/bool
+  -> BoxAction.convert_tcv([True, 0, 0])
+  <- BoxAction.convert_tcv => True
+  => (True, 1, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/none
+  -> BoxAction.convert_tcv(None)
+    logging.WARNING: convert_tcv err, cv: None
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/int
+  -> BoxAction.convert_tcv(16711680)
+    logging.WARNING: convert_tcv err, cv: 16711680
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.convert_tcv/dict_missing
+  -> BoxAction.convert_tcv({'a': 1})
+    logging.WARNING: convert_tcv err, cv: {'a': 1}
+  <- BoxAction.convert_tcv => False
+  => (False, 0, 0, 0)
+  -- attributes
+== BoxAction.material_volume_to_length/24
+  -> BoxAction.material_volume_to_length(24)
+  <- BoxAction.material_volume_to_length => 10.0
+  => 10.0
+  -- attributes
+== BoxAction.material_volume_to_length/1
+  -> BoxAction.material_volume_to_length(1)
+  <- BoxAction.material_volume_to_length => 0.4166666666666667
+  => 0.4166666666666667
+  -- attributes
+== BoxAction.material_volume_to_length/float
+  -> BoxAction.material_volume_to_length(2.4)
+  <- BoxAction.material_volume_to_length => 1.0
+  => 1.0
+  -- attributes
+== BoxAction.material_volume_to_length/true
+  -> BoxAction.material_volume_to_length(True)
+  <- BoxAction.material_volume_to_length => 0.4166666666666667
+  => 0.4166666666666667
+  -- attributes
+== BoxAction.material_volume_to_length/str
+  -> BoxAction.material_volume_to_length('1')
+  <- BoxAction.material_volume_to_length !! TypeError: unsupported operand type(s) for /: 'str' and 'float'
+  !! TypeError: unsupported operand type(s) for /: 'str' and 'float'
+  -- attributes
+== BoxAction.material_volume_to_length/none
+  -> BoxAction.material_volume_to_length(None)
+  <- BoxAction.material_volume_to_length !! TypeError: unsupported operand type(s) for /: 'NoneType' and 'float'
+  !! TypeError: unsupported operand type(s) for /: 'NoneType' and 'float'
+  -- attributes
+== BoxAction.material_volume_to_length/huge
+  -> BoxAction.material_volume_to_length(10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+  <- BoxAction.material_volume_to_length !! OverflowError: int too large to convert to float
+  !! OverflowError: int too large to convert to float
+  -- attributes
+== ParseData.get_box_status/typical
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temperature_0
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x00(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='0', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='0', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='0', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temperature_127
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x7f(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='127', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='127', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='127', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temperature_128
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x80(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='-128', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='-128', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='-128', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temperature_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\xff(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='-1', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='-1', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='-1', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_100
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19d\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='100', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='100', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='100', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_101
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='101', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='101', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='101', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19\xff\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.WARNING: Invalid humidity value: 255, set to 0
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='255', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='255', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='255', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x00
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x00\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x01
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x02
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x02\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x04
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x04\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x08
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x08\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=0, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0x0c
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x0c\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=0, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/ac_0xff
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\xff\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=1, right_humidity_fan_on=1, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_left_0
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x002\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=0, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=0, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=0, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_left_127
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x7f2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_left_128
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x802\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=None, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=None, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=None, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_left_129
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x812\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-127, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_left_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\xff2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-1, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-1, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=-1, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_left_0
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e\x00\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=0, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=0, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=0, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_left_254
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e\xfe\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=254, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=254, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=254, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_left_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e\xff\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=None, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=None, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=None, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_right_127
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x7f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=127, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=127, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=127, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_right_128
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x803\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-128, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-128, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-128, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/temp_right_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\xff3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-1, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-1, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=-1, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_right_254
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f\xfe\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=254, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=254, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=254, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/humidity_right_255
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f\xff\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=None, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=None, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=None, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/short_5
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n')
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_6
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19')
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_7
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_8
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_9
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_10
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_11
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_12
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_13
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_14
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e2')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_15
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e2\x00')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_16
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e2\x00\x1f')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/short_17
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19e\x00\x01\x00\x00\x01\x1e2\x00\x1f3')
+    logging.WARNING: Invalid humidity value: 101, set to 0
+  <- ParseData.get_box_status !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== ParseData.get_box_status/none
+  -> ParseData.get_box_status(None)
+  <- ParseData.get_box_status !! TypeError: 'NoneType' object is not subscriptable
+  !! TypeError: 'NoneType' object is not subscriptable
+  -- attributes
+== ParseData.get_box_status/str
+  -> ParseData.get_box_status('f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7')
+  <- ParseData.get_box_status !! TypeError: '<' not supported between instances of 'str' and 'int'
+  !! TypeError: '<' not supported between instances of 'str' and 'int'
+  -- attributes
+== ParseData.get_box_status/list
+  -> ParseData.get_box_status([247, 1, 16, 0, 10, 25, 40, 0, 1, 0, 0, 1, 30, 50, 0, 31, 51, 0, 153])
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/bytearray
+  -> ParseData.get_box_status(bytearray(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99'))
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  -- attributes
+== ParseData.get_box_status/result_type
+  -> ParseData.get_box_status(b'\xf7\x01\x10\x00\n\x19(\x00\x01\x00\x00\x01\x1e2\x00\x1f3\x00\x99')
+    logging.INFO: get_box_status: BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  <- ParseData.get_box_status => BoxStatus(temperature='25', dry_and_humidity='40', jam_status=0, mode='1', photoelectric_status=0, rfid_scrap_status=0, ac_connected=1, left_humidity_fan_on=0, right_humidity_fan_on=0, temp_left=30, humidity_left=50, fault_left=0, temp_right=31, humidity_right=51, fault_right=0)
+  => ('__main__', 'BoxStatus', ('temperature', 'dry_and_humidity', 'jam_status', 'mode', 'photoelectric_status', 'rfid_scrap_status', 'ac_connected', 'left_humidity_fan_on', 'right_humidity_fan_on', 'temp_left', 'humidity_left', 'fault_left', 'temp_right', 'humidity_right', 'fault_right'))
+  -- attributes

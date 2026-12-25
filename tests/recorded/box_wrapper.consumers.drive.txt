@@ -1,0 +1,391 @@
+== consumers.lookup/truth_and_identity
+  => (True, True)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== stepper.PrinterRail.get_range/stepper_x
+  rail_config.get_printer() -> <consumer_printer>
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  rail_config.get_name() -> 'stepper_x'
+  rail_config.get_printer() -> <consumer_printer>
+  consumer_printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => (-6.5, 352.5)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== stepper.PrinterRail.get_range/stepper_y
+  rail_config.get_printer() -> <consumer_printer>
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  rail_config.get_name() -> 'stepper_y'
+  => (-10.0, 352.5)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_switch_sensor.RunoutHelper._runout_event_handler/box_enabled
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  consumer_printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  runout_template.render() -> 'BOX_CHECK_MATERIAL_REFILL'
+  runout_gcode.run_script('BOX_CHECK_MATERIAL_REFILL\nM400') -> <runout_gcode.run_script()>
+  reactor.monotonic() -> 0.0
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_switch_sensor.RunoutHelper._runout_event_handler/box_disabled
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  consumer_printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  runout_gcode._respond_warning('!{"code":"key358", "msg":"filament switch sensor runout", "values": []}') -> <runout_gcode._respond_warning()>
+  runout_template.render() -> 'BOX_CHECK_MATERIAL_REFILL'
+  runout_gcode.run_script('BOX_CHECK_MATERIAL_REFILL\nM400') -> <runout_gcode.run_script()>
+  reactor.monotonic() -> 0.0
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== virtual_sdcard.VirtualSD.check_cfs_enable/constructed
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => ('/mnt/UDISK/creality/userdata/box/tn_data.json', 0)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== virtual_sdcard.VirtualSD.check_cfs_enable/saved_enable_1
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => ('/mnt/UDISK/creality/userdata/box/tn_data.json', 1)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"enable": 1}'
+== virtual_sdcard.cmd_SDCARD_PRINT_FILE/is_continue_print
+  consumer_printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => None
+  -- attributes
+  ~ box_state.is_continue_print: False -> '1'
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== virtual_sdcard.need_update_power_loss_info/read
+  => (True, False)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== homing.cmd_G28/flushing_sign_absent
+  -> MultiColorMeterialBoxWrapper.has_flushing_sign()
+    -> BoxAction.has_flushing_sign()
+    <- BoxAction.has_flushing_sign => False
+  <- MultiColorMeterialBoxWrapper.has_flushing_sign => False
+  => False
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== homing.cmd_G28/flushing_sign_present
+  -> MultiColorMeterialBoxWrapper.has_flushing_sign()
+    -> BoxAction.has_flushing_sign()
+    <- BoxAction.has_flushing_sign => True
+  <- MultiColorMeterialBoxWrapper.has_flushing_sign => True
+  => True
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+  - /mnt/UDISK/creality/userdata/config/flushing_sign
+== gcode_move.cmd_CX_RESTORE_GCODE_STATE/saved_enable_1
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => 1
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"enable": 1}'
+== gcode_move.cmd_CX_RESTORE_GCODE_STATE/saved_enable_0
+  consumer_printer.lookup_object('box', None) -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  -> MultiColorMeterialBoxWrapper.flush_material()
+    go_to_extrude_pos() -> None
+    -> BoxAction.cal_flush_list(140.0, [])
+    <- BoxAction.cal_flush_list => None
+    check_and_extrude(90, 300, wait=True) -> True
+    blow() -> None
+    nozzle_clean(circle=False) -> None
+    check_and_extrude(70, 300, wait=True) -> True
+    blow() -> None
+    nozzle_clean() -> None
+    move_to_safe_pos() -> None
+  <- MultiColorMeterialBoxWrapper.flush_material => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"enable": 0}'
+== load_ai.LoadAI.find_objs/box_action
+  consumer_printer.lookup_object('toolhead') -> <toolhead>
+  consumer_printer.lookup_object('box') -> <extras.box_wrapper.MultiColorMeterialBoxWrapper object>
+  => True
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== load_ai.go_to_extrude_pos/plain
+  -> BoxAction.go_to_extrude_pos()
+    reactor.monotonic() -> 100.0
+    toolhead.get_status(100.0) -> {'homed_axes': 'xyz'}
+    -> BoxAction.set_flushing_sign()
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('SET_LIMITS') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    <- BoxAction.set_flushing_sign => None
+    toolhead.get_position() -> [100.0, 100.0, 10.0, 0.0]
+    gcode.run_script_from_command('G90') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Y345.00 F24000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X139.00 F24000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X135.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+  <- BoxAction.go_to_extrude_pos => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.motor_send_data/reply
+  -> BoxAction.motor_send_data(b'\x81', b'*', 0.05, data=b'\x01', retries_en=False)
+    -> ParseData.parse_num_to_byte(4)
+    <- ParseData.parse_num_to_byte => b'\x04'
+    logging.INFO: data_send: b'\x81\x04\x00*\x01'
+    printer.lookup_object('gcode') -> <gcode>
+    serial.cmd_send_data_with_response(b'\x81\x04\x00*\x01', 0.05, retries_en=False) -> b'\xf7\x81\x05\x00*\x01\x02\xcc'
+    gcode.respond_info("data_send:b'\\x81\\x04\\x00*\\x01' recv_result:b'\\xf7\\x81\\x05\\x00*\\x01\\x02\\xcc'") -> <gcode.respond_info()>
+  <- BoxAction.motor_send_data => b'\xf7\x81\x05\x00*\x01\x02\xcc'
+  => (b'\xf7\x81\x05\x00*\x01\x02\xcc', b'\x01\x02')
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.motor_send_data/no_reply
+  -> BoxAction.motor_send_data(b'\x81', b'*', 0.05, data=b'\x01', retries_en=False)
+    -> ParseData.parse_num_to_byte(4)
+    <- ParseData.parse_num_to_byte => b'\x04'
+    logging.INFO: data_send: b'\x81\x04\x00*\x01'
+    printer.lookup_object('gcode') -> <gcode>
+    serial.cmd_send_data_with_response(b'\x81\x04\x00*\x01', 0.05, retries_en=False) -> None
+    gcode.respond_info("data_send:b'\\x81\\x04\\x00*\\x01' recv_result:None") -> <gcode.respond_info()>
+  <- BoxAction.motor_send_data => b''
+  => (b'', None)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.Tn_action_flag/read
+  => True
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.get_status/cut
+  => (False, -6.5)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.cut.state/plain
+  -> CutSensor.state()
+    gcode.respond_info('[box] cut sensor not detected') -> <gcode.respond_info()>
+  <- CutSensor.state => False
+  => False
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.filament_present/after_find_objs
+  -> BoxAction.find_objs()
+    consumer_printer.lookup_object('toolhead') -> <toolhead>
+    consumer_printer.lookup_object('gcode_move', None) -> <gcode_move>
+    consumer_printer.lookup_object('serial_485 serial485') -> <serial_485 serial485>
+    consumer_printer.lookup_object('print_stats') -> <print_stats>
+    consumer_printer.lookup_object('filament_switch_sensor filament_sensor') -> <filament_switch_sensor filament_sensor>
+    consumer_printer.lookup_object('filament_rack') -> <filament_rack>
+  <- BoxAction.find_objs => None
+  => <filament_switch_sensor filament_sensor.runout_helper.filament_present>
+  -- attributes
+  ~ box_action.toolhead: None -> <toolhead>
+  ~ box_action.gcode_move: None -> <gcode_move>
+  ~ box_action._serial: None -> <serial_485 serial485>
+  ~ box_action.filament_switch_sensor: None -> <filament_switch_sensor filament_sensor>
+  ~ box_action.remain_material: None -> <remain_material>
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.boxcfg/reads
+  => (-6.5, -5.0, -5.5, -9.5, 200.0, 288.0)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.boxcfg/cut_pos_x_write
+  => -7.25
+  -- attributes
+  ~ box_action.boxcfg.cut_pos_x: -6.5 -> -7.25
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.box_save/accel
+  -> BoxSave.save_printer_accel(6000.0, 5000, 0.016666666666666666)
+    gcode.run_script_from_command('M220 S100') -> <gcode.run_script_from_command()>
+  <- BoxSave.save_printer_accel => None
+  -> BoxSave.restore_printer_accel()
+    gcode.run_script_from_command('G0 F6000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M204 S5000') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M220 S100.0') -> <gcode.run_script_from_command()>
+  <- BoxSave.restore_printer_accel => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.material/type_known
+  -> BoxAction.get_material_target_max_temp(type='101001')
+    logging.INFO: get next material max temp: 240
+  <- BoxAction.get_material_target_max_temp => 240
+  -> BoxAction.get_material_max_extrusion_speed(type='101001')
+    gcode.respond_info('max_volumetric_speed: 23') -> <gcode.respond_info()>
+    logging.INFO: get material extrusion speed: 9
+  <- BoxAction.get_material_max_extrusion_speed => 9.583333333333334
+  => (240, 9.583333333333334)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.material/type_None
+  -> BoxAction.get_material_target_max_temp(type=None)
+    logging.WARNING: last_tnn is none
+  <- BoxAction.get_material_target_max_temp => 220.0
+  -> BoxAction.get_material_max_extrusion_speed(type=None)
+    logging.WARNING: last_tnn is none
+  <- BoxAction.get_material_max_extrusion_speed => None
+  => (220.0, None)
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== motor_control_wrapper.box:handle_motor_extruder_error/handler
+  -> BoxState.e_err_set()
+  <- BoxState.e_err_set => None
+  => (None, True)
+  -- attributes
+  ~ box_state.extrude_err: False -> True
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== print_stats.box:clear_box_color_count/handler
+  -> BoxState.clear_color_count()
+  <- BoxState.clear_color_count => None
+  => None
+  -- attributes
+  ~ box_state.Tn_data: {'filament': 1, 'state': 'None', 'auto_refill': 1, 'enable': 1, 'filament_useup': 1, 'same_material': [], 'map': {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}, 'T1': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['3', '-1', '2', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T2': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T3': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T4': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}} -> {'filament': 1, 'state': 'None', 'auto_refill': 1, 'enable': 1, 'filament_useup': 1, 'same_material': [], 'map': {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}, 'T1': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': [-1, -1, -1, -1], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T2': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': [-1, -1, -1, -1], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T3': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': [-1, -1, -1, -1], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T4': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': [-1, -1, -1, -1], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}}
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.get_flush_len/colours
+  -> BoxAction.get_flush_len([255, 0, 0], [0, 255, 0])
+    -> BoxAction.convert_scv([255, 0, 0])
+    <- BoxAction.convert_scv => True
+    -> BoxAction.convert_tcv([0, 255, 0])
+    <- BoxAction.convert_tcv => True
+    gcode.respond_info('flush_volume: 443, nozzle_volume: 183') -> <gcode.respond_info()>
+    -> BoxAction.material_volume_to_length(626)
+    <- BoxAction.material_volume_to_length => 260.83333333333337
+    gcode.respond_info('flush_len: 260.833333') -> <gcode.respond_info()>
+  <- BoxAction.get_flush_len => 260.83333333333337
+  => 260.83333333333337
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.cal_flush_list/length
+  -> BoxAction.cal_flush_list(260.83, [])
+  <- BoxAction.cal_flush_list => None
+  => [100, 80.41499999999999, 80.41499999999999]
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.check_flush_temp_and_extrude/segment
+  -> BoxAction.check_flush_temp_and_extrude(90, 0, 220, 250, [288.0], max_temp_flush=True)
+    quickly_wait_heating(245) -> None
+    gcode.run_script_from_command('M104 S250.00') -> <gcode.run_script_from_command()>
+    logging.INFO: set target max temp
+    logging.INFO: restore velocity_factor=1.2
+    logging.INFO: restore velocity=288.0
+    check_speed_and_extrude(18.0, 288.0) -> True
+    logging.INFO: restore velocity=345.59999999999997
+    check_speed_and_extrude(72.0, 345.59999999999997) -> True
+  <- BoxAction.check_flush_temp_and_extrude => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.check_flush_temp_and_extrude/last_segment
+  -> BoxAction.check_flush_temp_and_extrude(80.0, 3, 220, 220, [288.0], max_temp_flush=True)
+    gcode.run_script_from_command('M104 S220.00') -> <gcode.run_script_from_command()>
+    logging.INFO: restore target temp
+    logging.INFO: restore velocity_factor=1
+    logging.INFO: restore velocity=288.0
+    check_speed_and_extrude(16.0, 288.0) -> True
+    logging.INFO: restore velocity=288.0
+    check_speed_and_extrude(64.0, 288.0) -> True
+  <- BoxAction.check_flush_temp_and_extrude => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.clear_e_err/after_error
+  -> BoxState.clear_e_err()
+  <- BoxState.clear_e_err => None
+  => None
+  -- attributes
+  ~ box_state.extrude_err: True -> False
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.nozzle_clean/circle_false
+  -> BoxAction.nozzle_clean(circle=False)
+    reactor.monotonic() -> 100.0
+    gcode.respond_info('temp_pos:1.0') -> <gcode.respond_info()>
+    gcode.run_script_from_command('G90') -> <gcode.run_script_from_command()>
+    toolhead.get_max_accel() -> 20000
+    toolhead.get_max_accel_to_decel() -> 10000
+    gcode.run_script_from_command('SET_VELOCITY_LIMIT ACCEL=5000 ACCEL_TO_DECEL=5000') -> <gcode.run_script_from_command()>
+    toolhead.get_position() -> [100.0, 100.0, 10.0, 0.0]
+    gcode.run_script_from_command('G0 X160.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Y345.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X170.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X135.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('SET_VELOCITY_LIMIT ACCEL=20000.000 ACCEL_TO_DECEL=10000.000') -> <gcode.run_script_from_command()>
+  <- BoxAction.nozzle_clean => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'
+== filament_rack_wrapper.nozzle_clean/plain
+  -> BoxAction.nozzle_clean()
+    reactor.monotonic() -> 100.0
+    gcode.respond_info('temp_pos:1.0') -> <gcode.respond_info()>
+    -> BoxAction.set_flushing_sign()
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('SET_LIMITS') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    <- BoxAction.set_flushing_sign => None
+    gcode.run_script_from_command('G90') -> <gcode.run_script_from_command()>
+    toolhead.get_max_accel() -> 20000
+    toolhead.get_max_accel_to_decel() -> 10000
+    gcode.run_script_from_command('SET_VELOCITY_LIMIT ACCEL=5000 ACCEL_TO_DECEL=5000') -> <gcode.run_script_from_command()>
+    toolhead.get_position() -> [100.0, 100.0, 10.0, 0.0]
+    gcode.run_script_from_command('G0 X160.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Y345.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X170.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X135.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X161.00 Y374.00 F12000') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G2 I4 J0 P1 F10000') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X169.00 Y374.00 F10000') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G3 I-4 J0 P1 F10000') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X133.00 Y378.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 X160.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('G0 Y345.00 F12000.00') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    gcode.run_script_from_command('SET_VELOCITY_LIMIT ACCEL=20000.000 ACCEL_TO_DECEL=10000.000') -> <gcode.run_script_from_command()>
+    -> BoxAction.reset_flushing_sign()
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('RESTORE_LIMITS') -> <gcode.run_script_from_command()>
+      gcode.run_script_from_command('M400') -> <gcode.run_script_from_command()>
+    <- BoxAction.reset_flushing_sign => None
+  <- BoxAction.nozzle_clean => None
+  => None
+  -- attributes
+  -- files
+  + /mnt/UDISK/creality/userdata/box/tn_data.json: '{"base_data": {"T1": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T2": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T3": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}, "T4": {"vender": ["-1", "-1", "-1", "-1"], "remain_len": ["-1", "-1", "-1", "-1"], "color_value": ["-1", "-1", "-1", "-1"], "material_type": ["-1", "-1", "-1", "-1"], "change_color_num": ["-1", "-1", "-1", "-1"]}}}'

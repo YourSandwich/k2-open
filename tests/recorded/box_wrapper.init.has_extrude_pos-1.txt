@@ -1,0 +1,698 @@
+== error
+    not driven, needs msg, gcode, stats, box_save
+== ParseData
+    -> ParseData.__init__()
+    <- ParseData.__init__
+  -- attributes
+== BoxCfg
+    -> BoxCfg.__init__(config=<config>)
+    config.get('bus', None) -> 'serial485'
+    config.getint('has_extrude_pos', 0, minval=0) -> 1
+    config.get('filament_sensor', None) -> None
+    config.getint('version', default=0, minval=0, maxval=1) -> 0
+    config.getsection('stepper_x') -> <config[stepper_x]>
+    config[stepper_x].getfloat('position_min') -> -10.0
+    config.getsection('stepper_x') -> <config[stepper_x]>
+    config[stepper_x].getfloat('position_max') -> 352.5
+    config.getsection('stepper_y') -> <config[stepper_y]>
+    config[stepper_y].getfloat('position_min') -> -6.2
+    config.getsection('stepper_y') -> <config[stepper_y]>
+    config[stepper_y].getfloat('position_max') -> 400.0
+    config.getsection('extruder') -> <config[extruder]>
+    config[extruder].getfloat('max_temp') -> 390.0
+    config.getsection('printer') -> <config[printer]>
+    config[printer].getfloat('max_velocity') -> 800.0
+    config.getint('box_extrude_retry_num', default=0, minval=0, maxval=5) -> 0
+    config.getint('extrude_err_auto_retry_set', default=1, minval=0, maxval=1) -> 1
+    config.getint('box_first_clean_length', default=90, minval=0, maxval=600) -> 90
+    config.getint('box_need_clean_length', default=80, minval=0, maxval=90) -> 80
+    config.getint('box_need_clean_length_max', default=100, minval=0, maxval=600) -> 100
+    config.getfloat('pre_cut_pos_x', default=0, minval=-10.0, maxval=352.5) -> 0
+    config.getfloat('pre_cut_pos_y', default=0, minval=-6.2, maxval=400.0) -> 0
+    config.getfloat('cut_pos_x', default=-6.5, minval=-10.0, maxval=352.5) -> -6.5
+    config.getfloat('pre_cut_cal_pos_x', default=-5, minval=-10.0, maxval=352.5) -> -5
+    config.getfloat('check_cut_pos_x_max', default=-5, minval=-10.0, maxval=352.5) -> -5
+    config.getfloat('check_cut_pos_x_min', default=-10, minval=-10.0, maxval=352.5) -> -10
+    config.getfloat('cut_pos_y', default=0, minval=-6.2, maxval=400.0) -> 0
+    config.getfloat('cut_velocity', default=6000, minval=1200, maxval=48000.0) -> 6000
+    config.getfloat('cut_push_rod', default=5.5) -> 5.5
+    config.getfloat('Tn_retrude', default=-60, minval=-120, maxval=-1) -> -60
+    config.getintlist('Tn_retrude_velocity', default=(360,)) -> (360,)
+    config.getfloat('Tn_extrude_temp', default=220, minval=180, maxval=390.0) -> 220
+    config.getfloat('nozzle_volume', default=183, minval=0, maxval=300) -> 183
+    config.getint('max_temp_flush_times', default=3, minval=0, maxval=10) -> 3
+    config.getfloat('diff_material_type_min_flush_len', default=370, minval=300, maxval=1000) -> 370
+    config.getfloat('flush_multiplier', default=1, minval=0, maxval=10) -> 1
+    config.getfloat('flush_velocity_factor', default=1.2, minval=1, maxval=5) -> 1.2
+    config.getfloat('Tn_extrude', default=140, minval=0, maxval=200) -> 140
+    config.getintlist('Tn_extrude_percent', default=(1,)) -> (1,)
+    config.getintlist('Tn_extrude_velocity', default=(360,)) -> (360,)
+    config.getfloat('buffer_empty_len', default=30, minval=0, maxval=60) -> 30
+    config.getfloat('diff_length', default=-10, minval=-30, maxval=30) -> -10
+    config.getfloat('extrude_material_len_for_box', default=3, minval=0, maxval=60) -> 3
+    config.getfloat('extrude_material_len_for_extruder', default=9, minval=0, maxval=60) -> 9
+    config.getfloat('extrude_material_velocity', default=180) -> 180
+    config.getint('extrude_material_times', default=6) -> 6
+    config.getint('max_tube_length', default=3000) -> 3000
+    logging.INFO: machine has extrude pos
+    config.getfloat('clean_left_pos_x', default=150, minval=-10.0, maxval=352.5) -> 150
+    config.getfloat('clean_left_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_right_pos_x', default=170, minval=-10.0, maxval=352.5) -> 170
+    config.getfloat('clean_right_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_velocity', default=6000, minval=1200, maxval=48000.0) -> 6000
+    config.getfloat('extrude_pos_x', default=127, minval=-10.0, maxval=352.5) -> 127
+    config.getfloat('extrude_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_pos_min_x', default=152, minval=-10.0, maxval=352.5) -> 152
+    config.getfloat('clean_pos_min_y', default=362, minval=-6.2, maxval=400.0) -> 362
+    config.getfloat('clean_pos_max_x', default=156, minval=-10.0, maxval=352.5) -> 156
+    config.getfloat('clean_pos_max_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_pos_left_x', default=157, minval=-10.0, maxval=352.5) -> 157
+    config.getfloat('clean_pos_right_x', default=172, minval=-10.0, maxval=352.5) -> 172
+    config.getfloat('clean_pos_middle_y', default=374, minval=-6.2, maxval=400.0) -> 374
+    config.getfloat('safe_pos_y', default=350, minval=-6.2, maxval=400.0) -> 350
+    config.getfloat('safe_pos_x', default=205, minval=-10.0, maxval=352.5) -> 205
+    logging.INFO: self.clean_left_pos_x: 150
+    logging.INFO: self.clean_left_pos_y: 368
+    logging.INFO: self.clean_right_pos_x: 170
+    logging.INFO: self.clean_right_pos_y: 368
+    logging.INFO: self.clean_velocity: 6000
+    logging.INFO: self.extrude_pos_x: 127
+    logging.INFO: self.extrude_pos_y: 368
+    logging.INFO: self.clean_pos_min_x: 152
+    logging.INFO: self.clean_pos_min_y: 362
+    logging.INFO: self.clean_pos_max_x: 156
+    logging.INFO: self.clean_pos_max_y: 368
+    logging.INFO: self.cut_pos_x: -6.5
+    logging.INFO: self.cut_pos_y: 0
+    <- BoxCfg.__init__
+  -- attributes
+    bus: str = 'serial485'
+    has_extrude_pos: int = 1
+    filament_sensor: NoneType = None
+    version: int = 0
+    box_extrude_retry_num: int = 0
+    extrude_err_auto_retry_set: int = 1
+    box_first_clean_length: int = 90
+    box_need_clean_length: int = 80
+    box_need_clean_length_max: int = 100
+    pre_cut_pos_x: int = 0
+    pre_cut_pos_y: int = 0
+    cut_pos_x: float = -6.5
+    pre_cut_cal_pos_x: int = -5
+    check_cut_pos_x_max: int = -5
+    check_cut_pos_x_min: int = -10
+    cut_pos_y: int = 0
+    cut_velocity: int = 6000
+    cut_push_rod: float = 5.5
+    Tn_retrude: int = -60
+    Tn_retrude_velocity: tuple = (360,)
+    Tn_extrude_temp: int = 220
+    nozzle_volume: int = 183
+    max_temp_flush_times: int = 3
+    diff_material_type_min_flush_len: int = 370
+    flush_multiplier: int = 1
+    flush_velocity_factor: float = 1.2
+    Tn_extrude: int = 140
+    Tn_extrude_percent: tuple = (1,)
+    Tn_extrude_velocity: tuple = (360,)
+    buffer_empty_len: int = 30
+    diff_length: int = -10
+    extrude_material_len_for_box: int = 3
+    extrude_material_len_for_extruder: int = 9
+    extrude_material_velocity: int = 180
+    extrude_material_times: int = 6
+    max_tube_length: int = 3000
+    clean_left_pos_x: int = 150
+    clean_left_pos_y: int = 368
+    clean_right_pos_x: int = 170
+    clean_right_pos_y: int = 368
+    clean_velocity: int = 6000
+    extrude_pos_x: int = 127
+    extrude_pos_y: int = 368
+    clean_pos_min_x: int = 152
+    clean_pos_min_y: int = 362
+    clean_pos_max_x: int = 156
+    clean_pos_max_y: int = 368
+    clean_pos_left: int = 157
+    clean_pos_right: int = 172
+    clean_pos_middle_y: int = 374
+    safe_pos_y: int = 350
+    safe_pos_x: int = 205
+== BoxState
+    -> BoxState.__init__()
+    logging.ERROR: [Errno 2] No such file or directory: '/mnt/UDISK/creality/userdata/box/tn_data.json'
+    <- BoxState.__init__
+  -- attributes
+    Tnn_content: dict = {'T1A': {'addr': 1, 'num': 'A'}, 'T1B': {'addr': 1, 'num': 'B'}, 'T1C': {'addr': 1, 'num': 'C'}, 'T1D': {'addr': 1, 'num': 'D'}, 'T2A': {'addr': 2, 'num': 'A'}, 'T2B': {'addr': 2, 'num': 'B'}, 'T2C': {'addr': 2, 'num': 'C'}, 'T2D': {'addr': 2, 'num': 'D'}, 'T3A': {'addr': 3, 'num': 'A'}, 'T3B': {'addr': 3, 'num': 'B'}, 'T3C': {'addr': 3, 'num': 'C'}, 'T3D': {'addr': 3, 'num': 'D'}, 'T4A': {'addr': 4, 'num': 'A'}, 'T4B': {'addr': 4, 'num': 'B'}, 'T4C': {'addr': 4, 'num': 'C'}, 'T4D': {'addr': 4, 'num': 'D'}}
+    Tn_map: dict = {'T0': 'T1A', 'T1': 'T1B', 'T2': 'T1C', 'T3': 'T1D', 'T4': 'T2A', 'T5': 'T2B', 'T6': 'T2C', 'T7': 'T2D', 'T8': 'T3A', 'T9': 'T3B', 'T10': 'T3C', 'T11': 'T3D', 'T12': 'T4A', 'T13': 'T4B', 'T14': 'T4C', 'T15': 'T4D'}
+    Tnn_map: dict = {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}
+    Tn_data: dict = {'filament': 1, 'state': 'None', 'auto_refill': 1, 'enable': 1, 'filament_useup': 1, 'same_material': [], 'map': {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}, 'T1': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T2': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T3': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T4': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}}
+    data_parts: list = ['state', 'filament', 'temperature', 'dry_and_humidity', 'filament_detected', 'measuring_wheel', 'version', 'sn', 'mode', 'vender', 'remain_len', 'color_value', 'material_type', 'uuid', 'change_color_num', 'type', 'material_bin_status', 'ac', 'slot_rfid_scrap']
+    data_upper_parts: list = ['filament', 'state', 'auto_refill', 'enable', 'filament_useup', 'same_material']
+    Tn_inner_data: dict = {'buffer': None, 'T1': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T2': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T3': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T4': {'filament_sensor': {'material': 0, 'connections': 0}}}
+    inner_data_parts: list = ['filament_sensor']
+    inner_data_upper_parts: list = ['buffer']
+    tn_save_data_path: str = '/mnt/UDISK/creality/userdata/box/tn_data.json'
+    tn_save_data: dict = {'T1': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T2': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T3': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T4': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}}
+    tn_save_data_parts: list = ['vender', 'remain_len', 'color_value', 'material_type', 'change_color_num']
+    save_parts: list = ['base_data', 'last_cmd', 'enable', 'tnn_map', 'last_cmd']
+    is_continue_print: bool = False
+    material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+    extrude_err: bool = False
+    resume_flag: bool = False
+    need_update_power_loss_info: bool = True
+    lock: lock = <unlocked _thread.lock object>
+== BoxSave
+    -> BoxSave.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    printer.lookup_object('gcode') -> <gcode>
+    <- BoxSave.__init__
+  -- attributes
+    last_cmd: NoneType = None
+    last_cmd_tmp: NoneType = None
+    config: Stub = <config>
+    gcode: Stub = <gcode>
+    fan0_last_value: NoneType = None
+    fan2_last_value: NoneType = None
+    output_pin_fan0: NoneType = None
+    output_pin_fan2: NoneType = None
+    move_z: float = 0.0
+    max_velocity: NoneType = None
+    max_accel: NoneType = None
+    speed_factor: NoneType = None
+    error: NoneType = None
+    error_list: list = ['cut_err', 'retrude_err', 'box_extrude_err', 'extruder_extrude_err', 'state_err', 'filament_err', 'empty_print', 'flush_err', 'print_end_err', 'e_err_cut_err', 'z_err_extrusion_all_materials_err', 'macro_extrusion_all_materials_err', 'print_end_move_to_cut_err', 'e_err_tn_extrude_err']
+    macro_error_list: list = ['macro_cut_err', 'macro_retrude_err', 'macro_box_extrude_err', 'macro_extruder_extrude_err', 'macro_flush_err']
+    cr_break_err_list: list = ['cr_break_ending_flush_err', 'cr_break_cut_err', 'cr_break_retrude_err', 'cr_break_box_extrude_err', 'cr_break_extruder_extrude_err', 'cr_break_flush_err']
+    error_tnn: dict = {'last_tnn': None, 'tnn': None, 'addr': None, 'vtnn': None}
+    error_next_macro: list = []
+    last_err: NoneType = None
+    preloading_en: NoneType = None
+    preloading_poweron: NoneType = None
+    material_auto_refill_flag: bool = False
+    box_filament_err: bool = False
+    resume_tnn: NoneType = None
+== CutSensor
+    not driven, needs switch_pin
+== DryRunInfo
+    not driven, needs num
+== BoxAction
+    not driven, needs box_state
+== MultiColorMeterialBoxWrapper
+    -> MultiColorMeterialBoxWrapper.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    printer.get_reactor() -> <reactor>
+    printer.lookup_object('gcode') -> <gcode>
+    printer.lookup_object('webhooks') -> <webhooks>
+    -> ParseData.__init__()
+    <- ParseData.__init__
+    -> BoxState.__init__()
+    logging.ERROR: [Errno 2] No such file or directory: '/mnt/UDISK/creality/userdata/box/tn_data.json'
+    <- BoxState.__init__
+    -> BoxAction.__init__(<config>, <extras.box_wrapper.BoxState object>)
+    config.get_printer() -> <printer>
+    printer.get_reactor() -> <reactor>
+    config.get_printer() -> <printer>
+    printer.lookup_object('gcode') -> <gcode>
+    -> BoxSave.__init__(<config>)
+    config.get_printer() -> <printer>
+    printer.lookup_object('gcode') -> <gcode>
+    <- BoxSave.__init__
+    -> ParseData.__init__()
+    <- ParseData.__init__
+    -> BoxCfg.__init__(<config>)
+    config.get('bus', None) -> 'serial485'
+    config.getint('has_extrude_pos', 0, minval=0) -> 1
+    config.get('filament_sensor', None) -> None
+    config.getint('version', default=0, minval=0, maxval=1) -> 0
+    config.getsection('stepper_x') -> <config[stepper_x]>
+    config[stepper_x].getfloat('position_min') -> -10.0
+    config.getsection('stepper_x') -> <config[stepper_x]>
+    config[stepper_x].getfloat('position_max') -> 352.5
+    config.getsection('stepper_y') -> <config[stepper_y]>
+    config[stepper_y].getfloat('position_min') -> -6.2
+    config.getsection('stepper_y') -> <config[stepper_y]>
+    config[stepper_y].getfloat('position_max') -> 400.0
+    config.getsection('extruder') -> <config[extruder]>
+    config[extruder].getfloat('max_temp') -> 390.0
+    config.getsection('printer') -> <config[printer]>
+    config[printer].getfloat('max_velocity') -> 800.0
+    config.getint('box_extrude_retry_num', default=0, minval=0, maxval=5) -> 0
+    config.getint('extrude_err_auto_retry_set', default=1, minval=0, maxval=1) -> 1
+    config.getint('box_first_clean_length', default=90, minval=0, maxval=600) -> 90
+    config.getint('box_need_clean_length', default=80, minval=0, maxval=90) -> 80
+    config.getint('box_need_clean_length_max', default=100, minval=0, maxval=600) -> 100
+    config.getfloat('pre_cut_pos_x', default=0, minval=-10.0, maxval=352.5) -> 0
+    config.getfloat('pre_cut_pos_y', default=0, minval=-6.2, maxval=400.0) -> 0
+    config.getfloat('cut_pos_x', default=-6.5, minval=-10.0, maxval=352.5) -> -6.5
+    config.getfloat('pre_cut_cal_pos_x', default=-5, minval=-10.0, maxval=352.5) -> -5
+    config.getfloat('check_cut_pos_x_max', default=-5, minval=-10.0, maxval=352.5) -> -5
+    config.getfloat('check_cut_pos_x_min', default=-10, minval=-10.0, maxval=352.5) -> -10
+    config.getfloat('cut_pos_y', default=0, minval=-6.2, maxval=400.0) -> 0
+    config.getfloat('cut_velocity', default=6000, minval=1200, maxval=48000.0) -> 6000
+    config.getfloat('cut_push_rod', default=5.5) -> 5.5
+    config.getfloat('Tn_retrude', default=-60, minval=-120, maxval=-1) -> -60
+    config.getintlist('Tn_retrude_velocity', default=(360,)) -> (360,)
+    config.getfloat('Tn_extrude_temp', default=220, minval=180, maxval=390.0) -> 220
+    config.getfloat('nozzle_volume', default=183, minval=0, maxval=300) -> 183
+    config.getint('max_temp_flush_times', default=3, minval=0, maxval=10) -> 3
+    config.getfloat('diff_material_type_min_flush_len', default=370, minval=300, maxval=1000) -> 370
+    config.getfloat('flush_multiplier', default=1, minval=0, maxval=10) -> 1
+    config.getfloat('flush_velocity_factor', default=1.2, minval=1, maxval=5) -> 1.2
+    config.getfloat('Tn_extrude', default=140, minval=0, maxval=200) -> 140
+    config.getintlist('Tn_extrude_percent', default=(1,)) -> (1,)
+    config.getintlist('Tn_extrude_velocity', default=(360,)) -> (360,)
+    config.getfloat('buffer_empty_len', default=30, minval=0, maxval=60) -> 30
+    config.getfloat('diff_length', default=-10, minval=-30, maxval=30) -> -10
+    config.getfloat('extrude_material_len_for_box', default=3, minval=0, maxval=60) -> 3
+    config.getfloat('extrude_material_len_for_extruder', default=9, minval=0, maxval=60) -> 9
+    config.getfloat('extrude_material_velocity', default=180) -> 180
+    config.getint('extrude_material_times', default=6) -> 6
+    config.getint('max_tube_length', default=3000) -> 3000
+    logging.INFO: machine has extrude pos
+    config.getfloat('clean_left_pos_x', default=150, minval=-10.0, maxval=352.5) -> 150
+    config.getfloat('clean_left_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_right_pos_x', default=170, minval=-10.0, maxval=352.5) -> 170
+    config.getfloat('clean_right_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_velocity', default=6000, minval=1200, maxval=48000.0) -> 6000
+    config.getfloat('extrude_pos_x', default=127, minval=-10.0, maxval=352.5) -> 127
+    config.getfloat('extrude_pos_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_pos_min_x', default=152, minval=-10.0, maxval=352.5) -> 152
+    config.getfloat('clean_pos_min_y', default=362, minval=-6.2, maxval=400.0) -> 362
+    config.getfloat('clean_pos_max_x', default=156, minval=-10.0, maxval=352.5) -> 156
+    config.getfloat('clean_pos_max_y', default=368, minval=-6.2, maxval=400.0) -> 368
+    config.getfloat('clean_pos_left_x', default=157, minval=-10.0, maxval=352.5) -> 157
+    config.getfloat('clean_pos_right_x', default=172, minval=-10.0, maxval=352.5) -> 172
+    config.getfloat('clean_pos_middle_y', default=374, minval=-6.2, maxval=400.0) -> 374
+    config.getfloat('safe_pos_y', default=350, minval=-6.2, maxval=400.0) -> 350
+    config.getfloat('safe_pos_x', default=205, minval=-10.0, maxval=352.5) -> 205
+    logging.INFO: self.clean_left_pos_x: 150
+    logging.INFO: self.clean_left_pos_y: 368
+    logging.INFO: self.clean_right_pos_x: 170
+    logging.INFO: self.clean_right_pos_y: 368
+    logging.INFO: self.clean_velocity: 6000
+    logging.INFO: self.extrude_pos_x: 127
+    logging.INFO: self.extrude_pos_y: 368
+    logging.INFO: self.clean_pos_min_x: 152
+    logging.INFO: self.clean_pos_min_y: 362
+    logging.INFO: self.clean_pos_max_x: 156
+    logging.INFO: self.clean_pos_max_y: 368
+    logging.INFO: self.cut_pos_x: -6.5
+    logging.INFO: self.cut_pos_y: 0
+    <- BoxCfg.__init__
+    config.get('switch_pin', None) -> None
+    -> CutSensor.__init__(<config>, None)
+    config.get_printer() -> <printer>
+    printer.load_object(<config>, 'buttons') -> <printer.load_object()>
+    config.get_printer() -> <printer>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.respond_info("[box] do not define 'switch_pin' for cutting") -> <gcode.respond_info()>
+    <- CutSensor.__init__
+    -> DryRunInfo.__init__('1')
+    <- DryRunInfo.__init__
+    -> DryRunInfo.__init__('2')
+    <- DryRunInfo.__init__
+    -> DryRunInfo.__init__('3')
+    <- DryRunInfo.__init__
+    -> DryRunInfo.__init__('4')
+    <- DryRunInfo.__init__
+    printer.register_event_handler('klippy:shutdown', <bound method BoxAction._handle_shutdown of <extras.box_wrapper.BoxAction object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:ready', <bound method BoxAction._handle_ready of <extras.box_wrapper.BoxAction object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('box:extrude_process_stage7', <bound method BoxAction.extrude_process_stage7 of <extras.box_wrapper.BoxAction object>>) -> <printer.register_event_handler()>
+    <- BoxAction.__init__
+    webhooks.register_endpoint('filament_conflict_check', <bound method MultiColorMeterialBoxWrapper.filament_conflict_check of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <webhooks.register_endpoint()>
+    webhooks.register_endpoint('filament_state_get', <bound method MultiColorMeterialBoxWrapper.box_filament_state_get of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <webhooks.register_endpoint()>
+    gcode.register_command('BOX_CUT_STATE', <bound method MultiColorMeterialBoxWrapper.cmd_cut_state of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SEND_DATA', <bound method MultiColorMeterialBoxWrapper.cmd_send_data of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_COMMUNICATION_TEST', <bound method MultiColorMeterialBoxWrapper.cmd_communication_test of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MODIFY_TN', <bound method MultiColorMeterialBoxWrapper.cmd_modify_Tnn_map of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MODIFY_TN_DATA', <bound method MultiColorMeterialBoxWrapper.cmd_modify_Tn_data of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MODIFY_TN_INNER_DATA', <bound method MultiColorMeterialBoxWrapper.cmd_modify_Tn_inner_data of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    printer.register_event_handler('klippy:ready', <bound method MultiColorMeterialBoxWrapper.find_objs of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <printer.register_event_handler()>
+    gcode.register_command('T1A', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T1B', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T1C', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T1D', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T2A', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T2B', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T2C', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T2D', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T3A', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T3B', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T3C', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T3D', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T4A', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T4B', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T4C', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T4D', <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T0', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T1', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T2', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T3', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T4', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T5', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T6', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T7', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T8', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T9', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T10', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T11', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T12', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T13', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T14', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('T15', <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>) -> <gcode.register_command()>
+    gcode.register_command('BOX_CREATE_CONNECT', <bound method MultiColorMeterialBoxWrapper.cmd_create_connect of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_EXTRUDE_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_extrude_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_RETRUDE_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_retrude_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_CTRL_CONNECTION_MOTOR_ACTION', <bound method MultiColorMeterialBoxWrapper.cmd_ctrl_connection_motor_action of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_FILAMENT_SENSOR_STATE', <bound method MultiColorMeterialBoxWrapper.cmd_get_filament_sensor_state of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_BOX_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_set_box_mode of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_BUFFER_STATE', <bound method MultiColorMeterialBoxWrapper.cmd_get_buffer_state of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_RFID', <bound method MultiColorMeterialBoxWrapper.cmd_get_rfid of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_REMAIN_LEN', <bound method MultiColorMeterialBoxWrapper.cmd_get_remain_len of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_BOX_STATE', <bound method MultiColorMeterialBoxWrapper.cmd_get_box_state of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_BOX_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_get_box_mode of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_PRE_LOADING', <bound method MultiColorMeterialBoxWrapper.cmd_set_pre_loading of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MEASURING_WHEEL', <bound method MultiColorMeterialBoxWrapper.cmd_measuring_wheel of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_TIGHTEN_UP_ENABLE', <bound method MultiColorMeterialBoxWrapper.cmd_tighten_up_enable of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_NOZZLE_CLEAN', <bound method MultiColorMeterialBoxWrapper.cmd_nozzle_clean of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MOVE_TO_SAFE_POS', <bound method MultiColorMeterialBoxWrapper.cmd_move_to_safe_pos of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_TN_EXTRUDE', <bound method MultiColorMeterialBoxWrapper.cmd_Tn_Extrude of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_BLOW', <bound method MultiColorMeterialBoxWrapper.cmd_blow of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_FLUSH_LEN', <bound method MultiColorMeterialBoxWrapper.cmd_get_flush_len of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GO_TO_EXTRUDE_POS', <bound method MultiColorMeterialBoxWrapper.cmd_go_to_extrude_pos of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MOVE_TO_CUT', <bound method MultiColorMeterialBoxWrapper.cmd_move_to_cut of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SAVE_FAN', <bound method MultiColorMeterialBoxWrapper.cmd_save_fan of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_RESTORE_FAN', <bound method MultiColorMeterialBoxWrapper.cmd_restore_fan of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_END', <bound method MultiColorMeterialBoxWrapper.cmd_box_end of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_ERROR_RESUME_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_error_resume_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_CUT_MATERIAL', <bound method MultiColorMeterialBoxWrapper.cmd_cut_material of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_TEMP', <bound method MultiColorMeterialBoxWrapper.cmd_set_temp of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MODE_WAIT', <bound method MultiColorMeterialBoxWrapper.cmd_box_mode_wait of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_RETRUDE_MATERIAL', <bound method MultiColorMeterialBoxWrapper.cmd_box_retrude_material of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_EXTRUDE_MATERIAL', <bound method MultiColorMeterialBoxWrapper.cmd_box_extrude_material of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_EXTRUDER_EXTRUDE', <bound method MultiColorMeterialBoxWrapper.cmd_extruder_extrude of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MATERIAL_FLUSH', <bound method MultiColorMeterialBoxWrapper.cmd_material_flush of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_MATERIAL_CHANGE_FLUSH', <bound method MultiColorMeterialBoxWrapper.cmd_material_change_flush of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_RETRUDE_MATERIAL_WITH_TNN', <bound method MultiColorMeterialBoxWrapper.cmd_retrude_material_with_tnn of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_EXTRUDE_2_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_extrude2_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_VERSION_SN', <bound method MultiColorMeterialBoxWrapper.cmd_get_version_sn of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_HARDWARE_STATUS', <bound method MultiColorMeterialBoxWrapper.cmd_get_hardware_status of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GENERATE_FLUSH_ARRAY', <bound method MultiColorMeterialBoxWrapper.cmd_generate_flush_array of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SHOW_TNN_INNER_DATA', <bound method MultiColorMeterialBoxWrapper.cmd_show_Tnn_data of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_ENABLE_AUTO_REFILL', <bound method MultiColorMeterialBoxWrapper.cmd_set_enable_auto_refill of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_CHECK_MATERIAL_REFILL', <bound method MultiColorMeterialBoxWrapper.cmd_check_material_refill of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_TNN_RETRY_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_Tnn_retry_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_ERROR_CLEAR', <bound method MultiColorMeterialBoxWrapper.cmd_error_clear of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_START_PRINT', <bound method MultiColorMeterialBoxWrapper.cmd_box_start_print of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_END_PRINT', <bound method MultiColorMeterialBoxWrapper.cmd_box_end_print of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_ENABLE_CFS_PRINT', <bound method MultiColorMeterialBoxWrapper.cmd_box_enable_CFS_print of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_POWER_LOSS_RESTORE', <bound method MultiColorMeterialBoxWrapper.cmd_power_loss_restore of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_UPDATE_SAME_MATERIAL_LIST', <bound method MultiColorMeterialBoxWrapper.cmd_update_same_material_list of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_CURRENT_BOX_IDLE_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_SET_CURRENT_BOX_IDLE_MODE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_EXTRUSION_ALL_MATERIALS', <bound method MultiColorMeterialBoxWrapper.cmd_extrusion_all_materials of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_DISABLE_HEART_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_disable_heart_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_ENABLE_HEART_PROCESS', <bound method MultiColorMeterialBoxWrapper.cmd_enable_heart_process of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_GCODE_USED_TNN', <bound method MultiColorMeterialBoxWrapper.cmd_get_gcode_used_tnn of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_FIRST_POWER_ON_PRELOAD', <bound method MultiColorMeterialBoxWrapper.cmd_first_power_on_preload of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_TEST_MAKE_ERROR', <bound method MultiColorMeterialBoxWrapper.cmd_make_error of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SHOW_ERROR', <bound method MultiColorMeterialBoxWrapper.cmd_show_error of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SHOW_FLUSH_LIST', <bound method MultiColorMeterialBoxWrapper.cmd_show_flush_list of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_FLUSH_VELOCITY_TEST', <bound method MultiColorMeterialBoxWrapper.cmd_get_flush_velocity_test of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    printer.register_event_handler('box:handle_motor_extruder_error', <bound method BoxState.e_err_set of <extras.box_wrapper.BoxState object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('box:clear_box_color_count', <bound method BoxState.clear_color_count of <extras.box_wrapper.BoxState object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('box:command_error', functools.partial(<cyfunction BoxError.handle_event>, <extras.box_wrapper.MultiColorMeterialBoxWrapper object>)) -> <printer.register_event_handler()>
+    gcode.register_command('CR_BOX_PRE_OPT', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_PRE_OPT of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_CUT', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_CUT of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_RETRUDE', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_RETRUDE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_EXTRUDE', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_EXTRUDE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_WASTE', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_WASTE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_FLUSH', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_FLUSH of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_END_OPT', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_END_OPT of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_PRE_OPT_EXTRA', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_PRE_OPT_EXTRA of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('CR_BOX_END_OPT_EXTRA', <bound method MultiColorMeterialBoxWrapper.cmd_CR_BOX_END_OPT_EXTRA of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_DRY_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_SET_DRY_MODE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_GET_DRY_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_GET_DRY_MODE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_AUTO_SET_DRY_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_SET_AUTO_DRY_MODE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_SET_AUTO_HUMIDITY_MODE', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_SET_AUTO_HUMIDITY_MODE of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_PAUSE_DRY', <bound method MultiColorMeterialBoxWrapper.cmd_BOX_PAUSE_DRY of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    gcode.register_command('BOX_CONTINUE_DRY', <bound method MultiColorMeterialBoxWrapper.cmd_CONTINUE_PAUSE_DRY of <extras.box_wrapper.MultiColorMeterialBoxWrapper object>>) -> <gcode.register_command()>
+    <- MultiColorMeterialBoxWrapper.__init__
+  -- attributes
+    config: Stub = <config>
+    printer: Stub = <printer>
+    reactor: Stub = <reactor>
+    gcode: Stub = <gcode>
+    webhooks: Stub = <webhooks>
+    load_ai: NoneType = None
+    parse: ParseData = <extras.box_wrapper.ParseData object>
+    box_state: BoxState = <extras.box_wrapper.BoxState object>
+        Tnn_content: dict = {'T1A': {'addr': 1, 'num': 'A'}, 'T1B': {'addr': 1, 'num': 'B'}, 'T1C': {'addr': 1, 'num': 'C'}, 'T1D': {'addr': 1, 'num': 'D'}, 'T2A': {'addr': 2, 'num': 'A'}, 'T2B': {'addr': 2, 'num': 'B'}, 'T2C': {'addr': 2, 'num': 'C'}, 'T2D': {'addr': 2, 'num': 'D'}, 'T3A': {'addr': 3, 'num': 'A'}, 'T3B': {'addr': 3, 'num': 'B'}, 'T3C': {'addr': 3, 'num': 'C'}, 'T3D': {'addr': 3, 'num': 'D'}, 'T4A': {'addr': 4, 'num': 'A'}, 'T4B': {'addr': 4, 'num': 'B'}, 'T4C': {'addr': 4, 'num': 'C'}, 'T4D': {'addr': 4, 'num': 'D'}}
+        Tn_map: dict = {'T0': 'T1A', 'T1': 'T1B', 'T2': 'T1C', 'T3': 'T1D', 'T4': 'T2A', 'T5': 'T2B', 'T6': 'T2C', 'T7': 'T2D', 'T8': 'T3A', 'T9': 'T3B', 'T10': 'T3C', 'T11': 'T3D', 'T12': 'T4A', 'T13': 'T4B', 'T14': 'T4C', 'T15': 'T4D'}
+        Tnn_map: dict = {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}
+        Tn_data: dict = {'filament': 1, 'state': 'None', 'auto_refill': 1, 'enable': 1, 'filament_useup': 1, 'same_material': [], 'map': {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}, 'T1': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T2': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T3': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}, 'T4': {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'material_bin_status': [{'num': 1, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}, {'num': 2, 'target_temp': 0, 'temperature': 0, 'dry_and_humidity': 0, 'total_time': 0, 'left_time': 0, 'mode': 0, 'auto_dry_enable': 1, 'auto_humidity_enable': 1, 'progress': 0, 'reason': 0, 'humidity_fan_on': 0}], 'ac': 0, 'slot_rfid_scrap': 'None'}}
+        data_parts: list = ['state', 'filament', 'temperature', 'dry_and_humidity', 'filament_detected', 'measuring_wheel', 'version', 'sn', 'mode', 'vender', 'remain_len', 'color_value', 'material_type', 'uuid', 'change_color_num', 'type', 'material_bin_status', 'ac', 'slot_rfid_scrap']
+        data_upper_parts: list = ['filament', 'state', 'auto_refill', 'enable', 'filament_useup', 'same_material']
+        Tn_inner_data: dict = {'buffer': None, 'T1': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T2': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T3': {'filament_sensor': {'material': 0, 'connections': 0}}, 'T4': {'filament_sensor': {'material': 0, 'connections': 0}}}
+        inner_data_parts: list = ['filament_sensor']
+        inner_data_upper_parts: list = ['buffer']
+        tn_save_data_path: str = '/mnt/UDISK/creality/userdata/box/tn_data.json'
+        tn_save_data: dict = {'T1': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T2': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T3': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}, 'T4': {'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'change_color_num': ['-1', '-1', '-1', '-1']}}
+        tn_save_data_parts: list = ['vender', 'remain_len', 'color_value', 'material_type', 'change_color_num']
+        save_parts: list = ['base_data', 'last_cmd', 'enable', 'tnn_map', 'last_cmd']
+        is_continue_print: bool = False
+        material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+        extrude_err: bool = False
+        resume_flag: bool = False
+        need_update_power_loss_info: bool = True
+        lock: lock = <unlocked _thread.lock object>
+    box_action: BoxAction = <extras.box_wrapper.BoxAction object>
+        config: Stub = <config>
+        printer: Stub = <printer>
+        reactor: Stub = <reactor>
+        gcode: Stub = <gcode>
+        box_save: BoxSave = <extras.box_wrapper.BoxSave object>
+            last_cmd: NoneType = None
+            last_cmd_tmp: NoneType = None
+            config: Stub = <config>
+            gcode: Stub = <gcode>
+            fan0_last_value: NoneType = None
+            fan2_last_value: NoneType = None
+            output_pin_fan0: NoneType = None
+            output_pin_fan2: NoneType = None
+            move_z: float = 0.0
+            max_velocity: NoneType = None
+            max_accel: NoneType = None
+            speed_factor: NoneType = None
+            error: NoneType = None
+            error_list: list = ['cut_err', 'retrude_err', 'box_extrude_err', 'extruder_extrude_err', 'state_err', 'filament_err', 'empty_print', 'flush_err', 'print_end_err', 'e_err_cut_err', 'z_err_extrusion_all_materials_err', 'macro_extrusion_all_materials_err', 'print_end_move_to_cut_err', 'e_err_tn_extrude_err']
+            macro_error_list: list = ['macro_cut_err', 'macro_retrude_err', 'macro_box_extrude_err', 'macro_extruder_extrude_err', 'macro_flush_err']
+            cr_break_err_list: list = ['cr_break_ending_flush_err', 'cr_break_cut_err', 'cr_break_retrude_err', 'cr_break_box_extrude_err', 'cr_break_extruder_extrude_err', 'cr_break_flush_err']
+            error_tnn: dict = {'last_tnn': None, 'tnn': None, 'addr': None, 'vtnn': None}
+            error_next_macro: list = []
+            last_err: NoneType = None
+            preloading_en: NoneType = None
+            preloading_poweron: NoneType = None
+            material_auto_refill_flag: bool = False
+            box_filament_err: bool = False
+            resume_tnn: NoneType = None
+        parse: ParseData = <extras.box_wrapper.ParseData object>
+        boxcfg: BoxCfg = <extras.box_wrapper.BoxCfg object>
+            bus: str = 'serial485'
+            has_extrude_pos: int = 1
+            filament_sensor: NoneType = None
+            version: int = 0
+            box_extrude_retry_num: int = 0
+            extrude_err_auto_retry_set: int = 1
+            box_first_clean_length: int = 90
+            box_need_clean_length: int = 80
+            box_need_clean_length_max: int = 100
+            pre_cut_pos_x: int = 0
+            pre_cut_pos_y: int = 0
+            cut_pos_x: float = -6.5
+            pre_cut_cal_pos_x: int = -5
+            check_cut_pos_x_max: int = -5
+            check_cut_pos_x_min: int = -10
+            cut_pos_y: int = 0
+            cut_velocity: int = 6000
+            cut_push_rod: float = 5.5
+            Tn_retrude: int = -60
+            Tn_retrude_velocity: tuple = (360,)
+            Tn_extrude_temp: int = 220
+            nozzle_volume: int = 183
+            max_temp_flush_times: int = 3
+            diff_material_type_min_flush_len: int = 370
+            flush_multiplier: int = 1
+            flush_velocity_factor: float = 1.2
+            Tn_extrude: int = 140
+            Tn_extrude_percent: tuple = (1,)
+            Tn_extrude_velocity: tuple = (360,)
+            buffer_empty_len: int = 30
+            diff_length: int = -10
+            extrude_material_len_for_box: int = 3
+            extrude_material_len_for_extruder: int = 9
+            extrude_material_velocity: int = 180
+            extrude_material_times: int = 6
+            max_tube_length: int = 3000
+            clean_left_pos_x: int = 150
+            clean_left_pos_y: int = 368
+            clean_right_pos_x: int = 170
+            clean_right_pos_y: int = 368
+            clean_velocity: int = 6000
+            extrude_pos_x: int = 127
+            extrude_pos_y: int = 368
+            clean_pos_min_x: int = 152
+            clean_pos_min_y: int = 362
+            clean_pos_max_x: int = 156
+            clean_pos_max_y: int = 368
+            clean_pos_left: int = 157
+            clean_pos_right: int = 172
+            clean_pos_middle_y: int = 374
+            safe_pos_y: int = 350
+            safe_pos_x: int = 205
+        cut: CutSensor = <extras.box_wrapper.CutSensor object>
+            printer: Stub = <printer>
+            gcode: Stub = <gcode>
+            switch_pin: NoneType = None
+            cut_present: bool = False
+            cut_return_failed: int = 0
+            cut_succeed_num: int = 0
+            cut_release_failed: int = 0
+            cut_release_succeed: int = 0
+        box_state: BoxState = <extras.box_wrapper.BoxState object>
+        toolhead: NoneType = None
+        gcode_move: NoneType = None
+        _serial: NoneType = None
+        filament_switch_sensor: NoneType = None
+        print_stats: NoneType = None
+        is_shutdown: bool = True
+        is_use_ending_material: bool = False
+        dry_running_info: list = [DryRunInfo(num=1, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=2, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=3, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0], DryRunInfo(num=4, is_running:False, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=[]), running_mode=[0, 0]]
+            dry_running_info[0]: DryRunInfo = {'num': '1', 'is_running': False, 'running_mode': [0, 0], 'error_happened': [0, 0], 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+            dry_running_info[1]: DryRunInfo = {'num': '2', 'is_running': False, 'running_mode': [0, 0], 'error_happened': [0, 0], 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+            dry_running_info[2]: DryRunInfo = {'num': '3', 'is_running': False, 'running_mode': [0, 0], 'error_happened': [0, 0], 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+            dry_running_info[3]: DryRunInfo = {'num': '4', 'is_running': False, 'running_mode': [0, 0], 'error_happened': [0, 0], 'dry_auto_left': 1, 'dry_auto_right': 1, 'humidity_auto_left': 0, 'humidity_auto_right': 0, 'keep_temp': None, 'keep_dry_time': 30, 'keep_dry_and_humidity': 35, 'keep_dry_bin_list': []}
+        dry_status: NoneType = None
+        interval_minutes: int = 20
+        check_minutes: int = 0
+        flushing_sign: str = '/mnt/UDISK/creality/userdata/config/flushing_sign'
+        material_database: str = '/mnt/UDISK/creality/userdata/box/material_database.json'
+        dry_record_file: str = '/mnt/UDISK/creality/userdata/box/box_heater.json'
+        ffi_main: FFI = <cffi.api.FFI object>
+        ffi_lib: FFILibrary_/usr/share/klipper/klippy/chelper/c_helper.so = <cffi.api._make_ffi_library.<locals>.FFILibrary object>
+        scv: __CDataOwn = <cdata 'rgb_t *' owning 3 bytes>
+        tcv: __CDataOwn = <cdata 'rgb_t *' owning 3 bytes>
+        extrude_process_ret_state: NoneType = None
+        filament_sensor_enable: bool = False
+        heart_process_enable: list = [True, True, True, True]
+        extrude_tnn: NoneType = None
+        Tn_action_flag: bool = False
+        extrude_process_stage7_flag: bool = False
+        extrude_process_stage7_ret: dict = {'ret': None, 'extrude_process_ret_state': None}
+        remain_material: NoneType = None
+        test: NoneType = None
+        auto_get_rfid_addr1_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr1_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr2_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr3_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num1: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num2: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num3: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num4: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num5: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num6: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num7: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num8: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num9: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num10: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num11: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num12: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num13: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num14: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+        auto_get_rfid_addr4_num15: cython_function_or_method = <cyfunction BoxAction.generate_auto_get_rfid_func.<locals>.function>
+    cmd_T1A: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T1B: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T1C: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T1D: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T2A: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T2B: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T2C: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T2D: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T3A: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T3B: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T3C: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T3D: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T4A: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T4B: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T4C: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T4D: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tnn_func.<locals>.function>
+    cmd_T0: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T1: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T2: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T3: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T4: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T5: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T6: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T7: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T8: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T9: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T10: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T11: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T12: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T13: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T14: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    cmd_T15: cython_function_or_method = <cyfunction MultiColorMeterialBoxWrapper.generate_Tn_func.<locals>.function>
+    test: NoneType = None
+  -- get_status(1000.0)
+    filament: int = 1
+    state: str = 'None'
+    auto_refill: int = 1
+    enable: int = 1
+    filament_useup: int = 1
+    same_material: list = []
+    map: dict = {'T1A': 'T1A', 'T1B': 'T1B', 'T1C': 'T1C', 'T1D': 'T1D', 'T2A': 'T2A', 'T2B': 'T2B', 'T2C': 'T2C', 'T2D': 'T2D', 'T3A': 'T3A', 'T3B': 'T3B', 'T3C': 'T3C', 'T3D': 'T3D', 'T4A': 'T4A', 'T4B': 'T4B', 'T4C': 'T4C', 'T4D': 'T4D'}
+    T1: dict = {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'slot_rfid_scrap': 'None'}
+    T2: dict = {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'slot_rfid_scrap': 'None'}
+    T3: dict = {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'slot_rfid_scrap': 'None'}
+    T4: dict = {'state': 'None', 'filament': 'None', 'temperature': 'None', 'dry_and_humidity': 'None', 'filament_detected': 'None', 'measuring_wheel': 'None', 'version': '-1', 'sn': '-1', 'mode': '-1', 'vender': ['-1', '-1', '-1', '-1'], 'remain_len': ['-1', '-1', '-1', '-1'], 'color_value': ['-1', '-1', '-1', '-1'], 'material_type': ['-1', '-1', '-1', '-1'], 'uuid': 'None', 'change_color_num': ['-1', '-1', '-1', '-1'], 'type': 'None', 'slot_rfid_scrap': 'None'}

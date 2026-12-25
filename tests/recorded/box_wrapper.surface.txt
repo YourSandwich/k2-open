@@ -1,0 +1,391 @@
+import builtins as __builtins__
+import logging as logging
+import threading as threading
+import chelper as chelper
+import math as math
+import struct as struct
+import json as json
+import copy as copy
+import os as os
+import numpy as np
+addr_manager_table_mb = [AddrManager(addr=1, uniid=[0], mapped=0, online=0, acked=0, lost_cnt=0, mode=0, type=0), AddrManager(addr=2, uniid=[0], mapped=0, online=0, acked=0, lost_cnt=0, mode=0, type=0), AddrManager(addr=3, uniid=[0], mapped=0, online=0, acked=0, lost_cnt=0, mode=0, type=0), AddrManager(addr=4, uniid=[0], mapped=0, online=0, acked=0, lost_cnt=0, mode=0, type=0)]
+base_dir = '/mnt/UDISK'
+Enum = <enum 'Enum'>
+IntEnum = <enum 'IntEnum'>
+ModuleCommandError = <class 'gcode.ModuleCommandError'>
+partial = <class 'functools.partial'>
+def key_exists(d, target_key)  # from util
+DEV_TYPE_MB = 1
+DEV_TYPE_CFS_PRO = 10
+key_timeout = '!! {"code":"key831", "msg":"serial_485 communication timeout", "values": [%d]}'
+key_params_err = '!! {"code":"key834", "msg":"params error, send data: %s", "values": []}'
+key_extrude_err1 = '!! {"code":"key835", "msg":"extrude error, maybe it\'s blocked at the connections", "values": [%d, "%s"]}'
+key_extrude_err2 = '!! {"code":"key836", "msg":"extrude error, maybe there\'s a blockage between the connections and the filament sensor", "values": [%d, "%s"]}'
+key_extrude_err3 = '!! {"code":"key837", "msg":"extrude error, maybe there is a blockage between the filament sensor and the extrusion gear", "values": [%d, "%s"]}'
+key_extrude_err4 = '!! {"code":"key838", "msg":"extrude error, through the connections but not extrude", "values": [%d, "%s"]}'
+key_cut_err = '!! {"code":"key841", "msg":"cut error, cut sensor not detected, cutting not rebound", "values": []}'
+key_filament_err = '!! {"code":"key839", "msg":"filament error, no filament detected at box extrude position", "values": [%d, "%s"]}'
+key_state_err = '!! {"code":"key840", "msg":"box switch state error, check it\'s current action, addr: %d, cmd: 0x%x", "values": []}'
+key_rfid_err = '!! {"code":"key843", "msg":"rfid is error, get rfid: %s", "values": [%d, "%s"]}'
+key_joint_err = '!! {"code":"key844", "msg":"the pneumatic joint is abnormal and may collapse", "values": []}'
+key_nozzle_blocked_err = '!! {"code":"key845", "msg":"the nozzle is blocked", "values": []}'
+key_speed_err = '!! {"code":"key846", "msg":"empty printing, box speed is smaller than extruder", "values": []}'
+key_enwind_err = '!! {"code":"key847", "msg":"empty printing, material enwind", "values": []}'
+key_material_err = '!! {"code":"key848", "msg":"material err, may break at connections", "values": [%d, "%s"]}'
+key_retrude_err1 = '!! {"code":"key849", "msg":"retrude error, failed to exit connections", "values": [%d, "%s"]}'
+key_retrude_err2 = '!! {"code":"key850", "msg":"retrude error, unspecified retrude, multiple connections triggered, addr: %d", "values": []}'
+key_retrude_err3 = '!! {"code":"key851", "msg":"retrude error, retrude but not trigger buffer empty limit", "values": []}'
+key_sensor_err = '!! {"code":"key852", "msg":"check extruder filament sensor and box sensor state", "values": []}'
+key_dry_and_humidity_err = '!! {"code":"key853", "msg":"humidity sensor error", "values": [%d]}'
+key_cut_pos_err = '!! {"code":"key855", "msg":"cut position error", "values": [%.2f]}'
+key_cutter_err = '!! {"code":"key856", "msg":"no cutter", "values": []}'
+key_load_err = '!! {"code":"key857", "msg":"motor load error", "values": []}'
+key_eeprom_err = '!! {"code":"key858", "msg":"errprom error", "values": [%d]}'
+key_measuring_wheel_err = '!! {"code":"key859", "msg":"measuring wheel error", "values": [%d]}'
+key_buffer_err = '!! {"code":"key860", "msg":"buffer error", "values": []}'
+key_left_rfid_card_err = '!! {"code":"key861", "msg":"left rfid card error", "values": [%d]}'
+key_right_rfid_card_err = '!! {"code":"key862", "msg":"right rfid card error", "values": [%d]}'
+key_retrude_err4 = '!! {"code":"key863", "msg":"retrude error, retrude success but filament sensor is detected", "values": []}'
+key_extrude_err5 = '!! {"code":"key864", "msg":"extrude error, extrude but not trigger buffer full limit", "values": []}'
+key_retrude_err6 = '!! {"code":"key865", "msg":"retrude error, failed to exit connections", "values": [%d, "%s"]}'
+key_slot_err = '!! {"code":"key890", "msg":"rfid slot", "values": [%d,%d,%d,%s]}'
+key_dry_heating_timeout_err = '!! {"code":"key870", "msg":"dry error, heating timeout", "values":["%d","%s","%s"]}'
+key_dry_over_temperature_err = '!! {"code":"key871", "msg":"dry error, over temperature", "values":["%d","%s","%s"]}'
+key_dry_heater_component_failed_err = '!! {"code":"key872", "msg":"dry error, heater component failed", "values":[%d,"%s","%s"]}'
+key_dry_ntc_sensor_fault_err = '!! {"code":"key873", "msg":"dry error, ntc sensor fault", "values":[%d,"%s","%s"]}'
+key_dry_fan_fault_err = '!! {"code":"key874", "msg":"dry error, fan fault", "values":[%d,"%s","%s"]}'
+key_dry_heater_ac_not_plugged_err = '!! {"code":"key875", "msg":"dry error, heater ac not plugged", "values":[%d]}'
+class BoxProtol(object)
+    class RetrudeStage(IntEnum)
+        RETRUDE_STAGE_1 = 0
+        RETRUDE_STAGE_2 = 1
+        RETRUDE_STAGE_3 = 2
+        RETRUDE_STAGE_4 = 1
+        RETRUDE_STAGE_5 = 4
+    class ExtrudeStage(IntEnum)
+        EXTRUDE_STAGE_1 = 0
+        EXTRUDE_STAGE_2 = 4
+        EXTRUDE_STAGE_3 = 5
+        EXTRUDE_STAGE_4 = 6
+        EXTRUDE_STAGE_5 = 4
+        EXTRUDE_STAGE_6 = 7
+        EXTRUDE_STAGE_7 = 6
+    START_ADDR = 1
+class BoxError(ModuleCommandError)
+    def handle_event(self, cls, monotonic)
+class error(Exception)
+    def __init__(self, msg, gcode, reactor, stats, box_save)
+Box_cmd = {'CREATE_CONNECT': b'\x01', 'GET_RFID': b'\x02', 'GET_REMAIN_LEN': b'\x03', 'SET_BOX_MODE': b'\x04', 'GET_BUFFER_STATE': b'\x05', 'CTRL_MATERIAL_MOTOR_ACTION': b'\x06', 'CTRL_CONNECTION_MOTOR_ACTION': b'\x07', 'GET_FILAMENT_SENSOR_STATE': b'\x08', 'GET_FILAMENT_AND_BUFFER_STATE': b'\x08', 'SET_MOTOR_SPEED': b'\t', 'GET_BOX_STATE': b'\n', 'GET_BOX_MODE': b'\x0c', 'SET_PRE_LOADING': b'\r', 'MEASURING_WHEEL': b'\x0e', 'TIGHTEN_UP_ENABLE': b'\x0f', 'EXTRUDE_PROCESS': b'\x10', 'RETRUDE_PROCESS': b'\x11', 'EXTRUDE_PROCESS_MODEL2': b'\x13', 'GET_VERSION_SN': b'\x14', 'GET_HARDWARE_STATUS': b'\x15', 'COMMUNICATION_TEST': b'U', 'SET_DRY_MODE': b'\x18', 'GET_DRY_MODE': b'\x19', 'PAUSE_DRY': b'\x1a', 'CONTINUE_DRY': b'\x1b'}
+TIMEOUT_SHORT_TIME = 2
+TIMEOUT_LONG_TIME = 150
+TIMEOUT_LONGER_TIME = 300
+TIMEOUT_MAX = 3600
+cmd_timeout = {'CREATE_CONNECT': 2, 'GET_RFID': 2, 'GET_REMAIN_LEN': 2, 'SET_BOX_MODE': 2, 'GET_BUFFER_STATE': 2, 'CTRL_MATERIAL_MOTOR_ACTION': 2, 'CTRL_CONNECTION_MOTOR_ACTION': 2, 'GET_FILAMENT_SENSOR_STATE': 2, 'GET_FILAMENT_AND_BUFFER_STATE': 2, 'SET_MOTOR_SPEED': 2, 'GET_BOX_STATE': 3600, 'GET_BOX_MODE': 2, 'SET_PRE_LOADING': 300, 'MEASURING_WHEEL': 2, 'EXTRUDE_PROCESS': 15, 'RETRUDE_PROCESS': 150, 'EXTRUDE_PROCESS_MODEL2': 150, 'GET_VERSION_SN': 2, 'GET_HARDWARE_STATUS': 2, 'TIGHTEN_UP_ENABLE': 2, 'SET_DRY_MODE': 2, 'GET_DRY_MODE': 2, 'PAUSE_DRY': 3600, 'CONTINUE_DRY': 3600}
+Material_str_to_num = {'A': 1, 'B': 2, 'C': 4, 'D': 8}
+state = {'OK': 0, 'PARAMS_ERR': 1, 'CRC_ERR': 2, 'STATE_ERR': 3, 'LENGTH_ERR': 4, 'EXTRUDE_ERR1': 5, 'EXTRUDE_ERR4': 8, 'EXTRUDE_ERR5': 9, 'EXTRUDE_ERR6': 10, 'EXTRUDE_ERR7': 11, 'EXTRUDE_ERR8': 12, 'EXTRUDE_ERR9': 14, 'EXTRUDE_ERR10': 13, 'RETRUDE_ERR1': 19, 'RETRUDE_ERR2': 20, 'RETRUDE_ERR3': 21, 'RETRUDE_ERR4': 22, 'RETRUDE_ERR5': 23, 'RETRUDE_ERR6': 25, 'RETRUDE_ERR7': 26, 'MOTOR_LOAD_ERR': 34, 'UPDATE_STATE': 48, 'FILAMENT_ERR': 80, 'SPEED_ERR': 81, 'ENWIND_ERR': 82}
+mode = {'IDLE': '0', 'PRELOADING': '1', 'PRINTING': '2', 'WRAPPERING': '3', 'ERR': '4', 'TEST': '5'}
+HEAD_POS = 0
+ADDR_POS = 1
+LEN_POS = 2
+STATE_POS = 3
+CMD_POS = 4
+DATA_POS = 5
+class ParseData(object)
+    def __init__(self)
+    def parse_uint16_num_to_byte(self, data)
+    def get_box_status(self, msg)
+    def parse_num_string_to_byte(self, data)
+    def parse_num_to_byte(self, data)
+    def get_key_from_value(self, dict, v)
+    def get_cmd_num(self, data_send, return_method)
+    def get_rfid(self, msg)
+    def get_remain_len(self, data_send, msg)
+    def get_measuring_wheel(self, data_send, msg)
+class BoxCfg(object)
+    def __init__(self, config)
+class BoxState(object)
+    def __init__(self)
+    def generate_Tnn_content(self)
+    def generate_Tn_map(self)
+    def generate_Tnn_map(self)
+    def generate_Tn_data(self)
+    def sync_tn_data(self, tn, material_status)
+    def generate_Tn_inner_data(self)
+    def state_init(self)
+    def modify_Tn_data(self, addr, data, part, num=None, uppart=None, cmd=False)
+    def get_Tn_data(self, addr, part, num=None, uppart=None, log=True)
+    def modify_Tn_inner_data(self, addr, data, part, num=None, subpart=None, uppart=None)
+    def get_Tn_inner_data(self, addr, part, num=None, subpart=None, uppart=None)
+    def get_Tnn_map(self)
+    def get_Tnn_content(self, tnn)
+    def update_same_material_list(self)
+    def generate_tn_save_data(self)
+    def update_tn_save_data(self, part, enable=None, tnn_map=None, last_cmd=None, save=False)
+    def modify_tn_save_data(self, addr, data, part, num)
+    def get_tn_save_data(self, addr, part, num)
+    def get_box_mode(self, addr)
+    def e_err_set(self)
+    def clear_e_err(self)
+    def clear_color_count(self)
+class BoxSave(object)
+    def __init__(self, config)
+    def save_fan(self)
+    def restore_fan(self)
+    def save_printer_accel(self, velocity, accel, speed_factor)
+    def restore_printer_accel(self)
+    def recode_err(self, err, last_tnn=None, tnn=None, addr=None, vtnn=None, filament_sensor_enable=True)
+    def clear_err(self)
+    def get_err(self)
+    def save_err_tnn(self, last_tnn=None, tnn=None, addr=None, vtnn=None)
+    def find_objs(self)
+    def save_resume_tnn(self, tnn)
+    def clear_resume_tnn(self)
+class CutSensor(object)
+    def __init__(self, config, switch_pin)
+    def _button_handler(self, eventtime, state)
+    def state(self)
+class DryRunInfo(object)
+    def __init__(self, num, dry_auto_left=1, dry_auto_right=1, humidity_auto_left=0, humidity_auto_right=0, keep_temp=None, keep_dry_time=30, keep_dry_and_humidity=35, keep_dry_bin_list=None, is_running=False, running_mode=None)
+    def to_dict(self)
+    def __repr__(self)
+BOX_NUM_POS = 1
+MATERIAL_NUM_POS = 2
+class BoxAction(object)
+    def __init__(self, config, box_state)
+    def extrude_process_stage7(self)
+    def enable_filament_sensor(self)
+    def disable_filament_sensor(self)
+    def enable_heart_process(self, tnn)
+    def disable_heart_process(self, tnn)
+    def _handle_shutdown(self)
+    def _handle_ready(self)
+    def has_flushing_sign(self)
+    def set_flushing_sign(self)
+    def reset_flushing_sign(self)
+    def find_objs(self)
+    def update_same_material_list(self, eventtime)
+    def update_tn_save_data(self, eventtime)
+    def set_cool_temp(self)
+    def check_speed_and_extrude(self, extrude, velocity, wait=True)
+    def check_and_extrude(self, extrude, velocity, wait=True)
+    def check_flush_temp_and_extrude(self, length, index, temp, max_temp, velocity, max_temp_flush=False)
+    def get_slot_mask(self, slots)
+    def check_preloading_scrap_slot(self, addr, preloading_slots)
+    def generate_check_preloading_scrap_slot_func(self, addr, preloading_slots)
+    def process_msg(self, data_send, msg)
+    def timeout_process(self, addr)
+    def ret_parse_process(self, data_send, msg)
+    def generate_auto_get_rfid_func(self, addr, num)
+    def motor_send_data(self, addr, cmd, timeout, state=b'\x00', data=b'', retries_en=True)
+    def is_material_available(self, tnn)
+    def material_auto_refill(self, eventtime)
+    def check_material_refill(self)
+    def extrusion_all_materials(self)
+    def check_printing_used_material(self, addr, num)
+    def get_gcode_used_tnn(self)
+    def update_state_process(self, addr, data)
+    def send_data(self, addr, cmd, timeout, state=b'\xff', data=b'', report_err=True)
+    def z_move(self)
+    def check_connect(self, addr)
+    def check_rfid_valid(self, rfid)
+    def rfid_check(self, rfid)
+    def check_same_box(self, tnn)
+    def communication_create_connect(self, addr)
+    def communication_extrude_process(self, addr, num, trigger='', stage=2, report_err=True, extrude=None)
+    def communication_retrude_process(self, addr, num, trigger, report_err=True)
+    def communication_ctrl_connection_motor_action(self, addr, act)
+    def communication_get_filament_sensor_state(self, addr, pos)
+    def communication_set_box_mode(self, addr, m, num='0')
+    def communication_get_buffer_state(self, addr)
+    def communication_get_rfid(self, addr, num=15)
+    def communication_get_remain_len(self, addr, num=15)
+    def communication_get_box_state(self, addr)
+    def communication_get_box_mode(self, addr)
+    def communication_set_pre_loading(self, addr, action, num=15, force=False)
+    def communication_measuring_wheel(self, addr, action)
+    def communication_tighten_up_enable(self, addr, enable)
+    def communication_extrude2_process(self, addr, num, trigger)
+    def communication_get_version_sn(self, addr)
+    def communication_get_hardware_status(self, addr)
+    def communication_set_dry_mode(self, addr, dry_mode, num, temperature, humidity, dry_time)
+    def communication_get_dry_mode(self, addr, num)
+    def communication_pause_dry(self, addr, num)
+    def communication_continue_dry(self, addr, num)
+    def communication_get_filament_and_buffer_state(self, addr, report_err=True)
+    def communication_auto_dry(self, addr)
+    def communication_test(self, count, timeout, interval, addr, num)
+    def z_restore(self)
+    def z_down(self)
+    def move_to_cut(self)
+    def cut_hall_find_test(self)
+    def cut_hall_find_zero(self)
+    def go_to_extrude_pos(self)
+    def blow(self)
+    def convert_scv(self, cv)
+    def convert_tcv(self, cv)
+    def quickly_wait_heating(self, set_temp)
+    def get_material_target_temp(self, tnn=None, type=None)
+    def get_material_target_max_temp(self, tnn=None, type=None)
+    def get_material_type(self, tnn=None, type=None)
+    def get_flush_temp(self, last_tnn, current_tnn)
+    def get_flush_max_temp(self, last_tnn, current_tnn)
+    def get_material_max_extrusion_speed(self, tnn=None, type=None)
+    def get_flush_velocity(self, last_tnn, current_tnn)
+    def _get_nozzle_diameter(self, baseline_nozzle=0.4)
+    def material_volume_to_length(self, volume)
+    def get_flush_len(self, scv, tcv)
+    def cal_flush_list(self, src_length, cal_length)
+    def Tn_Extrude(self, extrude, velocity, temp, max_temp=None, percent=None, tnn=None)
+    def nozzle_clean(self, circle=True)
+    def move_to_safe_pos(self)
+    def get_filament_sensor_detect(self)
+    def get_five_way_sensor_detect(self)
+    def set_temp(self)
+    def cut_material(self)
+    def cut_hall_zero(self)
+    def cut_hall_test(self)
+    def update_filament_pos(self, tnn, data)
+    def extrude_process_auto_retry_process(self, tnn, type, retry)
+    def make_material_loose(self)
+    def box_retrude_material_filament_err_part(self)
+    def use_ending_material_flag_clear(self)
+    def retrude_process_clear_flag(self)
+    def box_retrude_material(self)
+    def get_box_mode_and_wait(self)
+    def box_extrude_material_stage8(self, tnn)
+    def box_extrude_material_part(self, tnn, retry)
+    def box_extrude_material(self, tnn)
+    def extruder_extrude(self, tnn)
+    def material_flush(self, length, velocity, temp, max_temp=None, percent=None, tnn=None)
+    def power_loss_restore(self)
+    def power_loss_clean(self)
+    def filament_conflict_check(self, print_type)
+    def update_Tnn_map(self)
+    def is_use_ending_material_flush(self, **recode_err)
+    def filament_err_tighten_up_event(self, eventtime)
+    def break_move_to_cut(self)
+    def break_box_extruder_retrude(self, length)
+class MultiColorMeterialBoxWrapper(object)
+    error = <class 'extras.box_wrapper.BoxError'>
+    def __init__(self, config)
+    def filament_conflict_check(self, web_request)
+    def stats(self, eventtime)
+    def box_filament_state_get(self, web_request)
+    def cmd_get_flush_velocity_test(self, gcmd)
+    def has_flushing_sign(self)
+    def find_objs(self)
+    def generate_Tnn_func(self, tnn)
+    def generate_Tn_func(self, tn)
+    def diff_cfs_and_cfs_pro_status(self, status)
+    def get_status(self, eventime)
+    def cmd_set_temp(self, gcmd)
+    def cmd_cut_material(self, gcmd)
+    def cmd_hall_zero(self, gcmd)
+    def cmd_hall_test(self, gcmd)
+    def cmd_box_mode_wait(self, gcmd)
+    def cmd_box_retrude_material(self, gcmd)
+    def cmd_box_extrude_material(self, gcmd)
+    def cmd_extruder_extrude(self, gcmd)
+    def cmd_material_flush(self, gcmd)
+    def cmd_material_change_flush(self, gcmd)
+    def get_flush_length_from_gcode(self, last_tnn, current_tnn)
+    def is_different_type_material(self, last_tnn, current_tnn)
+    def get_flush_len(self, last_tnn, current_tnn)
+    def material_change_flush(self, last_tnn, tnn)
+    def flush_material(self, velocity=300)
+    def power_loss_same_material_process(self, last_tnn, tnn, vtnn)
+    def Tn_action(self, vtnn)
+    def retrude_err_retry_process(self)
+    def box_extrude_err_retry_process(self)
+    def extruder_extrude_err_retry_process(self)
+    def flush_err_retry_process(self)
+    def filament_err_retry_process(self, last_tnn=None, tnn=None)
+    def empty_print_retry_process(self)
+    def macro_err_retry_process(self)
+    def print_end_err_retry_process(self)
+    def macro_extrusion_all_materials_err_retry_process(self)
+    def print_end_move_to_cut_err_retry_process(self)
+    def Tnn_retry_process(self)
+    def error_clear(self)
+    def box_start_get_connect(self, eventtime)
+    def get_connect_state(self)
+    def cmd_first_power_on_preload(self, gcmd)
+    def box_connect_state_check(self)
+    def box_start_get_rfid_and_remain_len(self, eventtime)
+    def box_end(self)
+    def error_resume_process(self)
+    def cmd_modify_Tnn_map(self, gcmd)
+    def cmd_cut_state(self, gcmd)
+    def cmd_send_data(self, gcmd)
+    def cmd_communication_test(self, gcmd)
+    def cmd_modify_Tn_data(self, gcmd)
+    def cmd_modify_Tn_inner_data(self, gcmd)
+    def cmd_create_connect(self, gcmd)
+    def cmd_extrude_process(self, gcmd)
+    def cmd_extrude2_process(self, gcmd)
+    def cmd_get_version_sn(self, gcmd)
+    def cmd_get_hardware_status(self, gcmd)
+    def cmd_retrude_process(self, gcmd)
+    def cmd_ctrl_connection_motor_action(self, gcmd)
+    def cmd_get_filament_sensor_state(self, gcmd)
+    def cmd_set_box_mode(self, gcmd)
+    def cmd_get_buffer_state(self, gcmd)
+    def cmd_get_rfid(self, gcmd)
+    def cmd_get_remain_len(self, gcmd)
+    def cmd_get_box_state(self, gcmd)
+    def cmd_get_box_mode(self, gcmd)
+    def cmd_set_pre_loading(self, gcmd)
+    def cmd_measuring_wheel(self, gcmd)
+    def cmd_tighten_up_enable(self, gcmd)
+    def cmd_nozzle_clean(self, gcmd)
+    def cmd_move_to_safe_pos(self, gcmd)
+    def cmd_Tn_Extrude(self, gcmd)
+    def cmd_blow(self, gcmd)
+    def cmd_get_flush_len(self, gcmd)
+    def cmd_go_to_extrude_pos(self, gcmd)
+    def cmd_move_to_cut(self, gcmd)
+    def cmd_save_fan(self, gcmd)
+    def cmd_restore_fan(self, gcmd)
+    def cmd_box_end(self, gcmd)
+    def cmd_error_resume_process(self, gcmd)
+    def cmd_retrude_material_with_tnn(self, gcmd)
+    def cmd_generate_flush_array(self, gcmd)
+    def cmd_show_Tnn_data(self, gcmd)
+    def cmd_set_enable_auto_refill(self, gcmd)
+    def cmd_check_material_refill(self, gcmd)
+    def cmd_Tnn_retry_process(self, gcmd)
+    def cmd_error_clear(self, gcmd)
+    def cmd_box_start_print(self, gcmd)
+    def cmd_box_end_print(self, gcmd)
+    def cmd_box_enable_CFS_print(self, gcmd)
+    def cmd_extrusion_all_materials(self, gcmd)
+    def cmd_power_loss_restore(self, gcmd)
+    def cmd_update_same_material_list(self, gcmd)
+    def cmd_BOX_SET_CURRENT_BOX_IDLE_MODE(self, gcmd)
+    def dump_dry_state(self)
+    def load_dry_state(self)
+    def heart_process(self, eventtime)
+    def cmd_disable_heart_process(self, gcmd)
+    def cmd_enable_heart_process(self, gcmd)
+    def cmd_get_gcode_used_tnn(self, gcmd)
+    def test_error(self)
+    def cmd_make_error(self, gcmd)
+    def cmd_show_error(self, gcmd)
+    def cmd_show_flush_list(self, gcmd)
+    def cr_break_err_clear(self)
+    def cr_break_err_retry_process(self)
+    def cmd_CR_BOX_PRE_OPT_EXTRA(self, gcmd)
+    def cmd_CR_BOX_PRE_OPT(self, gcmd)
+    def cmd_CR_BOX_CUT(self, gcmd)
+    def cmd_CR_BOX_RETRUDE(self, gcmd)
+    def cmd_CR_BOX_EXTRUDE(self, gcmd)
+    def cmd_CR_BOX_WASTE(self, gcmd)
+    def cmd_CR_BOX_FLUSH(self, gcmd)
+    def cmd_CR_BOX_END_OPT(self, gcmd)
+    def cmd_CR_BOX_END_OPT_EXTRA(self, gcmd)
+    def cmd_BOX_SET_DRY_MODE(self, gcmd)
+    def cmd_BOX_GET_DRY_MODE(self, gcmd)
+    def cmd_BOX_SET_AUTO_DRY_MODE(self, gcmd)
+    def cmd_BOX_PAUSE_DRY(self, gcmd)
+    def cmd_CONTINUE_PAUSE_DRY(self, gcmd)
+    def cmd_BOX_SET_AUTO_HUMIDITY_MODE(self, gcmd)
