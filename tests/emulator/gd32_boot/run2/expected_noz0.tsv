@@ -1,0 +1,46 @@
+# Q1 for noz0, run 2: as expected_noz0.tsv (run 1, kept as written), with SysTick at HCLK/8 (nvic Divider 8)
+# and the app check sampled as its own state, crc; only the state patterns and noz0 C4c's window_end differ.
+C1_valid_silent	states	-	^window,(crc,)?app$
+C1_valid_silent	window_end	-	15.5..15.5
+C1_valid_silent	tx_none	host	-
+C1_valid_silent	tx_none	other	-
+C1_valid_silent	count	rcu r24	=0
+C1_valid_silent	count	rcu r00	>0
+C1_valid_silent	count	gpio? r08	=0
+C1_valid_silent	count	gpio? w*	>0
+C2_valid_u_host	states	-	^window,bl(,crc,bl)*$
+C2_valid_u_host	window_end	-	1.5..1.5
+C2_valid_u_host	tx_first	host	75
+C2_valid_u_host	version	-	pkg
+C2_valid_u_host	marker	-	kept
+C2b_valid_u_other	states	-	^window,bl$
+C2b_valid_u_other	window_end	-	1.5..1.5
+C2b_valid_u_other	tx_first	other	75
+C2b_valid_u_other	tx_none	host	-
+C3_erased	states	-	^window,(crc,)?forever,bl(,crc,bl)*$
+C3_erased	window_end	-	15.5..15.5
+C3_erased	tx_first	host	75
+C3_erased	version	-	zero
+C3_erased	marker	-	kept
+C4a_sp_zero_stale	states	-	^window,(crc,)?forever,bl(,crc,bl)*$
+C4a_sp_zero_stale	window_end	-	15.5..15.5
+C4a_sp_zero_stale	tx_first	host	75
+C4a_sp_zero_stale	version	-	zero
+C4a_sp_zero_stale	marker	-	kept
+C3_erased	count	rcu r24	=0
+C3_erased	count	rcu r00	>0
+C3_erased	count	gpio? r08	=0
+C3_erased	count	gpio? w*	>0
+C3_erased	log	bkp	=0
+C3_erased	log	fmc	>0
+C4b_reset_bad_fixed	states	-	^window,(crc,)?(bl|other)$
+C4b_reset_bad_fixed	window_end	-	15.5..15.5
+C4b_reset_bad_fixed	pc_last	-	080003a6|fffffffe
+C4b_reset_bad_fixed	tx_none	host	-
+C4c_reset_boot_fixed	states	-	^window(,crc,window)?,bl$
+C4c_reset_boot_fixed	window_end	-	15.5..20.5
+C4c_reset_boot_fixed	tx_first	host	75
+C4c_reset_boot_fixed	marker	-	cleared
+C4d_sp_zero_fixed	states	-	^window,(crc,)?(app|bl|other)(,.*)?$
+C4d_sp_zero_fixed	window_end	-	15.5..15.5
+C4d_sp_zero_fixed	tx_none	host	-

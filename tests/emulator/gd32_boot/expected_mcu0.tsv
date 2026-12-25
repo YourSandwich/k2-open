@@ -1,0 +1,46 @@
+# Q1 for mcu0, from the reading (notes/boards/mcu0_boot.md), written before any run.
+# case	check	arg	want. window_end: the first sample (every 0.5 s) outside the bounded wait.
+C1_valid_silent	states	-	^window,app$
+C1_valid_silent	window_end	-	16.5..16.5
+C1_valid_silent	tx_none	host	-
+C1_valid_silent	tx_none	other	-
+C1_valid_silent	count	rcu r24	=0
+C1_valid_silent	count	rcu r00	>0
+C1_valid_silent	count	gpio? r08	=0
+C1_valid_silent	count	gpio? w*	>0
+C2_valid_u_host	states	-	^window,bl$
+C2_valid_u_host	window_end	-	1.5..1.5
+C2_valid_u_host	tx_first	host	75
+C2_valid_u_host	version	-	pkg
+C2_valid_u_host	marker	-	kept
+C2b_valid_u_other	states	-	^window,bl$
+C2b_valid_u_other	window_end	-	1.5..1.5
+C2b_valid_u_other	tx_first	other	75
+C2b_valid_u_other	tx_none	host	-
+C3_erased	states	-	^window,forever,bl$
+C3_erased	window_end	-	16.5..16.5
+C3_erased	tx_first	host	75
+C3_erased	version	-	zero
+C3_erased	marker	-	kept
+C4a_sp_zero_stale	states	-	^window,forever,bl$
+C4a_sp_zero_stale	window_end	-	16.5..16.5
+C4a_sp_zero_stale	tx_first	host	75
+C4a_sp_zero_stale	version	-	zero
+C4a_sp_zero_stale	marker	-	kept
+C3_erased	count	rcu r24	=0
+C3_erased	count	rcu r00	>0
+C3_erased	count	gpio? r08	=0
+C3_erased	count	gpio? w*	>0
+C3_erased	log	bkp	=0
+C3_erased	log	fmc	>0
+C4b_reset_bad_fixed	states	-	^window,(bl|other)$
+C4b_reset_bad_fixed	window_end	-	16.5..16.5
+C4b_reset_bad_fixed	pc_last	-	080004cc|fffffffe
+C4b_reset_bad_fixed	tx_none	host	-
+C4c_reset_boot_fixed	states	-	^window,bl$
+C4c_reset_boot_fixed	window_end	-	20.5..20.5
+C4c_reset_boot_fixed	tx_first	host	75
+C4c_reset_boot_fixed	marker	-	cleared
+C4d_sp_zero_fixed	states	-	^window,(app|bl|other)(,.*)?$
+C4d_sp_zero_fixed	window_end	-	16.5..16.5
+C4d_sp_zero_fixed	tx_none	host	-
