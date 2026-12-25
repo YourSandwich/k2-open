@@ -1,0 +1,63 @@
+# programs/display_server/k1_horizontal_ui/ui_custom_print_opt_screen.c against stock display-server 1.1.8.0, 0x127440-0x128098.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_custom_print_opt_screen/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_custom_print_opt_screen.c
+func	0x127440	0x127470	lv_color_hex
+func	0x127470	0x1274d4	lv_obj_set_style_pad_all
+func	0x1274d4	0x1274f8	lv_layer_top
+func	0x1274f8	0x1275d8	ClosePrintOptions
+func	0x1275d8	0x127634	IsPrintOptionsShown
+func	0x127634	0x1276a0	ui_event_buttonPause
+func	0x1276a0	0x12770c	ui_event_buttonStop
+func	0x12770c	0x12774c	ui_event_printOptions
+func	0x12774c	0x128098	ShowPrintOptions
+extern	0x4f3ac	GetLanguage
+extern	0x111d40	HideSideBar
+extern	0x111da0	ShowSideBar
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1348	lv_obj_has_flag
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x12e3518	textStop
+extern	0x12e3a14	textPause
+extern	0x12e3a40	textProceed
+extern	0x12e4eb4	textPleaseChooseAnOption
+extern	0x1ab9cc8	printOptions
+extern	0x1ab9ccc	labelTitle
+extern	0x1ab9cd0	labelPause
+extern	0x1ab9cd4	labelStop
+extern	0x1ab9cdc	buttonPause
+extern	0x1ab9ce0	buttonStop
+extern	0x1ab9ce8	isPrinting
+extern	0x1ab9cec	whenPaused
+extern	0x1ab9cf0	whenStopped
+extern	0x2079600	lv_font25

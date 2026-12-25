@@ -1,0 +1,61 @@
+# programs/display_server/k1_horizontal_ui/ui_custom_file_entry.c against stock display-server 1.1.8.0, 0x11ff74-0x1211fc.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_custom_file_entry/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_custom_file_entry.c
+func	0x11ff74	0x11ffa4	lv_color_hex
+func	0x11ffa4	0x1206f4	FileEntryCreate
+func	0x1206f4	0x120754	FileEntryDelete
+func	0x120754	0x12086c	FileEntryClear
+func	0x12086c	0x120b28	FileEntrySetFile
+func	0x120b28	0x120c54	FileEntrySetFolder
+func	0x120c54	0x120c90	FileEntryGetName
+func	0x120c90	0x120ccc	FileEntryIsLocal
+func	0x120ccc	0x120d34	FileEntryGetId
+func	0x120d34	0x120e38	HideFileParts
+func	0x120e38	0x120eac	HideFolderParts
+func	0x120eac	0x120f8c	ShowFileParts
+func	0x120f8c	0x121000	ShowFolderParts
+func	0x121000	0x12108c	FileEntryCheck
+func	0x12108c	0x121118	FileEntryShowCheckbox
+func	0x121118	0x121180	FileEntryIsChecked
+func	0x121180	0x1211fc	FileEntryShow
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x1fea18	lv_img_cache_invalidate_src
+extern	0x262ba8	lv_mem_alloc
+extern	0x262bf0	lv_mem_free
+extern	0x263cac	lv_memset_00
+extern	0x274a20	lv_checkbox_create
+extern	0x274a5c	lv_checkbox_set_text
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0xca4d4c	ui_img_shared_96x96
+extern	0xcffda4	ui_img_FileEntry_64x50
+extern	0xff080c	ui_img_shared_22x22_1
+extern	0x11581d4	ui_img_shared_22x22_2
+extern	0x2079504	lv_font14
+extern	0x20795ec	lv_font18

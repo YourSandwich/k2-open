@@ -1,0 +1,19 @@
+# programs/display_server/k1_horizontal_ui/ui_comp.c against stock display-server 1.1.8.0, 0x11fe00-0x11ff74.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_comp/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_comp.c
+func	0x11fe00	0x11fe50	GetComponentChild
+func	0x11fe50	0x11fea4	AnswerChild
+func	0x11fea4	0x11fed4	FreeChildren
+func	0x11fed4	0x11ff74	CreateSwitchComponent
+extern	0x1d8848	lv_event_send
+extern	0x1d8a80	lv_event_get_param
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x262ba8	lv_mem_alloc
+extern	0x262bf0	lv_mem_free
+extern	0x2817bc	lv_switch_create
+extern	0x207a2f4	LV_EVENT_GET_COMP_CHILD
