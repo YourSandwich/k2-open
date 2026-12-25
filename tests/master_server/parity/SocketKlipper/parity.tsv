@@ -1,0 +1,19 @@
+# Static parity table of programs/master_server/Control/SocketKlipper.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/SocketKlipper/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/SocketKlipper.c
+func	0x51e4c	0x51e70	SocketKlipperIsConnected
+func	0x51e70	0x51f44	SocketKlipperClose
+func	0x51f44	0x52154	SocketKlipperCreate
+func	0x52154	0x52324	SocketKlipperRead
+func	0x52324	0x52448	SocketKlipperWrite
+func	0x52448	0x52498	SocketKlipperConnect
+func	0x52498	0x524f8	SocketKlipperDisconnect
+func	0x524f8	0x52578	SocketKlipperForwardDebug
+func	0x52578	0x52e48	SocketKlipperDebugThread
+func	0x52e48	0x52f04	SocketKlipperStartDebugThread
+extern	0x1a51dc	FileManagerGetDebugModePath
+extern	0x1a55fc	FileManagerGetTmpKlippyClientPath
+extern	0x1a5608	FileManagerGetTmpKlippyUdsPath
+extern	0x24d958	klipperConnected
+extern	0x464670	remoteDebugClientFds

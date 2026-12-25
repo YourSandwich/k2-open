@@ -1,0 +1,14 @@
+# Static parity table of programs/master_server/Control/SerialPort.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/SerialPort/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/SerialPort.c
+func	0xad708	0xadc14	SerialPortSetOpt
+func	0xadc14	0xadda0	SerialPortRead
+func	0xadda0	0xade70	SerialPortWrite
+func	0xade70	0xade94	SerialPortGetFd
+func	0xade94	0xae0fc	SerialPortOpen
+func	0xae0fc	0xae14c	SerialPortReopen
+func	0xae14c	0xae290	SerialPortNetlinkSocket
+func	0xae290	0xae444	SerialPortParseUevent
+func	0xae444	0xae4f8	SerialPortUsbListener
+extern	0x23f9d0	stderr
