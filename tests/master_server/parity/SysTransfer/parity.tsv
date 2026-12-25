@@ -1,0 +1,74 @@
+# programs/master_server/SysTransfer/SysTransfer.c against stock master-server 1.1.8.0, 0x11542c-0x117510.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/SysTransfer/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/SysTransfer/SysTransfer.c
+func	0x11542c	0x11548c	blobmsg_namelen
+func	0x11548c	0x1154d4	blobmsg_format_json_indent
+func	0x1154d4	0x1154f0	uloop_run
+func	0x1154f0	0x115520	ubus_add_uloop
+func	0x115520	0x115580	ubus_invoke
+func	0x115580	0x11560c	SysTransferOnTest
+func	0x11560c	0x115720	SysTransferDispatch
+func	0x115720	0x1157d4	SysTransferThread
+func	0x1157d4	0x1158c8	OnKeyboardState
+func	0x1158c8	0x1159bc	OnLaserState
+func	0x1159bc	0x115db0	OnUdiskState
+func	0x115db0	0x115f6c	OnEthernetState
+func	0x115f6c	0x11629c	OnCameraState
+func	0x11629c	0x11631c	KeyboardEvent
+func	0x11631c	0x116390	KeyboardReply
+func	0x116390	0x1164cc	SubscribeKeyboard
+func	0x1164cc	0x11654c	LaserEvent
+func	0x11654c	0x1165c0	LaserReply
+func	0x1165c0	0x1166fc	SubscribeLaser
+func	0x1166fc	0x11677c	UdiskEvent
+func	0x11677c	0x1167f0	UdiskReply
+func	0x1167f0	0x11692c	SubscribeUdisk
+func	0x11692c	0x1169ac	EthernetEvent
+func	0x1169ac	0x116a20	EthernetReply
+func	0x116a20	0x116b5c	SubscribeEthernet
+func	0x116b5c	0x116bdc	CameraEvent
+func	0x116bdc	0x116c50	CameraReply
+func	0x116c50	0x116d8c	SubscribeCamera
+func	0x116d8c	0x116e94	PeripheralThread
+func	0x116e94	0x117308	ListenSystemThread
+func	0x117308	0x117440	SysTransferInit
+func	0x117440	0x1174f4	SysTransferSend
+func	0x1174f4	0x117510	SysTransferExceptionHandleSemPost
+extern	0x2aba8	manager_test__unpack
+extern	0x2abe8	manager_test__free_unpacked
+extern	0x2c9bc	SaveFileIsInitDone
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x3b5b8	SaveFileGetCameraModel
+extern	0x3b730	SaveFileUpdateCamDetectConfig
+extern	0x3ed4c	ShareStateSetUdiskMounted
+extern	0x3ed9c	ShareStateSetEthernetPlugged
+extern	0x3ede0	ShareStateSetCameraIsExist
+extern	0x3ee38	ShareStateSetLaserIsExist
+extern	0x3ee7c	ShareStateSetScannerPlugged
+extern	0x3fe5c	ShareStateSetUdiskPath
+extern	0x40088	ShareStateSetScanFileProgress
+extern	0x4036c	ShareStateSetPeripheralReady
+extern	0x1a5194	FileManagerGetMntExUDISKPath
+extern	0x1a9c14	send_string__pack
+extern	0x204298	send_string__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x23f63c	sysTransferQueue
+extern	0x23f640	keyboardSubscriber
+extern	0x23f684	laserSubscriber
+extern	0x23f6c8	udiskSubscriber
+extern	0x23f70c	ethernetSubscriber
+extern	0x23f750	cameraSubscriber
+extern	0x4585a4	sysTransferHandle
+extern	0x4585ac	ubusContext
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle
