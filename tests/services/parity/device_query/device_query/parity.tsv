@@ -1,0 +1,23 @@
+# programs/services/device_query/device_query.c against stock device_query 1.1.8.0, 0x10890-0x10d64 and 0x10e54-0x10f6c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/device_query/device_query/parity.tsv
+stock	usr/bin/device_query	555af2db324c971428f438800ae26b67b7ae3a4f7da47b6c3a560c0bb2871533
+source	programs/services/device_query/device_query.c
+bss	0x22170
+func	0x10890	0x10d64	main
+func	0x10e54	0x10e9c	udisk_changed
+func	0x10ecc	0x10ed8	ethernet_status
+func	0x10ed8	0x10ee4	camera_status
+func	0x10ee4	0x10ef0	laser_status
+func	0x10ef0	0x10efc	usb_keyboard_status
+func	0x10efc	0x10f08	udisk_status
+func	0x10f4c	0x10f54	usb_keyboard_changed
+func	0x10f54	0x10f5c	laser_changed
+func	0x10f5c	0x10f64	camera_changed
+func	0x10f64	0x10f6c	ethernet_changed
+extern	0x22008	udisk_subscriber
+extern	0x2204c	ethernet_subscriber
+extern	0x22090	camera_subscriber
+extern	0x220d4	laser_subscriber
+extern	0x22118	usb_keyboard_subscriber
+extern	0x22160	stderr
+extern	0x22168	optarg

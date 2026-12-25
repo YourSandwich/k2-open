@@ -1,0 +1,29 @@
+# programs/services/device_manager/device_manager.c against stock device_manager 1.1.8.0, 0x10c90-0x1164c and 0x1173c-0x12bec.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/device_manager/device_manager/parity.tsv
+stock	usr/bin/device_manager	b0504c50f168ed8c8deae150a3ebfd793f4ddd94c904a157d428a2164c463d2f
+source	programs/services/device_manager/device_manager.c
+bss	0x241a0
+func	0x10c90	0x1164c	main
+func	0x1173c	0x11750	blob_len
+func	0x11750	0x11788	blobmsg_data
+func	0x11788	0x1179c	blobmsg_get_u32
+func	0x1179c	0x11834	check_wipe_all
+func	0x11834	0x118c4	check_factory_stress_test
+func	0x118c4	0x11960	check_pcba_test
+func	0x11960	0x119e4	check_machine_test
+func	0x119e4	0x11a84	signal_handler
+func	0x11a84	0x11aa8	blobmsg_format_json.constprop.2
+func	0x11aa8	0x11adc	blobmsg_add_u32.constprop.5
+func	0x11adc	0x11bcc	usb_keyboard_status
+func	0x11bcc	0x11cbc	laser_status
+func	0x11cbc	0x11dac	ethernet_status
+func	0x11dac	0x11f74	usb_keyboard_set_state
+func	0x11f74	0x1213c	laser_set_state
+func	0x1213c	0x12304	ethernet_set_state
+func	0x12304	0x1244c	pack_camera_status.constprop.0
+func	0x1244c	0x12518	camera_status
+func	0x12518	0x126e0	camera_set_state
+func	0x126e0	0x12884	pack_udisk_status.constprop.1
+func	0x12884	0x12950	udisk_status
+func	0x12950	0x12bec	udisk_set_state
+extern	0x24198	optarg

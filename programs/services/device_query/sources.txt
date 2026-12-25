@@ -1,0 +1,10 @@
+# What stock linked device_query from, in its order; programs/services/build.sh reads this list. A name with .so is a library of the stock image.
+programs/services/device_query/device_query.c
+lib/librt.so.1
+lib/libpthread.so.0
+lib/libubox.so.20210516
+lib/libubus.so.20210630
+lib/libblobmsg_json.so.20210516
+usr/lib/libjson-c.so.5
+usr/lib/libCrLog.so
+lib/libc.so.6

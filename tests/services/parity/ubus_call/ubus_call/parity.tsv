@@ -1,0 +1,11 @@
+# programs/services/ubus_call/ubus_call.c against stock ubus_call 1.1.8.0, 0x10860-0x10a9c and 0x10b8c-0x10c08.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/ubus_call/ubus_call/parity.tsv
+stock	usr/bin/ubus_call	3fc6ca494f3a6bfdb2bb7ce4f6192f1b843708cfaaaeff9cb08182d4b752c730
+source	programs/services/ubus_call/ubus_call.c
+bss	0x21020
+func	0x10860	0x10a9c	main
+func	0x10b8c	0x10bb8	usage
+func	0x10bb8	0x10c08	receive_call_result_data
+extern	0x21008	optind
+extern	0x21010	stderr
+extern	0x21018	optarg
