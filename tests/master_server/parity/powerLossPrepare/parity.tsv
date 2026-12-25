@@ -1,0 +1,16 @@
+# programs/master_server/Control/powerLossPrepare.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/powerLossPrepare/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/powerLossPrepare.cpp
+func	0x12c230	0x12c3f0	SplitText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)
+func	0x12c3f0	0x12c518	SlotName(int)
+func	0x12c518	0x12c6c8	SlotsOfColors(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x12c6c8	0x12c9f0	PowerLossColorsInList(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x12c9f0	0x12cabc	PowerLossColorsOfFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x12cabc	0x12cc60	PowerLossGetSlotMap(json_object**, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x12cc60	0x12d0f4	PowerLossSlotHasRfid(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x12d0f4	0x12d3c8	PowerLossBoxIsConnected(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x12d3c8	0x12da28	PowerLossCheckMaterials
+func	0x12da28	0x12da8c	__static_initialization_and_destruction_0(int, int)
+extern	0x23f004	__dso_handle
+extern	0x4585fc	std::__ioinit
