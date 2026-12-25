@@ -1,0 +1,5 @@
+unit	variant	ours	stock	prototype	name	registers	object_sum
+fn_0b288	23	0xb3c4	0xb3c6	src/ctrl.h:40	construct	1	2a66686c563b005b934b486b67789d6cbad44e6282169afce1a4148433a6d878
+fn_0b288	22	0xb40a	0xb40a	src/ctrl.h:40	construct	1	34ed47722e966c7d0e36a7871a6885ae6145784cc5069c7697d407cd8cc76d64
+fn_0b288	23	0xb5d8	0xb5da	include/string.h:31	memcpy	3	2a66686c563b005b934b486b67789d6cbad44e6282169afce1a4148433a6d878
+fn_0b288	22	0xb602	0xb608	include/string.h:31	memcpy	3	34ed47722e966c7d0e36a7871a6885ae6145784cc5069c7697d407cd8cc76d64
