@@ -1,0 +1,115 @@
+# EMdetection/em_detection.cpp against stock EMdetection 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/EMdetection.em_detection.tsv
+# 0x1fe80: comes from the image, its published source has no licence and nothing calls it
+# 0x1feb4: comes from the image, its published source has no licence and nothing calls it
+# 0x1ff00: comes from the image, its published source has no licence and nothing calls it
+# 0x1ff4c: comes from the image, its published source has no licence and nothing calls it
+# 0x33220: comes from the image, its published source has no licence and nothing calls it
+# 0x332c8: comes from the image, its published source has no licence and nothing calls it
+# 0x33374: comes from the image, its published source has no licence and nothing calls it
+# 0x333bc: comes from the image, its published source has no licence and nothing calls it
+# 0x333e0: comes from the image, its published source has no licence and nothing calls it
+# 0x33414: comes from the image, its published source has no licence and nothing calls it
+# 0x33448: comes from the image, its published source has no licence and nothing calls it
+# 0x33580: comes from the image, its published source has no licence and nothing calls it
+# 0x33888: comes from the image, its published source has no licence and nothing calls it
+# 0x33998: comes from the image, its published source has no licence and nothing calls it
+# 0x33a68: comes from the image, its published source has no licence and nothing calls it
+# 0x33cfc: comes from the image, its published source has no licence and nothing calls it
+# 0x34464: comes from the image, its published source has no licence and nothing calls it
+# 0x34af0: comes from the image, its published source has no licence and nothing calls it
+# 0x34c74: comes from the image, its published source has no licence and nothing calls it
+# 0x34cf0: comes from the image, its published source has no licence and nothing calls it
+# 0x34d54: comes from the image, its published source has no licence and nothing calls it
+# 0x34dc8: comes from the image, its published source has no licence and nothing calls it
+# 0x34df0: comes from the image, its published source has no licence and nothing calls it
+# 0x34e18: comes from the image, its published source has no licence and nothing calls it
+# 0x350e0: comes from the image, its published source has no licence and nothing calls it
+stock	usr/bin/EMdetection	62e71992e0ec979b040391e4468077d418595e02f4d2e5f990eca6f3f79b2d2b
+source	programs/ai/EMdetection/em_detection.cpp
+bss	0x4f0d8
+func	0x14790	0x14838	cv::operator<<(std::basic_ostream<char, std::char_traits<char> >&, cv::Ptr<cv::Formatted>)
+func	0x14838	0x148cc	gauss_weights(std::vector<double, std::allocator<double> >&, int)
+func	0x148cc	0x14948	line_y(float, float, float, float, float)
+func	0x14948	0x14b34	entropy(cv::Mat, int)
+func	0x14b34	0x14dd8	entropy_threshold(cv::Mat&)
+func	0x14dd8	0x15678	kmeans_demo(cv::Mat&, cv::Mat&)
+func	0x15678	0x15930	read_files(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x15930	0x15b80	mask_corners(cv::Mat&, int)
+func	0x15b80	0x15c8c	mask_points(std::vector<cv::Point_<int>, std::allocator<cv::Point_<int> > > const&, cv::Mat&)
+func	0x15c8c	0x160fc	cut_images(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&, std::vector<std::vector<cv::Mat, std::allocator<cv::Mat> >, std::allocator<std::vector<cv::Mat, std::allocator<cv::Mat> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x160fc	0x1646c	remove_highlights(cv::Mat&, cv::Mat&)
+func	0x1646c	0x1662c	line_points(cv::Vec<int, 4>&, int, std::vector<cv::Point_<float>, std::allocator<cv::Point_<float> > >&)
+func	0x1662c	0x166c8	line_distance(double, double, double, double, double)
+func	0x166c8	0x16bc4	fit_line(std::vector<cv::Point_<float>, std::allocator<cv::Point_<float> > >&, double, cv::Mat&, cv::Vec<float, 4>&)
+func	0x16bc4	0x16df4	on_change(int, void*)
+func	0x16df4	0x16f88	line_scan(cv::Mat&, cv::Mat&, std::vector<cv::Vec<float, 4>, std::allocator<cv::Vec<float, 4> > >&, std::vector<double, std::allocator<double> >&)
+func	0x16f88	0x17424	find_upright_lines(cv::Mat&, cv::Mat&, std::vector<cv::Vec<float, 4>, std::allocator<cv::Vec<float, 4> > >&, std::vector<double, std::allocator<double> >&)
+func	0x17424	0x179c0	find_edge_lines(cv::Mat&, cv::Mat&, std::vector<cv::Vec<float, 4>, std::allocator<cv::Vec<float, 4> > >&, std::vector<double, std::allocator<double> >&, bool)
+func	0x179c0	0x17b50	integrate(cv::Mat&, double, double, double, std::vector<double, std::allocator<double> >&, std::vector<double, std::allocator<double> >&)
+func	0x17b50	0x17ca8	differences(std::vector<double, std::allocator<double> >&, int, std::vector<double, std::allocator<double> >&)
+func	0x17ca8	0x18030	find_edge(cv::Mat&, double&, bool)
+func	0x18030	0x18208	draw_upright_lines(std::vector<std::vector<cv::Mat, std::allocator<cv::Mat> >, std::allocator<std::vector<cv::Mat, std::allocator<cv::Mat> > > >&, std::vector<std::vector<cv::Mat, std::allocator<cv::Mat> >, std::allocator<std::vector<cv::Mat, std::allocator<cv::Mat> > > >&)
+func	0x18208	0x18648	match_images(std::vector<std::vector<cv::Mat, std::allocator<cv::Mat> >, std::allocator<std::vector<cv::Mat, std::allocator<cv::Mat> > > >&, cv::Mat&, std::vector<std::vector<cv::Point_<float>, std::allocator<cv::Point_<float> > >, std::allocator<std::vector<cv::Point_<float>, std::allocator<cv::Point_<float> > > > >&)
+func	0x18648	0x188d0	replace_outlier(double&, double&, double&)
+func	0x188d0	0x1890c	mean(double, double)
+func	0x1890c	0x18954	mean(double, double, double)
+func	0x18954	0x18b28	join_values(double, double, double, double)
+func	0x18b28	0x18d30	nearest_value(std::vector<double, std::allocator<double> > const&, double, double)
+func	0x18d30	0x190c0	nearest_whole(double, std::vector<double, std::allocator<double> > const&, double)
+func	0x190c0	0x19e30	material_limits(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&, double&, double&, double&)
+func	0x19e30	0x1a9e0	adjust_value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double&, double, std::vector<double, std::allocator<double> >)
+func	0x1a9e0	0x1f6a0	main
+func	0x1f6a0	0x1f71c	cv::Point_<float> cv::operator-<float>(cv::Point_<float> const&, cv::Point_<float> const&)
+func	0x1f71c	0x1f77c	cv::Vec<float, 2> cv::operator/<float, 2>(cv::Vec<float, 2> const&, float)
+func	0x1f77c	0x1f83c	std::basic_ostream<char, std::char_traits<char> >& cv::operator<< <float, 4>(std::basic_ostream<char, std::char_traits<char> >&, cv::Vec<float, 4> const&)
+func	0x1f83c	0x1f924	std::basic_ostream<char, std::char_traits<char> >& cv::operator<< <float>(std::basic_ostream<char, std::char_traits<char> >&, std::vector<cv::Point_<float>, std::allocator<cv::Point_<float> > > const&)
+func	0x1f924	0x1f94c	float cv::saturate_cast<float>(float)
+func	0x1f94c	0x1fd28	__static_initialization_and_destruction_0(int, int)
+func	0x1fd28	0x1fd40	_GLOBAL__sub_I_threshold1
+func	0x1fe80	0x1feb4	__gthread_active_p()
+func	0x1feb4	0x1ff00	__gnu_cxx::__exchange_and_add(int volatile*, int)
+func	0x1ff00	0x1ff4c	__gnu_cxx::__exchange_and_add_single(int*, int)
+func	0x1ff4c	0x1ffb4	__gnu_cxx::__exchange_and_add_dispatch(int*, int)
+func	0x20034	0x2006c	cvRound(float)
+func	0x2006c	0x20094	int cv::saturate_cast<int>(float)
+extern	0x3aa18	vtable for cvflann::anyimpl::small_any_policy<unsigned int>
+extern	0x3aa4c	vtable for cvflann::anyimpl::typed_base_any_policy<unsigned int>
+extern	0x3aa80	vtable for cvflann::anyimpl::small_any_policy<bool>
+extern	0x3aab4	vtable for cvflann::anyimpl::typed_base_any_policy<bool>
+extern	0x3aae8	vtable for cvflann::anyimpl::small_any_policy<float>
+extern	0x3ab1c	vtable for cvflann::anyimpl::typed_base_any_policy<float>
+extern	0x3ab50	vtable for cvflann::anyimpl::small_any_policy<int>
+extern	0x3ab84	vtable for cvflann::anyimpl::typed_base_any_policy<int>
+extern	0x3abb8	vtable for cvflann::anyimpl::small_any_policy<char const*>
+extern	0x3abec	vtable for cvflann::anyimpl::typed_base_any_policy<char const*>
+extern	0x3ac20	vtable for cvflann::anyimpl::big_any_policy<cvflann::anyimpl::empty_any>
+extern	0x3ac54	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::anyimpl::empty_any>
+extern	0x3ac88	vtable for cvflann::anyimpl::big_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0x3acbc	vtable for cvflann::anyimpl::typed_base_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0x3acf0	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_algorithm_t>
+extern	0x3ad24	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_algorithm_t>
+extern	0x3ad58	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_centers_init_t>
+extern	0x3ad8c	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_centers_init_t>
+extern	0x3adc0	vtable for cvflann::anyimpl::base_any_policy
+extern	0x4f004	__dso_handle
+extern	0x4f00c	threshold1
+extern	0x4f010	threshold2
+extern	0x4f014	aperture_size
+extern	0x4f01c	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x4f020	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x4f024	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x4f028	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x4f02c	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x4f030	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x4f034	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x4f038	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x4f03c	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x504dc	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x504e0	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x504e4	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x504e8	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x504ec	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x504f0	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x504f4	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x504f8	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x504fc	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy

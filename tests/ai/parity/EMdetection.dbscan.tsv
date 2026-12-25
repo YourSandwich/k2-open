@@ -1,0 +1,49 @@
+# EMdetection/dbscan.cpp against stock EMdetection 1.1.8.0. Run: python3 -I tests/master_server/static_parity.py tests/ai/parity/EMdetection.dbscan.tsv
+stock	usr/bin/EMdetection	62e71992e0ec979b040391e4468077d418595e02f4d2e5f990eca6f3f79b2d2b
+source	programs/ai/EMdetection/dbscan.cpp
+bss	0x50500
+func	0x2f7a0	0x2f864	DBSCAN::DBSCAN(unsigned int, float, std::vector<ClusterPoint, std::allocator<ClusterPoint> >&)
+func	0x2f864	0x2fb84	DBSCAN::calculateCenters(int, std::vector<ClusterPoint, std::allocator<ClusterPoint> >&, std::vector<ClusterPoint, std::allocator<ClusterPoint> >&)
+func	0x2fb84	0x2fd1c	DBSCAN::run(std::vector<ClusterPoint, std::allocator<ClusterPoint> >&, std::vector<ClusterPoint, std::allocator<ClusterPoint> >&)
+func	0x2fd1c	0x30154	DBSCAN::expandCluster(ClusterPoint, int)
+func	0x30154	0x30250	DBSCAN::calculateCluster(ClusterPoint)
+func	0x30250	0x30518	__static_initialization_and_destruction_0(int, int)
+func	0x30518	0x30530	_GLOBAL__sub_I__ZN6DBSCANC2EjfRSt6vectorI12ClusterPointSaIS1_EE
+extern	0x3aa18	vtable for cvflann::anyimpl::small_any_policy<unsigned int>
+extern	0x3aa4c	vtable for cvflann::anyimpl::typed_base_any_policy<unsigned int>
+extern	0x3aa80	vtable for cvflann::anyimpl::small_any_policy<bool>
+extern	0x3aab4	vtable for cvflann::anyimpl::typed_base_any_policy<bool>
+extern	0x3aae8	vtable for cvflann::anyimpl::small_any_policy<float>
+extern	0x3ab1c	vtable for cvflann::anyimpl::typed_base_any_policy<float>
+extern	0x3ab50	vtable for cvflann::anyimpl::small_any_policy<int>
+extern	0x3ab84	vtable for cvflann::anyimpl::typed_base_any_policy<int>
+extern	0x3abb8	vtable for cvflann::anyimpl::small_any_policy<char const*>
+extern	0x3abec	vtable for cvflann::anyimpl::typed_base_any_policy<char const*>
+extern	0x3ac20	vtable for cvflann::anyimpl::big_any_policy<cvflann::anyimpl::empty_any>
+extern	0x3ac54	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::anyimpl::empty_any>
+extern	0x3ac88	vtable for cvflann::anyimpl::big_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0x3acbc	vtable for cvflann::anyimpl::typed_base_any_policy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >
+extern	0x3acf0	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_algorithm_t>
+extern	0x3ad24	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_algorithm_t>
+extern	0x3ad58	vtable for cvflann::anyimpl::big_any_policy<cvflann::flann_centers_init_t>
+extern	0x3ad8c	vtable for cvflann::anyimpl::typed_base_any_policy<cvflann::flann_centers_init_t>
+extern	0x3adc0	vtable for cvflann::anyimpl::base_any_policy
+extern	0x4f004	__dso_handle
+extern	0x4f01c	cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x4f020	cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x4f024	cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x4f028	cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x4f02c	cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x4f030	cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x4f034	cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x4f038	cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x4f03c	cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
+extern	0x504dc	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::anyimpl::empty_any>::policy
+extern	0x504e0	guard variable for cvflann::anyimpl::SinglePolicy<char const*>::policy
+extern	0x504e4	guard variable for cvflann::anyimpl::SinglePolicy<int>::policy
+extern	0x504e8	guard variable for cvflann::anyimpl::SinglePolicy<float>::policy
+extern	0x504ec	guard variable for cvflann::anyimpl::SinglePolicy<bool>::policy
+extern	0x504f0	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_algorithm_t>::policy
+extern	0x504f4	guard variable for cvflann::anyimpl::SinglePolicy<cvflann::flann_centers_init_t>::policy
+extern	0x504f8	guard variable for cvflann::anyimpl::SinglePolicy<unsigned int>::policy
+extern	0x504fc	guard variable for cvflann::anyimpl::SinglePolicy<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::policy
