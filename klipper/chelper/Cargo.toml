@@ -1,0 +1,20 @@
+[package]
+name = "chelper"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[features]
+default = ["serial_485_queue", "msgblock_485", "filament_change"]
+serial_485_queue = []
+msgblock_485 = []
+filament_change = []
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"

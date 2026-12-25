@@ -1,0 +1,6 @@
+[build]
+target = "armv7-unknown-linux-gnueabihf"
+
+[target.armv7-unknown-linux-gnueabihf]
+# no unwind tables: panic=abort, and their personality routine would add libgcc_s
+rustflags = ["-C", "target-cpu=cortex-a7", "-C", "force-unwind-tables=no"]
