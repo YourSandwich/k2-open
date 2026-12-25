@@ -1,0 +1,16 @@
+# programs/camera/common/ai_image.c against stock cam_sub_app 1.1.8.0, 0x14e28-0x15880.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_sub_app/ai_image.tsv
+stock	usr/bin/cam_sub_app	9e533b2c2c35433263223620a65f6d1b5e7e318ffa9016de2f4b8ba9d67376de
+source	programs/camera/common/ai_image.c
+bss	0x278c0
+func	0x14e28	0x14e74	ai_get_main_filename
+func	0x14e74	0x14f24	ai_set_main_filename
+func	0x14f24	0x1500c	save_ai_image_pid
+func	0x1500c	0x151c0	init_ai_image_file
+func	0x151c0	0x15208	uninit_ai_image_file
+func	0x15208	0x15320	write_ai_image_file
+func	0x15320	0x154cc	init_ai_image_group
+func	0x154cc	0x154f0	uninit_ai_image_group
+func	0x154f0	0x15560	is_group_image
+func	0x15560	0x156cc	next_group_number
+func	0x156cc	0x15880	write_ai_image_group

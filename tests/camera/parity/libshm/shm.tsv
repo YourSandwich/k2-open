@@ -1,0 +1,13 @@
+# programs/camera/libshm/shm.c against stock libshm.so 1.1.8.0, 0xaf4-0x11cc.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libshm/shm.tsv
+stock	usr/lib/libshm.so	6336da8bb861c951358aac31320760db54926fde7c1e2356327b67b20ace66b8
+source	programs/camera/libshm/shm.c
+func	0xaf4	0xc28	shm_alloc
+func	0xc28	0xc84	shm_release
+func	0xc84	0xce4	sem_alloc
+func	0xce4	0xd38	sem_release
+func	0xd38	0xef0	ipc_shm_alloc
+func	0xef0	0xf5c	ipc_shm_release
+func	0xf5c	0xfbc	ipc_shm_release_part
+func	0xfbc	0x10c4	ipc_write_data
+func	0x10c4	0x11cc	ipc_read_data

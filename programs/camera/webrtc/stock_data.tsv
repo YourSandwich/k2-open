@@ -1,0 +1,7 @@
+# What the build takes out of the user's own image, never written here: see tests/display_server/stock_data.py.
+stock	usr/bin/webrtc	a02da3803e58a15fa45641b892c718aac081149a4c45e8a2e9dec4f7beac6011
+secret	0x2a620	SIGNALING_HOST_0
+secret	0x2a63c	SIGNALING_HOST_1
+secret	0x2a654	SIGNALING_HOST_2
+secret	0x2a66c	SIGNALING_HOST_3
+secret	0x2a688	SIGNALING_HOST_4

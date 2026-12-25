@@ -1,0 +1,11 @@
+# programs/camera/common/local_socket.c against stock webrtc 1.1.8.0, 0x19e7c-0x1b120. Run: python3 -I
+# tests/master_server/static_parity.py tests/camera/parity/webrtc/local_socket.tsv
+stock	usr/bin/webrtc	a02da3803e58a15fa45641b892c718aac081149a4c45e8a2e9dec4f7beac6011
+source	programs/camera/common/local_socket.c
+func	0x19e7c	0x1a424	local_socket_server_create
+func	0x1a424	0x1a768	local_socket_server_thread
+func	0x1a768	0x1aa60	local_socket_server_init
+func	0x1aa60	0x1ad00	local_socket_server_uninit
+func	0x1ad00	0x1afec	local_socket_client_connect
+func	0x1afec	0x1b120	local_socket_client_uninit
+bss	0x41460

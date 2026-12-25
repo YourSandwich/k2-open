@@ -1,0 +1,11 @@
+# programs/camera/common/local_socket.c against stock cam_app 1.1.8.0, 0x198f4-0x1ab98.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/cam_app/local_socket.tsv
+stock	usr/bin/cam_app	28273d14f09014116165984392123920703ebe42bfd9caaa44918c8be7b7203d
+source	programs/camera/common/local_socket.c
+bss	0x2d8d0
+func	0x198f4	0x19e9c	local_socket_server_create
+func	0x19e9c	0x1a1e0	local_socket_server_thread
+func	0x1a1e0	0x1a4d8	local_socket_server_init
+func	0x1a4d8	0x1a778	local_socket_server_uninit
+func	0x1a778	0x1aa64	local_socket_client_connect
+func	0x1aa64	0x1ab98	local_socket_client_uninit

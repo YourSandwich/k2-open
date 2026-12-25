@@ -1,0 +1,16 @@
+# programs/camera/common/ai_image.c against stock ai_capture 1.1.8.0, 0x12d0c-0x13764.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/ai_capture/ai_image.tsv
+stock	usr/bin/ai_capture	96b0e8f2baca82442ec5ba207c9e4ccb1052fb677a7d37e45b37e29b92134bfd
+source	programs/camera/common/ai_image.c
+bss	0x2900c
+func	0x12d0c	0x12d58	ai_get_main_filename
+func	0x12d58	0x12e08	ai_set_main_filename
+func	0x12e08	0x12ef0	save_ai_image_pid
+func	0x12ef0	0x130a4	init_ai_image_file
+func	0x130a4	0x130ec	uninit_ai_image_file
+func	0x130ec	0x13204	write_ai_image_file
+func	0x13204	0x133b0	init_ai_image_group
+func	0x133b0	0x133d4	uninit_ai_image_group
+func	0x133d4	0x13444	is_group_image
+func	0x13444	0x135b0	next_group_number
+func	0x135b0	0x13764	write_ai_image_group

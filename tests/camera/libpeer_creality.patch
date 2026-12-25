@@ -1,0 +1,1498 @@
+libpeer is (c) sepfy, under the MIT licence, whose text stands in programs/camera/webrtc/LICENSE.libpeer; this patch is under it too.
+Creality's changes to libpeer 7fe2806 of 2022-05-07 as webrtc 1.1.8.0 links it (0x1b120-0x25700), as read out of the program: clients that
+come and go, a relay server, two more ways of signalling, keys made ahead. A "#line" gives a log line the number it has in Creality's file.
+programs/camera/headers.sh applies it, without the address of libpeer's own server, which Creality took out.
+The linker puts dtls_keys and dtls_keys_mutex in the order of a hash of their names: other names may swap their places.
+--- a/examples/video_on_demand/h264_packetizer.h
++++ b/examples/video_on_demand/h264_packetizer.h
+@@ -8,6 +8,10 @@
+ 
+ #include "peer_connection.h"
+ 
++#ifdef __cplusplus
++extern "C" {
++#endif
++
+ typedef struct H264Packetizer H264Packetizer;
+ 
+ H264Packetizer* h264_packetizer_create(PeerConnection *pc);
+@@ -16,4 +20,8 @@
+ 
+ void h264_packetizer_send(H264Packetizer *h264_packetizer, uint8_t *buf, size_t size, unsigned long timestamp);
+ 
++#ifdef __cplusplus
++}
++#endif
++
+ #endif // H264_PACKETIZER_H_
+--- a/examples/video_on_demand/index_html.h
++++ b/examples/video_on_demand/index_html.h
+@@ -28,7 +28,7 @@
+             } \n \
+           } \n \
+         }; \n \
+-        xhttp.open('POST', '/call/demo'); \n \
++        xhttp.open('POST', '/call/webrtc_local'); \n \
+         xhttp.setRequestHeader('Content-Type', 'plain/text'); \n \
+         xhttp.send(btoa(JSON.stringify({'type': 'offer', 'sdp': sdp}))); \n \
+       } \n \
+--- a/src/dtls_transport.c
++++ b/src/dtls_transport.c
+@@ -1,4 +1,6 @@
+ #include <glib.h>
++#include <pthread.h>
++#include <unistd.h>
+ 
+ #include "utils.h"
+ #include "dtls_transport.h"
+@@ -25,8 +27,23 @@
+ 
+   gboolean handshake_done;
+   gboolean srtp_init_done;
++  int handshake_started; /* 2 when it was asked for again */
+ };
+ 
++typedef struct DtlsKey {
++
++  X509 *certificate;
++  EVP_PKEY *private_key;
++
++} DtlsKey;
++
++#define KEYS 5
++
++/* Making a key takes seconds: a thread keeps some ready. used are those whose key a connection has taken. */
++static GSList *ready, *used;
++GMutex dtls_keys_mutex;
++DtlsKey dtls_keys[KEYS];
++
+ 
+ int cb_dtls_verify(int preverify_ok, X509_STORE_CTX *ctx) {
+ 
+@@ -44,7 +61,79 @@
+   return dtls_selfsigned_certs_ok ? 1 : (err == X509_V_OK);
+ }
+ 
+-void generate_self_certificate(DtlsTransport *dtls_transport) {
++void generate_self_certificate(DtlsKey *key);
++
++void *keep_keys_ready(void *unused) {
++
++  (void)unused;
++  pthread_detach(pthread_self());
++  for(int i = 0; i < KEYS; i++) {
++    generate_self_certificate(&dtls_keys[i]);
++    g_mutex_lock(&dtls_keys_mutex);
++    ready = g_slist_append(ready, &dtls_keys[i]);
++    g_mutex_unlock(&dtls_keys_mutex);
++  }
++
++  while(1) {
++    DtlsKey *key = NULL;
++    g_mutex_lock(&dtls_keys_mutex);
++    if(g_slist_length(used) > 0) {
++#line 62
++      LOG_DEBUG("nullkey:%d,preparedkey:%d ", g_slist_length(used), g_slist_length(ready));
++
++      key = g_slist_nth(used, 0)->data;
++      LOG_DEBUG("nullkey remove:%x ", key);
++      used = g_slist_remove(used, key);
++    }
++    g_mutex_unlock(&dtls_keys_mutex);
++    if(key) {
++      generate_self_certificate(key);
++      g_mutex_lock(&dtls_keys_mutex);
++      ready = g_slist_append(ready, key);
++      g_mutex_unlock(&dtls_keys_mutex);
++    }
++    sleep(10);
++  }
++  return NULL;
++}
++
++void setDtlsTransportKey(DtlsTransport *dtls_transport) {
++
++  if(dtls_transport == NULL)
++    return;
++
++  g_mutex_lock(&dtls_keys_mutex);
++#line 89
++  LOG_DEBUG("setDtlsTransportKey preparedkey:%d ", g_slist_length(ready));
++  if(g_slist_length(ready) > 0) {
++    DtlsKey *key = g_slist_nth(ready, 0)->data;
++    ready = g_slist_remove(ready, key);
++    dtls_transport->private_key = key->private_key;
++    dtls_transport->certificate = key->certificate;
++
++#line 97
++    LOG_DEBUG("nullList add:%x ", key);
++    used = g_slist_append(used, key);
++    g_mutex_unlock(&dtls_keys_mutex);
++  }
++  else {
++    g_mutex_unlock(&dtls_keys_mutex);
++    DtlsKey key;
++    generate_self_certificate(&key);
++    dtls_transport->private_key = key.private_key;
++    dtls_transport->certificate = key.certificate;
++  }
++}
++
++void dtls_transport_prepare_keys(void) {
++
++  pthread_t thread;
++  memset(dtls_keys, 0, sizeof(dtls_keys));
++  pthread_create(&thread, NULL, keep_keys_ready, NULL);
++}
++
++#line 132
++void generate_self_certificate(DtlsKey *key) {
+ 
+   const int num_bits = 2048;
+   BIGNUM *bne = NULL;
+@@ -52,8 +141,8 @@
+   X509_NAME *cert_name = NULL;
+   EC_KEY *ecc_key = NULL;
+ 
+-  dtls_transport->private_key = EVP_PKEY_new();
+-  if(dtls_transport->private_key == NULL) {
++  key->private_key = EVP_PKEY_new();
++  if(key->private_key == NULL) {
+     LOG_ERROR();
+   }
+   bne = BN_new();
+@@ -74,39 +163,39 @@
+     LOG_ERROR();
+   }
+ 
+-  if(!EVP_PKEY_assign_RSA(dtls_transport->private_key, rsa_key)) {
++  if(!EVP_PKEY_assign_RSA(key->private_key, rsa_key)) {
+     LOG_ERROR();
+   }
+ 
+   rsa_key = NULL;
+ 
+-  dtls_transport->certificate = X509_new();
+-  if(!dtls_transport->certificate) {
++  key->certificate = X509_new();
++  if(!key->certificate) {
+     LOG_ERROR();
+   }
+ 
+-  X509_set_version(dtls_transport->certificate, 2);
++  X509_set_version(key->certificate, 2);
+ 
+ 
+-  X509_gmtime_adj(X509_get_notBefore(dtls_transport->certificate), -1 * 60*60*24*365);  /* -1 year */
+-  X509_gmtime_adj(X509_get_notAfter(dtls_transport->certificate), 60*60*24*365);  /* 1 year */
++  X509_gmtime_adj(X509_get_notBefore(key->certificate), -1 * 60*60*24*365);  /* -1 year */
++  X509_gmtime_adj(X509_get_notAfter(key->certificate), 60*60*24*365);  /* 1 year */
+ 
+-  if(!X509_set_pubkey(dtls_transport->certificate, dtls_transport->private_key)) {
++  if(!X509_set_pubkey(key->certificate, key->private_key)) {
+     LOG_ERROR();
+   }
+ 
+-  cert_name = X509_get_subject_name(dtls_transport->certificate);
++  cert_name = X509_get_subject_name(key->certificate);
+   if(!cert_name) {
+     LOG_ERROR();
+   }
+   X509_NAME_add_entry_by_txt(cert_name, "O", MBSTRING_ASC, (const unsigned char*)"Test", -1, -1, 0);
+   X509_NAME_add_entry_by_txt(cert_name, "CN", MBSTRING_ASC, (const unsigned char*)"Test", -1, -1, 0);
+ 
+-  if(!X509_set_issuer_name(dtls_transport->certificate, cert_name)) {
++  if(!X509_set_issuer_name(key->certificate, cert_name)) {
+     LOG_ERROR();
+   }
+ 
+-  if(!X509_sign(dtls_transport->certificate, dtls_transport->private_key, EVP_sha1())) {
++  if(!X509_sign(key->certificate, key->private_key, EVP_sha1())) {
+     LOG_ERROR();
+   }
+ 
+@@ -122,7 +211,7 @@
+ 
+   SSL_CTX_set_tlsext_use_srtp(dtls_transport->ssl_ctx, "SRTP_AES128_CM_SHA1_80");
+ 
+-  generate_self_certificate(dtls_transport);
++  setDtlsTransportKey(dtls_transport);
+   if(!SSL_CTX_use_certificate(dtls_transport->ssl_ctx, dtls_transport->certificate)) {
+     LOG_ERROR("use certificate failed");
+     return -1;
+@@ -173,10 +262,9 @@
+ 
+   dtls_transport->handshake_done = FALSE;
+   dtls_transport->srtp_init_done = FALSE;
++  dtls_transport->handshake_started = 0;
+ 
+-  if(srtp_init() != srtp_err_status_ok) {
+-    LOG_ERROR("libsrtp init failed");
+-  }
++  srtp_init();
+ 
+   return 0;
+ }
+@@ -207,13 +295,19 @@
+   if(dtls_transport->srtp_out)
+     srtp_dealloc(dtls_transport->srtp_out);
+ 
+-  srtp_shutdown();
+-
+   free(dtls_transport);
+ }
+ 
++#line 300
+ void dtls_transport_do_handshake(DtlsTransport *dtls_transport) {
+-
++  LOG_INFO("handshake thread id:%x", pthread_self());
++  if(dtls_transport->srtp_init_done)
++    return;
++  if(dtls_transport->handshake_started) {
++    dtls_transport->handshake_started = 2;
++    return;
++  }
++  dtls_transport->handshake_started = 1;
+   SSL_set_accept_state(dtls_transport->ssl);
+   SSL_do_handshake(dtls_transport->ssl);
+   dtls_transport->handshake_done = TRUE;
+@@ -237,8 +331,9 @@
+   return 0;
+ }
+ 
++#line 331
+ void dtls_transport_incomming_msg(DtlsTransport *dtls_transport, char *buf, int len) {
+-
++  LOG_INFO("incomming_msg thread id:%x", pthread_self());
+   if(dtls_transport->srtp_init_done)
+     return;
+ 
+@@ -341,25 +436,32 @@
+ 
+ void dtls_transport_decrypt_rtp_packet(DtlsTransport *dtls_transport, uint8_t *packet, int *bytes) {
+ 
+-  srtp_unprotect(dtls_transport->srtp_in, packet, bytes);
++  if(dtls_transport)
++    srtp_unprotect(dtls_transport->srtp_in, packet, bytes);
+ }
+ 
+ void dtls_transport_decrypt_rtcp_packet(DtlsTransport *dtls_transport, uint8_t *packet, int *bytes) {
+ 
+-  srtp_unprotect_rtcp(dtls_transport->srtp_in, packet, bytes);
++  if(dtls_transport)
++    srtp_unprotect_rtcp(dtls_transport->srtp_in, packet, bytes);
+ }
+ 
+ void dtls_transport_encrypt_rtp_packet(DtlsTransport *dtls_transport, uint8_t *packet, int *bytes) {
+ 
+-  srtp_protect(dtls_transport->srtp_out, packet, bytes);
++  if(dtls_transport)
++    srtp_protect(dtls_transport->srtp_out, packet, bytes);
+ }
+ 
+ void dtls_transport_encrypt_rctp_packet(DtlsTransport *dtls_transport, uint8_t *packet, int *bytes) {
+ 
+-  srtp_protect_rtcp(dtls_transport->srtp_out, packet, bytes);
++  if(dtls_transport)
++    srtp_protect_rtcp(dtls_transport->srtp_out, packet, bytes);
+ }
+ 
+ const char* dtls_transport_get_fingerprint(DtlsTransport *dtls_transport) {
+ 
++  if(dtls_transport == NULL)
++    return NULL;
++
+   return dtls_transport->fingerprint;
+ }
+--- a/src/dtls_transport.h
++++ b/src/dtls_transport.h
+@@ -20,6 +20,9 @@
+ 
+ typedef struct DtlsTransport DtlsTransport;
+ 
++/* Starts the thread that makes keys for the connections to come. */
++void dtls_transport_prepare_keys(void);
++
+ 
+ DtlsTransport* dtls_transport_create(BIO *agent_write_bio);
+ 
+--- a/src/peer_connection.c
++++ b/src/peer_connection.c
+@@ -10,60 +10,28 @@
+ #include "utils.h"
+ #include "peer_connection.h"
+ 
+-static const gchar *STATE_NAME[] = {"disconnected", "gathering", "connecting",
+- "connected", "ready", "failed"};
+ static const gchar *CANDIDATE_TYPE_NAME[] = {"host", "srflx", "prflx", "relay"};
+-static const guint STUN_PORT = 3478;
+-
+-struct PeerConnection {
+-
+-  NiceAgent *nice_agent;
+-  gboolean controlling;
+-  guint stream_id;
+-  guint component_id;
+-  GMainLoop *gloop;
+-  GThread *gthread;
+-
+-  gboolean mdns_enabled;
+-
+-  uint32_t audio_ssrc, video_ssrc;
+-
+-  DtlsTransport *dtls_transport;
+-  SessionDescription *sdp;
+-  Transceiver transceiver;
+-  MediaStream *media_stream;
+-  RtpMap rtp_map;
+-
+-  void (*onicecandidate)(char *sdp, void *userdata);
+-  void (*oniceconnectionstatechange)(IceConnectionState state, void *userdata);
+-  void (*ontrack)(uint8_t *packet, size_t bytes, void *userdata);
+-  void (*on_connected)(void *userdata);
+-  void (*on_receiver_packet_loss)(float fraction_loss, uint32_t total_loss, void *userdata);
+-
+-  void *onicecandidate_userdata;
+-  void *oniceconnectionstatechange_userdata;
+-  void *ontrack_userdata;
+-  void *on_connected_userdata;
+-  void *on_receiver_packet_loss_userdata;
+-
+-};
+-
+-
+-void* peer_connection_gather_thread(void *data) {
+-
+-  PeerConnection *pc = (PeerConnection*)data;
+-
+-  g_main_loop_run(pc->gloop);
+-
+-  return NULL;
+-
+-}
++static const gchar *CANDIDATE_TRANSPORT_NAME[] = {"udp", "active", "passive", "so"};
+ 
++static gchar stun_addr[32];
++static gchar turn_user[32];
++static gchar turn_password[32];
++static guint stun_port = 3478;
++static NiceRelayType turn_type = NICE_RELAY_TYPE_TURN_TCP;
++const char *g_ice_close_state_ = "closed";
+ 
+ static void peer_connection_new_selected_pair_full_cb(NiceAgent* agent, guint stream_id,
+  guint component_id, NiceCandidate *lcandidate, NiceCandidate* rcandidate, gpointer data) {
+ 
+   PeerConnection *pc = (PeerConnection*)data;
++  char address[256] = {0};
++  nice_address_to_string(&lcandidate->addr, address);
++#line 53
++  LOG_DEBUG(" laddr:%s,tr:%d,type:%d", address, rcandidate->transport, lcandidate->type);
++  memset(address, 0, sizeof(address));
++  nice_address_to_string(&rcandidate->addr, address);
++#line 56
++  LOG_DEBUG(" raddr:%s,tr:%d,type:%d", address, rcandidate->transport, rcandidate->type);
+   dtls_transport_do_handshake(pc->dtls_transport);
+ }
+ 
+@@ -76,7 +44,7 @@
+   if(pc->oniceconnectionstatechange != NULL) {
+     pc->oniceconnectionstatechange(state, pc->oniceconnectionstatechange_userdata);
+   }
+-
++  return NULL;
+ }
+ 
+ static void* peer_connection_candidate_gathering_done_cb(NiceAgent *agent, guint stream_id,
+@@ -86,17 +54,18 @@
+ 
+   gchar *local_ufrag = NULL;
+   gchar *local_password = NULL;
+-  gchar ipaddr[INET6_ADDRSTRLEN];
+   GSList *nice_candidates = NULL;
+ 
+   int i = 0;
+   NiceCandidate *nice_candidate;
+   char nice_candidate_addr[INET6_ADDRSTRLEN];
++  char nice_candidate_base[INET6_ADDRSTRLEN];
+ 
+   SessionDescription *sdp = pc->sdp;
+ 
+   if(!nice_agent_get_local_credentials(pc->nice_agent,
+    pc->stream_id, &local_ufrag, &local_password)) {
++#line 90
+     LOG_ERROR("get local credentials failed");
+     return NULL;
+   }
+@@ -105,22 +74,22 @@
+   session_description_append(sdp, "o=- 1495799811084970 1495799811084970 IN IP4 0.0.0.0");
+   session_description_append(sdp, "s=-");
+   session_description_append(sdp, "t=0 0");
+-  session_description_append(sdp, "a=msid-semantic: WMS");
++  session_description_append(sdp, "a=msid-semantic:WMS *");
+ 
+   if(pc->media_stream->tracks_num > 1) {
+     session_description_append(sdp, "a=group:BUNDLE 0 1");
+ 
+-    session_description_add_codec(sdp, pc->media_stream->audio_codec, pc->transceiver.audio, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
++    session_description_add_codec(sdp, pc->media_stream->video_codec, pc->rtp_map.pt_h264, pc->transceiver.video, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
+ 
+-    session_description_add_codec(sdp, pc->media_stream->video_codec, pc->transceiver.video, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 1);
++    session_description_add_codec(sdp, pc->media_stream->audio_codec, pc->rtp_map.pt_h264, pc->transceiver.audio, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 1);
+ 
+   }
+   else {
+     session_description_append(sdp, "a=group:BUNDLE 0");
+ 
+-    session_description_add_codec(sdp, pc->media_stream->audio_codec, pc->transceiver.audio, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
++    session_description_add_codec(sdp, pc->media_stream->audio_codec, pc->rtp_map.pt_h264, pc->transceiver.audio, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
+ 
+-    session_description_add_codec(sdp, pc->media_stream->video_codec, pc->transceiver.video, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
++    session_description_add_codec(sdp, pc->media_stream->video_codec, pc->rtp_map.pt_h264, pc->transceiver.video, local_ufrag, local_password, dtls_transport_get_fingerprint(pc->dtls_transport), 0);
+ 
+ 
+   }
+@@ -139,16 +108,32 @@
+ 
+     nice_candidate = (NiceCandidate *)g_slist_nth(nice_candidates, i)->data;
+     nice_address_to_string(&nice_candidate->addr, nice_candidate_addr);
++    nice_address_to_string(&nice_candidate->base_addr, nice_candidate_base);
+     if(utils_is_valid_ip_address(nice_candidate_addr) > 0) {
+       nice_candidate_free(nice_candidate);
+       continue;
+     }
+ 
+-    session_description_append(sdp, "a=candidate:%s 1 udp %u %s %d typ host",
+-     nice_candidate->foundation,
+-     nice_candidate->priority,
+-     nice_candidate_addr,
+-     nice_address_get_port(&nice_candidate->addr));
++    if(nice_candidate->transport == NICE_CANDIDATE_TRANSPORT_UDP) {
++      if(nice_candidate->type == NICE_CANDIDATE_TYPE_HOST)
++        session_description_append(sdp, "a=candidate:%s 1 UDP %u %s %d typ %s", nice_candidate->foundation, nice_candidate->priority,
++         nice_candidate_addr, nice_address_get_port(&nice_candidate->addr), CANDIDATE_TYPE_NAME[nice_candidate->type]);
++      else
++        session_description_append(sdp, "a=candidate:%s 1 UDP %u %s %d typ %s raddr %s rport %d", nice_candidate->foundation,
++         nice_candidate->priority, nice_candidate_addr, nice_address_get_port(&nice_candidate->addr),
++         CANDIDATE_TYPE_NAME[nice_candidate->type], nice_candidate_base, nice_address_get_port(&nice_candidate->base_addr));
++    }
++    else {
++      if(nice_candidate->type == NICE_CANDIDATE_TYPE_HOST)
++        session_description_append(sdp, "a=candidate:%s 1 TCP %u %s %d typ %s tcptype %s", nice_candidate->foundation,
++         nice_candidate->priority, nice_candidate_addr, nice_address_get_port(&nice_candidate->addr),
++         CANDIDATE_TYPE_NAME[nice_candidate->type], CANDIDATE_TRANSPORT_NAME[nice_candidate->transport]);
++      else
++        session_description_append(sdp, "a=candidate:%s 1 TCP %u %s %d typ %s raddr %s rport %d tcptype %s", nice_candidate->foundation,
++         nice_candidate->priority, nice_candidate_addr, nice_address_get_port(&nice_candidate->addr),
++         CANDIDATE_TYPE_NAME[nice_candidate->type], nice_candidate_base, nice_address_get_port(&nice_candidate->base_addr),
++         CANDIDATE_TRANSPORT_NAME[nice_candidate->transport]);
++    }
+ 
+     nice_candidate_free(nice_candidate);
+   }
+@@ -163,6 +148,17 @@
+   if(nice_candidates)
+     g_slist_free(nice_candidates);
+ 
++  return NULL;
++}
++
++void peer_connection_set_ice_server(const char *addr, int port, const char *user, const char *password, int type) {
++
++  strncpy(stun_addr, addr, sizeof(stun_addr));
++  strncpy(turn_user, user, sizeof(turn_user));
++  strncpy(turn_password, password, sizeof(turn_password));
++  turn_type = type;
++  if(port)
++    stun_port = port;
+ }
+ 
+ int peer_connection_send_rtcp_pil(PeerConnection *pc, uint32_t ssrc) {
+@@ -204,10 +200,6 @@
+   PeerConnection *pc = (PeerConnection*)data;
+ 
+   if(rtcp_packet_validate(buf, len)) {
+-
+-    dtls_transport_decrypt_rtcp_packet(pc->dtls_transport, buf, &len);
+-    peer_connection_incomming_rtcp(pc, buf, len);
+-
+   }
+   else if(dtls_transport_validate(buf)) {
+ 
+@@ -218,30 +210,27 @@
+   }
+   else if(rtp_packet_validate(buf, len)) {
+ 
+-    dtls_transport_decrypt_rtp_packet(pc->dtls_transport, buf, &len);
+-
+-    if(pc->ontrack != NULL) {
+-      pc->ontrack(buf, len, pc->ontrack_userdata);
+-    }
+-
++#line 245
++    LOG_INFO("rtp data len:%d", len);
+   }
+ 
+ }
+ 
+ gboolean peer_connection_nice_agent_setup(PeerConnection *pc) {
+ 
+-  pc->gloop = g_main_loop_new(NULL, FALSE);
+-
+   pc->nice_agent = nice_agent_new(g_main_loop_get_context(pc->gloop),
+    NICE_COMPATIBILITY_RFC5245);
+ 
+   if(pc->nice_agent == NULL) {
++#line 263
+     LOG_ERROR("Failed to create agent");
+     return FALSE;
+   }
+ 
+-  g_object_set(pc->nice_agent, "stun-server", STUN_ADDR, NULL);
+-  g_object_set(pc->nice_agent, "stun-server-port", STUN_PORT, NULL);
++  if(strlen(stun_addr) > 2) {
++    g_object_set(pc->nice_agent, "stun-server", stun_addr, NULL);
++    g_object_set(pc->nice_agent, "stun-server-port", stun_port, NULL);
++  }
+   g_object_set(pc->nice_agent, "controlling-mode", FALSE, NULL);
+   g_object_set(pc->nice_agent, "keepalive-conncheck", TRUE, NULL);
+ 
+@@ -258,28 +247,32 @@
+   pc->stream_id = nice_agent_add_stream(pc->nice_agent, pc->component_id);
+ 
+   if(pc->stream_id == 0) {
++#line 288
+     LOG_ERROR("Failed to add stream");
+     return FALSE;
+   }
+ 
++  if(strlen(stun_addr) > 2)
++    nice_agent_set_relay_info(pc->nice_agent, pc->stream_id, pc->component_id, stun_addr, stun_port, turn_user, turn_password, turn_type);
++
+   nice_agent_set_stream_name(pc->nice_agent, pc->stream_id, "video");
+ 
+   nice_agent_attach_recv(pc->nice_agent, pc->stream_id, pc->component_id,
+    g_main_loop_get_context(pc->gloop), peer_connection_ice_recv_cb, pc);
+ 
+-  pc->gthread = g_thread_new("ice gather thread", &peer_connection_gather_thread, pc);
+-
+   return TRUE;
+ }
+ 
+-PeerConnection* peer_connection_create(void) {
++PeerConnection* peer_connection_create(GMainLoop *gloop) {
+ 
+   PeerConnection *pc = NULL;
+   pc = (PeerConnection*)calloc(1, sizeof(PeerConnection));
+-  memset(pc, 0, sizeof(*pc));
+   if(pc == NULL)
+     return pc;
+ 
++  g_mutex_lock(&pc->mutex);
++  pc->gloop = gloop;
++
+   pc->mdns_enabled = FALSE;
+ 
+   pc->audio_ssrc = 0;
+@@ -295,6 +288,7 @@
+   pc->transceiver.audio = SENDONLY;
+ 
+   if(peer_connection_nice_agent_setup(pc) == FALSE) {
++    g_mutex_unlock(&pc->mutex);
+     peer_connection_destroy(pc);
+     return NULL;
+   }
+@@ -302,6 +296,15 @@
+   pc->dtls_transport = dtls_transport_create(nice_agent_bio_new(pc->nice_agent, pc->stream_id, pc->component_id));
+ 
+   pc->sdp = session_description_create();
++  pc->connected_time = 0;
++  pc->state = "new";
++  ring_clear(&pc->messages);
++
++  g_mutex_lock(&get_pc_manager()->mutex);
++  get_pc_manager()->free_count++;
++  ring_put_first(&pc->node, &get_pc_manager()->connections);
++  g_mutex_unlock(&get_pc_manager()->mutex);
++  g_mutex_unlock(&pc->mutex);
+ 
+   return pc;
+ }
+@@ -316,12 +319,6 @@
+   if(pc == NULL)
+     return;
+ 
+-  g_main_loop_quit(pc->gloop);
+-
+-  g_thread_join(pc->gthread);
+-
+-  g_main_loop_unref(pc->gloop);
+-
+   if(pc->nice_agent)
+     g_object_unref(pc->nice_agent);
+ 
+@@ -334,6 +331,9 @@
+   if(pc->sdp)
+     session_description_destroy(pc->sdp);
+ 
++  if(pc->client_id)
++    free(pc->client_id);
++
+   free(pc);
+   pc = NULL;
+ }
+@@ -347,6 +347,7 @@
+ int peer_connection_create_answer(PeerConnection *pc) {
+ 
+   if(!nice_agent_gather_candidates(pc->nice_agent, pc->stream_id)) {
++#line 393
+     LOG_ERROR("Failed to start candidate gathering");
+     return -1;
+   }
+@@ -355,7 +356,6 @@
+ 
+ void peer_connection_set_remote_description(PeerConnection *pc, char *remote_sdp) {
+ 
+-  gsize len;
+   gchar* ufrag = NULL;
+   gchar* pwd = NULL;
+   GSList *plist;
+@@ -398,16 +398,16 @@
+   plist = nice_agent_parse_remote_stream_sdp(pc->nice_agent,
+    pc->component_id, (gchar*)remote_sdp, &ufrag, &pwd);
+ 
+-  if(ufrag && pwd && g_slist_length(plist) > 0) {
++  if(ufrag && pwd) {
+     ufrag[strlen(ufrag) - 1] = '\0';
+     pwd[strlen(pwd) - 1] = '\0';
+-    NiceCandidate* c = (NiceCandidate*)g_slist_nth(plist, 0)->data;
+     if(!nice_agent_set_remote_credentials(pc->nice_agent, 1, ufrag, pwd))
+     {
+-      LOG_WARNING("failed to set remote credentials");
++      printf("failed to set remote credentials");
+     }
+-    if(nice_agent_set_remote_candidates(pc->nice_agent, pc->stream_id,
++    if(plist && nice_agent_set_remote_candidates(pc->nice_agent, pc->stream_id,
+      pc->component_id, plist) < 1) {
++#line 456
+       LOG_WARNING("failed to set remote candidates");
+     }
+     g_free(ufrag);
+@@ -420,13 +420,73 @@
+ }
+ 
+ 
++/* One candidate in the form of a line of the description, as a page sends it on its own. */
++void peer_connection_add_ice_candidate(PeerConnection *pc, char *line) {
++
++  NiceCandidate *candidate = NULL;
++  guint stream_id = pc->stream_id;
++  int type = -1;
++  int i;
++
++  gchar **words = g_strsplit(line, " ", 20);
++  for(i = 0; i < 4; i++) {
++    if(strcmp(words[7], CANDIDATE_TYPE_NAME[i]) == 0) {
++      type = i;
++      break;
++    }
++  }
++
++  if(type != -1) {
++    candidate = nice_candidate_new(type);
++    candidate->component_id = atoi(words[1]);
++    candidate->stream_id = stream_id;
++    if(strstr(words[2], "udp"))
++      candidate->transport = NICE_CANDIDATE_TRANSPORT_UDP;
++    else if(strstr(words[2], "tcp")) {
++      if(strstr(line, "active"))
++        candidate->transport = NICE_CANDIDATE_TRANSPORT_TCP_ACTIVE;
++      else if(strstr(line, "passive"))
++        candidate->transport = NICE_CANDIDATE_TRANSPORT_TCP_PASSIVE;
++      else if(strstr(line, "so"))
++        candidate->transport = NICE_CANDIDATE_TRANSPORT_TCP_SO;
++    }
++    strcpy(candidate->foundation, g_strsplit(words[0], ":", 2)[1]);
++    candidate->priority = atoi(words[3]);
++    if(!nice_address_set_from_string(&candidate->addr, words[4])) {
++      nice_candidate_free(candidate);
++      candidate = NULL;
++    }
++    else {
++      nice_address_set_port(&candidate->addr, atoi(words[5]));
++      if(strstr(line, "raddr")) {
++        for(gchar **word = words; *word; word++) {
++          if(strcmp(*word, "raddr") == 0)
++            nice_address_set_from_string(&candidate->base_addr, word[1]);
++          else if(strcmp(*word, "rport") == 0) {
++            nice_address_set_port(&candidate->base_addr, atoi(word[1]));
++            break;
++          }
++        }
++      }
++    }
++  }
++  g_strfreev(words);
++
++  if(candidate) {
++    GSList *list = g_slist_prepend(NULL, candidate);
++    if(nice_agent_set_remote_candidates(pc->nice_agent, pc->stream_id, pc->component_id, list) < 1)
++      printf("failed to set remote candidates");
++  }
++}
++
+ int peer_connection_send_rtp_packet(PeerConnection *pc, uint8_t *packet, int bytes) {
+ 
+   dtls_transport_encrypt_rtp_packet(pc->dtls_transport, packet, &bytes);
+   int sent = nice_agent_send(pc->nice_agent, pc->stream_id, pc->component_id, bytes, (gchar*)packet);
+-  if(sent < bytes) {
+-    LOG_ERROR("only sent %d bytes? (was %d)", sent, bytes);
+-  }
++  if(sent == -1)
++    pc->send_errors++;
++  else
++    pc->send_errors = 0;
+   return sent;
+ 
+ }
+@@ -467,7 +527,7 @@
+ 
+ int peer_connection_add_transceiver(PeerConnection *pc, Transceiver transceiver) {
+   pc->transceiver = transceiver;
+-
++  return 0;
+ }
+ 
+ uint32_t peer_connection_get_ssrc(PeerConnection *pc, const char *type) {
+@@ -498,3 +558,43 @@
+ 
+    return -1;
+ }
++
++/* The connection of a client: its own if it can still be used, else a free one, else a new one. */
++int peer_connection_get(PeerConnection **out, const char *client_id) {
++
++  PeerConnection *pc, *unused = NULL;
++
++  RING_EACH_OF_BACKWARDS(pc, &get_pc_manager()->connections, node) {
++    if(pc->client_id) {
++      if(strcmp(pc->client_id, client_id) == 0 && (!pc->state || strcmp(pc->state, g_ice_close_state_) != 0)) {
++        *out = pc;
++        return 0;
++      }
++    }
++    else if(!unused)
++      unused = pc;
++  }
++
++  if(unused) {
++    unused->client_id = strdup(client_id);
++    *out = unused;
++  }
++  else {
++    *out = peer_connection_create(get_pc_manager()->gloop);
++    if(!*out)
++      return 0;
++    (*out)->client_id = strdup(client_id);
++    (*out)->protocol = 0;
++  }
++  g_mutex_lock(&get_pc_manager()->mutex);
++  get_pc_manager()->free_count--;
++  g_mutex_unlock(&get_pc_manager()->mutex);
++  return 0;
++}
++
++void *pc_management(void *unused) {
++
++  (void)unused;
++  pthread_detach(pthread_self());
++  return NULL;
++}
+--- a/src/peer_connection.h
++++ b/src/peer_connection.h
+@@ -10,7 +10,10 @@
+ #endif
+ 
+ #include <agent.h>
++#include <pthread.h>
++#include <time.h>
+ 
++#include "client_ring.h"
+ #include "utils.h"
+ #include "session_description.h"
+ #include "dtls_transport.h"
+@@ -27,13 +30,82 @@
+ 
+ } IceConnectionState;
+ 
+-typedef struct PeerConnection PeerConnection;
++/* Creality put the client's part in front: who it is, its state, what waits to be sent. */
++typedef struct PeerConnection {
++
++  int unknown0[3];
++  GMutex mutex;
++  pthread_t thread; /* sends the pictures while sending is 1 */
++  int sending;
++  struct ring_link node;     /* in the manager's ring */
++  struct ring_link messages;
++  char *client_id;
++  int unknown30;
++  int connected_time;
++  const char *state;
++  char unknown3c, unknown3d;
++
++  NiceAgent *nice_agent;
++  guint send_errors;
++  gboolean controlling;
++  guint stream_id;
++  guint component_id;
++  GMainLoop *gloop;
++  GThread *gthread;
++
++  gboolean mdns_enabled;
++
++  uint32_t audio_ssrc, video_ssrc;
++
++  DtlsTransport *dtls_transport;
++  SessionDescription *sdp;
++  Transceiver transceiver;
++  MediaStream *media_stream;
++  RtpMap rtp_map;
++  int protocol; /* SignalingProtocol: how the client came */
++
++  void (*onicecandidate)(char *sdp, void *userdata);
++  void (*oniceconnectionstatechange)(IceConnectionState state, void *userdata);
++  void (*ontrack)(uint8_t *packet, size_t bytes, void *userdata);
++  void (*on_connected)(void *userdata);
++  void (*on_receiver_packet_loss)(float fraction_loss, uint32_t total_loss, void *userdata);
++
++  void *onicecandidate_userdata;
++  void *oniceconnectionstatechange_userdata;
++  void *ontrack_userdata;
++  void *on_connected_userdata;
++  void *on_receiver_packet_loss_userdata;
++
++} PeerConnection;
++
++/* All connections of the program; webrtc_video.cpp holds it. */
++struct Signaling;
++
++typedef struct PcManager {
++
++  int unknown0;
++  struct Signaling *websockets;
++  struct Signaling *mqtt;
++  GMutex mutex;
++  struct ring_link connections;
++  GMainLoop *gloop;
++  int free_count;
++
++} PcManager;
++
++extern const char *g_ice_close_state_;
++
++PcManager *get_pc_manager(void);
++void *pc_management(void *unused);
++int peer_connection_get(PeerConnection **out, const char *client_id);
++void peer_connection_set_ice_server(const char *addr, int port, const char *user, const char *password, int type);
++void peer_connection_add_ice_candidate(PeerConnection *pc, char *line);
+ 
+ /**
+  * @brief Create a struct PeerConnection and initialize it.
+  * @return Pointer of PeerConnection.
+  */
+-PeerConnection* peer_connection_create();
++PeerConnection* peer_connection_create(GMainLoop *gloop);
+ 
+ /**
+  * @brief Destory a struct PeerConnection.
+--- a/src/session_description.c
++++ b/src/session_description.c
+@@ -8,13 +8,6 @@
+ #include "media_stream.h"
+ #include "session_description.h"
+ 
+-struct SessionDescription {
+-
+-  size_t size;
+-  char content[SDP_MAX_SIZE];
+-
+-};
+-
+ SessionDescription* session_description_create(void) {
+ 
+   SessionDescription *sdp = NULL;
+@@ -23,17 +16,30 @@
+     return sdp;
+ 
+   memset(sdp->content, 0, sizeof(sdp->content));
++  sdp->newline = strdup("\r\n");
+   return sdp;
+ }
+ 
+ void session_description_destroy(SessionDescription *sdp) {
+ 
+   if(sdp) {
++    if(sdp->newline)
++      free(sdp->newline);
+     free(sdp);
+     sdp = NULL;
+   }
+ }
+ 
++int session_description_set_newline(SessionDescription *sdp, const char *newline) {
++
++  if(sdp && sdp->newline && newline) {
++    free(sdp->newline);
++    sdp->newline = strdup(newline);
++    return 0;
++  }
++  return -1;
++}
++
+ int session_description_update_mdns_of_candidate(char *candidate_src, char *candidate_dst, size_t size) {
+ 
+   int token_of_mdns = 4;
+@@ -59,7 +65,7 @@
+ int session_description_append_newline(SessionDescription *sdp, const char *format, ...) {
+ 
+   va_list argptr;
+-  char attribute[128] = {0};
++  char attribute[256] = {0};
+ 
+   if(strstr(format, "=") == NULL)
+     return -1;
+@@ -87,7 +93,7 @@
+   va_end(argptr);
+ 
+   strcat(sdp->content, attribute);
+-  strcat(sdp->content, "\\r\\n");
++  strcat(sdp->content, sdp->newline);
+ 
+   return 0;
+ }
+@@ -99,18 +105,26 @@
+ 
+ 
+ void session_description_add_codec(SessionDescription *sdp, MediaCodec codec,
+- TransceiverDirection direction, const char *ufrag, const char *password, const char *fingerprint, int mid) {
++ int pt, TransceiverDirection direction, const char *ufrag, const char *password, const char *fingerprint, int mid) {
++
++  char line[256];
+ 
+   switch(codec) {
+     case CODEC_H264:
+-      session_description_append(sdp, "m=video 9 UDP/TLS/RTP/SAVPF 96 102");
+-      session_description_append(sdp, "a=rtcp-fb:102 nack");
+-      session_description_append(sdp, "a=rtcp-fb:102 nack pli");
++      snprintf(line, sizeof(line), "m=video 9 UDP/TLS/RTP/SAVPF 96 %d", pt);
++      session_description_append(sdp, line);
++      snprintf(line, sizeof(line), "a=rtcp-fb:%d nack", pt);
++      session_description_append(sdp, line);
++      snprintf(line, sizeof(line), "a=rtcp-fb:%d nack pli", pt);
++      session_description_append(sdp, line);
+       session_description_append(sdp, "a=fmtp:96 profile-level-id=42e01f;level-asymmetry-allowed=1");
+-      session_description_append(sdp, "a=fmtp:102 profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1");
+-      session_description_append(sdp, "a=fmtp:102 x-google-max-bitrate=6000;x-google-min-bitrate=2000;x-google-start-bitrate=4000");
++      snprintf(line, sizeof(line), "a=fmtp:%d profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1", pt);
++      session_description_append(sdp, line);
++      snprintf(line, sizeof(line), "a=fmtp:%d x-google-max-bitrate=6000;x-google-min-bitrate=2000;x-google-start-bitrate=4000", pt);
++      session_description_append(sdp, line);
+       session_description_append(sdp, "a=rtpmap:96 H264/90000");
+-      session_description_append(sdp, "a=rtpmap:102 H264/90000");
++      snprintf(line, sizeof(line), "a=rtpmap:%d H264/90000", pt);
++      session_description_append(sdp, line);
+       session_description_append(sdp, "a=ssrc:1 cname:pear");
+       break;
+     case CODEC_OPUS:
+@@ -202,7 +216,8 @@
+     strncpy(codec, codec_start, codec_end - codec_start);
+ 
+     if(strcmp(codec, "H264") == 0) {
+-      rtp_map.pt_h264 = pt;
++      if(pt >= 96 && pt <= 127)
++        rtp_map.pt_h264 = pt;
+     }
+     else if(strcmp(codec, "PCMA") == 0) {
+       rtp_map.pt_pcma = pt;
+--- a/src/session_description.h
++++ b/src/session_description.h
+@@ -13,7 +13,13 @@
+ 
+ #define SDP_MAX_SIZE 10240
+ 
+-typedef struct SessionDescription SessionDescription;
++typedef struct SessionDescription {
++
++  size_t size;
++  char content[SDP_MAX_SIZE];
++  char *newline;
++
++} SessionDescription;
+ 
+ /**
+  * @brief Create a new SessionDescription.
+@@ -28,6 +34,11 @@
+ void session_description_destroy(SessionDescription *sdp);
+ 
+ /**
++ * @brief Choose what ends a line, "\\r\\n" at first.
++ */
++int session_description_set_newline(SessionDescription *sdp, const char *newline);
++
++/**
+  * @brief Append new attribute to session description content.
+  */
+ int session_description_append(SessionDescription *sdp, const char *attribute, ...);
+@@ -56,6 +67,7 @@
+  * @brief Append media codec format to session description protocol content.
+  * @param SessionDescription.
+  * @param MediaCodec.
++ * @param The payload type of H.264.
+  * @param The direction of media stream.
+  * @param ufrag of DTLS.
+  * @param password of DTLS.
+@@ -63,7 +75,7 @@
+  * @param mid.
+  */
+ void session_description_add_codec(SessionDescription *sdp, MediaCodec codec,
+- TransceiverDirection direction, const char *ufrag, const char *password, const char *fingerprint, int mid);
++ int pt, TransceiverDirection direction, const char *ufrag, const char *password, const char *fingerprint, int mid);
+ 
+ /**
+  * @brief Find RTP ssrc of audio or video in SDP.
+--- a/src/signaling.c
++++ b/src/signaling.c
+@@ -1,19 +1,13 @@
+ #include "signaling.h"
++#include "dtls_transport.h"
+ #include "signaling_http.h"
++#include "signaling_services.h"
+ #include "utils.h"
+ 
+-typedef struct Signaling {
+-
+-  SignalingOption option;
+-  SignalingObserver observer;
+-  void *impl;
+-
+-} Signaling;
+-
+-
+ Signaling* signaling_create(SignalingOption signaling_option) {
+ 
+-  Signaling *signaling = (Signaling*)malloc(sizeof(Signaling));
++  Signaling *signaling = (Signaling*)calloc(1, sizeof(Signaling));
++  dtls_transport_prepare_keys();
+ 
+   gboolean impl_created = FALSE;
+ 
+@@ -28,6 +22,14 @@
+       signaling->impl = (void*)signaling_http_create(signaling->option.host, signaling->option.port,
+        signaling->option.call, signaling->option.index_html, &signaling->observer);
+       break;
++    case SIGNALING_PROTOCOL_WEBSOCKETS:
++      signaling->impl = (void*)signaling_websockets_create(signaling->option.host, signaling->option.port,
++       signaling->option.call, signaling->option.index_html, &signaling->observer);
++      break;
++    case SIGNALING_PROTOCOL_MQTT:
++      signaling->impl = (void*)signaling_mqtt_create(signaling->option.host, signaling->option.port,
++       signaling->option.call, signaling->option.index_html, &signaling->observer);
++      break;
+     default:
+       break;
+   }
+@@ -47,6 +49,12 @@
+     case SIGNALING_PROTOCOL_HTTP:
+       signaling_http_destroy((SignalingHttp*)signaling->impl);
+       break;
++    case SIGNALING_PROTOCOL_WEBSOCKETS:
++      signaling_websockets_destroy((SignalingWebsockets*)signaling->impl);
++      break;
++    case SIGNALING_PROTOCOL_MQTT:
++      signaling_mqtt_destroy((SignalingMqtt*)signaling->impl);
++      break;
+     default:
+       break;
+   }
+@@ -59,6 +67,12 @@
+     case SIGNALING_PROTOCOL_HTTP:
+       signaling_http_dispatch((SignalingHttp*)signaling->impl);
+       break;
++    case SIGNALING_PROTOCOL_WEBSOCKETS:
++      signaling_websockets_dispatch((SignalingWebsockets*)signaling->impl);
++      break;
++    case SIGNALING_PROTOCOL_MQTT:
++      signaling_mqtt_dispatch((SignalingMqtt*)signaling->impl);
++      break;
+     default:
+       break;
+   }
+@@ -70,6 +84,12 @@
+     case SIGNALING_PROTOCOL_HTTP:
+       signaling_http_shutdown((SignalingHttp*)signaling->impl);
+       break;
++    case SIGNALING_PROTOCOL_WEBSOCKETS:
++      signaling_websockets_shutdown((SignalingWebsockets*)signaling->impl);
++      break;
++    case SIGNALING_PROTOCOL_MQTT:
++      signaling_mqtt_shutdown((SignalingMqtt*)signaling->impl);
++      break;
+     default:
+       break;
+   }
+@@ -81,12 +101,18 @@
+   signaling->observer.on_call_event_data = userdata;
+ }
+ 
+-void signaling_send_answer_to_call(Signaling *signaling, char *sdp) {
++void signaling_send_answer_to_call(Signaling *signaling, PeerConnection *pc, char *sdp) {
+ 
+   switch(signaling->option.protocol) {
+     case SIGNALING_PROTOCOL_HTTP:
+       signaling_http_set_answer((SignalingHttp*)signaling->impl, sdp);
+       break;
++    case SIGNALING_PROTOCOL_WEBSOCKETS:
++      signaling_websockets_send_answer((SignalingWebsockets*)signaling->impl, pc, sdp);
++      break;
++    case SIGNALING_PROTOCOL_MQTT:
++      signaling_mqtt_send_answer((SignalingMqtt*)signaling->impl, pc, sdp);
++      break;
+     default:
+       break;
+   }
+--- a/src/signaling.h
++++ b/src/signaling.h
+@@ -5,29 +5,63 @@
+ #ifndef SIGNALING_H_
+ #define SIGNALING_H_
+ 
++#include <pthread.h>
+ #include <stdint.h>
++#include "client_ring.h"
+ #include "signaling_observer.h"
+ #include "signaling_http.h"
+ 
++struct PeerConnection;
++
+ typedef enum SignalingProtocol {
+ 
+   SIGNALING_PROTOCOL_HTTP,
++  SIGNALING_PROTOCOL_WEBSOCKETS,
++  SIGNALING_PROTOCOL_MQTT,
+ 
+ } SignalingProtocol;
+ 
+ 
++/* Set by webrtc_video.cpp out of the program's arguments. */
++extern char DEVICE_NAME[128];
++extern char ENV_NUM[16];
++extern GMainLoop *g_gloop;
++
+ typedef struct SignalingOption {
+ 
+   SignalingProtocol protocol;
+-  const char *host;
+-  const char *call;
++  char host[128];
++  char call[128]; /* the printer's own name there */
+   uint16_t port;
+   const char *index_html;
+ 
+ } SignalingOption;
+ 
+ 
+-typedef struct Signaling Signaling;
++/* Text that waits to be sent to one client. */
++typedef struct SignalingMessage {
++  struct ring_link node;
++  size_t size;
++  char *text;
++} SignalingMessage;
++
++void signaling_message_free(SignalingMessage *message);
++
++typedef struct Signaling {
++  char joined; /* the cloud has answered */
++  char has_ice_server;
++  char token_changed;
++  int unknown4;
++  int ice_server_until;
++  time_t joined_at;
++  time_t active_at;
++  char token[256];
++  pthread_mutex_t token_lock;
++  pthread_cond_t token_ready;
++  SignalingOption option;
++  SignalingObserver observer;
++  void *impl;
++} Signaling;
+ 
+ /**
+  * @brief Create a new Signaling.
+@@ -59,7 +93,7 @@
+  * @param Struct Signaling.
+  * @param Session description of answer.
+  */
+-void signaling_send_answer_to_call(Signaling *signaling, char *sdp);
++void signaling_send_answer_to_call(Signaling *signaling, struct PeerConnection *pc, char *sdp);
+ 
+ /**
+  * @brief Register event of signaling service.
+--- a/src/signaling_http.c
++++ b/src/signaling_http.c
+@@ -1,4 +1,7 @@
+ #include <string.h>
++#include <errno.h>
++#include <pthread.h>
++#include <unistd.h>
+ #include <cJSON.h>
+ #define HTTPSERVER_IMPL
+ #ifdef _POSIX_C_SOURCE
+@@ -9,6 +12,7 @@
+ #include "signaling_observer.h"
+ #include "signaling_http.h"
+ #include "session_description.h"
++#include "queue_message.h"
+ #include "utils.h"
+ 
+ struct SignalingHttp {
+@@ -21,8 +25,67 @@
+ 
+   const char *index_html;
+ 
++  int answers; /* two message queues: another way in beside the server's */
++  int offers;
++  pthread_t thread;
++  GMutex mutex;
++
+ };
+ 
++size_t signaling_http_get_answer(SignalingHttp *signaling_http, char *answer, size_t size);
++
++void signaling_http_call_request(SignalingObserver *signaling_observer, const char *body, size_t len);
++
++static int put_answer(int queue, const char *answer, int id) {
++
++  QueueMessage message;
++  if(queue == -1) {
++#line 34
++    LOG_ERROR("message queue not created\n");
++    return queue;
++  }
++  int length = strlen(answer);
++  memset(&message, 0, sizeof(message));
++  message.type = 1;
++  message.kind = QUEUE_KIND_WEBRTC;
++  message.id = id;
++  message.length = length;
++  memcpy(message.text, answer, length < QUEUE_TEXT ? length : QUEUE_TEXT);
++  msgsnd(queue, &message, length + offsetof(QueueMessage, text), IPC_NOWAIT);
++  return 0;
++}
++
++static void empty_queue(int queue) {
++
++  QueueMessage message;
++  while(msgrcv(queue, &message, sizeof(message), 0, IPC_NOWAIT) != -1);
++#line 52
++  LOG_INFO("The message queue has been emptied");
++}
++
++static void *answer_offers(void *data) {
++
++  SignalingHttp *signaling_http = data;
++  pthread_detach(pthread_self());
++#line 62
++  LOG_INFO("https_manager");
++  while(1) {
++    QueueMessage message;
++    if(msgrcv(signaling_http->offers, &message, sizeof(message), 0, 0) > 0 && message.length != 0) {
++#line 71
++      LOG_INFO("get message id:%d,len:%d", message.id, message.length);
++      g_mutex_lock(&signaling_http->mutex);
++      signaling_http_call_request(signaling_http->signaling_observer, message.text, message.length);
++      char answer[SDP_MAX_SIZE] = {0};
++      signaling_http_get_answer(signaling_http, answer, sizeof(answer));
++      g_mutex_unlock(&signaling_http->mutex);
++      put_answer(signaling_http->answers, answer, message.id);
++    }
++    usleep(10000);
++  }
++  return NULL;
++}
++
+ size_t signaling_http_get_answer(SignalingHttp *signaling_http, char *answer, size_t size) {
+ 
+   size_t len;
+@@ -80,7 +143,7 @@
+     }
+ 
+     else if(strcmp(type->valuestring, "offer") == 0) {
+-      signaling_observer_notify_event(signaling_observer, SIGNALING_EVENT_GET_OFFER, sdp->valuestring);
++      signaling_observer_notify_event(signaling_observer, SIGNALING_EVENT_GET_OFFER, "http", sdp->valuestring);
+     }
+ 
+   } while(0);
+@@ -96,16 +159,21 @@
+ 
+   struct http_response_s* response = http_response_init();
+   http_response_status(response, 200);
++  http_response_header(response, "Access-Control-Allow-Origin", "*");
++  http_response_header(response, "Access-Control-Allow-Headers",
++   "DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Sample-Source");
+ 
+   http_string_t url = http_request_target(request);
+   if(url.len == strlen(signaling_http->call)
+    && memcmp(url.buf, signaling_http->call, url.len) == 0) {
+     // call
+     http_string_t body = http_request_body(request);
++    g_mutex_lock(&signaling_http->mutex);
+     signaling_http_call_request(signaling_http->signaling_observer, body.buf, body.len);
+     http_response_header(response, "Content-Type", "text/plain");
+     char answer[SDP_MAX_SIZE] = {0};
+     int len = signaling_http_get_answer(signaling_http, answer, SDP_MAX_SIZE);
++    g_mutex_unlock(&signaling_http->mutex);
+     http_response_body(response, answer, len);
+   }
+   else {
+@@ -120,9 +188,10 @@
+   http_respond(request, response);
+ }
+ 
++#line 185
+ SignalingHttp* signaling_http_create(const char *host, int port, const char *call,
+  const char *index_html, SignalingObserver *signaling_observer) {
+-
++  LOG_INFO("signaling_http_create");
+   SignalingHttp *signaling_http = (SignalingHttp*)malloc(sizeof(SignalingHttp));
+   if(!signaling_http)
+     return NULL;
+@@ -134,6 +203,22 @@
+   http_server_set_userdata(signaling_http->server, signaling_http);
+ 
+   signaling_http->signaling_observer = signaling_observer;
++  signaling_http->answers = msgget(QUEUE_HTTP_ANSWERS, IPC_CREAT | 0666);
++  if(signaling_http->answers == -1) {
++#line 203
++    LOG_ERROR("errno = %s\n", strerror(errno));
++    LOG_ERROR("create send msg queue fail\n");
++  }
++
++  signaling_http->offers = msgget(QUEUE_HTTP_OFFERS, IPC_CREAT | 0666);
++  if(signaling_http->offers == -1) {
++#line 210
++    LOG_ERROR("errno = %s\n", strerror(errno));
++    LOG_ERROR("create recv msg queue fail\n");
++  }
++  empty_queue(signaling_http->offers);
++  g_mutex_init(&signaling_http->mutex);
++  pthread_create(&signaling_http->thread, NULL, answer_offers, signaling_http);
+   return signaling_http;
+ }
+ 
+@@ -156,7 +241,8 @@
+ 
+ void signaling_http_dispatch(SignalingHttp *signaling_http) {
+ 
+-  http_server_listen(signaling_http->server);
++  if(signaling_http->server)
++    http_server_listen(signaling_http->server);
+ }
+ 
+ void signaling_http_shutdown(SignalingHttp *signaling_http) {
+--- a/src/signaling_observer.c
++++ b/src/signaling_observer.c
+@@ -1,16 +1,20 @@
+ #include "signaling_observer.h"
+ 
+-void signaling_observer_notify_event(SignalingObserver *signaling_observer, SignalingEvent signaling_event, char *msg) {
++void signaling_observer_notify_event(SignalingObserver *signaling_observer, SignalingEvent signaling_event, const char *client_id, char *msg) {
+ 
+   switch(signaling_event) {
+     case SIGNALING_EVENT_GET_OFFER:
+       if(signaling_observer->on_call_event) {
+-        signaling_observer->on_call_event(signaling_event, msg,
+-         signaling_observer->on_call_event_data);
++        signaling_observer->on_call_event(signaling_event, msg, client_id);
+       }
+       break;
+     case SIGNALING_EVENT_GET_ANSWER:
+       break;
++    case SIGNALING_EVENT_GET_CANDIDATE:
++      if(signaling_observer->on_call_event) {
++        signaling_observer->on_call_event(signaling_event, msg, client_id);
++      }
++      break;
+     default:
+       break;
+   }
+--- a/src/signaling_observer.h
++++ b/src/signaling_observer.h
+@@ -5,17 +5,18 @@
+ 
+   SIGNALING_EVENT_GET_OFFER,
+   SIGNALING_EVENT_GET_ANSWER,
++  SIGNALING_EVENT_GET_CANDIDATE,
+ 
+ } SignalingEvent;
+ 
+ 
+ typedef struct SignalingObserver {
+ 
+-  void (*on_call_event)(SignalingEvent signaling_event, char *msg, void *on_call_event_data);
++  void (*on_call_event)(SignalingEvent signaling_event, char *msg, const char *client_id);
+   void *on_call_event_data;
+ 
+ } SignalingObserver;
+ 
+-void signaling_observer_notify_event(SignalingObserver *signaling_observer, SignalingEvent signaling_event, char *msg);
++void signaling_observer_notify_event(SignalingObserver *signaling_observer, SignalingEvent signaling_event, const char *client_id, char *msg);
+ 
+ #endif // SIGNALING_OBSERVER_H_
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -1,39 +1,12 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+-#define LEVEL_ERROR 0x00
+-#define LEVEL_WARNING 0x01
+-#define LEVEL_INFO 0x02
+-#define LEVEL_DEBUG 0x03
++#include "log.h"
+ 
+-#define ERROR_TAG "ERROR"
+-#define WARNING_TAG "WARNING"
+-#define INFO_TAG "INFO"
+-
+-#ifndef LOG_LEVEL
+-#define LOG_LEVEL LEVEL_INFO
+-#endif
+-
+-#define LOG_PRINT(level_tag, fmt, arg...) \
+-  fprintf(stdout, "[%s %s:%d] " fmt"\n", level_tag, __FILE__, __LINE__, ##arg)
+-
+-#if LOG_LEVEL >= LEVEL_INFO
+-#define LOG_INFO(fmt, arg...) LOG_PRINT(INFO_TAG, fmt, ##arg)
+-#else
+-#define LOG_INFO(fmt, arg...)
+-#endif
+-
+-#if LOG_LEVEL >= LEVEL_WARNING
+-#define LOG_WARNING(fmt, arg...) LOG_PRINT(WARNING_TAG, fmt, ##arg)
+-#else
+-#define LOG_WARNING(fmt, arg...)
+-#endif
+-
+-#if LOG_LEVEL >= LEVEL_ERROR
+-#define LOG_ERROR(fmt, arg...) LOG_PRINT(ERROR_TAG, fmt, ##arg)
+-#else
+-#define LOG_ERROR(fmt, arg...)
+-#endif
++#define LOG_DEBUG(fmt, arg...) LOG(DEBUG, __LINE__, fmt, ##arg)
++#define LOG_INFO(fmt, arg...) LOG(INFO, __LINE__, fmt, ##arg)
++#define LOG_WARNING(fmt, arg...) LOG(WARNING, __LINE__, fmt, ##arg)
++#define LOG_ERROR(fmt, arg...) LOG(ERROR, __LINE__, fmt, ##arg)
+ 
+ int utils_get_ipv4addr(char *hostname, char *ipv4addr, size_t size);
+ 
