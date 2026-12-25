@@ -1,0 +1,77 @@
+# programs/master_server/Control/AppModeAutoPrint.c against stock master-server 1.1.8.0, 0xaba00-0xad708.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppModeAutoPrint/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AppModeAutoPrint.c
+func	0xaba00	0xabac8	AiModeName
+func	0xabac8	0xabc2c	AiModeFromName
+func	0xabc2c	0xabe18	AutoPrintUpdateProgress
+func	0xabe18	0xabf60	AutoPrintMeasureFile
+func	0xabf60	0xac058	AutoPrintSkipSentLines
+func	0xac058	0xac0d0	AutoPrintEmptyCommands
+func	0xac0d0	0xac3fc	AppModeAutoPrintEnter
+func	0xac3fc	0xac498	AutoPrintCountSeconds
+func	0xac498	0xac4b4	AppModeAutoPrintRun
+func	0xac4b4	0xac538	AppModeAutoPrintExit
+func	0xac538	0xac570	AutoPrintWakeReader
+func	0xac570	0xac68c	AppModeAutoPrintSendNext
+func	0xac68c	0xac8e8	AppModeAutoPrintSendLine
+func	0xac8e8	0xacaa8	AutoPrintLayerNumber
+func	0xacaa8	0xad544	AutoPrintReadAhead
+func	0xad544	0xad5c4	AutoGetGcodeThread
+func	0xad5c4	0xad708	AppModeAutoPrintInit
+extern	0x197a8	pthread_mutex_lock
+extern	0x1a654	pthread_mutex_unlock
+extern	0x1a6e4	pthread_mutex_init
+extern	0x2af00	gcode_cmd_res__pack
+extern	0x2bd04	CircularQueueInit
+extern	0x2bd60	CircularQueueFreeSpace
+extern	0x2bdd8	CircularQueuePush
+extern	0x2bec8	CircularQueuePop
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3f3ec	ShareStateSetFanState
+extern	0x3f6d8	ShareStateSetPrintSpeed
+extern	0x3f7e8	ShareStateSetPrintTime
+extern	0x3f82c	ShareStateSetRemainTime
+extern	0x3f8b4	ShareStateSetPrintProgress
+extern	0x3f8f8	ShareStateSetCurrentLayer
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0xa38e0	PrintControlSendGcode
+extern	0xa3a60	PrintControlQueueGcode
+extern	0xf2330	AppPrintSetDevMode
+extern	0xf23bc	AppPrintSetDevState
+extern	0xf2400	AppPrintGetDevState
+extern	0xf56cc	AppPrintModeTick
+extern	0xf6fe0	AppPrintUpdateFaultCodes
+extern	0xfa564	AppPrintRemoveWorkInfo
+extern	0xfa584	AppPrintUpdateTotalTime
+extern	0xfa650	AppPrintUpdateTotalMaterial
+extern	0xfb518	AppPrintCreateDelayImage
+extern	0xfb894	AppPrintUploadHistory
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1b606c	gcode_cmd_res__descriptor
+extern	0x23fb30	unused
+extern	0x23ff54	file
+extern	0x24da30	started
+extern	0x454aa8	secondTicks
+extern	0x454aac	gcodeFile
+extern	0x454ab0	lineCount
+extern	0x454ab4	readMutex
+extern	0x454ad0	readCond
+extern	0x454b00	recordGcodeStartFileOffset
+extern	0x454b04	recordGcodeRealTotal
+extern	0x454b08	lastLine
+extern	0x454b0c	lineCommand
+extern	0x454c0c	commandItems
+extern	0x454f90	commandQueue
+extern	0x454fa0	commands
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

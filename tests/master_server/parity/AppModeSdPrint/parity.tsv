@@ -1,0 +1,131 @@
+# Static parity table of programs/master_server/Control/AppModeSdPrint.c against stock master-server 1.1.8.0 (0x8fea8-0x99e28).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppModeSdPrint/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AppModeSdPrint.c
+func	0x8fea8	0x8ff70	AiModeName
+func	0x8ff70	0x900d4	AiModeFromName
+func	0x900d4	0x901b0	SdPrintPowerLossCheck
+func	0x901b0	0x902bc	CmdSyncRecv
+func	0x902bc	0x90314	CmdSyncWait
+func	0x90314	0x903cc	DelaySelfCalibrationGenericReplyTimeout
+func	0x903cc	0x90454	CmdSyncFlush
+func	0x90454	0x904b0	SdPrintGcodeScript
+func	0x904b0	0x9050c	SdPrintGcodeFastScript
+func	0x9050c	0x90544	SdPrintMethod
+func	0x90544	0x906d0	SdPrintResetKlipperStatus
+func	0x906d0	0x90844	SdPrintManualTcmd
+func	0x90844	0x90c80	GetFlowDetectEffectiveValue
+func	0x90c80	0x90e68	SendSafeMoveZaxes
+func	0x90e68	0x90f18	SdPrintSetPositionZ
+func	0x90f18	0x91d20	AiDetectForeignBodyRunUsingStoredZ
+func	0x91d20	0x92b68	AiDetectForeignBodyRun
+func	0x92b68	0x93040	AiDetectPlateMissingRun
+func	0x93040	0x934bc	StrainGaugeDetectPlateMissingRun
+func	0x934bc	0x937d4	AiDetectWasteChuteBlockRun
+func	0x937d4	0x938c8	SdPrintZPositionChange
+func	0x938c8	0x93a64	SdPrintBeltMdlTest
+func	0x93a64	0x93b74	SdPrintBeltMdlCheck
+func	0x93b74	0x93d9c	SdPrintNeedWaitBedSteady
+func	0x93d9c	0x93fcc	SdPrintBedMeshMode
+func	0x93fcc	0x943f8	SdPrintBuildPrepareSteps
+func	0x943f8	0x99728	PrintReadyThread
+func	0x99728	0x9985c	AppModeSdPrintEnter
+func	0x9985c	0x998cc	AppModeSdPrintRun
+func	0x998cc	0x99b1c	StopReadyThread
+func	0x99b1c	0x99bd0	AppModeSdPrintStop
+func	0x99bd0	0x99e28	AppModeSdPrintExit
+extern	0x26aa8	ConfigAnlGetForcedLeveling
+extern	0x2a3d8	GcodePointRangeValid
+extern	0x2a488	GcodePointSetMoveOffset
+extern	0x2a4e0	GcodePointCheckMoveOffset
+extern	0x2a6f0	GcodePointGetFirstLayer
+extern	0x2acec	gcode_cmd__pack
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x3bcc4	SaveFileGetZPos
+extern	0x3bd44	SaveFileSetZPos
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3f688	ShareStateSetBestFlowPercentage
+extern	0x3ff04	ShareStateSetPrepareStage
+extern	0x40320	ShareStateSetBedSteadyRemainTime
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x40734	ShareStateAddPrepareStep
+extern	0x407b8	ShareStateClearPrepareSteps
+extern	0x4089c	ShareStateGetPrepareStepCount
+extern	0x40aa8	ShareStateSyncPrepareStepArrayToPrintState
+extern	0x40f68	ShareStateSetPrepareStepIndex
+extern	0x41070	ShareStateNextPrepareStep
+extern	0x45910	DataTrackingCfsPrintEnd
+extern	0x51e4c	SocketKlipperIsConnected
+extern	0x9ea0c	MaterialDetectPrintStart
+extern	0x9eae8	MaterialDetectPrintEnd
+extern	0x9eb24	isNeedTcmd
+extern	0x9ed74	DataTrackingSelfTestEnd
+extern	0xa38bc	PrintControlClearSerialPending
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xaa25c	PrintControlFlushRequests
+extern	0xab640	EmptyPrintDetectStop
+extern	0xb5f6c	AppFuncModuleGetCancel
+extern	0xb5f90	AppFuncModuleSetCancel
+extern	0xb5ff8	AppFuncModuleNowMs
+extern	0xbb7a0	AppFuncModuleGetLaserOffset
+extern	0xbdeac	AppFuncModuleReplyHasError
+extern	0xca2b4	AppFuncModuleIsNozzleCameraExist
+extern	0xd3b18	AppFuncModuleGetFilePressureAdvance
+extern	0xd3cb4	AppFuncModuleStartFlowDetect
+extern	0xd3df8	AppFuncModuleStartFlowEmDetect
+extern	0xd3f48	AppFuncModuleLaserScanBed
+extern	0xdb8b0	AppFuncModuleFirstLayerDetect
+extern	0xe4a74	DataTrackingPrintEnd
+extern	0xe4cbc	DataTrackingEnvSnapshot
+extern	0xe57bc	DataTrackingPrintFinish
+extern	0xe584c	DataTrackingCapture
+extern	0xe5bac	DataTrackingSendKey714
+extern	0xe5e24	ControllerSetPhase
+extern	0xe5f84	ControllerGetPhase
+extern	0xe8540	ControllerLoadingInProgress
+extern	0xeea30	ControllerSyncRecv
+extern	0xf0e80	DataTrackingPrintLifecyclePreparationCompleted
+extern	0xf2330	AppPrintSetDevMode
+extern	0xf237c	AppPrintGetDevMode
+extern	0xf23bc	AppPrintSetDevState
+extern	0xf2400	AppPrintGetDevState
+extern	0xf2578	AppPrintClearFaultCodes
+extern	0xf25b4	AppPrintHasMotorError
+extern	0xf2668	AppPrintRequestMorphRefresh
+extern	0xf56cc	AppPrintModeTick
+extern	0xf6fe0	AppPrintUpdateFaultCodes
+extern	0xfa148	AppPrintSetFault
+extern	0xfa564	AppPrintRemoveWorkInfo
+extern	0xfa584	AppPrintUpdateTotalTime
+extern	0xfa650	AppPrintUpdateTotalMaterial
+extern	0xfb518	AppPrintCreateDelayImage
+extern	0xfb6ec	AppPrintWaitBedSteady
+extern	0xfb894	AppPrintUploadHistory
+extern	0xfbf70	AppPrintCopyCameraImages
+extern	0xff228	AppPrintAiDetectForeignBody
+extern	0xff720	AppPrintAiDetectPlateMissing
+extern	0xff988	AppPrintAiDetectDirt
+extern	0xffbf8	AppPrintAiDetectChuteBlock
+extern	0x12d3c8	PowerLossCheckMaterials
+extern	0x17f4c4	PrinterConfigCreate
+extern	0x1a5074	FileManagerGetMaterialBoxInfoPath
+extern	0x1a50a4	FileManagerGetTnDataPath
+extern	0x1a5134	FileManagerGetLocalGcodeFileInfoPath
+extern	0x1a5254	FileManagerGetPrinterCfgPath
+extern	0x1a52fc	FileManagerGetPrintParaConfigPath
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a8e18	SystemCmdFileContains
+extern	0x1aace0	multi_fan__pack
+extern	0x1af4e0	TimeUtilsCreate
+extern	0x1af55c	TimeUtilsDestroy
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204e74	multi_fan__descriptor
+extern	0x24da58	printReadyThread
+extern	0x24da5c	stopReadyThread
+extern	0x24da60	stopReadyBusy
+extern	0x46472c	mainControllerHandle

@@ -1,0 +1,190 @@
+# programs/master_server/Control/PrintfManager.c against stock master-server 1.1.8.0, 0x53bc8-0x5f0b0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PrintfManager/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/PrintfManager.c
+func	0x53bc8	0x53c90	AiModeName
+func	0x53c90	0x53df4	AiModeFromName
+func	0x53df4	0x53e78	PercentToPwm
+func	0x53e78	0x53f34	StopTempHeating
+func	0x53f34	0x5409c	ReturnHome
+func	0x5409c	0x541f0	ControlXyzMove
+func	0x541f0	0x5442c	AssistLevelMove
+func	0x5442c	0x5463c	SetAxisRecoup
+func	0x5463c	0x547b0	SetHomeOffset
+func	0x547b0	0x54834	SetSaveConfig
+func	0x54834	0x549a8	SetMotorLock
+func	0x549a8	0x54ab4	SetMotorUnlock
+func	0x54ab4	0x54c04	SetNozzleTemp
+func	0x54c04	0x54dfc	SetBedTemp
+func	0x54dfc	0x54f4c	SetChamberTemp
+func	0x54f4c	0x55128	SetOpenFan
+func	0x55128	0x551e4	SetStopFan
+func	0x551e4	0x55310	SetLightValue
+func	0x55310	0x55374	TurnOffHeaters
+func	0x55374	0x55430	AbsolutePositioning
+func	0x55430	0x554ec	RelativePositioning
+func	0x554ec	0x55688	DeviceAutoLevel
+func	0x55688	0x558f8	SetAutoLevelPoints
+func	0x558f8	0x55a6c	SetHotendPid
+func	0x55a6c	0x55be0	SetBedPid
+func	0x55be0	0x55c9c	ControlDeviceReset
+func	0x55c9c	0x55e14	SetStepValue
+func	0x55e14	0x55f88	SetMaxAcceleration
+func	0x55f88	0x560fc	SetMaxSpeed
+func	0x560fc	0x56270	SetMaxJerk
+func	0x56270	0x563e4	SetMaxCorner
+func	0x563e4	0x56558	SetPressureAdvance
+func	0x56558	0x567d4	SetMultiColorMatch
+func	0x567d4	0x56948	SetSmoothTime
+func	0x56948	0x56abc	EnablePressureAdvance
+func	0x56abc	0x56c1c	SetPrintSpeed
+func	0x56c1c	0x56d7c	SetPrintFlow
+func	0x56d7c	0x56ef4	SetMaterialDetect
+func	0x56ef4	0x5706c	SetPowerLossSw
+func	0x5706c	0x571e4	SetCrTouchControl
+func	0x571e4	0x57680	SetInsertFilament
+func	0x57680	0x577a8	SetPrintGcodeMacro
+func	0x577a8	0x578d0	SetPrintConsoleControl
+func	0x578d0	0x57928	SetRestartKlipper
+func	0x57928	0x57980	SetFirmwareRestart
+func	0x57980	0x57ae4	SetResonanceTest
+func	0x57ae4	0x57c48	SetBeltTension
+func	0x57c48	0x57dac	SetCutterCalibrate
+func	0x57dac	0x57eb4	SetDoubleZCalibrate
+func	0x57eb4	0x58010	SetRetryMaterialBox
+func	0x58010	0x58194	SetClearMaterialBox
+func	0x58194	0x582e8	SetRetryMotor
+func	0x582e8	0x58440	SetQuietMode
+func	0x58440	0x58534	SetLoadMaterialResult
+func	0x58534	0x58f20	SetLoadMaterial
+func	0x58f20	0x59018	SetQuitMaterialResult
+func	0x59018	0x59a04	SetQuitMaterial
+func	0x59a04	0x59b40	SetLoadMultiColorResult
+func	0x59b40	0x59c4c	SetQuitMultiColorResult
+func	0x59c4c	0x5a854	SetLoadMultiColor
+func	0x5a854	0x5b2bc	SetQuitMultiColor
+func	0x5b2bc	0x5b5c0	SetRefreshRfidMaterial
+func	0x5b5c0	0x5ba5c	LaserCalibrationThread
+func	0x5ba5c	0x5baf0	SetLaserCalibration
+func	0x5baf0	0x5bb6c	SetEndPrintPoint
+func	0x5bb6c	0x5bd2c	CanExcludeObject
+func	0x5bd2c	0x5beac	SetExcludeObject
+func	0x5beac	0x5c044	SetMaintainPara
+func	0x5c044	0x5c1c4	SetHardwareConfig
+func	0x5c1c4	0x5c310	SetMeshInfo
+func	0x5c310	0x5cc50	TraverseGcodeFiles
+func	0x5cc50	0x5cdc4	GetCurrentXyz
+func	0x5cdc4	0x5cf98	GetSdGcodeImage
+func	0x5cf98	0x5d5f4	GetSdGcodePhoto
+func	0x5d5f4	0x5d69c	GetBoxSensorState
+func	0x5d69c	0x5d6f4	GetMcuVersion
+func	0x5d6f4	0x5d8ec	GetGsensorExist
+func	0x5d8ec	0x5d974	StartLaserTest
+func	0x5d974	0x5d9e8	StartAiDetectTest
+func	0x5d9e8	0x5dbb0	SetCfsPrint
+func	0x5dbb0	0x5de3c	SetAiControlPrefer
+func	0x5de3c	0x5df44	SetBoxMoveToSafePos
+func	0x5df44	0x5e228	SyncModifyMaterial
+func	0x5e228	0x5e614	SetDryBox
+func	0x5e614	0x5f050	PrintfManagerCommand
+func	0x5f050	0x5f080	PrintfManagerInit
+func	0x5f080	0x5f0b0	PrintfManagerExceptionHandleSemPost
+extern	0x26b48	ConfigAnlGetLoadMaterialGcode
+extern	0x26b68	ConfigAnlGetQuitMaterialGcode
+extern	0x26b88	ConfigAnlGetBoxLoadMaterialGcode
+extern	0x26ba8	ConfigAnlGetBoxQuitMaterialGcode
+extern	0x2adbc	gcode_cmd__unpack
+extern	0x2adfc	gcode_cmd__free_unpacked
+extern	0x2af00	gcode_cmd_res__pack
+extern	0x2b614	control_range__unpack
+extern	0x2b654	control_range__free_unpacked
+extern	0x2b760	gcode_photo_info_res__pack
+extern	0x3ead4	ShareStateSetUpdataPara
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3eec0	ShareStateSetDeviceStatus
+extern	0x3fce0	ShareStateSetAutoLevelProgress
+extern	0x3ff58	ShareStateSetLoadMaterial
+extern	0x3ffa4	ShareStateSetQuitMaterial
+extern	0x45264	DataTrackingCfsActionStart
+extern	0x45340	DataTrackingCfsActionStartSelected
+extern	0x45774	DataTrackingCfsActionEnd
+extern	0x471d8	DataTrackingCfsDryMode
+extern	0x5fa78	GcodeCmdResAnlResetLevelPoints
+extern	0x5fb1c	GcodeCmdResAnlSetImageRange
+extern	0x6a9c0	GcodeCmdResAnlListGcodeFiles
+extern	0x70840	GcodeCmdResAnlAnswerResonance
+extern	0x70a60	GcodeCmdResAnlAnswerBeltTension
+extern	0x70c80	GcodeCmdResAnlAnswerCutter
+extern	0x70ea0	GcodeCmdResAnlAnswerZCalibrate
+extern	0x710c0	GcodeCmdResAnlAnswerBoxRetry
+extern	0x712e0	GcodeCmdResAnlAnswerAutoLevel
+extern	0x9e7e0	MaterialDetectSetBoxEnable
+extern	0xa38bc	PrintControlClearSerialPending
+extern	0xa3a60	PrintControlQueueGcode
+extern	0xa3bf8	PrintControlQueueGcodeFirst
+extern	0xa5380	PrintControlGetThumbnail
+extern	0xa9530	PrintControlFlush
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xaabdc	PrintKlipperInit
+extern	0xb5fc4	AppFuncModuleSetMacroRunning
+extern	0xd3ea0	AppFuncModuleLaserCalibration
+extern	0xdb210	AppFuncModuleLaserTest
+extern	0xdb4a8	AppFuncModuleAiDetectTest
+extern	0xdb658	AppFuncModuleSendLaserVersion
+extern	0xdb968	AppFuncModuleAddGcodeMacro
+extern	0xdf4fc	GcodEmetadataSaveImage
+extern	0xe8540	ControllerLoadingInProgress
+extern	0xee758	ControllerReadObjectShm
+extern	0xf237c	AppPrintGetDevMode
+extern	0xfa148	AppPrintSetFault
+extern	0x19fee0	multicolor_add_task
+extern	0x1a02a8	multicolor_set_box_info
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a50ec	FileManagerGetTmpHumbnailPath
+extern	0x1a5110	FileManagerGetTmpTempImagePath
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1aa484	ai_control_prefer__unpack
+extern	0x1aa49c	ai_control_prefer__free_unpacked
+extern	0x1aaa68	extruder__unpack
+extern	0x1aaa80	extruder__free_unpacked
+extern	0x1aab60	chamber__unpack
+extern	0x1aab78	chamber__free_unpacked
+extern	0x1aac58	heater_bed__unpack
+extern	0x1aac70	heater_bed__free_unpacked
+extern	0x1aad50	multi_fan__unpack
+extern	0x1aad68	multi_fan__free_unpacked
+extern	0x1aae48	multi_gsensor__unpack
+extern	0x1aae60	multi_gsensor__free_unpacked
+extern	0x1ab0c0	get_gcode_file_list__pack
+extern	0x1ab130	get_gcode_file_list__unpack
+extern	0x1ab148	get_gcode_file_list__free_unpacked
+extern	0x1ab418	load_quit_material__unpack
+extern	0x1ab430	load_quit_material__free_unpacked
+extern	0x1abdc8	mutable_type_data__unpack
+extern	0x1abde0	mutable_type_data__free_unpacked
+extern	0x1ac4b0	refresh_rfid_material__unpack
+extern	0x1ac4c8	refresh_rfid_material__free_unpacked
+extern	0x1acfc4	set_maintain_item__unpack
+extern	0x1acfdc	set_maintain_item__free_unpacked
+extern	0x1ad0c0	modify_hw_config__unpack
+extern	0x1ad0d8	modify_hw_config__free_unpacked
+extern	0x1ad1c4	dry_box__unpack
+extern	0x1ad1dc	dry_box__free_unpacked
+extern	0x1b606c	gcode_cmd_res__descriptor
+extern	0x1b6514	gcode_photo_info_res__descriptor
+extern	0x20512c	get_gcode_file_list__descriptor
+extern	0x23fac0	extruder
+extern	0x24d9bc	laserCalibrationAsker
+extern	0x24da48	flow
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

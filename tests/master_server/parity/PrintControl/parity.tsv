@@ -1,0 +1,170 @@
+# programs/master_server/Control/PrintControl.c against stock master-server 1.1.8.0, 0xa33c8-0xaace4.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PrintControl/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/PrintControl.c
+bss	0x2506f8
+func	0xa33c8	0xa3400	ring_clear
+func	0xa3400	0xa3458	ring_put_between
+func	0xa3458	0xa3490	ring_put_first
+func	0xa3490	0xa34c8	ring_put_last
+func	0xa34c8	0xa3504	ring_close_gap
+func	0xa3504	0xa3544	ring_take_clear
+func	0xa3544	0xa3580	ring_is_empty
+func	0xa3580	0xa3648	AiModeName
+func	0xa3648	0xa37ac	AiModeFromName
+func	0xa37ac	0xa37d4	PrintControlResetRecvWatchdog
+func	0xa37d4	0xa3824	PrintControlRecvWatchdogExpired
+func	0xa3824	0xa3870	GetSerialResends
+func	0xa3870	0xa38bc	GetSerialTimeout
+func	0xa38bc	0xa38e0	PrintControlClearSerialPending
+func	0xa38e0	0xa3934	PrintControlSendGcode
+func	0xa3934	0xa396c	WakeSerialSend
+func	0xa396c	0xa39dc	CountSerialRequests
+func	0xa39dc	0xa3a60	PrintControlCountRequests
+func	0xa3a60	0xa3bf8	PrintControlQueueGcode
+func	0xa3bf8	0xa3d90	PrintControlQueueGcodeFirst
+func	0xa3d90	0xa3f3c	PrintControlQueueGcodeSecond
+func	0xa3f3c	0xa3fc0	GetFirstSerialRequest
+func	0xa3fc0	0xa40c8	FinishSerialRequest
+func	0xa40c8	0xa41fc	PrintControlDropQueuedTypes
+func	0xa41fc	0xa42fc	PrintControlClearSendList
+func	0xa42fc	0xa4360	SerialHandshake
+func	0xa4360	0xa4438	SerialPrinterBusy
+func	0xa4438	0xa4484	SerialCheckBusy
+func	0xa4484	0xa4600	SerialSendNext
+func	0xa4600	0xa488c	PrintSerialInit
+func	0xa488c	0xa48b4	SerialSendThread
+func	0xa48b4	0xa4940	SerialRecvThread
+func	0xa4940	0xa4970	CusbListenerThread
+func	0xa4970	0xa49a4	ResetSerialTimeout
+func	0xa49a4	0xa4c1c	SerialTimeOutThread
+func	0xa4c1c	0xa4e58	GetFileInfoById
+func	0xa4e58	0xa50a0	GetFileInfoByName
+func	0xa50a0	0xa5380	ReviseFileInfo
+func	0xa5380	0xa6490	PrintControlGetThumbnail
+func	0xa6490	0xa696c	ReplyGcodePhoto
+func	0xa696c	0xa77e8	SerialRecvGcodePhoto
+func	0xa77e8	0xa85ec	SerialRecvThumbnail
+func	0xa85ec	0xa86c4	PrintControlWriteMsg
+func	0xa86c4	0xa8b58	SaveSerialFileInfo
+func	0xa8b58	0xa8e18	PrintControlSetFileSum
+func	0xa8e18	0xa8f80	PrintControlGetFileSum
+func	0xa8f80	0xa9530	SerialRecvFileList
+func	0xa9530	0xa9548	PrintControlFlush
+func	0xa9548	0xa9e0c	SerialRecvData
+func	0xa9e0c	0xaa0f4	PrintControlQueueRequest
+func	0xaa0f4	0xaa25c	PrintControlDeleteRequest
+func	0xaa25c	0xaa37c	PrintControlFlushRequests
+func	0xaa37c	0xaa590	KlipperCMD
+func	0xaa590	0xaab34	PrintControlRecvData
+func	0xaab34	0xaabdc	KlipperRecv
+func	0xaabdc	0xaace4	PrintKlipperInit
+extern	0x29088	ring_clear
+extern	0x290c0	ring_put_between
+extern	0x29118	ring_put_last
+extern	0x2b544	control_range__pack
+extern	0x2b760	gcode_photo_info_res__pack
+extern	0x3e578	ring_clear
+extern	0x3ecc4	ShareStateSetKlipperReady
+extern	0x3ed08	ShareStateSetConfigReady
+extern	0x51e4c	SocketKlipperIsConnected
+extern	0x52154	SocketKlipperRead
+extern	0x52324	SocketKlipperWrite
+extern	0x52448	SocketKlipperConnect
+extern	0x52498	SocketKlipperDisconnect
+extern	0x52e48	SocketKlipperStartDebugThread
+extern	0x5f480	GcodeCmdResAnlSetQueryConfigfile
+extern	0x5f4d8	GcodeCmdResAnlSetPowerLossCheck
+extern	0x5fb1c	GcodeCmdResAnlSetImageRange
+extern	0x5fb58	GcodeCmdResAnlGetImageRange
+extern	0x5fb90	SerialHandshake
+extern	0x69b18	GcodeCmdResAnlSerialTemps
+extern	0x6db4c	GcodeCmdResAnlSerialReplySwitch
+extern	0x6ebfc	GcodeCmdResAnlSerialPrintLine
+extern	0x6ec70	GcodeCmdResAnlSerialLineRequest
+extern	0x6ed44	GcodeCmdResAnlSerialLineRepeat
+extern	0x6ede0	GcodeCmdResAnlSerialPrintDone
+extern	0x6efdc	GcodeCmdResAnlSerialAutoReport
+extern	0x6f558	GcodeCmdResAnlSerialAutoLevelProgress
+extern	0x6f778	GcodeCmdResAnlSerialAutoPidProgress
+extern	0x6fd54	GcodeCmdResAnlSerialWaitResume
+extern	0x6fee8	GcodeCmdResAnlSerialWaitFilament
+extern	0x6ff54	GcodeCmdResAnlSerialWaitHeat
+extern	0x70038	GcodeCmdResAnlSerialBoardStart
+extern	0x700a4	GcodeCmdResAnlSerialBoardHalt
+extern	0x70110	GcodeCmdResAnlClassifyFault
+extern	0x8e74c	GcodeCmdResAnlReplySwitch
+extern	0x8f224	GcodeCmdResAnlProcessNotification
+extern	0x90454	SdPrintGcodeScript
+extern	0x9e69c	MaterialDetectInit
+extern	0xadc14	SerialPortRead
+extern	0xadda0	SerialPortWrite
+extern	0xade70	SerialPortGetFd
+extern	0xade94	SerialPortOpen
+extern	0xae444	SerialPortUsbListener
+extern	0xb5bc0	ring_clear
+extern	0xb5bf8	ring_put_between
+extern	0xb5c50	ring_put_first
+extern	0xb5cc4	ring_take_clear
+extern	0xb5d04	ring_is_empty
+extern	0xdd6a4	GcodEmetadataReadFile
+extern	0xee958	ControllerSyncPost
+extern	0xf26bc	AppPrintSetHandshakePending
+extern	0x1a4e34	FileManagerGetDefaultFileIconPath
+extern	0x1a4e58	FileManagerGetDefaultFolderIconPath
+extern	0x1a50e0	FileManagerGetTmpGcodeFileInfoPath
+extern	0x1a50ec	FileManagerGetTmpHumbnailPath
+extern	0x1a50f8	FileManagerGetTmpOriginalPath
+extern	0x1a5110	FileManagerGetTmpTempImagePath
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1b633c	control_range__descriptor
+extern	0x1b6514	gcode_photo_info_res__descriptor
+extern	0x23f280	lastSerialFd
+extern	0x23f284	photoFd
+extern	0x23f288	thumbnailFd
+extern	0x23f28c	fileListFd
+extern	0x23ff54	file
+extern	0x2506f8	serialSendMutex
+extern	0x250740	sendGcodeList
+extern	0x250748	sendGcodeListLock
+extern	0x250768	serialPending
+extern	0x2507ec	klipperRecvWatchdog
+extern	0x2507f0	photoParaCount
+extern	0x2507f4	photoParaBuf
+extern	0x250804	photoStarted
+extern	0x250808	photoLen
+extern	0x25080c	photoBuf
+extern	0x25100c	photoRecvLen
+extern	0x251010	photoRecvBuf
+extern	0x251810	thumbnailLine
+extern	0x251814	thumbnailInfo
+extern	0x251818	thumbnailObj
+extern	0x25181c	thumbnailStarted
+extern	0x251820	thumbnailFileId
+extern	0x251824	thumbnailGcodeName
+extern	0x251888	thumbnailPath
+extern	0x251a88	thumbnailLen
+extern	0x251a8c	thumbnailBuf
+extern	0x25228c	thumbnailRecvLen
+extern	0x252290	thumbnailRecvBuf
+extern	0x252a90	fileSum
+extern	0x252a94	fileListStarted
+extern	0x252a98	fileListBuf
+extern	0x253298	fileListRecvLen
+extern	0x25329c	fileListRecvBuf
+extern	0x253a9c	serialRecvLen
+extern	0x253aa0	serialRecvBuf
+extern	0x2542a0	serialResult
+extern	0x254aa0	klipperRecvLen
+extern	0x254aa4	klipperRecvBuffer
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle

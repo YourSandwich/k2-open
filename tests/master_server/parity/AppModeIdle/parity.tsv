@@ -1,0 +1,15 @@
+# Static parity table of programs/master_server/Control/AppModeIdle.c against stock master-server 1.1.8.0 (0x1004f0-0x1007a4).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppModeIdle/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AppModeIdle.c
+func	0x1004f0	0x1005b8	AiModeName
+func	0x1005b8	0x10071c	AiModeFromName
+func	0x10071c	0x100750	AppModeIdleEnter
+func	0x100750	0x100774	AppModeIdleRun
+func	0x100774	0x1007a4	AppModeIdleExit
+extern	0x3eec0	ShareStateSetDeviceStatus
+extern	0xe13dc	SmartLedCheck
+extern	0xe4cbc	DataTrackingEnvSnapshot
+extern	0xf2504	AppPrintEnterIdle
+extern	0xf56cc	AppPrintModeTick
+extern	0xf6fe0	AppPrintUpdateFaultCodes

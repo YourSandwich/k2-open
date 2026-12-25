@@ -1,0 +1,317 @@
+# programs/master_server/Control/AppPrint.c against stock master-server 1.1.8.0, 0xf2008-0x1004f0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AppPrint/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AppPrint.c
+func	0xf2008	0xf20d0	AiModeName
+func	0xf20d0	0xf2234	AiModeFromName
+func	0xf2234	0xf2250	AppPrintPastaVersion
+func	0xf2250	0xf2278	AppPrintUsesPastaV2
+func	0xf2278	0xf2330	AppPrintIsAiIdle
+func	0xf2330	0xf237c	AppPrintSetDevMode
+func	0xf237c	0xf23bc	AppPrintGetDevMode
+func	0xf23bc	0xf2400	AppPrintSetDevState
+func	0xf2400	0xf2440	AppPrintGetDevState
+func	0xf2440	0xf2484	AppPrintSetLastFault
+func	0xf2484	0xf24c0	AppPrintGetLastFault
+func	0xf24c0	0xf2504	AppPrintSetLastDeviceFault
+func	0xf2504	0xf252c	AppPrintEnterIdle
+func	0xf252c	0xf2578	AppPrintAddFaultCode
+func	0xf2578	0xf25b4	AppPrintClearFaultCodes
+func	0xf25b4	0xf2668	AppPrintHasMotorError
+func	0xf2668	0xf2690	AppPrintRequestMorphRefresh
+func	0xf2690	0xf26bc	AppPrintOnCmd5006
+func	0xf26bc	0xf26f4	AppPrintSetHandshakePending
+func	0xf26f4	0xf2738	AppPrintNowMs
+func	0xf2738	0xf27b4	AppPrintHandshakeTick
+func	0xf27b4	0xf2870	AppPrintIsKlipperRunning
+func	0xf2870	0xf2b28	AppPrintPastaTick
+func	0xf2b28	0xf2cbc	AppPrintPause
+func	0xf2cbc	0xf2fbc	AppPrintPastaAction
+func	0xf2fbc	0xf3120	AppPrintPastaV2Tick
+func	0xf3120	0xf37a0	handleFanStatus
+func	0xf37a0	0xf3a6c	CycleDetectFan
+func	0xf3a6c	0xf3e00	AppPrintMemoryMonitor
+func	0xf3e00	0xf3edc	AppPrintIsCamUtilRunning
+func	0xf3edc	0xf4008	AppPrintGetTmpCamModel
+func	0xf4008	0xf4330	AppPrintTmpCameraTick
+func	0xf4330	0xf4880	AppPrintCameraTick
+func	0xf4880	0xf4ca8	AppPrintIsCameraFlapping
+func	0xf4ca8	0xf5068	AppPrintCameraHeatTick
+func	0xf5068	0xf56cc	AppPrintMorphTick
+func	0xf56cc	0xf5714	AppPrintModeTick
+func	0xf5714	0xf57ac	AppPrintUdiskMountedChanged
+func	0xf57ac	0xf5848	AppPrintCameraChanged
+func	0xf5848	0xf58e0	AppPrintFanStateChanged
+func	0xf58e0	0xf5978	AppPrintFanSpeedChanged
+func	0xf5978	0xf5a10	AppPrintFanPercentChanged
+func	0xf5a10	0xf5b74	AppPrintNozzleTempChanged
+func	0xf5b74	0xf5cd8	AppPrintBedTempChanged
+func	0xf5cd8	0xf5da4	AppPrintNozzlePowerChanged
+func	0xf5da4	0xf5e70	AppPrintBedPowerChanged
+func	0xf5e70	0xf5fd8	AppPrintChamberHeaterTempChanged
+func	0xf5fd8	0xf60a4	AppPrintChamberPowerChanged
+func	0xf60a4	0xf6170	AppPrintChamberTempChanged
+func	0xf6170	0xf6390	AppPrintFaultChanged
+func	0xf6390	0xf6484	AppPrintFaultPopupChanged
+func	0xf6484	0xf6528	AppPrintScanFileProgressChanged
+func	0xf6528	0xf65c0	AppPrintMaterialDetectorChanged
+func	0xf65c0	0xf6728	AppPrintLogTemps
+func	0xf6728	0xf6890	AppPrintLogPower
+func	0xf6890	0xf6928	AppPrintBeltCurTensionChanged
+func	0xf6928	0xf69c0	AppPrintPresStateChanged
+func	0xf69c0	0xf6a60	AppPrintZEndstopPinChanged
+func	0xf6a60	0xf6c78	AppPrintOnDeviceStatus
+func	0xf6c78	0xf6fe0	AppPrintHeartbeat
+func	0xf6fe0	0xf8200	AppPrintUpdateFaultCodes
+func	0xf8200	0xf826c	AppPrintQueryObjects
+func	0xf826c	0xf82d8	AppPrintQueryConfigfile
+func	0xf82d8	0xf8314	AppPrintShakehands
+func	0xf8314	0xf8350	AppPrintListEndpoints
+func	0xf8350	0xf83fc	AppPrintSendClientInfo
+func	0xf83fc	0xf8438	AppPrintListObjects
+func	0xf8438	0xf84d8	AppPrintRegisterShutdownMachine
+func	0xf84d8	0xf8578	AppPrintRegisterRebootMachine
+func	0xf8578	0xf8618	AppPrintRegisterPauseJobQueue
+func	0xf8618	0xf86b8	AppPrintRegisterStartJobQueue
+func	0xf86b8	0xf8758	AppPrintRegisterTimelapseNewframe
+func	0xf8758	0xf87f8	AppPrintRegisterTimelapseSaveFrames
+func	0xf87f8	0xf8898	AppPrintRegisterTimelapseRender
+func	0xf8898	0xf8900	AppPrintSetTimelapse
+func	0xf8900	0xf897c	AppPrintSubscribeOutput
+func	0xf897c	0xf89b8	AppPrintGetMesh
+func	0xf89b8	0xf8d54	AppPrintSendBoxConfig
+func	0xf8d54	0xf8f3c	AppPrintSendRackMaterial
+func	0xf8f3c	0xf9044	KlipperInitSetAiControlPrefer
+func	0xf9044	0xf909c	AppPrintSendFirstRequests
+func	0xf909c	0xf9238	AppPrintReportPowerLoss
+func	0xf9238	0xf9498	AppPrintTurnLightOn
+func	0xf9498	0xf94ec	AppPrintStartupBatch
+func	0xf94ec	0xf9514	AppPrintNewLogFile
+func	0xf9514	0xf97a4	AppPrintGetErrorOfFault
+func	0xf97a4	0xf9ca8	AppPrintUpgradeMcuThread
+func	0xf9ca8	0xf9d08	AppPrintRetryHome
+func	0xf9d08	0xfa0f8	AppPrintAutoHandleError
+func	0xfa0f8	0xfa148	AppPrintStopOnFault
+func	0xfa148	0xfa3e0	AppPrintSetFault
+func	0xfa3e0	0xfa45c	AppPrintRemoveDelayVideo
+func	0xfa45c	0xfa564	AppPrintRemoveAiImages
+func	0xfa564	0xfa584	AppPrintRemoveWorkInfo
+func	0xfa584	0xfa650	AppPrintUpdateTotalTime
+func	0xfa650	0xfa72c	AppPrintUpdateTotalMaterial
+func	0xfa72c	0xfa844	AppPrintGetDelayImageCover
+func	0xfa844	0xfa960	AppPrintGetVideoInfo
+func	0xfa960	0xfaf44	AppPrintSaveDelayImageInfo
+func	0xfaf44	0xfb518	AppPrintH264ToMp4Thread
+func	0xfb518	0xfb6ec	AppPrintCreateDelayImage
+func	0xfb6ec	0xfb894	AppPrintWaitBedSteady
+func	0xfb894	0xfbbac	AppPrintUploadHistory
+func	0xfbbac	0xfbe2c	AppPrintSaveAiImages
+func	0xfbe2c	0xfbf70	AppPrintMakeAiImageDir
+func	0xfbf70	0xfc1b0	AppPrintCopyCameraImages
+func	0xfc1b0	0xfc734	AppPrintRunAiEngine
+func	0xfc734	0xfcce8	AppPrintRunAiEngineBlob
+func	0xfcce8	0xfd0f8	AppPrintRunAiEngineModelDetach
+func	0xfd0f8	0xfd7d4	AppPrintPastaThread
+func	0xfd7d4	0xfd9e4	AppPrintPastaV2Thread
+func	0xfd9e4	0xfdff0	AppPrintWarpThread
+func	0xfdff0	0xfe6a0	AppPrintBlobThread
+func	0xfe6a0	0xfed50	AppPrintModelDetachThread
+func	0xfed50	0xfede4	AppPrintStartPasta
+func	0xfede4	0xfeed4	AppPrintStartPastaV2
+func	0xfeed4	0xff06c	AppPrintOnResume
+func	0xff06c	0xff100	AppPrintStartWarp
+func	0xff100	0xff194	AppPrintStartBlob
+func	0xff194	0xff228	AppPrintStartModelDetach
+func	0xff228	0xff720	AppPrintAiDetectForeignBody
+func	0xff720	0xff988	AppPrintAiDetectPlateMissing
+func	0xff988	0xffbf8	AppPrintAiDetectDirt
+func	0xffbf8	0xffe68	AppPrintAiDetectChuteBlock
+func	0xffe68	0xfff54	AppPrintCaptureScreenThread
+func	0xfff54	0xfffec	AppPrintCaptureScreen
+func	0xfffec	0x100120	AppPrintGetPhotoInterval
+func	0x100120	0x100334	AppPrintCleanLayerImages
+func	0x100334	0x100440	CaptureAiModelDetachThread
+func	0x100440	0x1004f0	AppPrintCaptureLayer
+extern	0x26c08	ConfigAnlGetHotendFanHeaterTemp
+extern	0x26c28	ConfigAnlGetFanFeedback
+extern	0x2acec	gcode_cmd__pack
+extern	0x31120	SaveFileGetSystemConfig
+extern	0x31240	SaveFileUpdateSystemConfig
+extern	0x364d0	SaveFileGetDelayImagePrefer
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x38210	SaveFileAddHistory
+extern	0x39258	SaveFileAddDelayImage
+extern	0x3a7ec	SaveFileAddFault
+extern	0x3b5b8	SaveFileGetCameraModel
+extern	0x3b8dc	SaveFileGetCamDetectConfig
+extern	0x3bcc4	SaveFileGetZPos
+extern	0x3e7b8	ShareStateShmWrite
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x3ef7c	ShareStateSetDevMode
+extern	0x3efc0	ShareStateSetPrintState
+extern	0x3f9c4	ShareStateSetFault
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0x40404	ShareStateClearPowerLossFile
+extern	0x411b0	ShareStatePlayAudio
+extern	0x41938	AiModeName
+extern	0x41b64	PastaDetectV2AdapterThresholds
+extern	0x41c28	PastaDetectV2AdapterConditions
+extern	0x41df0	PastaDetectV2AdapterCanAlarm
+extern	0x41f7c	PastaDetectV2AdapterResult
+extern	0x47a18	AiModeName
+extern	0x4c3f0	AiDetectKlipperRuns
+extern	0x4e904	DataTrackingHeartbeatTick
+extern	0x4fff8	AiModeName
+extern	0x50cc4	PastaDetectV2Init
+extern	0x50e54	PastaDetectV2SetConditions
+extern	0x50ee8	PastaDetectV2SetThresholds
+extern	0x50f70	PastaDetectV2SetPaused
+extern	0x51054	PastaDetectV2Tick
+extern	0x517ac	PastaDetectV2OnResult
+extern	0x51a9c	PastaDetectV2OnResume
+extern	0x51d3c	PastaDetectV2GetState
+extern	0x51db4	PastaDetectV2StateName
+extern	0x52498	SocketKlipperDisconnect
+extern	0x5f0b0	AiModeName
+extern	0x5f480	GcodeCmdResAnlSetQueryConfigfile
+extern	0x5f4d8	GcodeCmdResAnlSetPowerLossCheck
+extern	0x8fea8	AiModeName
+extern	0x902bc	CmdSyncWait
+extern	0x90454	SdPrintGcodeScript
+extern	0x93b74	SdPrintNeedWaitBedSteady
+extern	0x99e28	AiModeName
+extern	0x9a154	FaultFilterNowMs
+extern	0x9c258	FaultCodeCheckForErrorManager
+extern	0x9f21c	AiModeName
+extern	0x9f600	ControllerFsmSetMode
+extern	0xa38bc	PrintControlClearSerialPending
+extern	0xa9e0c	PrintControlQueueRequest
+extern	0xaa25c	PrintControlFlushRequests
+extern	0xaace4	AiModeName
+extern	0xe11c8	SmartLedInit
+extern	0xe4b1c	DataTrackingSetErrorCode
+extern	0xe5bf8	AiModeName
+extern	0xee888	ControllerReportPowerLossFile
+extern	0x1004f0	AiModeName
+extern	0x103958	AiModeName
+extern	0x19fee0	multicolor_add_task
+extern	0x1a4e64	FileManagerGetDefaultErrorCodeMapPath
+extern	0x1a4f84	FileManagerGetAiImagePath
+extern	0x1a4f90	FileManagerGetLayersImagePath
+extern	0x1a4fb4	FileManagerGetMainCapturePath
+extern	0x1a4fe4	FileManagerGetTimelapseMainOutputPath
+extern	0x1a5008	FileManagerGetDelayImageCoverPath
+extern	0x1a5014	FileManagerGetDelayImageVideoPath
+extern	0x1a523c	FileManagerGetPrintFileNamePath
+extern	0x1a52c0	FileManagerGetCurrentWorkInfoPath
+extern	0x1a5308	FileManagerGetStructHeatMorphInfoPath
+extern	0x1a5314	FileManagerGetMntUDISKPath
+extern	0x1a53e0	FileManagerGetCamVersionPath
+extern	0x1a556c	FileManagerGetFfmpegCmd
+extern	0x1a568c	FileManagerGetChamberCamPowerOffCmd
+extern	0x1a5698	FileManagerGetChamberCamPowerRestartCmd
+extern	0x1a5ec0	DiskInfoGetUserData
+extern	0x1a5f0c	DiskInfoGetMemory
+extern	0x1a78bc	SystemCmdGetClock
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1a8308	SystemCmdJsonGet
+extern	0x1a8bd8	SystemCmdJpgToPng
+extern	0x1a8e90	SystemCmdKeepNewestJpg
+extern	0x1a9c14	send_string__pack
+extern	0x1abd58	mutable_type_data__pack
+extern	0x1ad6cc	CaptureCamera
+extern	0x1adae8	InterpolateTable
+extern	0x1af284	FileSystemCreate
+extern	0x1af378	FileSystemDestroy
+extern	0x1af4e0	TimeUtilsCreate
+extern	0x1af55c	TimeUtilsDestroy
+extern	0x1b2c90	stat
+extern	0x1b2cb0	lstat
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x204298	send_string__descriptor
+extern	0x20470c	delay_image_prefer__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x204a8c	system_config_proto__descriptor
+extern	0x2057b8	history_record__descriptor
+extern	0x20592c	delay_image_info__descriptor
+extern	0x205ab0	mutable_type_data__descriptor
+extern	0x23f370	isFirstBatch
+extern	0x23f374	ai
+extern	0x23f408	isCameraMissAllowed
+extern	0x23f410	hotendFan
+extern	0x23f430	boardFan
+extern	0x23f450	modelFan
+extern	0x23f470	isCameraChecked
+extern	0x23f471	isCameraPinRead
+extern	0x23f474	lastKlipperStatus
+extern	0x23f478	isCameraBooting
+extern	0x23fb30	unused
+extern	0x24d900	pasta
+extern	0x24da34	lastTime
+extern	0x4553b8	publishTicks
+extern	0x4553c0	lastState
+extern	0x456c38	cmd5006Value
+extern	0x456c3c	isHandshakePending
+extern	0x456c40	aiCamera
+extern	0x456c44	isPastaRunning
+extern	0x456c45	isPastaV2Running
+extern	0x456c46	isWarpRunning
+extern	0x456c47	isBlobRunning
+extern	0x456c48	isModelDetachRunning
+extern	0x456c4c	lastPastaCount
+extern	0x456c50	lastWarpCount
+extern	0x456c54	lastBlobCount
+extern	0x456c58	lastModelDetachCount
+extern	0x456c5c	pastaHits
+extern	0x456c60	pastaSum
+extern	0x456c64	lastPastaSum
+extern	0x456c68	lastFault
+extern	0x457478	upgradeBoard
+extern	0x45747c	isCaptureRunning
+extern	0x45747d	isLayerCaptureRunning
+extern	0x45747e	isMorphRefreshed
+extern	0x457480	captureLayer
+extern	0x457484	faultCodeCount
+extern	0x457488	faultCodes
+extern	0x457c88	isCameraReset
+extern	0x457c8c	cameraMisses
+extern	0x457c90	handshakeTicks
+extern	0x457c98	klipperCheckedMs
+extern	0x457ca0	isKlipperRunning
+extern	0x457ca4	pastaTicks
+extern	0x457ca8	warpTicks
+extern	0x457cac	blobTicks
+extern	0x457cb0	modelDetachTicks
+extern	0x457cb4	memoryTicks
+extern	0x457cb8	lastFaultTime
+extern	0x457ce4	tmpCamTicks
+extern	0x457ce8	camModelName
+extern	0x457d08	camMissCount
+extern	0x457d09	camRestartCount
+extern	0x457d0c	last_tc
+extern	0x457d14	start_tc
+extern	0x457d1c	flapTime
+extern	0x457d24	flapState
+extern	0x457d28	lastIsExist
+extern	0x457d2c	flapCount
+extern	0x457d30	lastHeatCheck
+extern	0x457d38	offTemp
+extern	0x457d3c	onTemp
+extern	0x457d40	isOff
+extern	0x457d44	morphTicks
+extern	0x457d48	heat
+extern	0x457d54	lastMorph
+extern	0x457d5c	lastMorphSave
+extern	0x457d64	lastHeartbeat
+extern	0x464690	md
+extern	0x464728	mainUpgradeHandle
+extern	0x46472c	mainControllerHandle
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464738	mainSysTransferHandle
+extern	0x46473c	mainWifiHandle
+extern	0x464740	mainBurnHandle
+extern	0x464744	mainDisplayHandle
+extern	0x464748	mainAppointmentHandle
+extern	0x46474c	mainAudioHandle
