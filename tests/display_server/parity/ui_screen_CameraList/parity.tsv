@@ -1,0 +1,100 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_CameraList.c against stock display-server 1.1.8.0, 0x14c84c-0x14e704.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_CameraList/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_CameraList.c
+func	0x14c84c	0x14c890	lv_pct
+func	0x14c890	0x14c8c0	lv_color_hex
+func	0x14c8c0	0x14c8e4	lv_scr_act
+func	0x14c8e4	0x14c92c	ui_event_buttonBack
+func	0x14c92c	0x14c994	ui_event_screen_CameraList
+func	0x14c994	0x14ca74	ui_event_navigation
+func	0x14ca74	0x14df3c	ui_screen_CameraList_screen_init
+func	0x14df3c	0x14e11c	CameraListNextPage
+func	0x14e11c	0x14e278	CameraListPreviousPage
+func	0x14e278	0x14e41c	CameraListShowCount
+func	0x14e41c	0x14e574	CameraListShowVideos
+func	0x14e574	0x14e704	CameraListShowLanguage
+extern	0x47008	CmdGetVideos
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x109220	ShowMsgbox
+extern	0x109e50	FitLabel
+extern	0x109ecc	FitButton
+extern	0x128b2c	VideoPartCreate
+extern	0x12947c	VideoPartSetVideo
+extern	0x129a20	VideoPartShowLanguage
+extern	0x18c8a0	VideoInfoShowLanguage
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1db724	lv_indev_get_act
+extern	0x1dbbdc	lv_indev_get_gesture_dir
+extern	0x1dbdc4	lv_indev_wait_release
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0480	lv_obj_set_style_shadow_color
+extern	0x1f04c0	lv_obj_set_style_shadow_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x10331a0	ui_img_shared_80x96_1
+extern	0x10421b8	ui_img_shared_80x96_3
+extern	0x10511d0	ui_img_shared_80x96_5
+extern	0x10601e8	ui_img_shared_80x96_7
+extern	0x1076a0c	ui_img_shared_80x96_10
+extern	0x12e3ac4	textBack
+extern	0x12e3db0	textAlreadyOnTheLastPage
+extern	0x12e3ddc	textAlreadyOnTheFirstPage
+extern	0x12e40c8	textNothingHere_1
+extern	0x12e4228	textVideoList
+extern	0x12e58d8	textNothingHere_3
+extern	0x1aba1c8	panelNavigation
+extern	0x1aba1cc	imageHome
+extern	0x1aba1d0	imageAxisMove
+extern	0x1aba1d4	imageFiles
+extern	0x1aba1d8	imageSettings
+extern	0x1aba1dc	imageService
+extern	0x1aba1e0	panelBody
+extern	0x1aba1e4	panelContent
+extern	0x1aba1e8	panelTitle
+extern	0x1aba1ec	labelVideoList
+extern	0x1aba1f0	labelNothingHere
+extern	0x1aba1f4	buttonBack
+extern	0x1aba1f8	labelBack
+extern	0x1aba1fc	videoCount
+extern	0x1aba1fe	curIndex
+extern	0x1aba200	currentPage
+extern	0x1aba204	videoParts
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207a2fc	ui_screen_CameraList
+extern	0x207a304	ui_screen_VedioInfo
