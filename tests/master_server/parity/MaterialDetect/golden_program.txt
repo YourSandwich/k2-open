@@ -1,0 +1,16 @@
+Init
+SetStatus 1 0
+SetStatus 0 0
+PrintStart
+SetStatus 1 1
+SetBoxEnable 1
+SetStatus 0 1
+SetBoxStatus 1
+IsNeedTcmd
+PrintEnd
+SetBoxStatus 0
+PrintStart
+PrintStart
+SetBoxEnable 0
+GetBoxEnable
+SetStatus 5 2

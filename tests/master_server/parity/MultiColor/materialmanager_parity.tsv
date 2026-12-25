@@ -1,0 +1,40 @@
+# Static parity table of programs/master_server/Control/MultiColor/materialManager.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/MultiColor/materialmanager_parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MultiColor/materialManager.cpp
+func	0x181ce4	0x181d18	__gthread_active_p()
+func	0x181d18	0x181d48	materialManager::taskInit()
+func	0x181d48	0x181d98	materialManager::materialManager()::{lambda(materialTask&)#1}::operator()(materialTask&) const
+func	0x181d98	0x181de8	materialManager::materialManager()::{lambda(materialTask&)#2}::operator()(materialTask&) const
+func	0x181de8	0x181e38	materialManager::materialManager()::{lambda(materialTask&)#3}::operator()(materialTask&) const
+func	0x181e38	0x181e7c	materialManager::materialManager()::{lambda(materialTask&)#4}::operator()(materialTask&) const
+func	0x181e7c	0x181eb0	materialManager::materialManager()::{lambda(materialTask&)#5}::operator()(materialTask&) const
+func	0x181eb0	0x181f18	materialManager::materialManager()::{lambda(materialTask&)#6}::operator()(materialTask&) const
+func	0x181f18	0x182358	materialManager::materialManager()
+func	0x182358	0x1824f4	materialManager::taskRun()
+func	0x1824f4	0x182568	materialManager::addTask(materialTask const&)
+func	0x182568	0x1825b0	materialManager::getSlotInfo(unsigned char, int, BoxSlotInfo*)
+func	0x1825b0	0x1827a0	materialManager::updateToFileAddShm()
+extern	0xee790	ControllerWriteMaterialShm
+extern	0x12dc28	get_string(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x12dd84	get_object(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x12de1c	get_array(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x19b32c	boxList::boxList()
+extern	0x19b434	boxList::~boxList()
+extern	0x19b7a8	boxList::parse(json_object*)
+extern	0x19bca4	boxList::parseRack(json_object*)
+extern	0x19bce8	boxList::toJson()
+extern	0x19c278	boxList::modify(json_object*)
+extern	0x19c798	boxList::loadModifyFile()
+extern	0x19cb54	boxList::getRackInfo()
+extern	0x19cea8	boxList::updateTnnMap()
+extern	0x19cf7c	boxList::setSelected(bool)
+extern	0x19cfd8	boxList::getSlotInfo(unsigned char, int, BoxSlotInfo*)
+extern	0x1a5074	FileManagerGetMaterialBoxInfoPath
+extern	0x1a5080	FileManagerGetMaterialModifyInfoPath
+extern	0x1ff408	vtable for materialManager
+extern	0x1ff594	vtable for condTask
+extern	0x23e544	vtable for __cxxabiv1::__class_type_info
+extern	0x464730	mainAppHandle
+extern	0x464734	mainWebHandle
+extern	0x464744	mainDisplayHandle

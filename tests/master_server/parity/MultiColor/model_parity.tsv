@@ -1,0 +1,91 @@
+# Static parity table of the material model against stock master-server 1.1.8.0. Run: python3 -I
+# tests/master_server/static_parity.py tests/master_server/parity/MultiColor/model_parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MultiColor/filament.cpp
+func	0x1a215c	0x1a2380	filament::filament()
+func	0x1a2380	0x1a251c	filament::reset()
+func	0x1a251c	0x1a2b20	filament::parse(json_object*)
+func	0x1a2b20	0x1a2ce8	filament::dump()
+extern	0x12dc28	get_string(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x12db84	get_int(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+source	programs/master_server/Control/MultiColor/modifyFile.cpp
+func	0x180ca8	0x181c00	saveModifyFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, filament&)
+func	0x181c00	0x181c34	readModifyFile()
+func	0x181c34	0x181c88	jsonAddInt(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, unsigned int)
+func	0x181c88	0x181ce4	set_string(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0x1a5080	FileManagerGetMaterialModifyInfoPath
+source	programs/master_server/Control/MultiColor/rfidMaterial.cpp
+func	0x187da0	0x187f6c	rfidMaterial::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x187f6c	0x188820	rfidMaterial::lookup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, filament&)
+func	0x188820	0x188924	rfidMaterial::fill(filament&)
+func	0x188924	0x1889fc	rfidMaterial::dump()
+func	0x1889fc	0x188aa0	get_double(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double)
+extern	0x12dd84	get_object(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x12de1c	get_array(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x1a5098	FileManagerGetMaterialDatabasePath
+source	programs/master_server/Control/MultiColor/binMaterial.cpp
+func	0x188aa0	0x188af8	binMaterialMap::set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, binMaterial const&)
+func	0x188af8	0x188bc4	binMaterialMap::erase(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+func	0x188bc4	0x189074	binMaterialMap::apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+extern	0x4586a0	binMaterialMap::instance
+source	programs/master_server/Control/MultiColor/rackMaterial.cpp
+func	0x19a778	0x19a964	rackMaterial::parse(json_object*)
+func	0x19a964	0x19a9b8	rackMaterial::setSelected(bool)
+func	0x19a9b8	0x19ab04	rackMaterial::modify(json_object*)
+func	0x19ab04	0x19b26c	rackMaterial::toJson()
+source	programs/master_server/Control/MultiColor/slot.cpp
+func	0x19efcc	0x19f398	slot::update(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x19f398	0x19fdd8	slot::toJson()
+func	0x19fdd8	0x19fe1c	slot::modify(json_object*)
+func	0x19fe1c	0x19fe90	slot::dump()
+# Not ours to build: stock's rackMaterial.o and slot.o each hold an unreferenced copy of libstdc++'s static
+# __gthread_active_p (0x19b2f8 reading 0x23f9c0, 0x19fe90 reading 0x23f9c4); our objects emit none (open item).
+source	programs/master_server/Control/MultiColor/box.cpp
+func	0x194b00	0x194b84	copyString(char*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x194b84	0x194bf4	toRfid(filament::rfidState)
+func	0x194bf4	0x194c4c	toEditStatus(filament::editState)
+func	0x194c4c	0x194dd4	fillSlotInfo(filament const&, BoxSlotInfo*, int)
+func	0x194dd4	0x194fa0	uuidToString(json_object*, char*, unsigned int)
+func	0x194fa0	0x195174	box::box(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x195174	0x19532c	box::~box()
+func	0x19532c	0x197078	box::parse(json_object*)
+func	0x197078	0x197888	box::toJson()
+func	0x197888	0x197c74	box::modifySlot(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x197c74	0x197dd4	box::getSlotInfo(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, BoxSlotInfo*)
+func	0x197dd4	0x1982e4	box::loadSlots(json_object*)
+func	0x1982e4	0x198464	box::dump()
+func	0x198464	0x19854c	jsonToString[abi:cxx11](json_object*)
+extern	0x44450	cfs_box_info_set
+extern	0x44544	cfs_box_status_changed
+extern	0x47924	cfs_drying_report
+extern	0x44a50	cfs_slot_changed
+extern	0xab7c4	EmptyPrintDetectSetMileage
+extern	0xab8a8	EmptyPrintDetectSetBoxId
+extern	0xab9b8	EmptyPrintDetectGetBoxId
+extern	0x18cc2c	colorMatch::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+extern	0x18cff4	colorMatch::remove(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+extern	0x18d0b8	colorMatch::removeBox(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x18ddfc	colorMatch::setDirty()
+extern	0x4586a4	colorMatch::instance
+source	programs/master_server/Control/MultiColor/boxList.cpp
+func	0x19b32c	0x19b434	boxList::boxList()
+func	0x19b434	0x19b59c	boxList::~boxList()
+func	0x19b59c	0x19b7a8	boxList::parseBox(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, json_object*)
+func	0x19b7a8	0x19bca4	boxList::parse(json_object*)
+func	0x19bca4	0x19bce8	boxList::parseRack(json_object*)
+func	0x19bce8	0x19c278	boxList::toJson()
+func	0x19c278	0x19c798	boxList::modify(json_object*)
+func	0x19c798	0x19cb54	boxList::loadModifyFile()
+func	0x19cb54	0x19cd08	boxList::getRackInfo()
+func	0x19cd08	0x19cea8	boxList::sendModifyScript(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x19cea8	0x19cf7c	boxList::updateTnnMap()
+func	0x19cf7c	0x19cfd8	boxList::setSelected(bool)
+func	0x19cfd8	0x19d1f4	boxList::getSlotInfo(unsigned char, int, BoxSlotInfo*)
+func	0x19d1f4	0x19d394	boxList::dump()
+func	0x19d394	0x19d400	getJsonInt(json_object*, int)
+extern	0x9e85c	MaterialDetectSetBoxStatus
+extern	0x9e7e0	MaterialDetectSetBoxEnable
+extern	0xab93c	EmptyPrintDetectSetUseUp
+extern	0x44bb0	cfs_slots_report_all
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0xa9e0c	PrintControlQueueRequest

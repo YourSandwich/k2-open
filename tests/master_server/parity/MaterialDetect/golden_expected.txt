@@ -1,0 +1,54 @@
+1 MaterialDetect.c:82 MaterialDetect Set status: 1,DETECTOR 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 0,boxenable 0,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+SHARE detector 1 0
+1 multiColor.cpp:41 multicolor_add_point_task setSelected
+TASK setSelected 4 0
+1 MaterialDetect.c:82 MaterialDetect Set status: 0,DETECTOR 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 0,boxenable 0,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 1,DETECTOR2 0
+SHARE detector 0 0
+SHARE detect 0
+1 multiColor.cpp:41 multicolor_add_point_task setSelected
+TASK setSelected 4 1
+1 MaterialDetect.c:26 MaterialDetect isprint: 0,boxenable 0,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+1 MaterialDetect.c:113 MaterialDetect print start
+SHARE detect 0
+1 MaterialDetect.c:82 MaterialDetect Set status: 1,DETECTOR 1
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 0,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+SHARE detector 1 1
+SHARE detect 1
+1 multiColor.cpp:41 multicolor_add_point_task setSelected
+TASK setSelected 4 0
+1 MaterialDetect.c:67 MaterialDetect Set box status: 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 1,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 1
+SHARE detect 1
+1 multiColor.cpp:41 multicolor_add_point_task setSelected
+TASK setSelected 4 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 1,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 1
+1 MaterialDetect.c:82 MaterialDetect Set status: 0,DETECTOR 1
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 1,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 1
+SHARE detector 0 1
+1 MaterialDetect.c:67 MaterialDetect Set box status: 1
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 1,boxMaterialStatus:1
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+SHARE detect 0
+1 MaterialDetect.c:149 isNeedTcmd : 1
+RET 1
+1 MaterialDetect.c:67 MaterialDetect Set box status: 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 0,boxenable 1,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+1 MaterialDetect.c:26 MaterialDetect isprint: 0,boxenable 1,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+1 MaterialDetect.c:113 MaterialDetect print start
+SHARE detect 1
+1 multiColor.cpp:41 multicolor_add_point_task setSelected
+TASK setSelected 4 1
+1 MaterialDetect.c:26 MaterialDetect isprint: 1,boxenable 0,boxMaterialStatus:0
+1 MaterialDetect.c:27 MaterialDetect DETECTOR1: 0,DETECTOR2 0
+RET 0

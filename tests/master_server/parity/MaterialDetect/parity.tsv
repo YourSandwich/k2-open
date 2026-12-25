@@ -1,0 +1,19 @@
+# Static parity table of programs/master_server/Control/MaterialDetect.c against stock master-server 1.1.8.0 (0x9e69c-0x9eba4).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/MaterialDetect/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/MaterialDetect.c
+func	0x9e69c	0x9e6c0	MaterialDetectInit
+func	0x9e6c0	0x9e760	MaterialDetectPrintState
+func	0x9e760	0x9e794	MaterialDetectSetSelected
+func	0x9e794	0x9e7e0	MaterialDetectUpdateSelected
+func	0x9e7e0	0x9e85c	MaterialDetectSetBoxEnable
+func	0x9e85c	0x9e8f8	MaterialDetectSetBoxStatus
+func	0x9e8f8	0x9ea0c	MaterialDetectSetStatus
+func	0x9ea0c	0x9eae8	MaterialDetectPrintStart
+func	0x9eae8	0x9eb24	MaterialDetectPrintEnd
+func	0x9eb24	0x9eb80	isNeedTcmd
+func	0x9eb80	0x9eba4	MaterialDetectGetBoxEnable
+extern	0x464690	md
+extern	0x1a0120	multicolor_add_point_task
+extern	0x3f63c	ShareStateSetMaterialDetect
+extern	0x3f5ec	ShareStateSetMaterialDetector
