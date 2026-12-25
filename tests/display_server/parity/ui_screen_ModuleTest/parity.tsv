@@ -1,0 +1,193 @@
+# programs/display_server/k1_horizontal_ui/ui_screen_ModuleTest.c against stock display-server 1.1.8.0, 0x163900-0x169a48.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_screen_ModuleTest/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_screen_ModuleTest.c
+func	0x163900	0x16395c	lv_color_make
+func	0x16395c	0x16398c	lv_color_hex
+func	0x16398c	0x1639b0	lv_color_white
+func	0x1639b0	0x163a14	lv_obj_set_style_pad_all
+func	0x163a14	0x163a38	lv_scr_act
+func	0x163a38	0x163ad4	AddLabel
+func	0x163ad4	0x163bac	StyleButton
+func	0x163bac	0x163be8	ui_event_imageNozzle
+func	0x163be8	0x163c5c	NozzleTempEntered
+func	0x163c5c	0x163c88	KeyTouched
+func	0x163c88	0x163db0	ui_event_temp
+func	0x163db0	0x163ef8	ui_event_buttonStrain
+func	0x163ef8	0x163f1c	SetFilamentNow
+func	0x163f1c	0x163f30	FilamentQuestionClosed
+func	0x163f30	0x1640c4	ui_event_filament
+func	0x1640c4	0x16415c	ui_event_tab
+func	0x16415c	0x164184	ui_event_screen_ModuleTest
+func	0x164184	0x16429c	CutterSecondOver
+func	0x16429c	0x1643d8	ui_event_buttonCutter
+func	0x1643d8	0x1681e4	ui_screen_ModuleTest_screen_init
+func	0x1681e4	0x16820c	ModuleTestLoad
+func	0x16820c	0x1687e0	ShowTab
+func	0x1687e0	0x168b40	ModuleTestShowAxisTwist
+func	0x168b40	0x168ca8	ModuleTestShowCutter
+func	0x168ca8	0x168cf0	AskCutterState
+func	0x168cf0	0x168e40	ModuleTestShowPressure
+func	0x168e40	0x168f70	ModuleTestShowNozzleFilament
+func	0x168f70	0x168fe0	LoadFilament
+func	0x168fe0	0x169050	UnloadFilament
+func	0x169050	0x169160	LockFilamentButtons
+func	0x169160	0x1691b8	ShowStep
+func	0x1691b8	0x1691dc	FilamentStepsOver
+func	0x1691dc	0x1694e4	ModuleTestShowFilamentStep
+func	0x1694e4	0x16972c	ModuleTestShowNozzleTemp
+func	0x16972c	0x1697ec	PlaceTemp
+func	0x1697ec	0x169900	PlaceHeatingTemps
+func	0x169900	0x169a14	ShowHeating
+func	0x169a14	0x169a48	IsModuleTestShown
+extern	0x13bac	GetUpdataPara
+extern	0x13be8	GetDeviceState
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x44c48	CmdTouchTone
+extern	0x44c60	CmdSend
+extern	0x44d40	CmdSetHeaterTemp
+extern	0x4a8f4	IsNozzleHeating
+extern	0x4f3ac	GetLanguage
+extern	0x4f890	ChangePage
+extern	0x7d7cc	SendGcode
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x124dac	ShowNumberKeys
+extern	0x12d6a4	AxisMoveSelectTab
+extern	0x18083c	IsPrintInPause
+extern	0x1808a4	IsPrintOver
+extern	0x1bea88	GetRackSlot
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0xc9a570	ui_img_ModuleTest_156x20
+extern	0xdbeecc	ui_img_shared_33x33
+extern	0xdbfb88	ui_img_shared_28x29
+extern	0x11582ec	ui_img_shared_16x15
+extern	0x12e3494	textInputRange_1
+extern	0x12e3b74	textCancel_3
+extern	0x12ea840	textSetNow
+extern	0x12ec1e6	notTestedYet
+extern	0x12ec1e7	cutterBefore
+extern	0x137a629	hasCfs
+extern	0x1aba588	ui_screen_ModuleTest
+extern	0x1aba58c	panelTitle
+extern	0x1aba590	panelTabs
+extern	0x1aba594	imageExtrudeLeft
+extern	0x1aba598	imageExtrudeRight
+extern	0x1aba59c	panelExtrudeTab
+extern	0x1aba5a0	labelExtrudeTab
+extern	0x1aba5a4	imageCutterLeft
+extern	0x1aba5a8	imageCutterRight
+extern	0x1aba5ac	panelCutterTab
+extern	0x1aba5b0	labelCutterTab
+extern	0x1aba5b4	imageStrainLeft
+extern	0x1aba5b8	imageStrainRight
+extern	0x1aba5bc	buttonStrainTab
+extern	0x1aba5c0	labelStrainTab
+extern	0x1aba5c4	panelContent
+extern	0x1aba5c8	panelExtrude
+extern	0x1aba5cc	labelExtrudeTitle
+extern	0x1aba5d0	labelExtrudeHint
+extern	0x1aba5d4	labelStepTitle
+extern	0x1aba5d8	labelStep
+extern	0x1aba5dc	panelFilament
+extern	0x1aba5e0	buttonLoad
+extern	0x1aba5e4	labelLoad
+extern	0x1aba5e8	buttonUnload
+extern	0x1aba5ec	labelUnload
+extern	0x1aba5f0	panelNozzle
+extern	0x1aba5f4	imageNozzle
+extern	0x1aba5f8	panelTemp
+extern	0x1aba5fc	imageTemp
+extern	0x1aba600	labelTemp
+extern	0x1aba604	labelTempUnit
+extern	0x1aba608	panelHeating
+extern	0x1aba60c	imageHeating
+extern	0x1aba610	labelHeatingTemp
+extern	0x1aba614	labelHeatingUnit
+extern	0x1aba618	labelTarget
+extern	0x1aba61c	imageArrow
+extern	0x1aba620	panelNozzleFilament
+extern	0x1aba624	imageNozzleFilament
+extern	0x1aba628	imageNozzleEmpty
+extern	0x1aba62c	labelBrand
+extern	0x1aba630	labelType
+extern	0x1aba634	labelName
+extern	0x1aba638	labelRange
+extern	0x1aba63c	panelCutter
+extern	0x1aba640	labelTestTitle
+extern	0x1aba644	labelCutterState
+extern	0x1aba648	labelCutterHint
+extern	0x1aba64c	buttonCutter
+extern	0x1aba650	labelCutter
+extern	0x1aba654	labelCutterResultTitle
+extern	0x1aba658	labelCutterResult
+extern	0x1aba65c	panelStrain
+extern	0x1aba660	labelStrainResultTitle
+extern	0x1aba664	labelStrainResult
+extern	0x1aba668	labelStrainTitle
+extern	0x1aba66c	labelsStrain
+extern	0x1aba6bc	buttonStrain
+extern	0x1aba6c0	labelStrain
+extern	0x1aba6c4	showsHeating
+extern	0x1aba6c5	strainTestRuns
+extern	0x1aba6c8	strains
+extern	0x1aba718	cutterTestRuns
+extern	0x1aba719	cutterSeconds
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x20796ac	lv_font28

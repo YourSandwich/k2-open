@@ -1,0 +1,98 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineCFSModeSwitch.c against stock display-server 1.1.8.0, 0x958b4-0x97290.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineCFSModeSwitch/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineCFSModeSwitch.c
+func	0x958b4	0x95910	lv_color_make
+func	0x95910	0x95940	lv_color_hex
+func	0x95940	0x95964	lv_color_white
+func	0x95964	0x959c8	lv_obj_set_style_pad_all
+func	0x959c8	0x959ec	lv_scr_act
+func	0x959ec	0x95a88	FindMode
+func	0x95a88	0x95b88	JoinModeNames
+func	0x95b88	0x95bcc	SelectMode
+func	0x95bcc	0x95ca4	StyleButton
+func	0x95ca4	0x95d40	CreateTextAt
+func	0x95d40	0x95ddc	CreateLabelAt
+func	0x95ddc	0x95fa8	CreateTab
+func	0x95fa8	0x96098	ui_event_dropdownMode
+func	0x96098	0x961f0	ui_event_button
+func	0x961f0	0x97290	ui_machine_cfsmode_switch_init
+extern	0x7d7cc	SendGcode
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8848	lv_event_send
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e82c0	lv_obj_invalidate
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f10f4	lv_obj_del_async
+extern	0x25550c	lv_tabview_create
+extern	0x255574	lv_tabview_add_tab
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x27545c	lv_dropdown_create
+extern	0x275498	lv_dropdown_set_text
+extern	0x2754ec	lv_dropdown_set_options
+extern	0x275e0c	lv_dropdown_set_selected
+extern	0x275e9c	lv_dropdown_set_dir
+extern	0x275f10	lv_dropdown_set_symbol
+extern	0x275fac	lv_dropdown_get_list
+extern	0x275fdc	lv_dropdown_get_text
+extern	0x2760b8	lv_dropdown_get_selected_str
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x12ebd78	titleText
+extern	0x12ebd7c	currentText
+extern	0x12ebd80	switchToText
+extern	0x12ebd84	unitText
+extern	0x12ebd88	runText
+extern	0x12ebd8c	modeNames
+extern	0x14dac48	ui_Screen_FactoryTest
+extern	0x1ab7588	panelPage
+extern	0x1ab758c	tabs
+extern	0x1ab7590	tabMode
+extern	0x1ab7594	panelContent
+extern	0x1ab7598	buttonTab
+extern	0x1ab759c	labelTab
+extern	0x1ab75a0	buttonBack
+extern	0x1ab75a4	panelLine
+extern	0x1ab75a8	labelMode
+extern	0x1ab75ac	labelSwitchTo
+extern	0x1ab75b0	labelUnit
+extern	0x1ab75b4	dropdownMode
+extern	0x1ab75b8	buttonRun
+extern	0x1ab75bc	currentMode
+extern	0x1ab75c0	modeText
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

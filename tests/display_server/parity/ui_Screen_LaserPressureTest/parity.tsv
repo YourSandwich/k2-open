@@ -1,0 +1,75 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_LaserPressureTest.c against stock display-server 1.1.8.0, 0x88d4c-0x89a78.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_LaserPressureTest/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_LaserPressureTest.c
+func	0x88d4c	0x88da8	lv_color_make
+func	0x88da8	0x88dd8	lv_color_hex
+func	0x88dd8	0x88dfc	lv_color_white
+func	0x88dfc	0x88e60	lv_obj_set_style_pad_all
+func	0x88e60	0x88e84	lv_scr_act
+func	0x88e84	0x88eb8	SetReady
+func	0x88eb8	0x88edc	SetLaserStep
+func	0x88edc	0x89000	LaserPressureTestShowResult
+func	0x89000	0x89014	CloseTips
+func	0x89014	0x89168	RunNextTest
+func	0x89168	0x89218	ui_event_buttonStart
+func	0x89218	0x89300	ui_event_buttonBack
+func	0x89300	0x89a78	ui_laser_flow_test_init
+extern	0x337e4	DisStartLaserTest
+extern	0x345f4	GetPrinterItem
+extern	0x4f3ac	GetLanguage
+extern	0xb8164	CreateTestLabel
+extern	0x109220	ShowMsgbox
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f10f4	lv_obj_del_async
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x2690f4	lv_timer_pause
+extern	0x26ee5c	lv_btn_create
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x12e34ec	textOK_2
+extern	0x12e3ba0	textTips
+extern	0x12e5f60	textAILiDARNotDetected
+extern	0x12ebd38	startText
+extern	0x12ebd3c	backText
+extern	0x12ebd40	goodText
+extern	0x12ebd44	badText
+extern	0x12ebd48	isReady
+extern	0x137a644	systemState
+extern	0x1ab7124	panelPage
+extern	0x1ab7128	buttonStart
+extern	0x1ab712c	labelStart
+extern	0x1ab7130	buttonBack
+extern	0x1ab7134	labelBack
+extern	0x1ab7138	labelGood
+extern	0x1ab713c	labelBad
+extern	0x1ab7140	labelGoodCount
+extern	0x1ab7144	labelBadCount
+extern	0x1ab7148	timerTest
+extern	0x1ab714c	goodCount
+extern	0x1ab7150	badCount
+extern	0x1ab7d3c	ui_Screen_MachineTest
+extern	0x2079600	lv_font25

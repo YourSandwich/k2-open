@@ -1,0 +1,120 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineScanGunSnNum.c against stock display-server 1.1.8.0, 0xafb68-0xb281c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineScanGunSnNum/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineScanGunSnNum.c
+func	0xafb68	0xafbc4	lv_color_make
+func	0xafbc4	0xafbf4	lv_color_hex
+func	0xafbf4	0xafc18	lv_color_white
+func	0xafc18	0xafc7c	lv_obj_set_style_pad_all
+func	0xafc7c	0xafca0	lv_scr_act
+func	0xafca0	0xafd3c	CreateLabelAt
+func	0xafd3c	0xaff04	CreateTab
+func	0xaff04	0xb0050	AddScannedKey
+func	0xb0050	0xb04ec	ReadScanner
+func	0xb04ec	0xb0620	StartScan
+func	0xb0620	0xb0694	WriteProductionInfo
+func	0xb0694	0xb0814	SaveSerialNumber
+func	0xb0814	0xb0864	ui_event_buttonBack
+func	0xb0864	0xb0a2c	ReadServerCode
+func	0xb0a2c	0xb0a5c	CloseTimer
+func	0xb0a5c	0xb0abc	CloseSoon
+func	0xb0abc	0xb0d0c	ClosePage
+func	0xb0d0c	0xb0dc0	StartVerify
+func	0xb0dc0	0xb10c4	VerifyServer
+func	0xb10c4	0xb1294	ScanGunIsSerialNumber
+func	0xb1294	0xb18ac	ShowScan
+func	0xb18ac	0xb1b4c	ShowServer
+func	0xb1b4c	0xb2774	ui_machine_scan_gun_init
+func	0xb2774	0xb281c	ForgetPage
+extern	0x13be8	GetDeviceState
+extern	0x153ec	GetConfig
+extern	0xb28a4	SetServer
+extern	0xb29b0	WriteServerKeybox
+extern	0xb2d7c	ReadServerKeybox
+extern	0xb8164	CreateTestLabel
+extern	0x109220	ShowMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f10f4	lv_obj_del_async
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28bee4	FileManagerGetClearMachineSnCmd
+extern	0x28e8dc	SystemCmdGetOutput
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x12ebe88	codeErrorText
+extern	0x12ebe8c	scanCodeText
+extern	0x12ebe90	verifyingText
+extern	0x12ebe94	chinaText
+extern	0x12ebe98	worldText
+extern	0x12ebe9c	scannerFd
+extern	0x12ebea0	keyChars
+extern	0x1ab7aa8	scanEvent
+extern	0x1ab7ab8	serialNumber
+extern	0x1ab7b38	serverCode
+extern	0x1ab7bb8	scanned
+extern	0x1ab7c38	stopScan
+extern	0x1ab7c3c	isScanning
+extern	0x1ab7c40	scanThread
+extern	0x1ab7c44	isScanNew
+extern	0x1ab7c48	timerScan
+extern	0x1ab7c4c	timerVerify
+extern	0x1ab7c50	timerClose
+extern	0x1ab7c54	panelPage
+extern	0x1ab7c58	panelBar
+extern	0x1ab7c5c	buttonBack
+extern	0x1ab7c60	buttonTab
+extern	0x1ab7c64	labelTab
+extern	0x1ab7c68	panelLine
+extern	0x1ab7c6c	labelHint
+extern	0x1ab7c70	scanCount
+extern	0x1ab7c74	labelSerialNumber
+extern	0x1ab7c78	labelServer
+extern	0x1ab7c7c	scannedLength
+extern	0x1ab7c80	scannerState
+extern	0x1ab7c84	isSerialNumberValid
+extern	0x1ab7c85	isServerValid
+extern	0x1ab7c86	isVerifying
+extern	0x1ab7c88	serverLocation
+extern	0x1ab7c8c	serverType
+extern	0x1ab7c90	verifyTime
+extern	0x1ab7c94	verifyRetries
+extern	0x1ab7d3c	ui_Screen_MachineTest
+extern	0x2079520	lv_font32
+extern	0x2079600	lv_font25

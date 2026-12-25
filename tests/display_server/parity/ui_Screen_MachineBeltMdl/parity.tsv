@@ -1,0 +1,160 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineBeltMdl.c against stock display-server 1.1.8.0, 0x8fd8c-0x958b4.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineBeltMdl/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineBeltMdl.c
+func	0x8fd8c	0x8fde8	lv_color_make
+func	0x8fde8	0x8fe18	lv_color_hex
+func	0x8fe18	0x8fe3c	lv_color_white
+func	0x8fe3c	0x8fe6c	lv_obj_center
+func	0x8fe6c	0x8fed0	lv_obj_set_style_pad_all
+func	0x8fed0	0x8fef4	lv_scr_act
+func	0x8fef4	0x8ff90	CreateLabelAt
+func	0x8ff90	0x9015c	CreateTab
+func	0x9015c	0x9017c	EndRightAdjust
+func	0x9017c	0x9019c	EndLeftAdjust
+func	0x9019c	0x90250	AdjustRight
+func	0x90250	0x90304	AdjustLeft
+func	0x90304	0x90320	CloseQuestion
+func	0x90320	0x90338	AskRightInstall
+func	0x90338	0x90350	AskLeftInstall
+func	0x90350	0x90368	AskRightRemove
+func	0x90368	0x90380	AskLeftRemove
+func	0x90380	0x903a0	EndRightStartLeft
+func	0x903a0	0x9093c	ui_event_page
+func	0x9093c	0x90964	ui_event_nothing1
+func	0x90964	0x9098c	ui_event_nothing2
+func	0x9098c	0x93ad8	ui_machine_belt_mdl_init
+func	0x93ad8	0x93f74	MachineBeltMdlShowTension
+func	0x93f74	0x93f8c	AllowRightAdjust
+func	0x93f8c	0x93fa4	AllowLeftAdjust
+func	0x93fa4	0x94028	TightenRight
+func	0x94028	0x94048	RightStarted
+func	0x94048	0x94068	RightInstallWaited
+func	0x94068	0x9408c	RightRemoveWaited
+func	0x9408c	0x94110	TightenLeft
+func	0x94110	0x94130	LeftStarted
+func	0x94130	0x94150	LeftInstallWaited
+func	0x94150	0x94174	LeftRemoveWaited
+func	0x94174	0x94198	RightHomed
+func	0x94198	0x94abc	ShowRightStep
+func	0x94abc	0x953e0	ShowLeftStep
+func	0x953e0	0x95408	SetFailed
+func	0x95408	0x95468	MachineBeltMdlHomed
+func	0x95468	0x95574	ShowLastState
+func	0x95574	0x9565c	ReadLastState
+func	0x9565c	0x958b4	ForgetPage
+extern	0x13be8	GetDeviceState
+extern	0x345c8	PlayTouchTone
+extern	0x345f4	GetPrinterItem
+extern	0x4528c	CmdHome
+extern	0x7d7cc	SendGcode
+extern	0xb8164	CreateTestLabel
+extern	0xb88e4	ShowTestResult
+extern	0xb9164	SaveTestResult
+extern	0x109220	ShowMsgbox
+extern	0x1095a8	SetMsgboxClosed
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8848	lv_event_send
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x1233e24	textTestFailed
+extern	0x1233e2c	textTestPassed
+extern	0x1ab74f0	panelPage
+extern	0x1ab74f4	unused1
+extern	0x1ab74f8	unused2
+extern	0x1ab74fc	panelBar
+extern	0x1ab7500	buttonTab
+extern	0x1ab7504	labelTab
+extern	0x1ab7508	buttonBack
+extern	0x1ab750c	panelLeftState
+extern	0x1ab7510	labelLeftState
+extern	0x1ab7514	panelRightState
+extern	0x1ab7518	labelRightState
+extern	0x1ab751c	labelRightTension
+extern	0x1ab7520	labelLeftTension
+extern	0x1ab7524	labelLast
+extern	0x1ab7528	panelNote
+extern	0x1ab752c	labelNoteTitle
+extern	0x1ab7530	labelNote1
+extern	0x1ab7534	labelNote2
+extern	0x1ab7538	imageNote
+extern	0x1ab753c	panelRight
+extern	0x1ab7540	buttonRightStart
+extern	0x1ab7544	imageRightInstall
+extern	0x1ab7548	labelRightInstall
+extern	0x1ab754c	buttonRightAdjust
+extern	0x1ab7550	imageRightRemove
+extern	0x1ab7554	labelRightRemove
+extern	0x1ab7558	buttonRightEnd
+extern	0x1ab755c	panelLeft
+extern	0x1ab7560	buttonLeftStart
+extern	0x1ab7564	imageLeftInstall
+extern	0x1ab7568	labelLeftInstall
+extern	0x1ab756c	buttonLeftAdjust
+extern	0x1ab7570	imageLeftRemove
+extern	0x1ab7574	labelLeftRemove
+extern	0x1ab7578	buttonLeftEnd
+extern	0x1ab757c	panelLine
+extern	0x1ab7580	rightSteps
+extern	0x1ab7581	leftSteps
+extern	0x1ab7582	rightPassed
+extern	0x1ab7583	leftPassed
+extern	0x1ab7584	isFailed
+extern	0x1ab7585	isHoming
+extern	0x20795c0	lv_font24
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

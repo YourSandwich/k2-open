@@ -1,0 +1,116 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachinePrintRecordsTest.c against stock display-server 1.1.8.0, 0xaa328-0xad57c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachinePrintRecordsTest/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachinePrintRecordsTest.c
+func	0xaa328	0xaa384	lv_color_make
+func	0xaa384	0xaa3b4	lv_color_hex
+func	0xaa3b4	0xaa3d8	lv_color_white
+func	0xaa3d8	0xaa43c	lv_obj_set_style_pad_all
+func	0xaa43c	0xaa460	lv_scr_act
+func	0xaa460	0xaa4fc	CreateLabelAt
+func	0xaa4fc	0xaa6c8	CreateTab
+func	0xaa6c8	0xaaf8c	CreateRecordRow
+func	0xaaf8c	0xab040	ui_event_buttonBack
+func	0xab040	0xab060	TestExpired
+func	0xab060	0xac4a8	ui_machine_print_records_init
+func	0xac4a8	0xac5dc	ForgetPage
+func	0xac5dc	0xac6e8	ShowLastState
+func	0xac6e8	0xac7d0	ReadLastState
+func	0xac7d0	0xac898	JudgeTest
+func	0xac898	0xaca74	MachinePrintRecordsTestShowCount
+func	0xaca74	0xacf64	ShowRecord
+func	0xacf64	0xad328	MachinePrintRecordsTestShowFiles
+func	0xad328	0xad414	PreviousPage
+func	0xad414	0xad4ec	NextPage
+func	0xad4ec	0xad534	ui_event_buttonPrevious
+func	0xad534	0xad57c	ui_event_buttonNext
+extern	0x46d90	CmdListPrintedFiles
+extern	0x46ddc	CmdGetPrintedFiles
+extern	0x4f3ac	GetLanguage
+extern	0xb88e4	ShowTestResult
+extern	0xb9164	SaveTestResult
+extern	0x109220	ShowMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8848	lv_event_send
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e5be8	lv_obj_set_y
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e65d8	lv_obj_update_layout
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0024	lv_obj_set_style_bg_img_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x278f34	lv_img_set_zoom
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0xca4d4c	ui_img_shared_96x96
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x101f658	ui_img_shared_68x68_1
+extern	0x101fe7c	ui_img_shared_68x68_2
+extern	0x12ebe84	firstShown
+extern	0x1ab7938	panelPage
+extern	0x1ab793c	pageWidth
+extern	0x1ab7940	panelBar
+extern	0x1ab7944	buttonBack
+extern	0x1ab7948	labelLast
+extern	0x1ab794c	buttonTab
+extern	0x1ab7950	labelTab
+extern	0x1ab7954	panelLine
+extern	0x1ab7958	labelName
+extern	0x1ab795c	labelTime
+extern	0x1ab7960	labelDuration
+extern	0x1ab7964	labelSource
+extern	0x1ab7968	labelState
+extern	0x1ab796c	panelRule
+extern	0x1ab7970	labelEmpty
+extern	0x1ab7974	buttonPrevious
+extern	0x1ab7978	buttonNext
+extern	0x1ab797c	lineWidth
+extern	0x1ab7984	sourcesGood
+extern	0x1ab7986	recordCount
+extern	0x1ab7988	isCountAwaited
+extern	0x1ab7989	areFilesAwaited
+extern	0x1ab798c	rows
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

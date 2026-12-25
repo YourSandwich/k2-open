@@ -1,0 +1,129 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineCutDubug.c against stock display-server 1.1.8.0, 0x9f684-0xa255c.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineCutDubug/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineCutDubug.c
+func	0x9f684	0x9f6e0	lv_color_make
+func	0x9f6e0	0x9f710	lv_color_hex
+func	0x9f710	0x9f734	lv_color_white
+func	0x9f734	0x9f798	lv_obj_set_style_pad_all
+func	0x9f798	0x9f7bc	lv_scr_act
+func	0x9f7bc	0x9f84c	ReadCutLimits
+func	0x9f84c	0xa1154	ui_machine_cut_debug_init
+func	0xa1154	0xa122c	StyleButton
+func	0xa122c	0xa12c8	CreateLabelAt
+func	0xa12c8	0xa1490	CreateTab
+func	0xa1490	0xa163c	CreateRow
+func	0xa163c	0xa1738	ShowPart
+func	0xa1738	0xa180c	ShowRunResult
+func	0xa180c	0xa1a84	ui_event_button
+func	0xa1a84	0xa1cf4	MachineCutDubugShowCalibration
+func	0xa1cf4	0xa1dbc	MachineCutDubugShowPosition
+func	0xa1dbc	0xa20dc	CheckCutPosition
+func	0xa20dc	0xa2124	MachineCutDubugShowCutter
+func	0xa2124	0xa2170	ui_event_buttonPass
+func	0xa2170	0xa21bc	ui_event_buttonFail
+func	0xa21bc	0xa2384	ForgetPage
+func	0xa2384	0xa2474	ShowLastState
+func	0xa2474	0xa255c	ReadLastState
+extern	0x13bac	GetUpdataPara
+extern	0x13be8	GetDeviceState
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x44d40	CmdSetHeaterTemp
+extern	0x4528c	CmdHome
+extern	0x7d7cc	SendGcode
+extern	0xb8164	CreateTestLabel
+extern	0xb88e4	ShowTestResult
+extern	0xb9164	SaveTestResult
+extern	0x109220	ShowMsgbox
+extern	0x14b960	IsFilamentSensorEmpty
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8848	lv_event_send
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1efa14	lv_obj_set_style_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f398	lv_obj_set_flex_align
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x27aec0	lv_label_get_text
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x1233e24	textTestFailed
+extern	0x1233e2c	textTestPassed
+extern	0x12ebdf0	isFirst
+extern	0x12ebdf8	cutMax
+extern	0x12ebe00	cutMin
+extern	0x1ab7760	panelPage
+extern	0x1ab7764	pageWidth
+extern	0x1ab7768	pageHeight
+extern	0x1ab776c	barWidth
+extern	0x1ab7770	barHeight
+extern	0x1ab7774	panelBar
+extern	0x1ab7778	buttonBack
+extern	0x1ab777c	buttonPass
+extern	0x1ab7780	labelPass
+extern	0x1ab7784	buttonFail
+extern	0x1ab7788	labelFail
+extern	0x1ab778c	buttonTab
+extern	0x1ab7790	labelTab
+extern	0x1ab7794	panelLine
+extern	0x1ab7798	labelLast
+extern	0x1ab779c	panelContent
+extern	0x1ab77a0	labelState
+extern	0x1ab77a4	buttonCalibrate
+extern	0x1ab77a8	runCount
+extern	0x1ab77ac	buttonRun
+extern	0x1ab77b0	labelButton
+extern	0x1ab77b4	labelPosition
+extern	0x1ab77b8	labelResult
+extern	0x1ab77bc	panelRuns
+extern	0x1ab77c0	labelRuns
+extern	0x1ab77c4	runLabels
+extern	0x1ab77c8	buttonRunAgain
+extern	0x1ab77d0	isCalibrating
+extern	0x1ab77d8	cutPosition
+extern	0x20795ec	lv_font18
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

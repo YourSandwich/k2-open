@@ -1,0 +1,143 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineTest.c against stock display-server 1.1.8.0, 0xb802c-0xbc608.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineTest/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineTest.c
+func	0xb802c	0xb8088	lv_color_make
+func	0xb8088	0xb80b8	lv_color_hex
+func	0xb80b8	0xb80dc	lv_color_white
+func	0xb80dc	0xb8140	lv_obj_set_style_pad_all
+func	0xb8140	0xb8164	lv_scr_act
+func	0xb8164	0xb8200	CreateTestLabel
+func	0xb8200	0xb8248	ui_event_laserTest
+func	0xb8248	0xb8290	ui_event_buttonCameras
+func	0xb8290	0xb82d8	ui_event_laserFlowTest
+func	0xb82d8	0xb8320	ui_event_buttonMcuVersions
+func	0xb8320	0xb8420	ClearRecords
+func	0xb8420	0xb843c	CloseQuestion
+func	0xb843c	0xb84b0	ui_event_buttonClearRecords
+func	0xb84b0	0xb84f8	ui_event_buttonSerialNumber
+func	0xb84f8	0xb8540	ui_event_buttonBelts
+func	0xb8540	0xb8588	ui_event_buttonCutter
+func	0xb8588	0xb85d0	ui_event_buttonNozzlePressure
+func	0xb85d0	0xb8618	ui_event_buttonBedLevelling
+func	0xb8618	0xb8660	ui_event_buttonStrainGauges
+func	0xb8660	0xb86a8	ui_event_buttonCleanNozzle
+func	0xb86a8	0xb86f0	ui_event_buttonAxisZ
+func	0xb86f0	0xb8738	ui_event_buttonBeltTension
+func	0xb8738	0xb87b4	ui_event_buttonRfid
+func	0xb87b4	0xb87fc	ui_event_buttonPrintRecords
+func	0xb87fc	0xb8844	ui_event_buttonErrorRecords
+func	0xb8844	0xb88e4	ColorButton
+func	0xb88e4	0xb8b0c	ShowTestResult
+func	0xb8b0c	0xb9164	ReadLastState
+func	0xb9164	0xb94ac	SaveTestResult
+func	0xb94ac	0xb9500	MachineTestLoad
+func	0xb9500	0xb95f8	LeaveMachineTest
+func	0xb95f8	0xb966c	ui_event_buttonLeave
+func	0xb966c	0xbc4b4	ui_Screen_MachineTest_screen_init
+func	0xbc4b4	0xbc608	EnableLastSteps
+extern	0x258f8	SendMessageToServer
+extern	0x33aa4	FactoryTestControl
+extern	0x345c8	PlayTouchTone
+extern	0x445f4	IsMachineBeltTest
+extern	0x851fc	ui_hot_bed_manual_adjust_init
+extern	0x89300	ui_laser_flow_test_init
+extern	0x8a6f8	ui_laser_test_init
+extern	0x8bfdc	ui_machine_axiswist_pres_init
+extern	0x8e84c	ui_machine_belt_auto_tension_init
+extern	0x9098c	ui_machine_belt_mdl_init
+extern	0x99340	ui_camera_flow_test_init
+extern	0x9bf00	ui_machine_clean_nozzle_init
+extern	0x9f84c	ui_machine_cut_debug_init
+extern	0xa29b0	ui_machine_error_records_init
+extern	0xa5634	ui_machine_mcu_version_init
+extern	0xa87b0	ui_machine_nozzle_pressure_init
+extern	0xab060	ui_machine_print_records_init
+extern	0xae220	MachineRFID_TestReset
+extern	0xae734	ui_rfid_test_init
+extern	0xb1b4c	ui_machine_scan_gun_init
+extern	0xb3988	ui_machine_switch_axis_z_init
+extern	0x108da8	BlockSideBar
+extern	0x109220	ShowMsgbox
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cf8	lv_obj_set_style_layout
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f5f8	lv_obj_set_style_flex_main_place
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x28b7dc	FileManagerGetUserDataNotDeletedPath
+extern	0x28bd28	FileManagerGetProduceInfoPath
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0x28e8dc	SystemCmdGetOutput
+extern	0x12e3030	deviceModel
+extern	0x1ab7d3c	ui_Screen_MachineTest
+extern	0x1ab7d40	panelTests
+extern	0x1ab7d4c	buttonCameras
+extern	0x1ab7d50	labelCameras
+extern	0x1ab7d54	buttonLeave
+extern	0x1ab7d58	labelLeave
+extern	0x1ab7d64	buttonMcuVersions
+extern	0x1ab7d68	labelMcuVersions
+extern	0x1ab7d74	buttonSerialNumber
+extern	0x1ab7d78	labelSerialNumber
+extern	0x1ab7d84	buttonBelts
+extern	0x1ab7d88	labelBelts
+extern	0x1ab7d8c	buttonCutter
+extern	0x1ab7d90	labelCutter
+extern	0x1ab7d94	buttonNozzlePressure
+extern	0x1ab7d98	labelNozzlePressure
+extern	0x1ab7da4	buttonClearRecords
+extern	0x1ab7da8	labelClearRecords
+extern	0x1ab7db4	buttonCleanNozzle
+extern	0x1ab7db8	labelCleanNozzle
+extern	0x1ab7dbc	buttonBedLevelling
+extern	0x1ab7dc0	labelBedLevelling
+extern	0x1ab7dc4	buttonStrainGauges
+extern	0x1ab7dc8	labelStrainGauges
+extern	0x1ab7dcc	buttonAxisZ
+extern	0x1ab7dd0	labelAxisZ
+extern	0x1ab7dd4	buttonBeltTension
+extern	0x1ab7dd8	labelBeltTension
+extern	0x1ab7ddc	buttonRfid
+extern	0x1ab7de0	labelRfid
+extern	0x1ab7de4	buttonPrintRecords
+extern	0x1ab7de8	labelPrintRecords
+extern	0x1ab7dec	buttonErrorRecords
+extern	0x1ab7df0	labelErrorRecords
+extern	0x1ab7df4	testsPassed
+extern	0x2079600	lv_font25
+extern	0x207a364	LV_LAYOUT_FLEX

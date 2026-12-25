@@ -1,0 +1,96 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineNozzlePressure.c against stock display-server 1.1.8.0, 0xa8678-0xaa328.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineNozzlePressure/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineNozzlePressure.c
+func	0xa8678	0xa86d4	lv_color_make
+func	0xa86d4	0xa8704	lv_color_hex
+func	0xa8704	0xa8728	lv_color_white
+func	0xa8728	0xa878c	lv_obj_set_style_pad_all
+func	0xa878c	0xa87b0	lv_scr_act
+func	0xa87b0	0xa9a8c	ui_machine_nozzle_pressure_init
+func	0xa9a8c	0xa9b64	StyleButton
+func	0xa9b64	0xa9c00	CreateLabelAt
+func	0xa9c00	0xa9dc8	CreateTab
+func	0xa9dc8	0xa9f44	ui_event_button
+func	0xa9f44	0xa9f90	ui_event_buttonPass
+func	0xa9f90	0xa9fdc	ui_event_buttonFail
+func	0xa9fdc	0xaa134	ForgetPage
+func	0xaa134	0xaa240	ShowLastState
+func	0xaa240	0xaa328	ReadLastState
+extern	0x7d7cc	SendGcode
+extern	0xb8164	CreateTestLabel
+extern	0xb88e4	ShowTestResult
+extern	0xb9164	SaveTestResult
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1efa14	lv_obj_set_style_align
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f09a0	lv_obj_set_style_text_line_space
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x25a038	lv_disp_get_default
+extern	0x26ee5c	lv_btn_create
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x1233e24	textTestFailed
+extern	0x1233e2c	textTestPassed
+extern	0x1ab78e4	panelPage
+extern	0x1ab78e8	lineWidth
+extern	0x1ab78ec	barWidth
+extern	0x1ab78f0	panelBar
+extern	0x1ab78f4	buttonBack
+extern	0x1ab78f8	buttonPass
+extern	0x1ab78fc	labelPass
+extern	0x1ab7900	buttonFail
+extern	0x1ab7904	labelFail
+extern	0x1ab7908	buttonTab
+extern	0x1ab790c	labelTab
+extern	0x1ab7910	panelLine
+extern	0x1ab7914	labelLast
+extern	0x1ab7918	panelContent
+extern	0x1ab791c	labelSteps
+extern	0x1ab7920	buttonHome
+extern	0x1ab7924	labelHome
+extern	0x1ab7928	buttonPress
+extern	0x1ab792c	labelPress
+extern	0x1ab7930	panelSteps
+extern	0x1ab7934	stepsDone
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

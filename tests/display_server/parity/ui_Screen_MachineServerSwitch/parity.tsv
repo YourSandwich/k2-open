@@ -1,0 +1,35 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineServerSwitch.c against stock display-server 1.1.8.0, 0xb281c-0xb3850.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineServerSwitch/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineServerSwitch.c
+func	0xb281c	0xb2840	lv_scr_act
+func	0xb2840	0xb28a4	ServerName
+func	0xb28a4	0xb29b0	SetServer
+func	0xb29b0	0xb2d7c	WriteServerKeybox
+func	0xb2d7c	0xb3048	ReadServerKeybox
+func	0xb3048	0xb3378	WatchSwitch
+func	0xb3378	0xb3428	SwitchAccepted
+func	0xb3428	0xb3474	SwitchDeclined
+func	0xb3474	0xb37b0	CheckServerConfigFile
+func	0xb37b0	0xb3850	FileHasText
+extern	0x153ec	GetConfig
+extern	0x3dd08	SetPrinterItem
+extern	0x109220	ShowMsgbox
+extern	0x10ffb8	ShowSelftestMsgbox
+extern	0x1110e0	CloseSelftestMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x28bd1c	FileManagerGetMntExUDISKCustomServerConfigPath
+extern	0x28e8dc	SystemCmdGetOutput
+extern	0x12e3af0	textCancel_1
+extern	0x12e3ba0	textTips
+extern	0x12e78fc	textOK_3
+extern	0x12ebfa0	serverNames
+extern	0x1ab7c98	wantedServer
+extern	0x1ab7c9c	isSwitching
+extern	0x1ab7ca0	isAsking
+extern	0x1ab7ca4	waited
+extern	0x1ab7ca8	retries
+extern	0x1ab7cac	hadUdisk

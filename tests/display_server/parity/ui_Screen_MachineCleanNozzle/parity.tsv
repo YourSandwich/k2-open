@@ -1,0 +1,125 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_MachineCleanNozzle.c against stock display-server 1.1.8.0, 0x9bdc8-0x9f684.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_MachineCleanNozzle/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_MachineCleanNozzle.c
+func	0x9bdc8	0x9be24	lv_color_make
+func	0x9be24	0x9be54	lv_color_hex
+func	0x9be54	0x9be78	lv_color_white
+func	0x9be78	0x9bedc	lv_obj_set_style_pad_all
+func	0x9bedc	0x9bf00	lv_scr_act
+func	0x9bf00	0x9e368	ui_machine_clean_nozzle_init
+func	0x9e368	0x9e404	CreateLabelAt
+func	0x9e404	0x9e5cc	CreateTab
+func	0x9e5cc	0x9e85c	ui_event_button
+func	0x9e85c	0x9ea40	ForgetPage
+func	0x9ea40	0x9eb4c	ShowLastState
+func	0x9eb4c	0x9ec34	ReadLastState
+func	0x9ec34	0x9ec50	Beep
+func	0x9ec50	0x9ed28	BeepUntilPulled
+func	0x9ed28	0x9ee84	MachineCleanNozzleShowTemp
+func	0x9ee84	0x9ef1c	MachineCleanNozzleSetExtruderState
+func	0x9ef1c	0x9f0d4	ShowStage
+func	0x9f0d4	0x9f148	EnableBack
+func	0x9f148	0x9f1bc	EnableStart
+func	0x9f1bc	0x9f22c	CheckStart
+func	0x9f22c	0x9f2f0	EnablePullOut
+func	0x9f2f0	0x9f598	ShowProgress
+func	0x9f598	0x9f684	MachineCleanNozzleShowFilament
+extern	0x17988	IsFilamentMissing
+extern	0x345f4	GetPrinterItem
+extern	0x44d40	CmdSetHeaterTemp
+extern	0x44e48	CmdSetModelFan
+extern	0x451f0	CmdMoveExtruder
+extern	0x45a44	CmdMotorsOff
+extern	0xb8164	CreateTestLabel
+extern	0xb88e4	ShowTestResult
+extern	0xb9164	SaveTestResult
+extern	0x109220	ShowMsgbox
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d8848	lv_event_send
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e12dc	lv_obj_clear_state
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e5b74	lv_obj_set_x
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1effe4	lv_obj_set_style_bg_img_src
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f0170	lv_obj_set_style_border_opa
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f0548	lv_obj_set_style_img_recolor
+extern	0x1f0588	lv_obj_set_style_img_recolor_opa
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f08dc	lv_obj_set_style_text_opa
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0e74	lv_obj_del
+extern	0x25a038	lv_disp_get_default
+extern	0x268f7c	lv_timer_create
+extern	0x2691c0	lv_timer_set_repeat_count
+extern	0x26ee5c	lv_btn_create
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x27adc4	lv_label_set_recolor
+extern	0x28bca4	FileManagerGetDefaultUIResourceK1Path
+extern	0x28bd34	FileManagerGetMachineTestInfoPath
+extern	0xdbeecc	ui_img_shared_33x33
+extern	0xe379e8	ui_img_shared_13x26
+extern	0x137a644	systemState
+extern	0x1ab76ec	panelPage
+extern	0x1ab76f0	panelBar
+extern	0x1ab76f4	buttonBack
+extern	0x1ab76f8	buttonTab
+extern	0x1ab76fc	labelTab
+extern	0x1ab7700	panelLine
+extern	0x1ab7704	labelLast
+extern	0x1ab7708	panelContent
+extern	0x1ab770c	panelSteps
+extern	0x1ab7710	labelBefore
+extern	0x1ab7714	labelSteps
+extern	0x1ab7718	labelStep1
+extern	0x1ab771c	labelStep2
+extern	0x1ab7720	labelStep3
+extern	0x1ab7724	imageNozzle
+extern	0x1ab7728	labelTemp
+extern	0x1ab772c	imageState
+extern	0x1ab7730	panelProgress
+extern	0x1ab7734	buttonStart
+extern	0x1ab7738	labelStart
+extern	0x1ab773c	imageArrow1
+extern	0x1ab7740	labelHeat
+extern	0x1ab7744	imageArrow2
+extern	0x1ab7748	labelExtrude
+extern	0x1ab774c	imageArrow3
+extern	0x1ab7750	labelCool
+extern	0x1ab7754	imageArrow4
+extern	0x1ab7758	labelPullOut
+extern	0x1ab775c	stepsDone
+extern	0x1ab775d	beeps
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22

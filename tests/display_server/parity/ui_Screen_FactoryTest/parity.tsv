@@ -1,0 +1,292 @@
+# programs/display_server/k1_horizontal_ui/ui_Screen_FactoryTest.c against stock display-server 1.1.8.0, 0x7d140-0x84810.
+# Run: python3 -I tests/master_server/static_parity.py tests/display_server/parity/ui_Screen_FactoryTest/parity.tsv
+stock	usr/bin/display-server	0e23e687276a989c286d25d9cf137a1c08ca1643f294a77afbda4e6d8ba25190
+source	programs/display_server/k1_horizontal_ui/ui_Screen_FactoryTest.c
+func	0x7d140	0x7d184	lv_pct
+func	0x7d184	0x7d1e0	lv_color_make
+func	0x7d1e0	0x7d210	lv_color_hex
+func	0x7d210	0x7d234	lv_color_white
+func	0x7d234	0x7d258	lv_color_black
+func	0x7d258	0x7d288	lv_obj_center
+func	0x7d288	0x7d2ec	lv_obj_set_style_pad_all
+func	0x7d2ec	0x7d310	lv_scr_act
+func	0x7d310	0x7d334	lv_layer_top
+func	0x7d334	0x7d384	ui_event_buttonReportBack
+func	0x7d384	0x7d7cc	ShowReport
+func	0x7d7cc	0x7d830	SendGcode
+func	0x7d830	0x7dca8	StartNextTest
+func	0x7dca8	0x7dd38	EndTest
+func	0x7dd38	0x7de20	SetBrightness
+func	0x7de20	0x7debc	CreateLabelAt
+func	0x7debc	0x7dfa4	CreateTestButton
+func	0x7dfa4	0x7e0a8	ShowResults
+func	0x7e0a8	0x7e1e0	RaiseBrightness
+func	0x7e1e0	0x7e3a0	ui_event_buttonScreenColor
+func	0x7e3a0	0x7e404	ui_event_buttonScreenFail
+func	0x7e404	0x7e468	ui_event_buttonScreenPass
+func	0x7e468	0x7e53c	ui_event_buttonScreenAgain
+func	0x7e53c	0x7e988	StartScreenTest
+func	0x7e988	0x7e9ec	ui_event_buttonCornersFail
+func	0x7e9ec	0x7eb20	ui_event_buttonCorner
+func	0x7eb20	0x7f220	StartCornersTest
+func	0x7f220	0x7f3b0	TouchCanvasConstructor
+func	0x7f3b0	0x7f3e8	TouchCanvasDestructor
+func	0x7f3e8	0x7f5d4	TouchCanvasEvent
+func	0x7f5d4	0x7f610	CreateTouchCanvas
+func	0x7f610	0x7f684	ui_event_buttonTouchFail
+func	0x7f684	0x7f6f8	ui_event_buttonTouchPass
+func	0x7f6f8	0x7f750	ui_event_buttonTouchClear
+func	0x7f750	0x7fa50	StartTouchTest
+func	0x7fa50	0x7fcc0	IsEepromGood
+func	0x7fcc0	0x7fe1c	TestEeprom
+func	0x7fe1c	0x7ffe0	StartEepromTest
+func	0x7ffe0	0x80004	FactoryTestShowFilament
+func	0x80004	0x800a4	FactoryTestShowBedTemp
+func	0x800a4	0x80144	FactoryTestShowChamberTemp
+func	0x80144	0x801b8	ui_event_buttonUsbFail
+func	0x801b8	0x8022c	ui_event_buttonUsbPass
+func	0x8022c	0x802ec	FactoryTestShowCamera
+func	0x802ec	0x804e0	FactoryTestShowUdisk
+func	0x804e0	0x80524	ui_event_buttonUsbAgain
+func	0x80524	0x80af4	StartUsbTest
+func	0x80af4	0x80fa8	ShowMcuVersions
+func	0x80fa8	0x8101c	ui_event_buttonMcusFail
+func	0x8101c	0x81090	ui_event_buttonMcusPass
+func	0x81090	0x810dc	ui_event_buttonReadWeight
+func	0x810dc	0x8167c	StartMcusTest
+func	0x8167c	0x8170c	EndWifiTest
+func	0x8170c	0x81808	WaitForNetworks
+func	0x81808	0x819c8	AddNetwork
+func	0x819c8	0x81cd8	FactoryTestShowNetworks
+func	0x81cd8	0x81f94	StartWifiTest
+func	0x81f94	0x8201c	ui_event_buttonEthernetFail
+func	0x8201c	0x820a4	ui_event_buttonEthernetPass
+func	0x820a4	0x82264	ShowEthernet
+func	0x82264	0x822ac	RefreshEthernet
+func	0x822ac	0x826e8	StartEthernetTest
+func	0x826e8	0x8275c	ui_event_buttonBeeperFail
+func	0x8275c	0x827d0	ui_event_buttonBeeperPass
+func	0x827d0	0x8281c	ui_event_buttonBeeperPlay
+func	0x8281c	0x82b48	StartBeeperTest
+func	0x82b48	0x82ec0	ShowBoardVersions
+func	0x82ec0	0x82fb0	ui_event_buttonRs485
+func	0x82fb0	0x83574	StartRs485Test
+func	0x83574	0x835e8	ui_event_buttonSystemFail
+func	0x835e8	0x8365c	ui_event_buttonSystemPass
+func	0x8365c	0x83f0c	StartSystemTest
+func	0x83f0c	0x83fdc	ui_event_panelTest
+func	0x83fdc	0x84030	FactoryTestLoad
+func	0x84030	0x8406c	ui_event_buttonBack
+func	0x8406c	0x84810	ui_Screen_FactoryTest_screen_init
+extern	0x153ec	GetConfig
+extern	0x33aa4	FactoryTestControl
+extern	0x345f4	GetPrinterItem
+extern	0x3dd08	SetPrinterItem
+extern	0x46980	CmdGetFans
+extern	0x46a1c	CmdGetLight
+extern	0x46a50	CmdGetWifi
+extern	0x46a84	CmdGetPrintState
+extern	0x46f88	CmdGetCameras
+extern	0x476f8	CmdGetNetworks
+extern	0x108da8	BlockSideBar
+extern	0x1d758c	lv_disp_get_scr_act
+extern	0x1d7674	lv_disp_load_scr
+extern	0x1d76ac	lv_disp_get_layer_top
+extern	0x1d8848	lv_event_send
+extern	0x1d8914	lv_obj_event_base
+extern	0x1d8a04	lv_event_get_target
+extern	0x1d8a2c	lv_event_get_current_target
+extern	0x1d8a54	lv_event_get_code
+extern	0x1d8aa8	lv_event_get_user_data
+extern	0x1d8bf4	lv_obj_add_event_cb
+extern	0x1db724	lv_indev_get_act
+extern	0x1dbb30	lv_indev_get_point
+extern	0x1e1028	lv_obj_create
+extern	0x1e1064	lv_obj_add_flag
+extern	0x1e1168	lv_obj_clear_flag
+extern	0x1e1280	lv_obj_add_state
+extern	0x1e13fc	lv_obj_has_state
+extern	0x1e30d8	lv_obj_class_create_obj
+extern	0x1e3378	lv_obj_class_init_obj
+extern	0x1e5b38	lv_obj_set_pos
+extern	0x1e627c	lv_obj_set_size
+extern	0x1e62b8	lv_obj_set_width
+extern	0x1e632c	lv_obj_set_height
+extern	0x1e679c	lv_obj_set_align
+extern	0x1e67d4	lv_obj_align
+extern	0x1e6824	lv_obj_align_to
+extern	0x1e7298	lv_obj_get_width
+extern	0x1e72c8	lv_obj_get_height
+extern	0x1efc58	lv_obj_set_style_pad_top
+extern	0x1efc98	lv_obj_set_style_pad_bottom
+extern	0x1efcd8	lv_obj_set_style_pad_left
+extern	0x1efd18	lv_obj_set_style_pad_right
+extern	0x1efd58	lv_obj_set_style_pad_row
+extern	0x1efd98	lv_obj_set_style_pad_column
+extern	0x1efdd8	lv_obj_set_style_bg_color
+extern	0x1efe18	lv_obj_set_style_bg_opa
+extern	0x1f0130	lv_obj_set_style_border_color
+extern	0x1f01b4	lv_obj_set_style_border_width
+extern	0x1f01f4	lv_obj_set_style_border_side
+extern	0x1f0380	lv_obj_set_style_shadow_width
+extern	0x1f0440	lv_obj_set_style_shadow_spread
+extern	0x1f089c	lv_obj_set_style_text_color
+extern	0x1f0920	lv_obj_set_style_text_font
+extern	0x1f0a24	lv_obj_set_style_text_align
+extern	0x1f0a68	lv_obj_set_style_radius
+extern	0x1f0cf8	lv_obj_set_style_layout
+extern	0x1f0e74	lv_obj_del
+extern	0x1f10f4	lv_obj_del_async
+extern	0x1f17cc	lv_obj_get_parent
+extern	0x1f7e84	lv_draw_line_dsc_init
+extern	0x1fea18	lv_img_cache_invalidate_src
+extern	0x20f34c	lv_obj_set_flex_flow
+extern	0x20f5f8	lv_obj_set_style_flex_main_place
+extern	0x211a68	lv_obj_set_grid_cell
+extern	0x22e400	lv_qrcode_create
+extern	0x22e478	lv_qrcode_update
+extern	0x24d154	lv_list_create
+extern	0x25a038	lv_disp_get_default
+extern	0x25b2b8	lv_tick_get
+extern	0x268f7c	lv_timer_create
+extern	0x2690b0	lv_timer_del
+extern	0x2690f4	lv_timer_pause
+extern	0x269184	lv_timer_ready
+extern	0x26ee5c	lv_btn_create
+extern	0x27258c	lv_canvas_set_buffer
+extern	0x273a28	lv_canvas_fill_bg
+extern	0x274018	lv_canvas_draw_line
+extern	0x278614	lv_img_create
+extern	0x278650	lv_img_set_src
+extern	0x27a850	lv_label_create
+extern	0x27a88c	lv_label_set_text
+extern	0x27ab10	lv_label_set_text_fmt
+extern	0x27acc4	lv_label_set_long_mode
+extern	0x2817bc	lv_switch_create
+extern	0x28bc50	FileManagerGetMachineProductionInfoPath
+extern	0x28bcf8	FileManagerGet485McuVersionPath
+extern	0x28bd04	FileManagerGetMcuVersionPath
+extern	0x28be78	FileManagerGetBrightnessScript
+extern	0x28e8dc	SystemCmdGetOutput
+extern	0x28ec38	SystemCmdJsonGet
+extern	0x1190248	ui_img_FactoryTest_34x26
+extern	0x12aa9b0	lv_canvas_class
+extern	0x12e3030	deviceModel
+extern	0x12ebbf4	testTexts
+extern	0x12ebc58	titleText
+extern	0x12ebc5c	autoText
+extern	0x12ebc60	buttonTexts
+extern	0x12ebc70	playText
+extern	0x12ebc74	backText
+extern	0x12ebc8c	noUdiskText
+extern	0x12ebc90	capacityText
+extern	0x12ebc94	udiskText
+extern	0x12ebcb4	wifiRunningText
+extern	0x12ebcb8	wifiTimeoutText
+extern	0x12ebcc4	ipText
+extern	0x12ebcc8	speedText
+extern	0x12ebccc	eepromRunningText
+extern	0x12ebcd0	eepromPassText
+extern	0x12ebcd4	eepromFailText
+extern	0x12ebcd8	systemTexts
+extern	0x12ebcf0	cameraTexts
+extern	0x12ebcf8	boardTexts
+extern	0x12ebd00	unknownBoardText
+extern	0x12ebd04	mcuTexts
+extern	0x12ebd10	unknownMcuText
+extern	0x12ebd14	lastY
+extern	0x137a764	machineInfo
+extern	0x14dac20	results
+extern	0x14dac48	ui_Screen_FactoryTest
+extern	0x14dac4c	labelTitle
+extern	0x14dac50	labelAuto
+extern	0x14dac54	switchAuto
+extern	0x14dac58	buttonBack
+extern	0x14dac60	panelTests
+extern	0x14dac64	panelTest
+extern	0x14dac8c	timerNext
+extern	0x14dac90	panelScreen
+extern	0x14dac94	buttonScreenFail
+extern	0x14dac98	buttonScreenPass
+extern	0x14dac9c	buttonScreenAgain
+extern	0x14daca0	screenStep
+extern	0x14daca4	buttonScreenColor
+extern	0x14daca8	panelTouch
+extern	0x14dacac	buttonTouchFail
+extern	0x14dacb0	buttonCorner1
+extern	0x14dacb4	buttonCorner2
+extern	0x14dacb8	buttonCorner3
+extern	0x14dacbc	buttonCorner4
+extern	0x14dacc0	buttonCenter
+extern	0x14dacc4	labelTouch
+extern	0x14dacc8	buttonTouchPass
+extern	0x14daccc	buttonTouchClear
+extern	0x14dacd0	panelEeprom
+extern	0x14dacd4	labelEeprom
+extern	0x14dacd8	timerEeprom
+extern	0x14dacdc	eepromStep
+extern	0x14dad14	isTempPageOpen
+extern	0x14dad2c	labelBedTemp
+extern	0x14dad30	labelBedUnit
+extern	0x14dad34	labelChamberTemp
+extern	0x14dad38	labelChamberUnit
+extern	0x14dad3c	panelUsb
+extern	0x14dad40	labelUsb
+extern	0x14dad44	buttonUsbFail
+extern	0x14dad48	buttonUsbAgain
+extern	0x14dad4c	buttonUsbPass
+extern	0x14dad50	labelUdisk
+extern	0x14dad54	labelCamera
+extern	0x14dad58	labelCapacity
+extern	0x14dad5c	labelCapacityName
+extern	0x14dad60	panelMcus
+extern	0x14dad64	labelMcus
+extern	0x14dad68	buttonMcusFail
+extern	0x14dad6c	buttonMcusPass
+extern	0x14dad70	labelMcuName
+extern	0x14dad7c	labelMcuVersion
+extern	0x14dada8	panelWifi
+extern	0x14dadac	labelWifi
+extern	0x14dadb0	timerWifi
+extern	0x14dadb4	listNetworks
+extern	0x14dadb8	timerNetworks
+extern	0x14dadbc	panelEthernet
+extern	0x14dadc0	labelIp
+extern	0x14dadc4	labelSpeed
+extern	0x14dadc8	timerEthernet
+extern	0x14dadcc	buttonEthernetFail
+extern	0x14dadd0	buttonEthernetPass
+extern	0x14dadd4	panelBeeper
+extern	0x14dadd8	buttonBeeperFail
+extern	0x14daddc	buttonBeeperPass
+extern	0x14dade0	buttonBeeperPlay
+extern	0x14dade4	panelRs485
+extern	0x14dade8	labelRs485
+extern	0x14dadec	labelBoardName
+extern	0x14dadf4	labelBoardVersion
+extern	0x14dadfc	buttonRs485Fail
+extern	0x14dae00	buttonRs485Pass
+extern	0x14dae04	buttonRs485Again
+extern	0x14dae08	panelSystem
+extern	0x14dae0c	buttonSystemFail
+extern	0x14dae10	buttonSystemPass
+extern	0x14dae14	labelFirmware
+extern	0x14dae18	labelHardware
+extern	0x14dae1c	labelModel
+extern	0x14dae20	labelNumber
+extern	0x14dae24	labelMac
+extern	0x14dae28	labelStorage
+extern	0x14dae2c	nextTick
+extern	0x14dae30	brightness
+extern	0x14dae34	corners
+extern	0x14dae3c	wifiRounds
+extern	0x14dae40	networksRounds
+extern	0x14dae44	ethernetRounds
+extern	0x14dae48	lastX
+extern	0x14dae4c	drawBuffer
+extern	0x1ab6e4c	boardVersions
+extern	0x1ab8b7c	settingsNetworks
+extern	0x2079520	lv_font32
+extern	0x2079600	lv_font25
+extern	0x207962c	lv_font22
+extern	0x207a364	LV_LAYOUT_FLEX
