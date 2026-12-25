@@ -1,0 +1,27 @@
+== PyMove
+    built by --setup
+  -- attributes
+    start_pos: list = [0.0, 0.0, 0.0, 0.0]
+    end_pos: list = [0.0, 0.0, 0.0, 0.0]
+    axes_d: list = [0.0, 0.0, 0.0, 0.0]
+    axes_r: list = [0.0, 0.0, 0.0, 0.0]
+    start_v: float = 0.0
+    cruise_v: float = 0.0
+    end_v: float = 0.0
+    accel_t: float = 0.0
+    cruise_t: float = 0.0
+    decel_t: float = 0.0
+    accel: float = 99999999.9
+    junction_deviation: float = 0.0
+    is_kinematic_move: int = 0
+    move_d: float = 0.0
+    min_move_t: float = 0.0
+    max_start_v2: float = 0.0
+    max_cruise_v2: float = 0.0
+    delta_v2: float = 0.0
+    max_smoothed_v2: float = 0.0
+    smooth_delta_v2: float = 0.0
+== PyMoveSplitter
+    built by --setup
+  -- attributes
+MoveSplitter::MoveSplitter

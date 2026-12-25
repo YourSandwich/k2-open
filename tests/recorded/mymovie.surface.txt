@@ -1,0 +1,51 @@
+def Py_move_queue_flush_cal(?)  # from mymodule.mymovie
+def Py_move_queue_del(?)  # from mymodule.mymovie
+def Py_move_queue_add(?)  # from mymodule.mymovie
+def Py_get_moveq_only_data_buffer(?)  # from mymodule.mymovie
+def Py_set_corexykin_info(?)  # from mymodule.mymovie
+def Py_set_extruder_info(?)  # from mymodule.mymovie
+def Py_fast_convert_to_int(?)  # from mymodule.mymovie
+def Py_get_monotonic(?)  # from mymodule.mymovie
+def Py_estimated_print_time(?)  # from mymodule.mymovie
+def Py_get_z_factor(?)  # from mymodule.mymovie
+def Py_zmesh_calc_c(?)  # from mymodule.mymovie
+def Py_set_cur_move_addr(?)  # from mymodule.mymovie
+import builtins as __builtins__
+class PyMove(object)
+    def __new__(*args, **kwargs)
+    def limit_speed(?)
+    def calc_junction(?)
+    def set_junction(?)
+    def move_error(?)
+    start_pos = <attribute 'start_pos' of 'mymovie.PyMove' objects>
+    end_pos = <attribute 'end_pos' of 'mymovie.PyMove' objects>
+    axes_d = <attribute 'axes_d' of 'mymovie.PyMove' objects>
+    axes_r = <attribute 'axes_r' of 'mymovie.PyMove' objects>
+    start_v = <attribute 'start_v' of 'mymovie.PyMove' objects>
+    cruise_v = <attribute 'cruise_v' of 'mymovie.PyMove' objects>
+    end_v = <attribute 'end_v' of 'mymovie.PyMove' objects>
+    accel_t = <attribute 'accel_t' of 'mymovie.PyMove' objects>
+    cruise_t = <attribute 'cruise_t' of 'mymovie.PyMove' objects>
+    decel_t = <attribute 'decel_t' of 'mymovie.PyMove' objects>
+    accel = <attribute 'accel' of 'mymovie.PyMove' objects>
+    junction_deviation = <attribute 'junction_deviation' of 'mymovie.PyMove' objects>
+    is_kinematic_move = <attribute 'is_kinematic_move' of 'mymovie.PyMove' objects>
+    move_d = <attribute 'move_d' of 'mymovie.PyMove' objects>
+    min_move_t = <attribute 'min_move_t' of 'mymovie.PyMove' objects>
+    max_start_v2 = <attribute 'max_start_v2' of 'mymovie.PyMove' objects>
+    max_cruise_v2 = <attribute 'max_cruise_v2' of 'mymovie.PyMove' objects>
+    delta_v2 = <attribute 'delta_v2' of 'mymovie.PyMove' objects>
+    max_smoothed_v2 = <attribute 'max_smoothed_v2' of 'mymovie.PyMove' objects>
+    smooth_delta_v2 = <attribute 'smooth_delta_v2' of 'mymovie.PyMove' objects>
+    def __reduce__(?)
+    def __setstate__(?)
+class PyMoveSplitter(object)
+    def __new__(*args, **kwargs)
+    def initialize(?)
+    def build_move_and_split(?)
+    def build_move(?)
+    def split(?)
+    def split_for_loop(?)
+    def __reduce__(?)
+    def __setstate__(?)
+def __pyx_unpickle_Enum(?)  # from View.MemoryView

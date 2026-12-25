@@ -1,0 +1,2525 @@
+== convert/doubles
+  Py_fast_convert_to_int(0x0.0p+0)
+    -> 0
+  Py_fast_convert_to_int(-0x0.0p+0)
+    -> 0
+  Py_fast_convert_to_int(0x1.0000000000000p-1)
+    -> 0
+  Py_fast_convert_to_int(-0x1.0000000000000p-1)
+    -> 0
+  Py_fast_convert_to_int(0x1.fffffffffffffp-1)
+    -> 0
+  Py_fast_convert_to_int(0x1.8000000000000p+0)
+    -> 1
+  Py_fast_convert_to_int(-0x1.8000000000000p+0)
+    -> -1
+  Py_fast_convert_to_int(0x1.4000000000000p+1)
+    -> 2
+  Py_fast_convert_to_int(-0x1.4000000000000p+1)
+    -> -2
+  Py_fast_convert_to_int(0x1.d6f3457f35ba8p+26)
+    -> 123456789
+  Py_fast_convert_to_int(-0x1.d6f3457f35ba8p+26)
+    -> -123456789
+  Py_fast_convert_to_int(0x1.fffffffe00000p+30)
+    -> 2147483647
+  Py_fast_convert_to_int(0x1.0000000000000p+31)
+    -> 2147483648
+  Py_fast_convert_to_int(0x1.0000000000000p+32)
+    -> 4294967296
+  Py_fast_convert_to_int(-0x1.0000000200000p+31)
+    -> -2147483649
+  Py_fast_convert_to_int(0x1.fffffffffffffp+51)
+    -> 4503599627370495
+  Py_fast_convert_to_int(0x1.0000000000000p+53)
+    -> 9007199254740992
+  Py_fast_convert_to_int(0x1.0000000000001p+53)
+    -> 9007199254740994
+  Py_fast_convert_to_int(0x1.0000000000000p+62)
+    -> 4611686018427387904
+  Py_fast_convert_to_int(0x1.fffffffffffffp+62)
+    -> 9223372036854774784
+  Py_fast_convert_to_int(0x1.0000000000000p+63)
+    -> -9223372036854775808
+  Py_fast_convert_to_int(-0x1.0000000000000p+63)
+    -> -9223372036854775808
+  Py_fast_convert_to_int(-0x1.0000000000001p+63)
+    -> 9223372036854773760
+  Py_fast_convert_to_int(0x1.158e460913d00p+63)
+    -> -8446744073709551616
+  Py_fast_convert_to_int(-0x1.158e460913d00p+63)
+    -> 8446744073709551616
+  Py_fast_convert_to_int(0x1.7e43c8800759cp+996)
+    -> -1
+  Py_fast_convert_to_int(-0x1.7e43c8800759cp+996)
+    -> 1
+  Py_fast_convert_to_int(0x0.0000000000001p-1022)
+    -> 0
+  Py_fast_convert_to_int(inf)
+    -> -1
+  Py_fast_convert_to_int(-inf)
+    -> 1
+  Py_fast_convert_to_int(nan:7ff8000000000000)
+    -> 0
+  Py_fast_convert_to_int(nan:fff8000000000000)
+    -> 0
+  Py_fast_convert_to_int(0x1.b9840ed000000p+31)
+    -> 3703703400
+  Py_fast_convert_to_int(0x1.13f28abdb0000p+41)
+    -> 2370370370400
+  exit 0
+== convert/arguments
+  Py_fast_convert_to_int(7)
+    -> 7
+  Py_fast_convert_to_int(-7)
+    -> -7
+  Py_fast_convert_to_int(1152921504606846976)
+    -> 1152921504606846976
+  Py_fast_convert_to_int(1208925819614629174706176)
+    -> -1
+  Py_fast_convert_to_int(13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376)
+    !! OverflowError: int too large to convert to float
+  Py_fast_convert_to_int(True)
+    -> 1
+  Py_fast_convert_to_int(0x1.e000000000000p+1)
+    -> 3
+  Py_fast_convert_to_int(9)
+    -> 9
+  Py_fast_convert_to_int(<__main__.convert__arguments.<locals>.Floaty object>)
+    -> 2
+  Py_fast_convert_to_int(<__main__.convert__arguments.<locals>.BadFloat object>)
+    !! ValueError: nope
+  Py_fast_convert_to_int(None)
+    !! TypeError: must be real number, not NoneType
+  Py_fast_convert_to_int('1.5')
+    !! TypeError: must be real number, not str
+  Py_fast_convert_to_int(b'1')
+    !! TypeError: must be real number, not bytes
+  Py_fast_convert_to_int([0x1.0000000000000p+0])
+    !! TypeError: must be real number, not list
+  Py_fast_convert_to_int()
+    !! TypeError: mymodule.mymovie.Py_fast_convert_to_int() takes exactly one argument (0 given)
+  Py_fast_convert_to_int(0x1.0000000000000p+0, 0x1.0000000000000p+1)
+    !! TypeError: mymodule.mymovie.Py_fast_convert_to_int() takes exactly one argument (2 given)
+  Py_fast_convert_to_int(x=0x1.0000000000000p+0)
+    !! TypeError: mymodule.mymovie.Py_fast_convert_to_int() takes no keyword arguments
+  exit 0
+== monotonic/clock
+  type float; within CLOCK_MONOTONIC_RAW brackets 20/20, within CLOCK_MONOTONIC brackets 0/20
+  non-decreasing over 2000 calls: True
+  Py_get_monotonic(1)
+    !! TypeError: mymodule.mymovie.Py_get_monotonic() takes no arguments (1 given)
+  Py_get_monotonic(x=1)
+    !! TypeError: mymodule.mymovie.Py_get_monotonic() takes no keyword arguments
+  exit 0
+== setters/arguments
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_cur_move_addr(0)
+    -> 0
+  Py_set_cur_move_addr(4294967295)
+    -> 0
+  Py_set_cur_move_addr(4294967296)
+    !! OverflowError: Python int too large to convert to C unsigned long
+  Py_set_cur_move_addr(-1)
+    !! OverflowError: can't convert negative value to size_t
+  Py_set_cur_move_addr(0x1.f333333333333p+1)
+    -> 0
+  Py_set_cur_move_addr(True)
+    -> 0
+  Py_set_cur_move_addr(None)
+    !! TypeError: an integer is required
+  Py_set_cur_move_addr('1')
+    !! TypeError: an integer is required
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_extruder_info(0)
+    -> 0
+  Py_set_extruder_info(-1)
+    !! OverflowError: can't convert negative value to size_t
+  Py_set_extruder_info(4294967296)
+    !! OverflowError: Python int too large to convert to C unsigned long
+  Py_set_extruder_info(0x1.0000000000000p-1)
+    -> 0
+  Py_set_extruder_info(None)
+    !! TypeError: an integer is required
+  Py_set_corexykin_info(1, 2, 3, 4, 5, 6, 7, 8)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 7.000000,max_z_accel 8.000000
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_corexykin_info(x_min=0x1.0000000000000p+0, x_max=0x1.0000000000000p+1, y_min=0x1.8000000000000p+1, y_max=0x1.0000000000000p+2, z_min=0x1.4000000000000p+2, z_max=0x1.8000000000000p+2, max_z_velocity=0x1.4000000000000p+0, max_z_accel=-0x1.0000000000000p-1)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 1.250000,max_z_accel -0.500000
+    -> 0
+  Py_set_corexykin_info(0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2)
+    !! TypeError: Py_set_corexykin_info() takes exactly 8 positional arguments (7 given)
+  Py_set_corexykin_info(0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, 0x1.0000000000000p+3, 0x1.2000000000000p+3)
+    !! TypeError: Py_set_corexykin_info() takes exactly 8 positional arguments (9 given)
+  Py_set_corexykin_info(0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, '8')
+    !! TypeError: must be real number, not str
+  Py_set_corexykin_info(nan:7ff8000000000000, inf, -0x0.0p+0, 0x1.7e43c8800759cp+996, 0x0.0000000000001p-1022, 0x1.56e1fc2f8f359p-997, nan:7ff8000000000000, inf)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity nan,max_z_accel inf
+    -> 0
+  exit 0
+== pymove/no_buffer
+  PyMove() before any Py_set_cur_move_addr
+  Move::Move() failed to get data from python
+  exit 255
+== pymove/zero_buffer
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  double_array = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    end_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    start_v = 0x0.0p+0
+    cruise_v = 0x0.0p+0
+    end_v = 0x0.0p+0
+    accel_t = 0x0.0p+0
+    cruise_t = 0x0.0p+0
+    decel_t = 0x0.0p+0
+    accel = 0x1.7d783ff99999ap+26
+    junction_deviation = 0x0.0p+0
+    is_kinematic_move = 0
+    move_d = 0x0.0p+0
+    min_move_t = 0x0.0p+0
+    max_start_v2 = 0x0.0p+0
+    max_cruise_v2 = 0x0.0p+0
+    delta_v2 = 0x0.0p+0
+    max_smoothed_v2 = 0x0.0p+0
+    smooth_delta_v2 = 0x0.0p+0
+  Py_set_cur_move_addr(0)
+    -> 0
+  PyMove()
+  Move::Move() failed to get data from python
+  exit 255
+== pymove/statuses
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  m1 = PyMove() target [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0]
+    m.axes_d = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.6a09e667f3bcdp-1, 0x1.6a09e667f3bcdp-1, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.1ad7bc01366b8p+7
+    m.min_move_t = 0x1.e2b7dddfefa66p-2
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.02f342bf9c32bp+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.02f342bf9c32bp+23
+  m2 = PyMove() target [0x1.9400000000000p+6, 0x1.9200000000000p+6, 0x1.999999999999ap-3, 0x0.0p+0] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9400000000000p+6, 0x1.9200000000000p+6, 0x1.999999999999ap-3, 0x0.0p+0, 0x1.9400000000000p+6, 0x1.9200000000000p+6, 0x1.999999999999ap-3, 0x0.0p+0, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x1.9400000000000p+6, 0x1.9200000000000p+6, 0x1.999999999999ap-3, 0x0.0p+0]
+    m.axes_d = [0x1.0000000000000p+0, 0x1.0000000000000p-1, 0x1.999999999999ap-3, 0x0.0p+0]
+    m.axes_r = [0x1.c2ca7610cde1ep-1, 0x1.c2ca7610cde1ep-2, 0x1.68a1f80d71818p-3, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.23ee6f0f87e43p+11
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.22c2966470506p+0
+    m.min_move_t = 0x1.0998c51f624d5p-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.32ce6028f5c27p+12
+    m.delta_v2 = 0x1.4b91fffffffffp+12
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.4b91fffffffffp+12
+  m3 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+2, 0x0.0p+0] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+2, 0x0.0p+0, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+2, 0x0.0p+0, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.9400000000000p+6, 0x1.9200000000000p+6, 0x1.999999999999ap-3, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+2, 0x0.0p+0]
+    m.axes_d = [0x1.8800000000000p+5, 0x1.8c00000000000p+5, 0x1.3333333333333p+2, 0x0.0p+0]
+    m.axes_r = [0x1.67580e45746e6p-1, 0x1.6b02c00cb1b37p-1, 0x1.199bbbc594b6ap-4, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.c6883154946a0p+13
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.1743b3d005fd2p+6
+    m.min_move_t = 0x1.dc9c816306cecp-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.efd6a2aaaaaabp+20
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.efd6a2aaaaaabp+20
+  m4 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4cccccccccccdp+2, 0x0.0p+0] speed 0x1.e000000000000p+4
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4cccccccccccdp+2, 0x0.0p+0, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4cccccccccccdp+2, 0x0.0p+0, 0x1.e000000000000p+4, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+2, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4cccccccccccdp+2, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x1.99999999999a0p-3, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.9000000000000p+7
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.99999999999a0p-3
+    m.min_move_t = 0x1.b4e81b4e81b55p-8
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.c200000000000p+9
+    m.delta_v2 = 0x1.4000000000005p+6
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.4000000000005p+6
+  m5 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.e000000000000p+3, 0x0.0p+0] speed 0x1.e000000000000p+4
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.e000000000000p+3, 0x0.0p+0, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.e000000000000p+3, 0x0.0p+0, 0x1.e000000000000p+4, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4cccccccccccdp+2, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.e000000000000p+3, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x1.399999999999ap+3, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.399999999999ap+3
+    m.min_move_t = 0x1.4e81b4e81b4e9p-2
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.c200000000000p+9
+    m.delta_v2 = 0x1.3240000000000p+14
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.3240000000000p+14
+  m6 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.d000000000000p+3, 0x0.0p+0] speed 0x1.e000000000000p+4
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.d000000000000p+3, 0x0.0p+0, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.d000000000000p+3, 0x0.0p+0, 0x1.e000000000000p+4, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.e000000000000p+3, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.d000000000000p+3, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p-1, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.0000000000000p-1
+    m.min_move_t = 0x1.1111111111111p-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.c200000000000p+9
+    m.delta_v2 = 0x1.f400000000000p+9
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.f400000000000p+9
+  m7 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x0.0p+0] speed 0x1.e000000000000p+4
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.e000000000000p+4, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.d000000000000p+3, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, -0x1.2000000000000p+2, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.2000000000000p+2
+    m.min_move_t = 0x1.3333333333333p-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.c200000000000p+9
+    m.delta_v2 = 0x1.1940000000000p+13
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.1940000000000p+13
+  m8 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.79ca10c924223p-67] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.79ca10c924223p-67, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.79ca10c924223p-67, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x0.0p+0]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.79ca10c924223p-67]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.79ca10c924223p-67]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.79ca10c924223p-67
+    m.min_move_t = 0x1.2e3b40a0e9b4fp-72
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.1979980e25b41p-39
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.59e05f1e2674dp-51
+  m9 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.79ca10c924223p-67]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+2]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.4000000000000p+2
+    m.min_move_t = 0x1.0000000000000p-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.dcd64ff800000p+29
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+18
+  m10 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.0000000000000p+0
+    m.min_move_t = 0x1.999999999999ap-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.7d783ff99999ap+27
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.d4c0000000000p+15
+  m11 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.4000000000000p+5, -0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x0.0p+0
+    m.min_move_t = 0x0.0p+0
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x0.0p+0
+    m.delta_v2 = 0x0.0p+0
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x0.0p+0
+  m12 = PyMove() target [0x1.2c00000000dbep+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.2c00000000dbep+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2, 0x1.4000000000000p+5, -0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x0.0p+0
+    m.min_move_t = 0x0.0p+0
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x0.0p+0
+    m.delta_v2 = 0x0.0p+0
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x0.0p+0
+  m13 = PyMove() target [0x1.2c00000000dbep+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000dbep+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.0000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.0000000000000p+0
+    m.min_move_t = 0x1.999999999999ap-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.7d783ff99999ap+27
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.d4c0000000000p+15
+  m14 = PyMove() target [0x1.9000000000000p+8, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+8, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+8, -0x1.8000000000000p+1]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.9000000000000p+8, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.f400000000000p+7, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.f400000000000p+7
+    m.min_move_t = 0x1.aaaaaaaaaaaabp-1
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.c9c3800000000p+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.c9c3800000000p+23
+  m15 = PyMove() target [0x1.2c00000000000p+7, -0x1.c000000000000p+2, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+7, -0x1.c000000000000p+2, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+8, -0x1.8000000000000p+1]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, -0x1.c000000000000p+2, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, -0x1.3a00000000000p+7, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, -0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.3a00000000000p+7
+    m.min_move_t = 0x1.0bf258bf258bfp-1
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.1f79c00000000p+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.1f79c00000000p+23
+  m16 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.6900000000000p+8, 0x1.4000000000000p+2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.6900000000000p+8, 0x1.4000000000000p+2, 0x1.2c00000000000p+8, -0x1.8000000000000p+1]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.6900000000000p+8, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x1.5f00000000000p+8, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.5f00000000000p+8
+    m.min_move_t = 0x1.2b851eb851eb8p+0
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.4159a00000000p+24
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.4159a00000000p+24
+  m17 = PyMove() target [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, -0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, -0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+7, 0x1.2c00000000000p+7, -0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, -0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, -0x1.4000000000000p+4, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+4
+    m.min_move_t = 0x1.5555555555555p-1
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.c200000000000p+9
+    m.delta_v2 = 0x1.3880000000000p+15
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.3880000000000p+15
+  m18 = PyMove() target [0x1.6080000000000p+8, 0x1.9000000000000p+8, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.6080000000000p+8, 0x1.9000000000000p+8, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.6080000000000p+8, 0x1.9000000000000p+8, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.2c00000000000p+7, 0x1.2c00000000000p+7, -0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.6080000000000p+8, 0x1.9000000000000p+8, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.9500000000000p+7, 0x1.f400000000000p+7, 0x1.4000000000000p+4, 0x0.0p+0]
+    m.axes_r = [0x1.41a49e02e4ab7p-1, 0x1.8d17153f9f0c9p-1, 0x1.fc4681991d80cp-5, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f7a9f8368b475p+13
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.42584cefb54c6p+8
+    m.min_move_t = 0x1.131152b8122cbp+0
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.3d18c1fffffffp+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.3d18c1fffffffp+23
+  Py_move_queue_flush_cal(13, True) -> 11
+    m1 raw==getsets True v/t 0x0.0p+0 0x1.2c00000000000p+8 0x0.0p+0 0x1.47ae147ae147bp-7 0x1.d87a6d3c189c3p-2 0x1.47ae147ae147bp-7
+    m2 raw==getsets True v/t 0x0.0p+0 0x1.9c0636a1fc810p+5 0x0.0p+0 0x1.694fc933644dfp-6 0x0.0p+0 0x1.694fc933644dfp-6
+    m3 raw==getsets True v/t 0x0.0p+0 0x1.2c00000000000p+8 0x0.0p+0 0x1.51ee1486b274dp-6 0x1.b25ebed230803p-3 0x1.51ee1486b274dp-6
+    m4 raw==getsets True v/t 0x0.0p+0 0x1.94c583ada5b56p+2 0x0.0p+0 0x1.030dc4ea03a74p-5 0x0.0p+0 0x1.030dc4ea03a74p-5
+    m5 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+4 0x0.0p+0 0x1.eb851eb851eb9p-6 0x1.2fc962fc962fep-2 0x1.eb851eb851eb9p-6
+    m6 raw==getsets True v/t 0x0.0p+0 0x1.65c55827df1d2p+4 0x0.0p+0 0x1.6e5b7d16657e1p-6 0x0.0p+0 0x1.6e5b7d16657e1p-6
+    m7 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+4 0x0.0p+0 0x1.eb851eb851eb9p-6 0x1.eb851eb851eb7p-4 0x1.eb851eb851eb9p-6
+    m8 raw==getsets True v/t 0x0.0p+0 0x1.2990666dcb66bp-26 0x0.0p+0 0x1.8f623bcd98367p-53 0x1.44ebfb2c74bd9p-41 0x1.8f623bcd98367p-53
+    m9 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.ad7f29b2ffa13p-22 0x1.ffff94a035933p-4 0x1.ad7f29b2ffa13p-22
+    m10 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.ad7f29b2ffa13p-22 0x1.9997ec1a6fe6ap-6 0x1.ad7f29b2ffa13p-22
+    m13 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.ad7f29b2ffa13p-22 0x1.9997ec1a6fe6ap-6 0x1.ad7f29b2ffa13p-22
+  Py_move_queue_del(11) -> 0
+  m19 = PyMove() target [0x1.9000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x0.0p+0
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x0.0p+0, 0x0.0p+0]
+    m.start_pos = [0x1.6080000000000p+8, 0x1.9000000000000p+8, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.9000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [-0x1.3100000000000p+7, -0x1.9000000000000p+7, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [-0x1.36728b75016c4p-1, -0x1.9724e941519a9p-1, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.f704124e3b19bp+7
+    m.min_move_t = inf
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x0.0p+0
+    m.delta_v2 = 0x1.cc865a425f5bap+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.cc865a425f5bap+23
+  Py_move_queue_flush_cal(3, True) -> 0
+  m20 = PyMove() target [0x1.a400000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.3880000000000p+12
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.a400000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.a400000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.3880000000000p+12, 0x0.0p+0]
+    m.start_pos = [0x1.9000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.a400000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-7
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+19
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m21 = PyMove() target [0x1.b800000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed -0x1.9000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.b800000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.b800000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, -0x1.9000000000000p+5, 0x0.0p+0]
+    m.start_pos = [0x1.a400000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.b800000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = -0x1.999999999999ap-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+11
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m22 = PyMove() target [0x1.cc00000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed inf
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.cc00000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.cc00000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, inf, 0x0.0p+0]
+    m.start_pos = [0x1.b800000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.cc00000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-7
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+19
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m23 = PyMove() target [0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed nan:7ff8000000000000
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, nan:7ff8000000000000, 0x0.0p+0]
+    m.start_pos = [0x1.cc00000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-7
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+19
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m24 = PyMove() target [nan:7ff8000000000000, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, nan:7ff8000000000000, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, nan:7ff8000000000000, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [nan:7ff8000000000000, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [nan:7ff8000000000000, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = nan:7ff8000000000000
+    m.min_move_t = nan:7ff8000000000000
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = nan:7ff8000000000000
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = nan:7ff8000000000000
+  m25 = PyMove() target [0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2, 0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [nan:7ff8000000000000, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2]
+    m.axes_d = [nan:7ff8000000000000, 0x0.0p+0, nan:7ff8000000000000, 0x0.0p+0]
+    m.axes_r = [nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = nan:7ff8000000000000
+    m.min_move_t = nan:7ff8000000000000
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = nan:7ff8000000000000
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = nan:7ff8000000000000
+  m26 = PyMove() target [inf, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2, inf, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+6, -0x1.8000000000000p+1]
+    m.start_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2]
+    m.end_pos = [inf, 0x1.9000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [inf, 0x0.0p+0, nan:7ff8000000000000, 0x0.0p+0]
+    m.axes_r = [nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = nan:7ff8000000000000
+    m.min_move_t = nan:7ff8000000000000
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = nan:7ff8000000000000
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = nan:7ff8000000000000
+  m27 = PyMove() target [0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, nan:7ff8000000000000] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, nan:7ff8000000000000, 0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, nan:7ff8000000000000, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, nan:7ff8000000000000, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.e000000000000p+7, 0x1.9000000000000p+7, 0x1.4000000000000p+3, nan:7ff8000000000000]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, nan:7ff8000000000000, nan:7ff8000000000000]
+    m.axes_r = [nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000, nan:7ff8000000000000]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f400000000000p+9
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = nan:7ff8000000000000
+    m.min_move_t = nan:7ff8000000000000
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = nan:7ff8000000000000
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = nan:7ff8000000000000
+  m28 = PyMove() target [0x1.9000000000000p+8, 0x1.4000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+8, 0x1.4000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+8, 0x1.4000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [0x1.9000000000000p+8, 0x1.2c00000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.9000000000000p+8, 0x1.4000000000000p+7, 0x1.4000000000000p+3, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  exit 0
+== pymove/unhomed
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(0x1.0000000000000p+0, -0x1.0000000000000p+0, 0x1.0000000000000p+0, -0x1.0000000000000p+0, 0x1.0000000000000p+0, -0x1.0000000000000p+0, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  m1 = PyMove() target [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6, -0x1.0000000000000p+1]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m2 = PyMove() target [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6, -0x1.0000000000000p+1]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m3 = PyMove() target [0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.9000000000000p+6, -0x1.0000000000000p+1]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m4 = PyMove() target [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.9000000000000p+6, 0x1.0000000000000p+0]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.8000000000000p+1
+    m.min_move_t = 0x1.eb851eb851eb8p-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.1e1a2ffb33334p+29
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.5f90000000000p+17
+  m5 = PyMove() target [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.9000000000000p+6, -0x1.0000000000000p+0]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.end_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x0.0p+0
+    m.min_move_t = 0x0.0p+0
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x0.0p+0
+    m.delta_v2 = 0x0.0p+0
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x0.0p+0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, 0x1.0000000000000p+0, -0x1.0000000000000p+0, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  m6 = PyMove() target [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.end_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m7 = PyMove() target [0x1.4000000000000p+4, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.8000000000000p+1] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.4000000000000p+4, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.8000000000000p+1, 0x1.9000000000000p+6, -0x1.0000000000000p+1]
+    m.start_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.end_pos = [0x1.4000000000000p+4, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.8000000000000p+1]
+    m.axes_d = [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.6a09e667f3bccp-1, 0x1.6a09e667f3bccp-1, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.c48c6001f0ac0p+3
+    m.min_move_t = 0x1.21a1851ff630ap-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.9e520465c6b78p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.9e520465c6b78p+19
+  exit 0
+== pymove/extruder
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  heater = [0] extruder_info = [<heater_info>, 0x1.a9bacf7e2fb74p+7, 0x1.f2e6eb27dfeacp+12, 0x1.4c99f21a95471p+5, 0x1.999999999999ap-2, 0x1.f400000000000p+9, 0x1.0000000000000p+0]
+  m1 = PyMove() target [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.999999999999ap-2] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.999999999999ap-2, 0x1.2c00000000000p+8, -0x1.0000000000000p+2]
+    m.start_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.999999999999ap-2]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.999999999999ap-2]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.47ae147ae147cp-5]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m2 = PyMove() target [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.4000000000000p+5, -0x1.0000000000000p+2]
+    m.start_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+1]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.0000000000000p+1
+    m.min_move_t = 0x1.999999999999ap-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.7d783ff99999ap+28
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.d4c0000000000p+16
+  m3 = PyMove() target [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.0000000000000p+0] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.0000000000000p+0, 0x1.4000000000000p+5, -0x1.0000000000000p+2]
+    m.start_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.0000000000000p+0]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.0000000000000p+0
+    m.min_move_t = 0x1.999999999999ap-6
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.7d783ff99999ap+27
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.d4c0000000000p+15
+  m4 = PyMove() target [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.9000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m5 = PyMove() target [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+2]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f2e6eb27dfeacp+12
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.4000000000000p+2
+    m.min_move_t = 0x1.0000000000000p-3
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.37d052f8ebf2cp+16
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.37d052f8ebf2cp+16
+  Extruder distance is too long
+  m6 = PyMove() target [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f700000000000p+9] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f700000000000p+9, 0x1.4000000000000p+5, -0x1.4000000000000p+2]
+    m.start_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f700000000000p+9]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.f480000000000p+9]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.f480000000000p+9
+    m.min_move_t = 0x1.9066666666666p+4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.74e6cc89be667p+37
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.ca38b00000000p+25
+  m7 = PyMove() target [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f180000000000p+9] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f180000000000p+9, 0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f180000000000p+9, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.4000000000000p+2]
+    m.end_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f180000000000p+9]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.f400000000000p+9]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f2e6eb27dfeacp+12
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.f400000000000p+9
+    m.min_move_t = 0x1.9000000000000p+4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.e73581a4f0ab4p+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.e73581a4f0ab4p+23
+  Py_move_queue_flush_cal(3, True) -> 1
+    m4 raw==getsets True v/t 0x0.0p+0 0x1.2c00000000000p+8 0x0.0p+0 0x1.47ae147ae147bp-7 0x1.7e4b17e4b17e5p-6 0x1.47ae147ae147bp-7
+  Py_move_queue_del(1) -> 0
+  m8 = PyMove() target [0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9, 0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.b800000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f180000000000p+9]
+    m.end_pos = [0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.9999999999800p-2]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.47ae147ae1334p-5]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  Overextrude
+  m9 = PyMove() target [0x1.e400000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.d84cccccccccdp+9] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9, 0x1.e400000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.d84cccccccccdp+9, 0x1.2c00000000000p+8, -0x1.8000000000000p+2]
+    m.start_pos = [0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9]
+    m.end_pos = [0x1.e400000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.d84cccccccccdp+9]
+    m.axes_d = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+5]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+5]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.0000000000000p+0
+    m.min_move_t = 0x1.b4e81b4e81b4fp-9
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.d4c0000000000p+15
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.d4c0000000000p+15
+  m10 = PyMove() target [0x1.e066666666666p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.eeccccccccccdp+9] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.e066666666666p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.eeccccccccccdp+9, 0x1.e066666666666p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.eeccccccccccdp+9, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.e000000000000p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f14cccccccccdp+9]
+    m.end_pos = [0x1.e066666666666p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.eeccccccccccdp+9]
+    m.axes_d = [0x1.9999999999800p-4, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+2]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000190p+5]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.9999999999800p-4
+    m.min_move_t = 0x1.5d867c3ece148p-12
+    m.max_start_v2 = 0x1.a41a2ffe0f10ep-12
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.76ffffffffe89p+12
+    m.max_smoothed_v2 = 0x1.a41a2ffe0f10ep-12
+    m.smooth_delta_v2 = 0x1.76ffffffffe89p+12
+  m11 = PyMove() target [0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9, 0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.e066666666666p+6, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.eeccccccccccdp+9]
+    m.end_pos = [0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, -0x1.0000000000000p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, -0x1.999999999999ap-4]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x1.a1c1f881f81bap-12
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x1.a1c1f881f81bap-12
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  Extruder distance is too long
+  m12 = PyMove() target [0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f1e6666666666p+10] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9, 0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f1e6666666666p+10, 0x1.2c00000000000p+8, -0x1.4000000000000p+2]
+    m.start_pos = [0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9]
+    m.end_pos = [0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.f1e6666666666p+10]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, -0x1.f47ffffffffffp+9]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, -0x1.9066666666666p+6]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m13 = PyMove() target [0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, nan:7ff8000000000000] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, nan:7ff8000000000000, 0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, nan:7ff8000000000000, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.0433333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, -0x1.ef4cccccccccdp+9]
+    m.end_pos = [0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, nan:7ff8000000000000]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, nan:7ff8000000000000]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, nan:7ff8000000000000]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.1111111111111p-5
+    m.max_start_v2 = 0x1.5f90000000000p+16
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x1.5f90000000000p+16
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  m14 = PyMove() target [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57, 0x1.2c00000000000p+8, 0x0.0p+0]
+    m.start_pos = [0x1.1833333333333p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x0.0p+0]
+    m.end_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57]
+    m.axes_d = [0x1.9000000000001p+7, 0x0.0p+0, 0x0.0p+0, 0x1.70ef54646d497p-57]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.d83c94fb6d2acp-65]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.9000000000001p+7
+    m.min_move_t = 0x1.5555555555556p-1
+    m.max_start_v2 = 0x1.5f90000000000p+16
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.6e36000000001p+23
+    m.max_smoothed_v2 = 0x1.5f90000000000p+16
+    m.smooth_delta_v2 = 0x1.6e36000000001p+23
+  Py_move_queue_flush_cal(7, True) -> 5
+    m5 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.eb7994e1951f6p-4 0x1.4866b1e6ae08ep-8
+    m7 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.8feb7994e1952p+4 0x1.4866b1e6ae08ep-8
+    m8 raw==getsets True v/t 0x0.0p+0 0x1.2c00000000000p+8 0x1.47f13e1aa51efp-6 0x1.47ae147ae147bp-7 0x1.7e4b17eacfbf8p-6 0x1.47a87bad90f41p-7
+    m10 raw==getsets True v/t 0x1.47f13e1aa51efp-6 0x1.b62d9655c7376p+5 0x1.4706a488f11a1p-6 0x1.de6eb1f675912p-10 -0x1.2b2128a0435a3p-63 0x1.de6ed1fe51c14p-10
+    m11 raw==getsets True v/t 0x1.4706a488f11a1p-6 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x1.47a87fae8c7a1p-7 0x1.d0369d097f53cp-6 0x0.0p+0
+  Py_move_queue_del(5) -> 0
+  m15 = PyMove() target [0x1.1833333333334p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.231cd8973e3bfp-50] speed 0x1.2c00000000000p+8
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57, 0x1.1833333333334p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.231cd8973e3bfp-50, 0x1.2c00000000000p+8, -0x1.0000000000000p+2]
+    m.start_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57]
+    m.end_pos = [0x1.1833333333334p+7, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.231cd8973e3bfp-50]
+    m.axes_d = [-0x1.9000000000000p+7, 0x0.0p+0, 0x0.0p+0, 0x1.203af9ee75616p-50]
+    m.axes_r = [-0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.70ef54646d497p-58]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.9000000000000p+7
+    m.min_move_t = 0x1.5555555555555p-1
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.5f90000000000p+16
+    m.delta_v2 = 0x1.6e36000000000p+23
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.6e36000000000p+23
+  m16 = PyMove() target [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.70ef54646d497p-57]
+    m.end_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+1]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.f2e6eb27dfeacp+12
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.0000000000000p+1
+    m.min_move_t = 0x1.999999999999ap-5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.f2e6eb27dfeacp+14
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.f2e6eb27dfeacp+14
+  Py_set_extruder_info(0)
+    -> 0
+  m17 = PyMove() target [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f480000000000p+10] speed 0x1.4000000000000p+5
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f480000000000p+10, 0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f480000000000p+10, 0x1.4000000000000p+5, 0x1.0000000000000p+0]
+    m.start_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.0000000000000p+1]
+    m.end_pos = [0x1.541999999999ap+8, 0x1.9000000000000p+6, 0x1.0000000000000p+0, 0x1.f480000000000p+10]
+    m.axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.f400000000000p+10]
+    m.axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.7d783ff99999ap+26
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 0
+    m.move_d = 0x1.f400000000000p+10
+    m.min_move_t = 0x1.9000000000000p+5
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.9000000000000p+10
+    m.delta_v2 = 0x1.74876e79c0000p+38
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.c9c3800000000p+26
+  Py_move_queue_flush_cal(4, True) -> 2
+    m13 raw==getsets True v/t 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x0.0p+0 0x1.1111111111111p-5 0x0.0p+0
+    m14 raw==getsets True v/t 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x0.0p+0 0x0.0p+0 0x1.52c5f92c5f92dp-1 0x1.47ae147ae147bp-7
+  Py_move_queue_del(2) -> 0
+  exit 0
+== pymove/heater_address_zero
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  m1 = PyMove() target [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0] speed 0x1.9000000000000p+6
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6, 0x0.0p+0]
+    m.start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.end_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    m.start_v = 0x0.0p+0
+    m.cruise_v = 0x0.0p+0
+    m.end_v = 0x0.0p+0
+    m.accel_t = 0x0.0p+0
+    m.cruise_t = 0x0.0p+0
+    m.decel_t = 0x0.0p+0
+    m.accel = 0x1.d4c0000000000p+14
+    m.junction_deviation = 0x1.69f20162d2bb2p-10
+    m.is_kinematic_move = 1
+    m.move_d = 0x1.4000000000000p+3
+    m.min_move_t = 0x1.999999999999ap-4
+    m.max_start_v2 = 0x0.0p+0
+    m.max_cruise_v2 = 0x1.3880000000000p+13
+    m.delta_v2 = 0x1.24f8000000000p+19
+    m.max_smoothed_v2 = 0x0.0p+0
+    m.smooth_delta_v2 = 0x1.24f8000000000p+19
+  extruding move with extruder_info[0] = 0.0
+  killed by SIGSEGV
+== pymove/getsets
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  status 0 move
+    start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    end_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    start_v = 0x0.0p+0
+    cruise_v = 0x0.0p+0
+    end_v = 0x0.0p+0
+    accel_t = 0x0.0p+0
+    cruise_t = 0x0.0p+0
+    decel_t = 0x0.0p+0
+    accel = 0x1.d4c0000000000p+14
+    junction_deviation = 0x1.69f20162d2bb2p-10
+    is_kinematic_move = 1
+    move_d = 0x1.4000000000000p+3
+    min_move_t = 0x1.999999999999ap-4
+    max_start_v2 = 0x0.0p+0
+    max_cruise_v2 = 0x1.3880000000000p+13
+    delta_v2 = 0x1.24f8000000000p+19
+    max_smoothed_v2 = 0x0.0p+0
+    smooth_delta_v2 = 0x1.24f8000000000p+19
+  w: status -0x1.0000000000000p+0 (not queued)
+  w.start_v = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.start_v = 7 -> 0x1.c000000000000p+2
+  w.start_v = True -> 0x1.0000000000000p+0
+  w.start_v = -0x0.0p+0 -> -0x0.0p+0
+  w.start_v = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.start_v = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.start_v = '1' !! TypeError: must be real number, not str
+  w.start_v = None !! TypeError: must be real number, not NoneType
+  w.start_v = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.start_v !! NotImplementedError: __del__
+  w.cruise_v = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.cruise_v = 7 -> 0x1.c000000000000p+2
+  w.cruise_v = True -> 0x1.0000000000000p+0
+  w.cruise_v = -0x0.0p+0 -> -0x0.0p+0
+  w.cruise_v = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.cruise_v = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.cruise_v = '1' !! TypeError: must be real number, not str
+  w.cruise_v = None !! TypeError: must be real number, not NoneType
+  w.cruise_v = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.cruise_v !! NotImplementedError: __del__
+  w.end_v = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.end_v = 7 -> 0x1.c000000000000p+2
+  w.end_v = True -> 0x1.0000000000000p+0
+  w.end_v = -0x0.0p+0 -> -0x0.0p+0
+  w.end_v = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.end_v = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.end_v = '1' !! TypeError: must be real number, not str
+  w.end_v = None !! TypeError: must be real number, not NoneType
+  w.end_v = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.end_v !! NotImplementedError: __del__
+  w.accel_t = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.accel_t = 7 -> 0x1.c000000000000p+2
+  w.accel_t = True -> 0x1.0000000000000p+0
+  w.accel_t = -0x0.0p+0 -> -0x0.0p+0
+  w.accel_t = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.accel_t = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.accel_t = '1' !! TypeError: must be real number, not str
+  w.accel_t = None !! TypeError: must be real number, not NoneType
+  w.accel_t = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.accel_t !! NotImplementedError: __del__
+  w.cruise_t = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.cruise_t = 7 -> 0x1.c000000000000p+2
+  w.cruise_t = True -> 0x1.0000000000000p+0
+  w.cruise_t = -0x0.0p+0 -> -0x0.0p+0
+  w.cruise_t = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.cruise_t = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.cruise_t = '1' !! TypeError: must be real number, not str
+  w.cruise_t = None !! TypeError: must be real number, not NoneType
+  w.cruise_t = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.cruise_t !! NotImplementedError: __del__
+  w.decel_t = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.decel_t = 7 -> 0x1.c000000000000p+2
+  w.decel_t = True -> 0x1.0000000000000p+0
+  w.decel_t = -0x0.0p+0 -> -0x0.0p+0
+  w.decel_t = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.decel_t = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.decel_t = '1' !! TypeError: must be real number, not str
+  w.decel_t = None !! TypeError: must be real number, not NoneType
+  w.decel_t = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.decel_t !! NotImplementedError: __del__
+  w.accel = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.accel = 7 -> 0x1.c000000000000p+2
+  w.accel = True -> 0x1.0000000000000p+0
+  w.accel = -0x0.0p+0 -> -0x0.0p+0
+  w.accel = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.accel = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.accel = '1' !! TypeError: must be real number, not str
+  w.accel = None !! TypeError: must be real number, not NoneType
+  w.accel = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.accel !! NotImplementedError: __del__
+  w.junction_deviation = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.junction_deviation = 7 -> 0x1.c000000000000p+2
+  w.junction_deviation = True -> 0x1.0000000000000p+0
+  w.junction_deviation = -0x0.0p+0 -> -0x0.0p+0
+  w.junction_deviation = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.junction_deviation = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.junction_deviation = '1' !! TypeError: must be real number, not str
+  w.junction_deviation = None !! TypeError: must be real number, not NoneType
+  w.junction_deviation = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.junction_deviation !! NotImplementedError: __del__
+  w.is_kinematic_move = 0x1.8000000000000p+0 -> 1
+  w.is_kinematic_move = 7 -> 1
+  w.is_kinematic_move = True -> 1
+  w.is_kinematic_move = -0x0.0p+0 -> 0
+  w.is_kinematic_move = nan:7ff8000000000000 !! ValueError: cannot convert float NaN to integer
+  w.is_kinematic_move = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: Python int too large to convert to C long
+  w.is_kinematic_move = '1' !! TypeError: an integer is required
+  w.is_kinematic_move = None !! TypeError: an integer is required
+  w.is_kinematic_move = 0x1.0000000000000p-2 -> 0
+  del w.is_kinematic_move !! NotImplementedError: __del__
+  w.move_d = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.move_d = 7 -> 0x1.c000000000000p+2
+  w.move_d = True -> 0x1.0000000000000p+0
+  w.move_d = -0x0.0p+0 -> -0x0.0p+0
+  w.move_d = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.move_d = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.move_d = '1' !! TypeError: must be real number, not str
+  w.move_d = None !! TypeError: must be real number, not NoneType
+  w.move_d = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.move_d !! NotImplementedError: __del__
+  w.min_move_t = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.min_move_t = 7 -> 0x1.c000000000000p+2
+  w.min_move_t = True -> 0x1.0000000000000p+0
+  w.min_move_t = -0x0.0p+0 -> -0x0.0p+0
+  w.min_move_t = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.min_move_t = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.min_move_t = '1' !! TypeError: must be real number, not str
+  w.min_move_t = None !! TypeError: must be real number, not NoneType
+  w.min_move_t = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.min_move_t !! NotImplementedError: __del__
+  w.max_start_v2 = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.max_start_v2 = 7 -> 0x1.c000000000000p+2
+  w.max_start_v2 = True -> 0x1.0000000000000p+0
+  w.max_start_v2 = -0x0.0p+0 -> -0x0.0p+0
+  w.max_start_v2 = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.max_start_v2 = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.max_start_v2 = '1' !! TypeError: must be real number, not str
+  w.max_start_v2 = None !! TypeError: must be real number, not NoneType
+  w.max_start_v2 = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.max_start_v2 !! NotImplementedError: __del__
+  w.max_cruise_v2 = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.max_cruise_v2 = 7 -> 0x1.c000000000000p+2
+  w.max_cruise_v2 = True -> 0x1.0000000000000p+0
+  w.max_cruise_v2 = -0x0.0p+0 -> -0x0.0p+0
+  w.max_cruise_v2 = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.max_cruise_v2 = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.max_cruise_v2 = '1' !! TypeError: must be real number, not str
+  w.max_cruise_v2 = None !! TypeError: must be real number, not NoneType
+  w.max_cruise_v2 = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.max_cruise_v2 !! NotImplementedError: __del__
+  w.delta_v2 = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.delta_v2 = 7 -> 0x1.c000000000000p+2
+  w.delta_v2 = True -> 0x1.0000000000000p+0
+  w.delta_v2 = -0x0.0p+0 -> -0x0.0p+0
+  w.delta_v2 = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.delta_v2 = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.delta_v2 = '1' !! TypeError: must be real number, not str
+  w.delta_v2 = None !! TypeError: must be real number, not NoneType
+  w.delta_v2 = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.delta_v2 !! NotImplementedError: __del__
+  w.max_smoothed_v2 = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.max_smoothed_v2 = 7 -> 0x1.c000000000000p+2
+  w.max_smoothed_v2 = True -> 0x1.0000000000000p+0
+  w.max_smoothed_v2 = -0x0.0p+0 -> -0x0.0p+0
+  w.max_smoothed_v2 = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.max_smoothed_v2 = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.max_smoothed_v2 = '1' !! TypeError: must be real number, not str
+  w.max_smoothed_v2 = None !! TypeError: must be real number, not NoneType
+  w.max_smoothed_v2 = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.max_smoothed_v2 !! NotImplementedError: __del__
+  w.smooth_delta_v2 = 0x1.8000000000000p+0 -> 0x1.8000000000000p+0
+  w.smooth_delta_v2 = 7 -> 0x1.c000000000000p+2
+  w.smooth_delta_v2 = True -> 0x1.0000000000000p+0
+  w.smooth_delta_v2 = -0x0.0p+0 -> -0x0.0p+0
+  w.smooth_delta_v2 = nan:7ff8000000000000 -> nan:7ff8000000000000
+  w.smooth_delta_v2 = 13582985290493858492773514283592667786034938469317445497485196697278130927542418487205392083207560592298578262953847383475038725543234929971155548342800628721885763499406390331782864144164680730766837160526223176512798435772129956553355286032203080380775759732320198985094884004069116123084147875437183658467465148948790552744165376 !! OverflowError: int too large to convert to float
+  w.smooth_delta_v2 = '1' !! TypeError: must be real number, not str
+  w.smooth_delta_v2 = None !! TypeError: must be real number, not NoneType
+  w.smooth_delta_v2 = 0x1.0000000000000p-2 -> 0x1.0000000000000p-2
+  del w.smooth_delta_v2 !! NotImplementedError: __del__
+  w.start_pos = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2] -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  w.start_pos = [5, 6, 7, 8] -> [0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, 0x1.0000000000000p+3]
+  w.start_pos = [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0] -> [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = [0x1.2000000000000p+3, 0x1.0000000000000p+3, 0x1.c000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = [0x1.6000000000000p+3, 0x1.8000000000000p+3, 'x', 0x1.c000000000000p+3] !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = list_iterator !! TypeError: object of type 'list_iterator' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = None !! TypeError: object of type 'NoneType' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = 0x1.8000000000000p+1 !! TypeError: object of type 'float' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = 'abcd' !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.start_pos = dict -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  del w.start_pos !! NotImplementedError: __del__
+  w.start_pos is a fresh list per read: True; writing into a read list changes the move: False
+  w.end_pos = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2] -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  w.end_pos = [5, 6, 7, 8] -> [0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, 0x1.0000000000000p+3]
+  w.end_pos = [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0] -> [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = [0x1.2000000000000p+3, 0x1.0000000000000p+3, 0x1.c000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = [0x1.6000000000000p+3, 0x1.8000000000000p+3, 'x', 0x1.c000000000000p+3] !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = list_iterator !! TypeError: object of type 'list_iterator' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = None !! TypeError: object of type 'NoneType' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = 0x1.8000000000000p+1 !! TypeError: object of type 'float' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = 'abcd' !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.end_pos = dict -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  del w.end_pos !! NotImplementedError: __del__
+  w.end_pos is a fresh list per read: True; writing into a read list changes the move: False
+  w.axes_d = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2] -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  w.axes_d = [5, 6, 7, 8] -> [0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, 0x1.0000000000000p+3]
+  w.axes_d = [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0] -> [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = [0x1.2000000000000p+3, 0x1.0000000000000p+3, 0x1.c000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = [0x1.6000000000000p+3, 0x1.8000000000000p+3, 'x', 0x1.c000000000000p+3] !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = list_iterator !! TypeError: object of type 'list_iterator' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = None !! TypeError: object of type 'NoneType' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = 0x1.8000000000000p+1 !! TypeError: object of type 'float' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = 'abcd' !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_d = dict -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  del w.axes_d !! NotImplementedError: __del__
+  w.axes_d is a fresh list per read: True; writing into a read list changes the move: False
+  w.axes_r = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2] -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  w.axes_r = [5, 6, 7, 8] -> [0x1.4000000000000p+2, 0x1.8000000000000p+2, 0x1.c000000000000p+2, 0x1.0000000000000p+3]
+  w.axes_r = [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0] -> [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = [0x1.2000000000000p+3, 0x1.0000000000000p+3, 0x1.c000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2, 0x1.4000000000000p+2] !! ValueError: The value must be a 4-element list; now [0x1.0000000000000p-1, 0x1.0000000000000p-2, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = [0x1.6000000000000p+3, 0x1.8000000000000p+3, 'x', 0x1.c000000000000p+3] !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = list_iterator !! TypeError: object of type 'list_iterator' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = None !! TypeError: object of type 'NoneType' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = 0x1.8000000000000p+1 !! TypeError: object of type 'float' has no len(); now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = 'abcd' !! TypeError: must be real number, not str; now [0x1.6000000000000p+3, 0x1.8000000000000p+3, 0x1.0000000000000p-3, 0x1.0000000000000p+0]
+  w.axes_r = dict -> [0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1, 0x1.0000000000000p+2]
+  del w.axes_r !! NotImplementedError: __del__
+  w.axes_r is a fresh list per read: True; writing into a read list changes the move: False
+  w.is_kinematic_move = 0 -> 0
+  w.is_kinematic_move = 1 -> 1
+  w.is_kinematic_move = 2 -> 1
+  w.is_kinematic_move = -1 -> 1
+  w.is_kinematic_move = 2147483648 !! OverflowError: Python int too large to convert to C long
+  w.is_kinematic_move = 1099511627776 !! OverflowError: Python int too large to convert to C long
+  w.is_kinematic_move = 0x1.e666666666666p+0 -> 1
+  w.is_kinematic_move = True -> 1
+  w.is_kinematic_move = None !! TypeError: an integer is required
+  w.is_kinematic_move = '1' !! TypeError: an integer is required
+  w.new_attribute = 1 !! AttributeError: 'mymovie.PyMove' object has no attribute 'new_attribute'
+  exit 0
+== pymove/methods
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  a.limit_speed(0x1.9000000000000p+5, 0x1.f400000000000p+9)
+    -> None
+    max_cruise_v2 0x1.3880000000000p+11 min_move_t 0x1.999999999999ap-3 accel 0x1.f400000000000p+9 delta_v2 0x1.3880000000000p+14 smooth_delta_v2 0x1.3880000000000p+14
+  a.limit_speed(0x1.9000000000000p+7, 0x1.86a0000000000p+15)
+    -> None
+    max_cruise_v2 0x1.3880000000000p+11 min_move_t 0x1.999999999999ap-3 accel 0x1.f400000000000p+9 delta_v2 0x1.3880000000000p+14 smooth_delta_v2 0x1.3880000000000p+14
+  a.limit_speed(speed=0x1.4000000000000p+4, accel=0x1.f400000000000p+8)
+    -> None
+    max_cruise_v2 0x1.9000000000000p+8 min_move_t 0x1.0000000000000p-1 accel 0x1.f400000000000p+8 delta_v2 0x1.3880000000000p+13 smooth_delta_v2 0x1.3880000000000p+13
+  a.limit_speed(nan:7ff8000000000000, 0x1.9000000000000p+6)
+    -> None
+    max_cruise_v2 0x1.9000000000000p+8 min_move_t 0x1.0000000000000p-1 accel 0x1.9000000000000p+6 delta_v2 0x1.f400000000000p+10 smooth_delta_v2 0x1.f400000000000p+10
+  a.limit_speed(0x1.4000000000000p+3, nan:7ff8000000000000)
+    -> None
+    max_cruise_v2 0x1.9000000000000p+6 min_move_t 0x1.0000000000000p+0 accel 0x1.9000000000000p+6 delta_v2 0x1.f400000000000p+10 smooth_delta_v2 0x1.f400000000000p+10
+  a.limit_speed(0x0.0p+0, 0x0.0p+0)
+    -> None
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel 0x0.0p+0 delta_v2 0x0.0p+0 smooth_delta_v2 0x0.0p+0
+  a.limit_speed(-0x1.4000000000000p+2, -0x1.4000000000000p+2)
+    -> None
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel -0x1.4000000000000p+2 delta_v2 -0x1.9000000000000p+6 smooth_delta_v2 -0x1.9000000000000p+6
+  a.limit_speed(0x1.4000000000000p+3)
+    !! TypeError: limit_speed() takes exactly 2 positional arguments (1 given)
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel -0x1.4000000000000p+2 delta_v2 -0x1.9000000000000p+6 smooth_delta_v2 -0x1.9000000000000p+6
+  a.limit_speed(0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1)
+    !! TypeError: limit_speed() takes exactly 2 positional arguments (3 given)
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel -0x1.4000000000000p+2 delta_v2 -0x1.9000000000000p+6 smooth_delta_v2 -0x1.9000000000000p+6
+  a.limit_speed('1', 0x1.0000000000000p+1)
+    !! TypeError: must be real number, not str
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel -0x1.4000000000000p+2 delta_v2 -0x1.9000000000000p+6 smooth_delta_v2 -0x1.9000000000000p+6
+  a.limit_speed(0x1.0000000000000p+0, 0x1.0000000000000p+1, speed=0x1.0000000000000p+0)
+    !! TypeError: limit_speed() got multiple values for keyword argument 'speed'
+    max_cruise_v2 0x0.0p+0 min_move_t inf accel -0x1.4000000000000p+2 delta_v2 -0x1.9000000000000p+6 smooth_delta_v2 -0x1.9000000000000p+6
+  b.set_junction(0x0.0p+0, 0x1.3880000000000p+13, 0x0.0p+0)
+    -> None
+    start_v 0x0.0p+0 cruise_v 0x1.9000000000000p+6 end_v 0x0.0p+0 accel_t 0x1.b4e81b4e81b4fp-9 cruise_t 0x1.8bf258bf258c0p-4 decel_t 0x1.b4e81b4e81b4fp-9
+  b.set_junction(0x1.9000000000000p+6, 0x1.3880000000000p+13, 0x1.3880000000000p+11)
+    -> None
+    start_v 0x1.4000000000000p+3 cruise_v 0x1.9000000000000p+6 end_v 0x1.9000000000000p+5 accel_t 0x1.89374bc6a7efap-9 cruise_t 0x1.8db8bac710cb3p-4 decel_t 0x1.b4e81b4e81b4fp-10
+  b.set_junction(0x0.0p+0, 0x0.0p+0, 0x0.0p+0)
+    -> None
+    start_v 0x0.0p+0 cruise_v 0x0.0p+0 end_v 0x0.0p+0 accel_t nan:7ff8000000000000 cruise_t inf decel_t nan:7ff8000000000000
+  b.set_junction(-0x1.0000000000000p+0, 0x1.9000000000000p+6, 0x0.0p+0)
+    -> None
+    start_v nan:7ff8000000000000 cruise_v 0x1.4000000000000p+3 end_v 0x0.0p+0 accel_t nan:7ff8000000000000 cruise_t 0x1.ffd41743e963dp-1 decel_t 0x1.5d867c3ece2a6p-12
+  b.set_junction(0x0.0p+0, 0x1.d1a94a2000000p+39, 0x0.0p+0)
+    -> None
+    start_v 0x0.0p+0 cruise_v 0x1.e848000000000p+19 end_v 0x0.0p+0 accel_t 0x1.0aaaaaaaaaaabp+5 cruise_t -0x1.0aaaa56c7d487p+5 decel_t 0x1.0aaaaaaaaaaabp+5
+  b.set_junction(start_v2=1, cruise_v2=4, end_v2=1)
+    -> None
+    start_v 0x1.0000000000000p+0 cruise_v 0x1.0000000000000p+1 end_v 0x1.0000000000000p+0 accel_t 0x1.179ec9cbd821ep-15 cruise_t 0x1.3fff2e48e8a72p+2 decel_t 0x1.179ec9cbd821ep-15
+  b.set_junction(0x1.0000000000000p+0, 0x1.0000000000000p+1)
+    !! TypeError: set_junction() takes exactly 3 positional arguments (2 given)
+    start_v 0x1.0000000000000p+0 cruise_v 0x1.0000000000000p+1 end_v 0x1.0000000000000p+0 accel_t 0x1.179ec9cbd821ep-15 cruise_t 0x1.3fff2e48e8a72p+2 decel_t 0x1.179ec9cbd821ep-15
+  b.set_junction(nan:7ff8000000000000, 0x1.0000000000000p+0, 0x1.0000000000000p+0)
+    -> None
+    start_v nan:7ff8000000000000 cruise_v 0x1.0000000000000p+0 end_v 0x1.0000000000000p+0 accel_t nan:7ff8000000000000 cruise_t nan:7ff8000000000000 decel_t 0x0.0p+0
+  b.move_error(b'Must home axis first')
+    -> None
+  b.move_error(bytearray(b'x'))
+    -> None
+  b.move_error('Must home axis first')
+    !! TypeError: expected bytes, str found
+  b.move_error(None)
+    !! TypeError: expected bytes, NoneType found
+  b.move_error(5)
+    !! TypeError: expected bytes, int found
+  b.move_error()
+    !! TypeError: PyMove.move_error() takes exactly one argument (0 given)
+  b.move_error(b'a', b'b')
+    !! TypeError: PyMove.move_error() takes exactly one argument (2 given)
+  PyMove has __reduce_cython__ / __setstate_cython__: False / False
+  b.__reduce__()
+    !! TypeError: no default __reduce__ due to non-trivial __cinit__
+  b.__reduce_ex__(2)
+    !! TypeError: no default __reduce__ due to non-trivial __cinit__
+  PyMove(1)
+    -> <mymovie.PyMove object>
+  PyMove(x=1)
+    -> <mymovie.PyMove object>
+  exit 0
+== pymove/calc_junction
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  m2.calc_junction(m1, 0x1.dcd6500000000p+29)
+    -> None
+    max_start_v2 0x1.9000000000004p+6 -> 0x1.9000000000004p+6, max_smoothed_v2 0x1.9000000000004p+6 -> 0x1.9000000000004p+6
+  m3.calc_junction(m2, 0x1.dcd6500000000p+29)
+    -> None
+    max_start_v2 0x1.9000000000004p+6 -> 0x1.9000000000004p+6, max_smoothed_v2 0x1.9000000000004p+6 -> 0x1.9000000000004p+6
+  m4.calc_junction(m3, 0x1.9000000000000p+4)
+    -> None
+    max_start_v2 0x1.5f90000000000p+16 -> 0x1.9000000000000p+4, max_smoothed_v2 0x1.5f90000000000p+16 -> 0x1.9000000000000p+4
+  m5.calc_junction(m4, 0x1.dcd6500000000p+29)
+    -> None
+    max_start_v2 0x0.0p+0 -> 0x0.0p+0, max_smoothed_v2 0x0.0p+0 -> 0x0.0p+0
+  m6.calc_junction(m5, 0x1.dcd6500000000p+29)
+    -> None
+    max_start_v2 0x1.9ad7d71cf2c4ep+4 -> 0x1.9ad7d71cf2c4ep+4, max_smoothed_v2 0x1.9ad7d71cf2c4ep+4 -> 0x1.9ad7d71cf2c4ep+4
+  m7.calc_junction(m6, 0x1.dcd6500000000p+29)
+    -> None
+    max_start_v2 0x0.0p+0 -> 0x0.0p+0, max_smoothed_v2 0x0.0p+0 -> 0x0.0p+0
+  m8.calc_junction(m7, nan:7ff8000000000000)
+    -> None
+    max_start_v2 0x0.0p+0 -> 0x0.0p+0, max_smoothed_v2 0x0.0p+0 -> 0x0.0p+0
+  m9.calc_junction(m8, -0x1.0000000000000p+0)
+    -> None
+    max_start_v2 0x1.a8591b3b4910bp+7 -> -0x1.0000000000000p+0, max_smoothed_v2 0x1.a8591b3b4910bp+7 -> -0x1.0000000000000p+0
+  calc_junction(prev_move=m9, extruder_v2_=0x1.0000000000000p+2)
+    -> None
+  calc_junction(0x1.0000000000000p+0, 0x1.0000000000000p+2)
+    !! TypeError: Argument 'prev_move' has incorrect type (expected mymovie.PyMove, got float)
+  calc_junction(m9)
+    !! TypeError: calc_junction() takes exactly 2 positional arguments (1 given)
+  exit 0
+== pymove/calc_junction_none
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  m.calc_junction(None, 1.0)
+  m.calc_junction(None, 0x1.0000000000000p+0)
+  killed by SIGSEGV
+== queue/lookahead
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  Py_move_queue_flush_cal(6, True) -> 4
+    m2 raw==getsets True v/t 0x0.0p+0 0x1.1e3779b97f4a8p+3 0x0.0p+0 0x1.6e5b7d16657e1p-5 -0x1.c9f25c5bfedd9p-58 0x1.6e5b7d16657e1p-5
+    m3 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.eb28d0026b8b0p-7 0x1.4866b1e6ae08ep-8
+    m4 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.b4e81b4e81b4fp-8 0x1.f92e8ed05990dp-2 0x1.9f0fb38a94d25p-8
+    m5 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.9f0fb38a94d25p-8 0x1.f930be0ded288p-2 0x1.9f0fb38a94d25p-8
+  Py_move_queue_del(4) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m6 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.9f0fb38a94d25p-8 0x1.f930be0ded288p-2 0x1.9f0fb38a94d25p-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m7 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.831843aff9fd3p+2 0x1.9f0fb38a94d25p-8 0x1.f92f5b660df3bp-2 0x1.a7b19eef7af2ep-8
+    m8 raw==getsets True v/t 0x1.831843aff9fd3p+2 0x1.e000000000000p+6 0x1.cbf1449355f79p+3 0x1.f1dcc1a027bb7p-9 0x1.98ad4e4913c6fp-1 0x1.cd7d92f7c31c4p-9
+    m9 raw==getsets True v/t 0x1.cbf1449355f79p+3 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.cd7d92f7c31c4p-9 0x1.f77c0ac354ae2p-6 0x0.0p+0
+    m10 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a8ep-5 0x0.0p+0
+    m11 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m12 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m13 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m14 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m15 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m16 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m17 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a8ep-5 0x0.0p+0
+    m18 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a92p-5 0x0.0p+0
+    m19 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a88p-5 0x0.0p+0
+    m20 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a88p-5 0x0.0p+0
+    m21 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a92p-5 0x0.0p+0
+    m22 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a79p-5 0x0.0p+0
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(11, True) -> 9
+    m23 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a98p-5 0x0.0p+0
+    m24 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m25 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m26 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m27 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m28 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m29 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a94p-5 0x0.0p+0
+    m30 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a7ep-5 0x0.0p+0
+    m31 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x0.0p+0 0x1.f703b1fd4bff2p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(9) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m32 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.eb28d0026b8bap-7 0x1.4866b1e6ae08ep-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m33 raw==getsets True v/t 0x0.0p+0 0x1.1ecff7391af58p+3 0x1.a20bd700c2c40p-1 0x1.6f1ead15e5115p-5 0x1.c8fee214e1a91p-59 0x1.4dad16c3e9f76p-5
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(5, True) -> 3
+    m34 raw==getsets True v/t 0x1.a20bd700c2c40p-1 0x1.f400000000000p+8 0x1.b1b990fc88426p+0 0x1.109ee98406e46p-6 0x1.3ed496fa79b21p-2 0x1.102431ef59af5p-6
+    m35 raw==getsets True v/t 0x1.b1b990fc88426p+0 0x1.e000000000000p+4 0x1.a1b5c28f43dc2p-1 0x1.eeadd62749072p-11 0x1.c47c131fe35efp+2 0x1.fe07b8ea50f82p-11
+    m36 raw==getsets True v/t 0x1.a1b5c28f43dc2p-1 0x1.1ecfb883d140bp+3 0x0.0p+0 0x1.4db3a96a10a7bp-5 0x0.0p+0 0x1.6f1e5cd1afaf1p-5
+  Py_move_queue_del(3) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m37 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.eb28d0026b8bap-7 0x1.4866b1e6ae08ep-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m38 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.b4e81b4e81b4fp-8 0x1.f92e8ed05990dp-2 0x1.9f0fb38a94d25p-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m39 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.9f0fb38a94d25p-8 0x1.f930be0ded288p-2 0x1.9f0fb38a94d25p-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m40 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.4000000000002p+3 0x1.9f0fb38a94d25p-8 0x1.f930be0ded288p-2 0x1.9f0fb38a94d25p-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m41 raw==getsets True v/t 0x1.4000000000002p+3 0x1.9000000000000p+7 0x1.831843aff9fd3p+2 0x1.9f0fb38a94d25p-8 0x1.f92f5b660df3bp-2 0x1.a7b19eef7af2ep-8
+    m42 raw==getsets True v/t 0x1.831843aff9fd3p+2 0x1.e000000000000p+6 0x1.cbf1449355f79p+3 0x1.f1dcc1a027bb7p-9 0x1.98ad4e4913c6fp-1 0x1.cd7d92f7c31c4p-9
+    m43 raw==getsets True v/t 0x1.cbf1449355f79p+3 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.cd7d92f7c31c4p-9 0x1.f77c0ac354ae2p-6 0x0.0p+0
+    m44 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a8ep-5 0x0.0p+0
+    m45 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m46 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m47 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m48 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m49 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m50 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m51 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a8ep-5 0x0.0p+0
+    m52 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a92p-5 0x0.0p+0
+    m53 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a88p-5 0x0.0p+0
+    m54 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a88p-5 0x0.0p+0
+    m55 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a92p-5 0x0.0p+0
+    m56 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a79p-5 0x0.0p+0
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(11, True) -> 9
+    m57 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a98p-5 0x0.0p+0
+    m58 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m59 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m60 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a87p-5 0x0.0p+0
+    m61 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a91p-5 0x0.0p+0
+    m62 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a81p-5 0x0.0p+0
+    m63 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a94p-5 0x0.0p+0
+    m64 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x1.0be426d197a7ep-5 0x0.0p+0
+    m65 raw==getsets True v/t 0x1.e000000000000p+6 0x1.e000000000000p+6 0x0.0p+0 0x0.0p+0 0x1.f703b1fd4bff2p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(9) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m66 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.eb28d0026b8bap-7 0x1.4866b1e6ae08ep-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(2, False) -> 2
+    m67 raw==getsets True v/t 0x0.0p+0 0x1.1ecff7391af58p+3 0x1.a20bd700c2c40p-1 0x1.6f1ead15e5114p-5 0x1.c8fee214e1a91p-59 0x1.4dad16c3e9f75p-5
+    m68 raw==getsets True v/t 0x1.a20bd700c2c40p-1 0x1.f400000000000p+8 0x0.0p+0 0x1.109ee98406e46p-6 0x1.3ed4908eae813p-2 0x1.1111111111111p-6
+  Py_move_queue_del(2) -> 0
+  queue empty: True
+  exit 0
+== queue/no_extruder
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_move_queue_flush_cal(5, True) -> 3
+    m2 raw==getsets True v/t 0x0.0p+0 0x1.1e3779b97f4a8p+3 0x0.0p+0 0x1.6e5b7d16657e1p-5 -0x1.c9f25c5bfedd9p-58 0x1.6e5b7d16657e1p-5
+    m3 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+    m4 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+  Py_move_queue_del(3) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m5 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m6 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+    m7 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.98a8e10622846p-1 0x1.0624dd2f1a9fcp-8
+    m8 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m9 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a9dp-6 0x1.0624dd2f1a9fcp-8
+    m10 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m11 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m12 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m13 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m14 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m15 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m16 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a9dp-6 0x1.0624dd2f1a9fcp-8
+    m17 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m18 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a90p-6 0x1.0624dd2f1a9fcp-8
+    m19 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a90p-6 0x1.0624dd2f1a9fcp-8
+    m20 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m21 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a72p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(11, True) -> 9
+    m22 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768ab0p-6 0x1.0624dd2f1a9fcp-8
+    m23 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m24 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m25 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m26 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m27 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m28 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa9p-6 0x1.0624dd2f1a9fcp-8
+    m29 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a7cp-6 0x1.0624dd2f1a9fcp-8
+    m30 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768ab2p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(9) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m31 raw==getsets True v/t 0x0.0p+0 0x1.1e3779b97f4a8p+3 0x0.0p+0 0x1.6e5b7d16657e2p-5 0x0.0p+0 0x1.6e5b7d16657e2p-5
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(4, True) -> 2
+    m32 raw==getsets True v/t 0x0.0p+0 0x1.f400000000000p+8 0x0.0p+0 0x1.1111111111111p-6 0x1.3ed48f10e8235p-2 0x1.1111111111111p-6
+    m33 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+4 0x0.0p+0 0x1.0624dd2f1a9fcp-10 0x1.c47c0ae28f74cp+2 0x1.0624dd2f1a9fcp-10
+  Py_move_queue_del(2) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m34 raw==getsets True v/t 0x0.0p+0 0x1.1e3779b97f4a8p+3 0x0.0p+0 0x1.6e5b7d16657e1p-5 0x0.0p+0 0x1.6e5b7d16657e1p-5
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m35 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m36 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(3, True) -> 1
+    m37 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+  Py_move_queue_del(1) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m38 raw==getsets True v/t 0x0.0p+0 0x1.9000000000000p+7 0x0.0p+0 0x1.b4e81b4e81b4fp-8 0x1.f92c5f92c5f92p-2 0x1.b4e81b4e81b4fp-8
+    m39 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.98a8e10622846p-1 0x1.0624dd2f1a9fcp-8
+    m40 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m41 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a9dp-6 0x1.0624dd2f1a9fcp-8
+    m42 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m43 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m44 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m45 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(10, True) -> 8
+    m46 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m47 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m48 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a9dp-6 0x1.0624dd2f1a9fcp-8
+    m49 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m50 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a90p-6 0x1.0624dd2f1a9fcp-8
+    m51 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a90p-6 0x1.0624dd2f1a9fcp-8
+    m52 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa4p-6 0x1.0624dd2f1a9fcp-8
+    m53 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a72p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(8) -> 0
+  Py_move_queue_flush_cal(11, True) -> 9
+    m54 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768ab0p-6 0x1.0624dd2f1a9fcp-8
+    m55 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m56 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m57 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a8ep-6 0x1.0624dd2f1a9fcp-8
+    m58 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa1p-6 0x1.0624dd2f1a9fcp-8
+    m59 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a82p-6 0x1.0624dd2f1a9fcp-8
+    m60 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768aa9p-6 0x1.0624dd2f1a9fcp-8
+    m61 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768a7cp-6 0x1.0624dd2f1a9fcp-8
+    m62 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+6 0x0.0p+0 0x1.0624dd2f1a9fcp-8 0x1.d63f165768ab2p-6 0x1.0624dd2f1a9fcp-8
+  Py_move_queue_del(9) -> 0
+  Py_move_queue_flush_cal(2, False) -> 2
+    m63 raw==getsets True v/t 0x0.0p+0 0x1.1e3779b97f4a8p+3 0x0.0p+0 0x1.6e5b7d16657e1p-5 0x0.0p+0 0x1.6e5b7d16657e1p-5
+    m64 raw==getsets True v/t 0x0.0p+0 0x1.f400000000000p+8 0x0.0p+0 0x1.1111111111111p-6 0x1.3ed48f10e8235p-2 0x1.1111111111111p-6
+  Py_move_queue_del(2) -> 0
+  exit 0
+== queue/layout
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  Py_move_queue_flush_cal(3, 0)
+    -> 3
+  m1 at queue[0] (raw struct, offsets of chelper/trapq.c move_data_t_in_trapq):
+    +0x000 start_pos = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]  getset [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0]
+    +0x020 end_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]  getset [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]
+    +0x040 start_v = 0x0.0p+0  getset 0x0.0p+0
+    +0x048 cruise_v = 0x1.9000000000000p+6  getset 0x1.9000000000000p+6
+    +0x050 end_v = 0x1.4000000000002p+3  getset 0x1.4000000000002p+3
+    +0x058 accel_t = 0x1.b4e81b4e81b4fp-9  getset 0x1.b4e81b4e81b4fp-9
+    +0x060 cruise_t = 0x1.8c03d2abc2498p-4  getset 0x1.8c03d2abc2498p-4
+    +0x068 decel_t = 0x1.89374bc6a7efap-9  getset 0x1.89374bc6a7efap-9
+    +0x070 accel = 0x1.d4c0000000000p+14  getset 0x1.d4c0000000000p+14
+    +0x078 junction_deviation = 0x1.69f20162d2bb2p-10  getset 0x1.69f20162d2bb2p-10
+    +0x080 is_kinematic_move = 1  getset 1
+    +0x088 axes_d = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]  getset [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]
+    +0x0a8 move_d = 0x1.4000000000000p+3  getset 0x1.4000000000000p+3
+    +0x0b0 axes_r = [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.999999999999ap-5]  getset [0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.999999999999ap-5]
+    +0x0d0 min_move_t = 0x1.999999999999ap-4  getset 0x1.999999999999ap-4
+    +0x0d8 max_start_v2 = 0x0.0p+0  getset 0x0.0p+0
+    +0x0e0 max_cruise_v2 = 0x1.3880000000000p+13  getset 0x1.3880000000000p+13
+    +0x0e8 delta_v2 = 0x1.24f8000000000p+19  getset 0x1.24f8000000000p+19
+    +0x0f0 max_smoothed_v2 = 0x0.0p+0  getset 0x0.0p+0
+    +0x0f8 smooth_delta_v2 = 0x1.24f8000000000p+19  getset 0x1.24f8000000000p+19
+    +0x080 bytes 0100000000000000
+    +0x100 next -> m2
+  m2 at queue[1] (raw struct, offsets of chelper/trapq.c move_data_t_in_trapq):
+    +0x000 start_pos = [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]  getset [0x1.4000000000000p+3, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p-1]
+    +0x020 end_pos = [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+0]  getset [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+0]
+    +0x040 start_v = 0x1.4000000000002p+3  getset 0x1.4000000000002p+3
+    +0x048 cruise_v = 0x1.9000000000000p+6  getset 0x1.9000000000000p+6
+    +0x050 end_v = 0x0.0p+0  getset 0x0.0p+0
+    +0x058 accel_t = 0x1.89374bc6a7efap-9  getset 0x1.89374bc6a7efap-9
+    +0x060 cruise_t = 0x1.8c03d2abc2498p-4  getset 0x1.8c03d2abc2498p-4
+    +0x068 decel_t = 0x1.b4e81b4e81b4fp-9  getset 0x1.b4e81b4e81b4fp-9
+    +0x070 accel = 0x1.d4c0000000000p+14  getset 0x1.d4c0000000000p+14
+    +0x078 junction_deviation = 0x1.69f20162d2bb2p-10  getset 0x1.69f20162d2bb2p-10
+    +0x080 is_kinematic_move = 1  getset 1
+    +0x088 axes_d = [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p-1]  getset [0x0.0p+0, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p-1]
+    +0x0a8 move_d = 0x1.4000000000000p+3  getset 0x1.4000000000000p+3
+    +0x0b0 axes_r = [0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.999999999999ap-5]  getset [0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.999999999999ap-5]
+    +0x0d0 min_move_t = 0x1.999999999999ap-4  getset 0x1.999999999999ap-4
+    +0x0d8 max_start_v2 = 0x1.9000000000004p+6  getset 0x1.9000000000004p+6
+    +0x0e0 max_cruise_v2 = 0x1.3880000000000p+13  getset 0x1.3880000000000p+13
+    +0x0e8 delta_v2 = 0x1.24f8000000000p+19  getset 0x1.24f8000000000p+19
+    +0x0f0 max_smoothed_v2 = 0x1.9000000000004p+6  getset 0x1.9000000000004p+6
+    +0x0f8 smooth_delta_v2 = 0x1.24f8000000000p+19  getset 0x1.24f8000000000p+19
+    +0x080 bytes 0100000000000000
+    +0x100 next -> m3
+  m3 at queue[2] (raw struct, offsets of chelper/trapq.c move_data_t_in_trapq):
+    +0x000 start_pos = [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+0]  getset [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+0]
+    +0x020 end_pos = [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+1]  getset [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x0.0p+0, 0x1.0000000000000p+1]
+    +0x040 start_v = 0x0.0p+0  getset 0x0.0p+0
+    +0x048 cruise_v = 0x1.6560b9f19e594p+6  getset 0x1.6560b9f19e594p+6
+    +0x050 end_v = 0x0.0p+0  getset 0x0.0p+0
+    +0x058 accel_t = 0x1.6ec2a28141421p-7  getset 0x1.6ec2a28141421p-7
+    +0x060 cruise_t = 0x0.0p+0  getset 0x0.0p+0
+    +0x068 decel_t = 0x1.6ec2a28141421p-7  getset 0x1.6ec2a28141421p-7
+    +0x070 accel = 0x1.f2e6eb27dfeacp+12  getset 0x1.f2e6eb27dfeacp+12
+    +0x078 junction_deviation = 0x1.69f20162d2bb2p-10  getset 0x1.69f20162d2bb2p-10
+    +0x080 is_kinematic_move = 0  getset 0
+    +0x088 axes_d = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]  getset [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    +0x0a8 move_d = 0x1.0000000000000p+0  getset 0x1.0000000000000p+0
+    +0x0b0 axes_r = [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]  getset [0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0]
+    +0x0d0 min_move_t = 0x1.47ae147ae147bp-7  getset 0x1.47ae147ae147bp-7
+    +0x0d8 max_start_v2 = 0x0.0p+0  getset 0x0.0p+0
+    +0x0e0 max_cruise_v2 = 0x1.3880000000000p+13  getset 0x1.3880000000000p+13
+    +0x0e8 delta_v2 = 0x1.f2e6eb27dfeacp+13  getset 0x1.f2e6eb27dfeacp+13
+    +0x0f0 max_smoothed_v2 = 0x0.0p+0  getset 0x0.0p+0
+    +0x0f8 smooth_delta_v2 = 0x1.f2e6eb27dfeacp+13  getset 0x1.f2e6eb27dfeacp+13
+    +0x080 bytes 0000000000000000
+    +0x100 next -> NULL
+  flush_count 3
+  exit 0
+== queue/edges
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  Py_move_queue_flush_cal(0, 0)
+    -> 0
+  Py_move_queue_flush_cal(0, 1)
+    -> 0
+  Py_move_queue_flush_cal(0, -1)
+    -> 0
+  Py_move_queue_del(0)
+    -> 0
+  Py_move_queue_del(-1)
+    -> 0
+  Py_move_queue_del(5)
+    -> 0
+  3 moves queued, head end x 0x1.4000000000000p+3
+  Py_move_queue_del(0)
+    -> 0
+    head unchanged: True
+  Py_move_queue_del(4)
+    -> 0
+    head unchanged: True
+  Py_move_queue_del(-1)
+    -> 0
+    head unchanged: True
+  Py_move_queue_del(2147483648)
+    !! OverflowError: Python int too large to convert to C long
+    head unchanged: True
+  Py_move_queue_del('1')
+    !! TypeError: an integer is required
+    head unchanged: True
+  Py_move_queue_del(None)
+    !! TypeError: an integer is required
+    head unchanged: True
+  Py_move_queue_del(0x1.8000000000000p+0)
+    -> 0
+    head end x 0x1.4000000000000p+4
+  Py_move_queue_flush_cal(2, 1)
+    -> 0
+  Py_move_queue_flush_cal(2, 0x1.4000000000000p+1)
+    -> 0
+  Py_move_queue_flush_cal(flush_count=2, lazy=0)
+    -> 2
+  Py_move_queue_flush_cal(2)
+    !! TypeError: Py_move_queue_flush_cal() takes exactly 2 positional arguments (1 given)
+  Py_move_queue_flush_cal(2, lazy=0, flush_count=2)
+    !! TypeError: Py_move_queue_flush_cal() got multiple values for keyword argument 'flush_count'
+  Py_move_queue_flush_cal('2', 0)
+    !! TypeError: an integer is required
+  Py_move_queue_del(2)
+    -> 0
+  empty queue: data buffer is the former queue[0]: True, the former queue[1]: False
+  Py_get_moveq_only_data_buffer(1)
+    !! TypeError: mymodule.mymovie.Py_get_moveq_only_data_buffer() takes no arguments (1 given)
+  Py_move_queue_add(m)
+    -> 0
+    head end x 0x1.9000000000000p+5, head.next is head: True
+    m after calc_junction against itself: max_start_v2 0x1.3880000000000p+13 max_smoothed_v2 0x1.3880000000000p+13
+  Py_move_queue_add(0x1.0000000000000p+0)
+    !! TypeError: Argument 'move' has incorrect type (expected mymovie.PyMove, got float)
+  Py_move_queue_add()
+    !! TypeError: mymodule.mymovie.Py_move_queue_add() takes exactly one argument (0 given)
+  exit 0
+== queue/data_buffer_never_used
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_get_moveq_only_data_buffer() on a queue that never held a move
+  killed by SIGSEGV
+== queue/add_none
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_move_queue_add(None)
+  killed by SIGSEGV
+== mesh/calc_z
+  info = [0x1.34a0000000000p+10, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+4, 0x1.c555555555555p+3, 0x1.4000000000000p+2, 0x1.9000000000000p+4, 0x1.c555555555555p+3, 0x0.0p+0, <mesh_matrix>]
+  Py_zmesh_calc_c(0x1.4000000000000p+2, 0x1.4000000000000p+2, <zmesh_info>)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(0x1.5900000000000p+8, 0x1.5900000000000p+8, <zmesh_info>)
+    -> -0x1.7a786c226809fp-6
+  Py_zmesh_calc_c(0x1.32aaaaaaaaaaap+4, 0x1.4000000000000p+2, <zmesh_info>)
+    -> 0x1.61e4f765fd8adp-9
+  Py_zmesh_calc_c(0x1.82aaaaaaaaaaap+3, 0x1.371c71c71c71cp+3, <zmesh_info>)
+    -> 0x1.d7dbf487fcb92p-12
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> -0x1.c32364ee25714p-6
+  Py_zmesh_calc_c(0x1.58e6666666666p+8, 0x1.4666666666666p+2, <zmesh_info>)
+    -> 0x1.8b6cc9703a3e0p-5
+  Py_zmesh_calc_c(0x0.0p+0, 0x0.0p+0, <zmesh_info>)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(0x1.9000000000000p+8, 0x1.9000000000000p+8, <zmesh_info>)
+    -> -0x1.7a786c226809fp-6
+  Py_zmesh_calc_c(-0x1.dcd6500000000p+29, 0x1.dcd6500000000p+29, <zmesh_info>)
+    -> -0x1.2474538ef34d7p-4
+  Py_zmesh_calc_c(0x1.7e43c8800759cp+996, -0x1.7e43c8800759cp+996, <zmesh_info>)
+    -> 0x1.8bac710cb295fp-5
+  Py_zmesh_calc_c(nan:7ff8000000000000, 0x1.9000000000000p+6, <zmesh_info>)
+    -> -0x1.3aab4f26306dep-6
+  Py_zmesh_calc_c(0x1.9000000000000p+6, nan:7ff8000000000000, <zmesh_info>)
+    -> 0x1.cbb73c5b13655p-7
+  Py_zmesh_calc_c(inf, 0x1.9000000000000p+6, <zmesh_info>)
+    -> 0x1.cff4d2011bbb8p-6
+  Py_zmesh_calc_c(-0x0.0p+0, -0x0.0p+0, <zmesh_info>)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(0x1.5e00000000000p+7, 0x1.5e00000000000p+7, <zmesh_info>)
+    -> -0x1.6872b020c49bcp-7
+  Py_zmesh_calc_c(0x1.4000000000000p+2, 0x1.4000000000000p+2, <zmesh_info>)
+    -> 0x1.0095e27ad9e0dp-3
+  Py_zmesh_calc_c(0x1.5900000000000p+8, 0x1.5900000000000p+8, <zmesh_info>)
+    -> 0x1.a3238c67f3a00p-4
+  Py_zmesh_calc_c(0x1.32aaaaaaaaaaap+4, 0x1.4000000000000p+2, <zmesh_info>)
+    -> 0x1.05e065ed815efp-3
+  Py_zmesh_calc_c(0x1.82aaaaaaaaaaap+3, 0x1.371c71c71c71cp+3, <zmesh_info>)
+    -> 0x1.0262a42d64b07p-3
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> 0x1.91aa7254d717cp-4
+  Py_zmesh_calc_c(0x1.58e6666666666p+8, 0x1.4666666666666p+2, <zmesh_info>)
+    -> 0x1.62eb1c432ca58p-3
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> 0x1.0000000000000p-3
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> 0x1.91aa7254d717cp-4
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> 0x1.0000000000000p-3
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, <zmesh_info>)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(0x1.9000000000000p+6, 0x1.9000000000000p+7, 0)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(x=0x1.0000000000000p+0, y=0x1.0000000000000p+1, zmesh=0)
+    -> 0x0.0p+0
+  Py_zmesh_calc_c(0x1.0000000000000p+0, 0x1.0000000000000p+1)
+    !! TypeError: Py_zmesh_calc_c() takes exactly 3 positional arguments (2 given)
+  Py_zmesh_calc_c(0x1.0000000000000p+0, 0x1.0000000000000p+1, -1)
+    !! OverflowError: can't convert negative value to size_t
+  Py_zmesh_calc_c('1', 0x1.0000000000000p+1, 0)
+    !! TypeError: must be real number, not str
+  exit 0
+== mesh/z_factor
+  Py_get_z_factor(<move_array>, -0x1.0000000000000p+0)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x0.0p+0)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.3fef9db22d0e5p+2)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.4000000000000p+2)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.40000431bde83p+2)
+    -> 0x1.ffffff411cd11p-1
+  Py_get_z_factor(<move_array>, 0x1.b800000000000p+4)
+    -> 0x1.0000000000000p-1
+  Py_get_z_factor(<move_array>, 0x1.8ffdf3b645a1dp+5)
+    -> 0x1.74d3b7ba71c72p-16
+  Py_get_z_factor(<move_array>, 0x1.9000000000000p+5)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, 0x1.9800000000000p+5)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, 0x1.7e43c8800759cp+996)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, nan:7ff8000000000000)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, inf)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, -inf)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, -0x1.0000000000000p+0)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x0.0p+0)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.3fef9db22d0e5p+2)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.4000000000000p+2)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.40000431bde83p+2)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.b800000000000p+4)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.8ffdf3b645a1dp+5)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.9000000000000p+5)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.9800000000000p+5)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.7e43c8800759cp+996)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, nan:7ff8000000000000)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, inf)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, -inf)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>, 0x1.fffffffc00000p+30)
+    -> 0x0.0p+0
+  Py_get_z_factor(<move_array>, 0x1.fffffff800000p+30)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(addr=<move_array>, z_pos=0x1.4000000000000p+3)
+    -> 0x1.0000000000000p+0
+  Py_get_z_factor(<move_array>)
+    !! TypeError: Py_get_z_factor() takes exactly 2 positional arguments (1 given)
+  exit 0
+== mesh/split
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  Py_set_corexykin_info(-0x1.4000000000000p+3, 0x1.6080000000000p+8, -0x1.8cccccccccccdp+2, 0x1.9000000000000p+8, -0x1.4000000000000p+3, 0x1.6800000000000p+8, 0x1.e000000000000p+4, 0x1.f400000000000p+9)
+  !!!!!!!!!!!!!!!!!!!!set max_z_velocity 30.000000,max_z_accel 1000.000000
+    -> 0
+  Py_set_extruder_info(<extruder_info>)
+  set_extruder_info addr <extruder_info>  p_heater_info <heater_info>.000000,max_e_velocity 212.864864,max_e_accel 7982.432411,max_extrude_ratio 41.575169,nozzle_diameter 0.400000,max_e_dist 1000.000000,instant_corner_v 1.000000
+    -> 0
+  PyMoveSplitter(0x1.47ae147ae147bp-7, 0x1.0000000000000p+0)
+  MoveSplitter::MoveSplitter
+    -> <mymovie.PyMoveSplitter object>
+  splitter.initialize(<zmesh_info>, 0x1.999999999999ap-5)
+  MoveSplitter::initialize
+    -> None
+  move [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x1.999999999999ap-3, 0x0.0p+0] -> [0x1.4000000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.0000000000000p+0] speed 0x1.2c00000000000p+7: factor 0x1.0000000000000p+0
+    split_for_loop: move_array = [0x1.4000000000000p+5, 0x1.9000000000000p+4, 0x1.9c24557c65decp-3, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+7]
+    double_array[8:13] = [0x1.4000000000000p+5, 0x1.9000000000000p+4, 0x1.9c24557c65decp-3, 0x1.0000000000000p+0, 0x1.2c00000000000p+7]
+    split_for_loop: move_array = [0x1.4000000000000p+5, 0x1.9000000000000p+4, 0x1.9c24557c65decp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+7]
+    toolhead queue length 1
+  move [0x1.4000000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.0000000000000p+0] -> [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.051eb851eb852p+0] speed 0x1.2c00000000000p+7: factor 0x1.0000000000000p+0
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.051eb851eb852p+0, 0x0.0p+0, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.051eb851eb852p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+7]
+    double_array[8:13] = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.051eb851eb852p+0, 0x1.2c00000000000p+7]
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.051eb851eb852p+0, 0x1.c000000000000p+2, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.051eb851eb852p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+7]
+    toolhead queue length 2
+  move [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.051eb851eb852p+0] -> [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.8000000000000p+0] speed 0x1.4000000000000p+5: factor 0x1.0000000000000p+0
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.8000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.4000000000000p+5]
+    double_array[8:13] = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.8000000000000p+0, 0x1.4000000000000p+5]
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.9c41f0d70901ap-3, 0x1.8000000000000p+0, 0x1.c000000000000p+2, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.8000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.4000000000000p+5]
+    toolhead queue length 3
+  move [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.999999999999ap-3, 0x1.8000000000000p+0] -> [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.8000000000000p+1, 0x1.8000000000000p+0] speed 0x1.e000000000000p+4: factor 0x1.0000000000000p+0
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.802a8573d6f68p+1, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.9000000000000p+4, 0x1.8000000000000p+1, 0x1.8000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.e000000000000p+4]
+    double_array[8:13] = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.802a8573d6f68p+1, 0x1.8000000000000p+0, 0x1.e000000000000p+4]
+    split_for_loop: move_array = [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.802a8573d6f68p+1, 0x1.8000000000000p+0, 0x1.c000000000000p+2, 0x1.9000000000000p+4, 0x1.8000000000000p+1, 0x1.8000000000000p+0, 0x1.0000000000000p+0, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.e000000000000p+4]
+    toolhead queue length 4
+  move [0x1.4400000000000p+5, 0x1.9000000000000p+4, 0x1.8000000000000p+1, 0x1.8000000000000p+0] -> [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0] speed 0x1.2c00000000000p+8: factor 0x1.0000000000000p-1
+    split_for_loop: move_array = [0x1.7bcca7e780d50p+5, 0x1.ed7523390295dp+6, 0x1.78ed1859a3999p+3, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    double_array[8:13] = [0x1.7bcca7e780d50p+5, 0x1.ed7523390295dp+6, 0x1.78ed1859a3999p+3, 0x1.8000000000000p+0, 0x1.2c00000000000p+8]
+    split_for_loop: move_array = [0x1.b54a2e1bd705dp+5, 0x1.c16b46aa5bd62p+7, 0x1.4cc3c84177ac6p+4, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    double_array[8:13] = [0x1.b54a2e1bd705dp+5, 0x1.c16b46aa5bd62p+7, 0x1.4cc3c84177ac6p+4, 0x1.8000000000000p+0, 0x1.2c00000000000p+8]
+    split_for_loop: move_array = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    double_array[8:13] = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x1.2c00000000000p+8]
+    split_for_loop: move_array = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x1.c000000000000p+2, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    toolhead queue length 7
+  move [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0] -> [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0] speed 0x1.2c00000000000p+8: factor 0x1.0000000000000p-1
+    split_for_loop: move_array = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x0.0p+0, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    double_array[8:13] = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x1.2c00000000000p+8]
+    split_for_loop: move_array = [0x1.e000000000000p+5, 0x1.2c00000000000p+8, 0x1.b7f6f6f6f6f6fp+4, 0x1.8000000000000p+0, 0x1.c000000000000p+2, 0x1.2c00000000000p+8, 0x1.b800000000000p+4, 0x1.8000000000000p+0, 0x1.0000000000000p-1, 0x1.4000000000000p+2, 0x1.9000000000000p+5, 0x1.6800000000000p+5, 0x1.2c00000000000p+8]
+    toolhead queue length 7
+  Py_move_queue_flush_cal(7, False) -> 7
+    m1 raw==getsets True v/t 0x0.0p+0 0x1.2c00000000000p+7 0x1.368f16282b3b3p+5 0x1.47ae147ae147bp-8 0x1.c00cb57c206eap-3 0x1.e5c0dfd437945p-9
+    m2 raw==getsets True v/t 0x1.368f16282b3b3p+5 0x1.f60d38d6a937bp+6 0x0.0p+0 0x1.7ac487b9a1e75p-9 0x1.05129f273b2f1p-61 0x1.122fe86d96713p-8
+    m3 raw==getsets True v/t 0x0.0p+0 0x1.4000000000000p+5 0x0.0p+0 0x1.4866b1e6ae08ep-8 0x1.ca07e5a6a1d66p-8 0x1.4866b1e6ae08ep-8
+    m4 raw==getsets True v/t 0x0.0p+0 0x1.e000000000000p+4 0x1.f894bbd03abe2p+0 0x1.eb851eb851eb9p-6 0x1.03adb50aa50aap-4 0x1.cb3a10a6e5b67p-6
+    m5 raw==getsets True v/t 0x1.f894bbd03abe2p+0 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x1.b0ed925a971e2p-6 0x1.444e721c229abp-2 0x0.0p+0
+    m6 raw==getsets True v/t 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x0.0p+0 0x1.5c282e657da10p-2 0x0.0p+0
+    m7 raw==getsets True v/t 0x1.2c00000000000p+8 0x1.2c00000000000p+8 0x0.0p+0 0x0.0p+0 0x1.ea2335b015165p-3 0x1.b297b29cc930ep-6
+  Py_move_queue_del(7) -> 0
+  exit 0
+== mesh/split_api
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  PyMoveSplitter(0x1.47ae147ae147bp-7, 0x1.0000000000000p+0)
+  MoveSplitter::MoveSplitter
+    -> <mymovie.PyMoveSplitter object>
+  sp.initialize(<zmesh_info>, 0x0.0p+0)
+  MoveSplitter::initialize
+    -> None
+  sp.build_move_and_split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x0.0p+0, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.9000000000000p+6, 0x0.0p+0]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  sp.split_for_loop(<move_array>)
+    -> None
+    move_array = [0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.c000000000000p+2, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  Py_set_cur_move_addr(0)
+    -> 0
+  sp.build_move_and_split(<move_array>)
+  bed_mesh: move_addr is null
+    -> None
+  sp.split_for_loop(<move_array>)
+    -> None
+    double_array = [0x1.d4c0000000000p+14, 0x1.9000000000000p+9, 0x1.69f20162d2bb2p-10, 0x1.d4c0000000000p+14, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.a000000000000p+3, 0x1.c000000000000p+3, 0x1.9935ad47b303cp-3, 0x1.0000000000000p+0, 0x1.9000000000000p+6, 0x0.0p+0]
+  PyMoveSplitter(0x1.47ae147ae147bp-7, -0x1.0000000000000p+0)
+  MoveSplitter::MoveSplitter
+    -> <mymovie.PyMoveSplitter object>
+  neg.initialize(<zmesh_info>, 0x0.0p+0)
+  MoveSplitter::initialize
+    -> None
+  neg.build_move(<move_array>)
+    -> None
+  neg.split_for_loop(<move_array>)
+    -> None
+    move_array = [0x1.4000000000000p+3, 0x1.4000000000000p+3, 0x1.999999999999ap-3, 0x0.0p+0, -0x1.0000000000000p+0, 0x1.c000000000000p+3, 0x1.999999999999ap-3, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  PyMoveSplitter(0x1.47ae147ae147bp-7, 0x1.0000000000000p+0)
+  MoveSplitter::MoveSplitter
+    -> <mymovie.PyMoveSplitter object>
+  flat.initialize(<zmesh_info>, 0x0.0p+0)
+  MoveSplitter::initialize
+    -> None
+  flat.build_move(<move_array>)
+    -> None
+  flat.split(<move_array>)
+    -> None
+    move_array = [0x1.4000000000233p+3, 0x1.4000000000000p+3, 0x1.99999999999a1p-3, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x1.999999999999ap-3, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  flat.build_move(<move_array>)
+    -> None
+  flat.split(<move_array>)
+    -> None
+    move_array = [nan:7ff8000000000000, 0x1.4000000000000p+3, 0x1.97a5fc0018ac2p-3, 0x0.0p+0, 0x0.0p+0, 0x1.4000000000000p+3, 0x1.999999999999ap-3, 0x0.0p+0, 0x1.0000000000000p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.9000000000000p+6]
+  PyMoveSplitter()
+    !! TypeError: __cinit__() takes exactly 2 positional arguments (0 given)
+  PyMoveSplitter(0x1.47ae147ae147bp-7)
+    !! TypeError: __cinit__() takes exactly 2 positional arguments (1 given)
+  PyMoveSplitter('a', 0x1.0000000000000p+0)
+    !! TypeError: must be real number, not str
+  PyMoveSplitter(0x1.0000000000000p+0, 0x1.0000000000000p+1, 0x1.8000000000000p+1)
+    !! TypeError: __cinit__() takes exactly 2 positional arguments (3 given)
+  PyMoveSplitter(split_delta_z=0x1.0000000000000p-1, move_check_distance=0x1.0000000000000p+1)
+  MoveSplitter::MoveSplitter
+    -> <mymovie.PyMoveSplitter object>
+  sp.initialize(-1, 0x0.0p+0)
+    !! OverflowError: can't convert negative value to size_t
+  sp.initialize(addr=0, fade_offset=0x1.0000000000000p+0)
+  MoveSplitter::initialize
+    -> None
+  sp.build_move(-1)
+    !! OverflowError: can't convert negative value to size_t
+  PyMoveSplitter has __reduce_cython__ / __setstate_cython__: False / False
+  sp.__reduce__()
+    !! TypeError: no default __reduce__ due to non-trivial __cinit__
+  sp.__reduce_ex__(2)
+    !! TypeError: no default __reduce__ due to non-trivial __cinit__
+  exit 0
+== mesh/isclose
+  Py_set_cur_move_addr(<double_array>)
+    -> 0
+  MoveSplitter::MoveSplitter
+  MoveSplitter::initialize
+  split_for_loop: status 0x0.0p+0 x 0x1.4000000000466p+3 y 0x1.8000000000000p+3
+  split_for_loop: status 0x0.0p+0 x 0x1.40000000008ccp+3 y 0x1.c000000000000p+3
+  split_for_loop: status 0x0.0p+0 x 0x1.4000000000d32p+3 y 0x1.0000000000000p+4
+  split_for_loop: status 0x0.0p+0 x 0x1.4000000001197p+3 y 0x1.2000000000000p+4
+  split_for_loop: status 0x0.0p+0 x 0x1.40000000015fdp+3 y 0x1.4000000000000p+4
+  exit 0
+== mesh/null_mesh
+  MoveSplitter::MoveSplitter
+  MoveSplitter::initialize
+  build_move with no mesh registered
+  killed by SIGSEGV
+== estimated_print_time
+  Py_estimated_print_time(<sync_array>, 0x1.f420000000000p+9)
+    -> 0x1.a5663035a7d7ap-2
+  Py_estimated_print_time(<sync_array>, 0x1.f440000000000p+9)
+    -> 0x1.52b317a84b9c7p-1
+  Py_estimated_print_time(<sync_array>, 0x1.34a458537e2c5p+10)
+    -> 0x1.d575746c71d19p+7
+  Py_estimated_print_time(<sync_array>, 0x0.0p+0)
+    -> -0x1.f3eb51dc562cbp+9
+  Py_estimated_print_time(<sync_array>, -0x1.dcd6500000000p+29)
+    -> -0x1.dcd66df15fc88p+29
+  Py_estimated_print_time(<sync_array>, 0x1.d1a94a2000000p+39)
+    -> -0x1.ca213d840baf8p-29
+  Py_estimated_print_time(<sync_array>, nan:7ff8000000000000)
+    -> 0x0.0p+0
+  Py_estimated_print_time(<sync_array>, inf)
+    -> -0x1.ca213d840baf8p-29
+  Py_estimated_print_time(<sync_array>, 0x1.f480000000000p+9)
+    -> inf
+  Py_estimated_print_time(addr=<sync_array>, eventtime=0x1.f480000000000p+9)
+    -> inf
+  Py_estimated_print_time(<sync_array>)
+    !! TypeError: Py_estimated_print_time() takes exactly 2 positional arguments (1 given)
+  exit 0
