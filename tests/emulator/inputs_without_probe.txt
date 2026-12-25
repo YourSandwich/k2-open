@@ -1,0 +1,63 @@
+# The inputs run.sh takes without K2_BOOT_PROBE. Without the probe the two Z switches that stock's first Z home (ZDOWN)
+# moves to read triggered, so a Z home rises 10 mm, still sees them, and klippy shuts down at key357. run.sh refuses,
+# exit 2 and named, a run without K2_BOOT_PROBE whose input is not named here by its sha256 and its file name, so a miss
+# is a refusal, never a run that homes Z on unwired switches; a changed file needs a new entry. Each entry is '<sha256>
+# <file name>' on a line of its own, then its reason on indented lines: what the file sends, and why none of it homes Z.
+#
+# Before naming a file that sends G28 with X or Y: stock homing.py's cmd_G28 (:374-384) homes the axes it is given,
+# all three for a bare G28, and runs ZDOWN (run_G28_two_Z, :414, :431) only in the Z axis's branch. On the K2,
+# stock's [homing_override] (config/F008_CR0CN240319C13/sensorless.cfg:138-139, axes: xyz) takes G28 over: home_all
+# holds only without X and without Y (:167); G28 X Y runs _HOME_Y (:174) and _HOME_X (:178) alone, and _HOME_Z
+# (:198-206), whose G28 Z (:129) runs ZDOWN, only for home_all or a Z; _IF_HOME_Z's Z move is commented out (:22). So
+# G28 X Y runs no ZDOWN, and a bare G28 or any G28 with Z does. Stock macros call G28 themselves (13 of the 72 in
+# gcode_macro.cfg), others reach those, and Python extras can home: read all an input reaches, not its lines alone.
+
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 empty.gcode
+  Sends nothing. In API services mode (K2_BOOT_USERLAND=tests/emulator_runs) stock master-server runs beside it: six boots
+  sent no step, direction or homing command to any MCU, and master-server sent klippy shakehands and one objects/query,
+  no gcode script. master-server's one routine that would move the printer (0xf3a54-0xf3ab0) has no caller.
+b0b4045ef56dee0b04ec6933901087a2694973b60ecb636e067f93fceaac3cd0 auto_addr_table.gcode
+  Sends PRINT_ADDR_TABLE alone (its other lines are ;@sleep directives for tests/emulator_runs/gcode's client), which
+  stock's auto_addr_wrapper.py:232-243 answers by printing the address table.
+69a3ae561e66a7a8234f4e848436c90157e115c967eec89661d07f82e374c3c6 toolhead_insert.gcode
+  Sends QUERY_FILAMENT_SENSOR SENSOR=filament_sensor (a report), BOX_CUT_STATE (klipper/modules/box_wrapper.py:912-918,
+  CutSensor.state reports the cut sensor) and G4 P90000.
+1ff6fbcea72e6d4966124ea3b516b8928439971753bcf2e9782210f3c04f5b92 thermal_heat.gcode
+  Sends M104, M140, M109, M190 (heater targets and their waits) and G4 P5000. Stock's gcode_macro.cfg renames only
+  M204, PAUSE, RESUME, CANCEL_PRINT and SET_PIN (:232, :728, :872, :946, :1237), so none of these is a macro.
+5a3a9d10e1a91e46dc802550f69441e8b648d239a90127cd8378dcb6771a33f0 smoke.gcode
+  tests/emulator_runs/gcode/, the script client's smallest run. Sends M115 (stock gcode.py:559-565, a report),
+  BOX_GET_BOX_STATE (klipper/modules/box_wrapper.py:4579-4581, one query to the box), SERIAL_SEND_STR
+  (klipper/modules/serial_485_wrapper.py:218-221, a string on the bus), PRINT_ADDR_TABLE (as above) and FILAMENT_RACK
+  (klipper/modules/filament_rack_wrapper.py:225-226, one query to the rack). No stock macro takes any of these names over.
+789bcad2cfe9885669fded93eadade18d31754c0bb065d52e33a95ba7c178bf5 s1a_reads.gcode
+  Outside the repository, a list of parameter reads. Sends 14
+  MOTOR_SYS_PARAM reads; motor_control_wrapper's handler (klipper/modules/motor_control_wrapper.py:2020-2043) sends motor
+  board parameter frames, and that module calls no G28.
+a3dce20d44cadf450c99885a47845e2bb08565d84c1212e0ab3edf8bd7b159c3 filament_rack_wrapper_boot.gcode
+  tests/klipper/filament_rack_wrapper_gates.sh's drop-in input; stock's methods by
+  notes/filament_rack_wrapper.decode.md, py lines. SET_PIN PIN=fan0 is stock's macro
+  (gcode_macro.cfg:1236-1249): SET_PIN_BASE on fan0_en and on fan0, output pins alone. FILAMENT_RACK_SAVE_FAN
+  (cmd_save_fan 386-390) and FILAMENT_RACK_RESTORE_FAN (cmd_restore_fan 392-396) send SET_PIN PIN=fan0 alone;
+  FILAMENT_RACK_PRE_FLUSH (361-378) calls nothing. SET_COOL_TEMP (cmd_set_cool_temp 217-225) sends M104 S0 outside a
+  pause and a print, as at a boot (M104 is no macro, see thermal_heat.gcode). FILAMENT_RACK_MODIFY (457-480) logs and
+  stores the module's data. No stock macro takes any of these names over but SET_PIN, and none of them sends G28 or a
+  probing move.
+4341f95a891c9c66ab27142511f4a7bccf6e4b7afd5cb7979c386045d1ab2f65 prtouch_v3_wrapper_boot.gcode
+  tests/klipper/prtouch_v3_wrapper_gates.sh's batch drop-in input, each command by notes/prtouch_v3_wrapper.decode.md,
+  "G28 and motion emitted by this module" (py lines): NEXT_HOMEZ_NACCU (2010) arms step 7 of the next Z home, state
+  alone; SET_TEMP_NOT_LINEAR and SET_CUMULATIVE_HEATING_TIME (1357-1373, 2017-2041) set the Z temperature
+  compensation that later meshed moves take; TEST_BED_MESH_CAL RUN=1, RUN=0 (1384-1392) open and close a csv;
+  BED_MESH_PROFILE LOAD=default (1991-1995) is stock's ProfileManager and the compensation callback. The table's
+  homing, probing and moving rows (G28 Z, NOZZLE_CLEAR, SAFE_MOVE_Z STA=1, TEST_REPROBE, PRTOUCH_PLATFORM_DET,
+  BED_MESH_CALIBRATE, BED_MESH_CAL_LOOP, TEST_PRTOUCH, AUTO_APAX) are none of these, and no stock macro takes them.
+d7f6d249a5c63742d49ab3fda4ab3a7987eba607cdf346e304a7930c9da6cffb prtouch_v3_wrapper_live.gcode
+  tests/klipper/prtouch_v3_wrapper_gates.sh's K2_BOOT_LIVE drop-in input, by the same table: TEST_SWAP (1476-1486) is the
+  swap-line test, stop_prtouch_pres and stop_prtouch_step queries; SAFE_MOVE_Z STA=0 (1720-1722) holds the swap line
+  low 0.2 s, then high. SAFE_MOVE_Z moves Z only with STA=1 (1686-1717), and the input sends STA=0. No stock macro
+  takes either name.
+0f1c27319548cf0de68d93f73b81519836ba6ac25675fd4d562f5e8adcdf38bb scarf.gcode
+  Outside the repository, lines 1779-2046 and 24816-25098 of a 16-min print file, motion only: SET_KINEMATIC_POSITION,
+  BED_MESH_PROFILE LOAD=default (stock's ProfileManager, as above), G90, M83, SET_PRESSURE_ADVANCE, 18
+  SET_VELOCITY_LIMIT, 2 G92 E0 and 489 G1. No G28 and no SDCARD_PRINT_FILE; in its seed config none of
+  these names is a gcode_macro (M204 is, and the file sends none).
