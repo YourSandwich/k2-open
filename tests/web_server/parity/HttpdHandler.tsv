@@ -1,0 +1,116 @@
+# programs/web_server/Server/HttpdHandler.cpp against stock web-server 1.1.8.0, 0xb0178-0xb525c. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/HttpdHandler.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/Server/HttpdHandler.cpp
+func	0xb0178	0xb01ac	__gthread_active_p()
+func	0xb01ac	0xb0260	gettimeofday_ms
+func	0xb0260	0xb027c	hv::tlsEventLoop()
+func	0xb027c	0xb034c	hv::setTimer(int, std::function<void (unsigned long long)>, unsigned int)
+func	0xb034c	0xb03bc	hv::killTimer(unsigned long long)
+func	0xb03bc	0xb0434	hv::setTimeout(int, std::function<void (unsigned long long)>)
+func	0xb0434	0xb04ac	hv::setInterval(int, std::function<void (unsigned long long)>)
+func	0xb04ac	0xb08b0	Handler::preprocessor(HttpRequest*, HttpResponse*)
+func	0xb08b0	0xb08dc	Handler::postprocessor(HttpRequest*, HttpResponse*)
+func	0xb08dc	0xb0930	Handler::errorHandler(std::shared_ptr<hv::HttpContext> const&)
+func	0xb0930	0xb0b70	Handler::sleep(std::shared_ptr<HttpRequest> const&, std::shared_ptr<hv::HttpResponseWriter> const&)
+func	0xb0b70	0xb0c1c	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::operator()(unsigned long long) const
+func	0xb0c1c	0xb0c48	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::~shared_ptr()
+func	0xb0c48	0xb0c90	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::shared_ptr({lambda(unsigned long long)#1}&&)
+func	0xb0c90	0xb0e38	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)
+func	0xb0e38	0xb0f14	Handler::query(std::shared_ptr<hv::HttpContext> const&)
+func	0xb0f14	0xb0ff8	Handler::kv(HttpRequest*, HttpResponse*)
+func	0xb0ff8	0xb1194	Handler::json(HttpRequest*, HttpResponse*)
+func	0xb1194	0xb127c	Handler::form(HttpRequest*, HttpResponse*)
+func	0xb127c	0xb12dc	Handler::grpc(HttpRequest*, HttpResponse*)
+func	0xb12dc	0xb1490	Handler::test(std::shared_ptr<hv::HttpContext> const&)
+func	0xb1490	0xb1584	Handler::restful(std::shared_ptr<hv::HttpContext> const&)
+func	0xb1584	0xb1774	Handler::login(std::shared_ptr<hv::HttpContext> const&)
+func	0xb1774	0xb198c	Handler::upload(std::shared_ptr<hv::HttpContext> const&)
+func	0xb198c	0xb1c64	UploadFile::report(unsigned long long, unsigned long long, UploadState)
+func	0xb1c64	0xb2cf8	Handler::recvLargeFile(std::shared_ptr<hv::HttpContext> const&, http_parser_state, char const*, unsigned int)
+func	0xb2cf8	0xb2eb8	Handler::sendVideoFile(std::shared_ptr<hv::HttpContext> const&)
+func	0xb2eb8	0xb3078	Handler::sendGcodeFile(std::shared_ptr<hv::HttpContext> const&)
+func	0xb3078	0xb3274	Handler::sendThumbnailFile(std::shared_ptr<hv::HttpContext> const&)
+func	0xb3274	0xb3480	Handler::sendHumbnailFile(std::shared_ptr<hv::HttpContext> const&)
+func	0xb3480	0xb3a48	sendOneFile(std::shared_ptr<hv::HttpContext> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0xb3a48	0xb3a80	sendLargeFile(std::shared_ptr<hv::HttpContext> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0xb3a80	0xb3b44	sendFile::sendNext()
+func	0xb3b44	0xb3c68	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::operator()(unsigned long long) const
+func	0xb3c68	0xb3c94	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::~shared_ptr()
+func	0xb3c94	0xb3ccc	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::shared_ptr({lambda(unsigned long long)#1}&&)
+func	0xb3ccc	0xb3d5c	Handler::sse(std::shared_ptr<hv::HttpContext> const&)
+func	0xb3d5c	0xb4224	Handler::getInfo(HttpRequest*, HttpResponse*)
+func	0xb4224	0xb4724	Handler::callWebrtc(std::shared_ptr<hv::HttpContext> const&)
+func	0xb4724	0xb4748	std::remove_reference<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&>::type&& std::move<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&>(Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&)
+func	0xb4748	0xb47dc	std::function<void (unsigned long long)>::function<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}, void, void>(Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1})
+func	0xb47dc	0xb4800	std::remove_reference<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&>::type&& std::move<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&>(Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&)
+func	0xb4800	0xb4894	std::function<void (unsigned long long)>::function<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}, void, void>(Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1})
+func	0xb4894	0xb4914	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<int>(int const&)
+func	0xb4914	0xb4990	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<unsigned long long>(unsigned long long const&)
+func	0xb4990	0xb49b4	bool std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_not_empty_function<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>(Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1} const&)
+func	0xb49b4	0xb49f0	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_init_functor(std::_Any_data&, Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&&)
+func	0xb49f0	0xb4a34	std::_Function_handler<void (unsigned long long), Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_invoke(std::_Any_data const&, unsigned long long&&)
+func	0xb4a34	0xb4adc	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0xb4adc	0xb4b5c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<double>(double const&)
+func	0xb4b5c	0xb4b80	bool std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_not_empty_function<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>(Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1} const&)
+func	0xb4b80	0xb4bbc	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_init_functor(std::_Any_data&, Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&&)
+func	0xb4bbc	0xb4c00	std::_Function_handler<void (unsigned long long), Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_invoke(std::_Any_data const&, unsigned long long&&)
+func	0xb4c00	0xb4ca8	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0xb4ca8	0xb4d04	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_init_functor(std::_Any_data&, Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&&, std::integral_constant<bool, false>)
+func	0xb4d04	0xb4d38	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0xb4d38	0xb4d60	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*& std::_Any_data::_M_access<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*>()
+func	0xb4d60	0xb4da8	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::shared_ptr({lambda(unsigned long long)#1} const&)
+func	0xb4da8	0xb4e08	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, false>)
+func	0xb4e08	0xb4e54	std::_Function_base::_Base_manager<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, false>)
+func	0xb4e54	0xb4ecc	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0xb4ecc	0xb4f4c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<bool>(bool const&)
+func	0xb4f4c	0xb4fcc	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > hv::to_string<float>(float const&)
+func	0xb4fcc	0xb5028	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_init_functor(std::_Any_data&, Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}&&, std::integral_constant<bool, false>)
+func	0xb5028	0xb505c	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_get_pointer(std::_Any_data const&)
+func	0xb505c	0xb5084	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*& std::_Any_data::_M_access<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*>()
+func	0xb5084	0xb50bc	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}::shared_ptr({lambda(unsigned long long)#1} const&)
+func	0xb50bc	0xb511c	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_clone(std::_Any_data&, std::_Any_data const&, std::integral_constant<bool, false>)
+func	0xb511c	0xb5168	std::_Function_base::_Base_manager<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}>::_M_destroy(std::_Any_data&, std::integral_constant<bool, false>)
+func	0xb5168	0xb5190	Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}* const& std::_Any_data::_M_access<Handler::setTimeout(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*>() const
+func	0xb5190	0xb51b8	Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}* const& std::_Any_data::_M_access<Handler::sse(std::shared_ptr<hv::HttpContext> const&)::{lambda(unsigned long long)#1}*>() const
+func	0xb51b8	0xb5244	__static_initialization_and_destruction_0(int, int)
+func	0xb5244	0xb525c	_GLOBAL__sub_I__ZN9WebrtcMsg10m_instanceE
+extern	0x1f700	urlDecode
+extern	0x29428	CommondProc::CommondProc()
+extern	0x50fa4	CommondProc::getToken[abi:cxx11]()
+extern	0xa3658	sendToMaster(MsgHeadBuf_t const*, unsigned int)
+extern	0xa3710	sendMsgToWebrtc(MsgHeadBuf_t const*, unsigned int)
+extern	0xe5ea4	Base64_decode
+extern	0xe6098	Base64_decodeLength
+extern	0xe8214	FileManagerGetSystemConfigPath
+extern	0xe8394	FileManagerGetDelayImageVideoPath
+extern	0xe84a8	FileManagerGetLocalGcodePath
+extern	0xe84c0	FileManagerGetLocalGcodeHumbnailPath
+extern	0xe84d8	FileManagerGetUdiskGcodePath
+extern	0xe85ec	FileManagerGetPrinterDataGcodesPath
+extern	0xeaa2c	SystemCmdGetFileMd5
+extern	0xef6b0	download_gcode__pack
+extern	0xf03b0	stat
+extern	0xf0af4	nlohmann::detail::static_const<nlohmann::detail::to_json_fn>::value
+extern	0xf3784	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0xf9370	vtable for nlohmann::detail::other_error
+extern	0xf9384	vtable for nlohmann::detail::type_error
+extern	0xf9398	vtable for nlohmann::detail::exception
+extern	0xf93ac	typeinfo for nlohmann::detail::other_error
+extern	0xf93d8	typeinfo for nlohmann::detail::type_error
+extern	0xfc7b0	vtable for std::_Sp_counted_ptr_inplace<hv::Event, std::allocator<hv::Event>, (__gnu_cxx::_Lock_policy)2>
+extern	0xfc7cc	vtable for std::_Sp_counted_ptr_inplace<hv::Timer, std::allocator<hv::Timer>, (__gnu_cxx::_Lock_policy)2>
+extern	0xfc7e8	vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (sendFile::*)(), sendFile*> > >
+extern	0xfc7fc	vtable for sendFile
+extern	0xfc918	typeinfo for hv::EventLoop::queueInLoop(std::function<void ()>)::{lambda(hv::Event*)#1}
+extern	0xfc960	typeinfo for hv::EventLoop::killTimer(unsigned long long)::{lambda()#1}
+extern	0x108610	download_gcode__descriptor
+extern	0x142644	vtable for std::thread::_State
+extern	0x14266c	vtable for std::exception
+extern	0x142694	vtable for __cxxabiv1::__class_type_info
+extern	0x143004	__dso_handle
+extern	0x143660	hv::empty_string[abi:cxx11]
+extern	0x143678	stderr
+extern	0x14371c	CommondProc::m_instance
+extern	0x143824	AttributeProc::m_instance
+bss	0x143978

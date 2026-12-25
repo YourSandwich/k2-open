@@ -1,0 +1,21 @@
+# programs/web_server/Server/Httpd.cpp against stock web-server 1.1.8.0, 0xcb1d0-0xcd16c. Run: python3 -I
+# tests/master_server/static_parity.py tests/web_server/parity/Httpd.tsv
+stock	usr/bin/web-server	1124d08f44d5279acb75c37f8e92cac5fbbc524b3bfce4236e8466f247bd1285
+source	programs/web_server/Server/Httpd.cpp
+func	0xcb1d0	0xcb1ec	get_ncpu()
+func	0xcb1ec	0xcb220	__gthread_active_p()
+func	0xcb220	0xcb284	Httpd::Httpd()
+func	0xcb284	0xcb2d0	Httpd::~Httpd()
+func	0xcb2d0	0xccdcc	Httpd::ParseConfile(char const*)
+func	0xccdcc	0xcd038	Httpd::setDefaults()
+func	0xcd038	0xcd0f0	Httpd::start()
+func	0xcd0f0	0xcd154	__static_initialization_and_destruction_0(int, int)
+func	0xcd154	0xcd16c	_GLOBAL__sub_I__ZN5HttpdC2Ev
+extern	0xd7084	Router::Register(hv::HttpService&)
+extern	0xe8694	FileManagerGetMntUDISKPath
+extern	0xe8a30	FileManagerGetCertServerKeyPath
+extern	0xe8a3c	FileManagerGetCertServerCrtPath
+extern	0x143004	__dso_handle
+extern	0x1430f4	g_main_ctx
+extern	0x143a04	WebSocket::m_instance
+bss	0x143a00
