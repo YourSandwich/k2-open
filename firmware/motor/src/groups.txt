@@ -1,0 +1,5 @@
+fn_076e2 fn_0771e fn_0774c fn_07768
+fn_0fcc8 fn_0fffe fn_101a0
+fn_0aaa0 fn_0aaaa
+fn_0c138 fn_0c350
+fn_0ca1c fn_0cccc

@@ -1,0 +1,18 @@
+# relocate v2 from plan sha256 d8fb70052807435772d38e6c93b21b24d20f6e0df7a5219df3b3e2dc7bc4718e, scenario 'CANDIDATE: fn_0d93a back as a unit'
+unit	variant	target	size	host	covers
+fn_0d93a	23	grow	780	-	fn_0dc40
+fn_0e8fe	23	grow	1562	-	fn_0ef14
+fn_102a4	23	grow	536	-	fn_104ba
+fn_0e4f0	23	tail	1046	-	-
+fn_0f010	23	tail	314	-	-
+fn_0dc40	23	tail	254	-	-
+fn_0ef14	23	tail	230	-	-
+fn_104ba	23	tail	82	-	-
+fn_0d93a	22	grow	780	-	fn_0dc40
+fn_0e8fe	22	grow	1562	-	fn_0ef14
+fn_102a4	22	grow	536	-	fn_104ba
+fn_0e4f0	22	tail	1046	-	-
+fn_0f010	22	tail	314	-	-
+fn_0dc40	22	tail	254	-	-
+fn_0ef14	22	tail	230	-	-
+fn_104ba	22	tail	82	-	-

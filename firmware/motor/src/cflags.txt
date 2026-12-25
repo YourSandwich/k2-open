@@ -1,0 +1,28 @@
+fn_08186 -ffast-math
+fn_08860 -ffast-math
+fn_08a6e -ffast-math
+fn_08b2e -ffast-math
+fn_08ebe -ffast-math
+fn_099d0 -ffast-math
+fn_05284 --param max-grow-copy-bb-insns=0
+fn_073ac -fselective-scheduling
+fn_07620 -fno-schedule-insns
+fn_085cc --param max-grow-copy-bb-insns=0
+fn_08c1c --param max-grow-copy-bb-insns=0 -fno-tree-forwprop
+fn_08e30 -fno-tree-forwprop
+fn_0905c -fno-reorder-blocks -fno-caller-saves
+fn_09238 -fira-algorithm=priority
+fn_094a0 -fira-algorithm=priority
+fn_09c46 -fno-strict-aliasing
+fn_0a2d8 --param max-grow-copy-bb-insns=0
+fn_0ab4a --param max-grow-copy-bb-insns=0 -fno-tree-forwprop
+fn_0ae76 -fno-tree-loop-optimize
+fn_0b288 -fno-tree-forwprop
+fn_0c138 -fno-schedule-insns -fira-algorithm=priority
+fn_0c61e -fno-caller-saves -fno-tree-forwprop
+fn_0d596 -fno-schedule-insns -fno-tree-ch
+fn_0dc40 -fno-schedule-insns -fira-algorithm=priority
+fn_0e08a -fno-reorder-blocks
+fn_0e2a0 -ftracer
+fn_0f992 -ftracer
+fn_10510 --param max-grow-copy-bb-insns=0
