@@ -1,0 +1,11 @@
+#!/bin/sh
+# Writes what this start says as text to the user partition, where Creality's system can read it: when a start fails, nothing else is left
+# of it. Each piece is on the disk before the next one, since somebody will cut the power. The last five starts stay, 16 MiB each at most.
+folder=/media/user/k2-system/log
+umask 077
+mkdir -p $folder
+for age in 4 3 2 1; do
+  [ ! -e $folder/start.$age.txt ] || mv $folder/start.$age.txt $folder/start.$((age + 1)).txt
+done
+# head holds nothing back, and dd's own count would count the pieces
+journalctl -b --no-tail -f -o short-monotonic --no-hostname | stdbuf -o0 head -c 16M | dd of=$folder/start.1.txt bs=4k oflag=dsync status=none

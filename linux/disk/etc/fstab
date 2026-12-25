@@ -1,0 +1,4 @@
+# The printer's user partition, and on /mnt/UDISK the data of the guest from ON_THE_PRINTER.md, part A: never the vendor's own.
+# Without them the system starts and lets you in by ssh, and klippy does not come up.
+/dev/mmcblk0p14 /media/user ext4 defaults,noatime,nofail 0 2
+/media/user/k2-system/mnt/UDISK /mnt/UDISK none bind,nofail 0 0

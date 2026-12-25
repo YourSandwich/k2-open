@@ -1,0 +1,14 @@
+# As early as the user partition is there, and nothing waits for it
+[Unit]
+Description=The log of this start, for Creality's system to read
+DefaultDependencies=no
+RequiresMountsFor=/media/user
+After=systemd-journald.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+ExecStart=/usr/lib/k2/start-log
+
+[Install]
+WantedBy=sysinit.target

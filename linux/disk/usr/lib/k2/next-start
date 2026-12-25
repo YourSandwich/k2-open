@@ -1,0 +1,12 @@
+#!/bin/sh
+# Lets the boot loader start this system once more: before each start it goes back to the other slot's by itself
+# (ON_THE_PRINTER.md, part B). Without the texts of its step 8, letter by letter, that stays as it is.
+once=$(fw_printenv boot_once) && safe=$(fw_printenv boot_safe) || exit 1
+case $safe in
+  'boot_safe=sunxi_flash read 43000000 bootA;bootm 43000000') ours=B ;;
+  'boot_safe=sunxi_flash read 43000000 bootB;bootm 43000000') ours=A ;;
+  *) echo "next-start: boot_safe starts no system" >&2; exit 1 ;;
+esac
+text="setenv boot_normal run boot_safe;saveenv;sunxi_flash read 43000000 boot$ours;bootm 43000000"
+[ "$once" = "boot_once=$text" ] || { echo "next-start: boot_once does not start slot $ours once" >&2; exit 1; }
+fw_setenv boot_normal "$text"

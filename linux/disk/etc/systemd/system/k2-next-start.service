@@ -1,0 +1,6 @@
+[Unit]
+Description=The printer's next start is this system again
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/k2/next-start

@@ -1,0 +1,9 @@
+# Two minutes after the start: until then, cutting the power leads to the other slot
+[Unit]
+Description=Let the printer start this system again
+
+[Timer]
+OnBootSec=2min
+
+[Install]
+WantedBy=timers.target
