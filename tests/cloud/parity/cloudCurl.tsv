@@ -1,0 +1,19 @@
+# programs/cloud/src/cloudTools/cloudCurl.cpp against stock libcrealitycloud.so 1.1.8.0, 0x24358-0x24ec8.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/cloudCurl.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/cloudCurl.cpp
+func	0x162fc	0x16350	_GLOBAL__sub_I_cloudCurl.cpp
+func	0x24358	0x243b4	cloudCurl::httpHeadProc(char*, unsigned int, unsigned int, void*)
+func	0x243b4	0x24428	cloudCurl::progressProc(void*, double, double, double, double)
+func	0x24428	0x24474	cloudCurl::writeData(void*, unsigned int, unsigned int, void*)
+func	0x24474	0x24500	cloudCurl::getMime(void*)
+func	0x24500	0x24578	is_url_encoded(char const*)
+func	0x24578	0x245e8	contains_chinese(char const*)
+func	0x245e8	0x24750	encodeFilename(void*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x24750	0x24b20	cloudCurl::curlRun()
+func	0x24b20	0x24c28	cloudCurl::cloudCurl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, curl_slist*, std::vector<cloudMime, std::allocator<cloudMime> > const&)
+func	0x24c28	0x24c54	void std::_Destroy_aux<false>::__destroy<cloudMime*>(cloudMime*, cloudMime*)
+func	0x24c54	0x24c98	cloudMime::cloudMime(cloudMime const&)
+func	0x24c98	0x24ec8	std::vector<cloudMime, std::allocator<cloudMime> >::operator=(std::vector<cloudMime, std::allocator<cloudMime> > const&)
+bss	0x47110
+extern	0x47000	__dso_handle

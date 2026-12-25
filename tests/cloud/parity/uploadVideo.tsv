@@ -1,0 +1,48 @@
+# programs/cloud/src/cloudTools/uploadVideo.cpp against stock libcrealitycloud.so 1.1.8.0, 0x29b30-0x2bd30.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/uploadVideo.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/uploadVideo.cpp
+func	0x165dc	0x166e4	_GLOBAL__sub_I_uploadVideo.cpp
+func	0x29b30	0x29b44	std::default_delete<std::thread::_State>::operator()(std::thread::_State*) const [clone .isra.31]
+func	0x29b44	0x29bd0	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.51]
+func	0x29bd0	0x29cec	uploadVideo::uploadVideo()
+func	0x29cec	0x29d28	uploadVideo::stop()
+func	0x29d28	0x2a1fc	uploadVideo::PreSubmitTimelapseAnl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2a1fc	0x2a540	uploadVideo::UploadLocalFileToVod(VodCredential, UploadVideoOptions_t)
+func	0x2a540	0x2a788	uploadVideo::GetVideoIdFromUploadResult(VodApiResponse)
+func	0x2a788	0x2a7c0	uploadVideo::GetFileSize(char const*)
+func	0x2a7c0	0x2a88c	uploadVideo::~uploadVideo()
+func	0x2a88c	0x2aad4	uploadVideo::requestPreSubmitTimelapse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2aad4	0x2ac5c	uploadVideo::UploadProgress(long long, long long)
+func	0x2ac5c	0x2afac	uploadVideo::UploadOne(UploadVideoOptions_t&)
+func	0x2afac	0x2affc	uploadVideo::WaitCond()
+func	0x2affc	0x2b044	uploadVideo::NotifyOne()
+func	0x2b044	0x2b11c	uploadVideo::DeleteFirstOption()
+func	0x2b11c	0x2b248	uploadVideo::UploadFileThread(void*)
+func	0x2b248	0x2b2b4	uploadVideo::AddOneOption(UploadVideoOptions_t&)
+func	0x2b2b4	0x2b2cc	uploadVideo::StartUploadVideo(UploadVideoOptions_t&)
+func	0x2b2cc	0x2b6b8	uploadVideo::start()
+func	0x2b6b8	0x2b6bc	std::_Sp_counted_ptr<uploadVideo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x2b6bc	0x2b6c4	std::_Sp_counted_ptr<uploadVideo*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x2b6c4	0x2b6dc	std::_Sp_counted_ptr<uploadVideo*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x2b6dc	0x2b6e0	std::_Sp_counted_ptr<uploadVideo*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x2b6e0	0x2b714	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadVideo::*)(void*), uploadVideo*, void*> > >::~_State_impl()
+func	0x2b714	0x2b734	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadVideo::*)(void*), uploadVideo*, void*> > >::~_State_impl() [deleting]
+func	0x2b734	0x2b75c	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadVideo::*)(void*), uploadVideo*, void*> > >::_M_run()
+func	0x2b75c	0x2b77c	JsonInter::~JsonInter()
+func	0x2b77c	0x2b7bc	VideoAssociate_t::~VideoAssociate_t()
+func	0x2b7bc	0x2b824	CreateUploadVideoRequest::~CreateUploadVideoRequest()
+func	0x2b824	0x2b890	VodCredential::VodCredential(VodCredential const&)
+func	0x2b890	0x2b8c0	VodCredential::~VodCredential()
+func	0x2b8c0	0x2ba00	CreateUploadVideoRequest::CreateUploadVideoRequest(CreateUploadVideoRequest const&)
+func	0x2ba00	0x2ba30	UploadVideoOptions_t::~UploadVideoOptions_t()
+func	0x2ba30	0x2ba48	std::shared_ptr<uploadVideo>::~shared_ptr()
+func	0x2ba48	0x2ba70	std::_Sp_counted_ptr<uploadVideo*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x2ba70	0x2bae4	UploadVideoOptions_t::UploadVideoOptions_t(UploadVideoOptions_t const&)
+func	0x2bae4	0x2bb3c	std::unique_lock<std::mutex>::unlock()
+func	0x2bb3c	0x2bb8c	std::function<int (FileUploadState_t, int, void*)>::swap(std::function<int (FileUploadState_t, int, void*)>&)
+func	0x2bb8c	0x2bc1c	UploadVideoOptions_t* std::__uninitialized_copy_a<std::move_iterator<UploadVideoOptions_t*>, UploadVideoOptions_t*, UploadVideoOptions_t>(std::move_iterator<UploadVideoOptions_t*>, std::move_iterator<UploadVideoOptions_t*>, UploadVideoOptions_t*, std::allocator<UploadVideoOptions_t>&) [clone .isra.90]
+func	0x2bc1c	0x2bd30	void std::vector<UploadVideoOptions_t, std::allocator<UploadVideoOptions_t> >::_M_realloc_insert<UploadVideoOptions_t const&>(__gnu_cxx::__normal_iterator<UploadVideoOptions_t*, std::vector<UploadVideoOptions_t, std::allocator<UploadVideoOptions_t> > >, UploadVideoOptions_t const&)
+extern	0x2eec0	stat
+bss	0x47134
+extern	0x47000	__dso_handle

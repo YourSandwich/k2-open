@@ -1,0 +1,36 @@
+# programs/cloud/src/cloudTools/uploadFile.cpp against stock libcrealitycloud.so 1.1.8.0, 0x2bd30-0x2d2ec.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/uploadFile.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/uploadFile.cpp
+func	0x166e4	0x1688c	_GLOBAL__sub_I_uploadFile.cpp
+func	0x2bd30	0x2bd6c	JsonInter::getint(json_object*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int) [clone .part.9]
+func	0x2bd6c	0x2bd80	std::default_delete<std::thread::_State>::operator()(std::thread::_State*) const [clone .isra.29]
+func	0x2bd80	0x2becc	uploadFile::UploadPartTrys(oss_request_options_t const*, aos_string_t const*, aos_string_t const*, aos_string_t const*, int, oss_upload_file_t*, apr_table_t**)
+func	0x2becc	0x2beec	uploadFile::upload_setstatus(FileUploadState_t)
+func	0x2beec	0x2bf0c	uploadFile::upload_stop()
+func	0x2bf0c	0x2bf4c	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.44]
+func	0x2bf4c	0x2c21c	uploadFile::TmplyAuthorityInfoAnl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2c21c	0x2c654	uploadFile::upload_start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::function<int (FileUploadState_t, int, void*)>, void*)
+func	0x2c654	0x2c6dc	uploadFile::InitOptions22(oss_request_options_t*)
+func	0x2c6dc	0x2cbec	uploadFile::UploadFileToOssMultipart(char const*, char*)
+func	0x2cbec	0x2cd4c	uploadFile::UploadFileThread(void*)
+func	0x2cd4c	0x2cd54	uploadFile::report_upret()
+func	0x2cd54	0x2cd58	uploadFile::generate_filekey()
+func	0x2cd58	0x2cd5c	std::_Sp_counted_ptr<uploadPicture*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x2cd5c	0x2cd64	std::_Sp_counted_ptr<uploadPicture*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x2cd64	0x2cd7c	std::_Sp_counted_ptr<uploadPicture*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x2cd7c	0x2cd80	std::_Sp_counted_ptr<uploadPicture*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x2cd80	0x2cdb4	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadFile::*)(void*), uploadFile*, void*> > >::~_State_impl()
+func	0x2cdb4	0x2cdd4	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadFile::*)(void*), uploadFile*, void*> > >::~_State_impl() [deleting]
+func	0x2cdd4	0x2cdfc	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (uploadFile::*)(void*), uploadFile*, void*> > >::_M_run()
+func	0x2cdfc	0x2ce14	std::shared_ptr<uploadPicture>::~shared_ptr()
+func	0x2ce14	0x2ceb4	uploadFile::~uploadFile()
+func	0x2ceb4	0x2cefc	std::_Sp_counted_ptr<uploadPicture*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x2cefc	0x2cf9c	std::function<int (FileUploadState_t, int, void*)>::operator=(std::function<int (FileUploadState_t, int, void*)> const&)
+func	0x2cf9c	0x2d0d8	uploadPicture::generate_filekey()
+func	0x2d0d8	0x2d2c4	uploadPicture::report_upret()
+func	0x2d2c4	0x2d2d8	uploadPicture::get_bucket()
+func	0x2d2d8	0x2d2ec	uploadFile::get_bucket()
+extern	0x2eec0	stat
+bss	0x47140
+extern	0x47000	__dso_handle

@@ -1,0 +1,22 @@
+# programs/cloud/src/cloudTools/uploadLog.cpp against stock libcrealitycloud.so 1.1.8.0, 0x292f0-0x29b30.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/uploadLog.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/uploadLog.cpp
+func	0x164a8	0x16588	_GLOBAL__sub_I.00101_uploadLog.cpp
+func	0x16588	0x165dc	_GLOBAL__sub_I_uploadLog.cpp
+func	0x292f0	0x29330	std::_Function_base::_Base_manager<uploadLog::upload_start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::function<int (FileUploadState_t, int, void*)>, void*)::{lambda(void*, int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+func	0x29330	0x293bc	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.39]
+func	0x293bc	0x29474	getMd5(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x29474	0x294a8	uploadLog::uploadStatus(FileUploadState_t, int, void*)
+func	0x294a8	0x29514	std::_Function_handler<int (void*, int), uploadLog::upload_start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::function<int (FileUploadState_t, int, void*)>, void*)::{lambda(void*, int)#1}>::_M_invoke(std::_Any_data const&, void*&&, int&&)
+func	0x29514	0x29a54	uploadLog::upload_start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::function<int (FileUploadState_t, int, void*)>, void*)
+func	0x29a54	0x29a58	std::_Sp_counted_ptr<uploadLog*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x29a58	0x29a60	std::_Sp_counted_ptr<uploadLog*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x29a60	0x29a78	std::_Sp_counted_ptr<uploadLog*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x29a78	0x29a7c	std::_Sp_counted_ptr<uploadLog*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x29a7c	0x29a94	std::shared_ptr<uploadLog>::~shared_ptr()
+func	0x29a94	0x29acc	uploadLog::~uploadLog()
+func	0x29acc	0x29af4	std::_Sp_counted_ptr<uploadLog*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x29af4	0x29b30	std::function<int (FileUploadState_t, int, void*)>::operator()(FileUploadState_t, int, void*) const
+bss	0x47128
+extern	0x47000	__dso_handle

@@ -1,0 +1,19 @@
+# programs/cloud/src/cloudTools/Crc64.cpp against stock libcrealitycloud.so 1.1.8.0, 0x2e424-0x2ec3c.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/Crc64.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/Crc64.cpp
+func	0x169c8	0x16aa0	_GLOBAL__sub_I_Crc64.cpp
+func	0x2e428	0x2e604	AlibabaCloud::OSS::crc64_little(unsigned long long, void*, unsigned int)
+func	0x2e604	0x2e668	AlibabaCloud::OSS::gf2_matrix_square(unsigned long long*, unsigned long long*)
+func	0x2e668	0x2e808	AlibabaCloud::OSS::crc64_combine(unsigned long long, unsigned long long, unsigned long long)
+func	0x2e808	0x2e80c	AlibabaCloud::OSS::CRC64::CalcCRC(unsigned long long, void*, unsigned int)
+func	0x2e80c	0x2ea18	AlibabaCloud::OSS::CRC64::CalcCRC(unsigned long long, void*, unsigned int, bool)
+func	0x2ea18	0x2ea1c	AlibabaCloud::OSS::CRC64::CombineCRC(unsigned long long, unsigned long long, unsigned long long)
+func	0x2ea1c	0x2ebb0	AlibabaCloud::OSS::CRC64::GetFileCRC64(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+func	0x2ebb0	0x2ebb4	std::_Sp_counted_ptr_inplace<std::basic_fstream<char, std::char_traits<char> >, std::allocator<std::basic_fstream<char, std::char_traits<char> > >, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x2ebb4	0x2ec10	std::_Sp_counted_ptr_inplace<std::basic_fstream<char, std::char_traits<char> >, std::allocator<std::basic_fstream<char, std::char_traits<char> > >, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x2ec10	0x2ec28	std::_Sp_counted_ptr_inplace<std::basic_fstream<char, std::char_traits<char> >, std::allocator<std::basic_fstream<char, std::char_traits<char> > >, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x2ec28	0x2ec38	std::_Sp_counted_ptr_inplace<std::basic_fstream<char, std::char_traits<char> >, std::allocator<std::basic_fstream<char, std::char_traits<char> > >, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x2ec38	0x2ec3c	std::_Sp_counted_ptr_inplace<std::basic_fstream<char, std::char_traits<char> >, std::allocator<std::basic_fstream<char, std::char_traits<char> > >, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+bss	0x47158
+extern	0x47000	__dso_handle

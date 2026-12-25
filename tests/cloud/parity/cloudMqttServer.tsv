@@ -1,0 +1,45 @@
+# programs/cloud/src/cloudTools/cloudMqttServer.cpp against stock libcrealitycloud.so 1.1.8.0, 0x24ec8-0x26610.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/cloudMqttServer.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/cloudMqttServer.cpp
+func	0x16350	0x16454	_GLOBAL__sub_I_cloudMqttServer.cpp
+func	0x24ec8	0x24edc	std::default_delete<std::thread::_State>::operator()(std::thread::_State*) const [clone .isra.24]
+func	0x24edc	0x24f54	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&) [clone .isra.39]
+func	0x24f54	0x24fbc	cloudMqttServer::setState(CLOUD_MQTT_STATE)
+func	0x24fbc	0x25070	cloudMqttServer::afterHook()
+func	0x25070	0x250b4	cloudMqttServer::onSubscribeFailure(void*, MQTTAsync_failureData*)
+func	0x250b4	0x250f8	cloudMqttServer::onSubscribeFailure_1(void*, MQTTAsync_failureData*)
+func	0x250f8	0x25154	cloudMqttServer::onConnectFailure(void*, MQTTAsync_failureData*)
+func	0x25154	0x2528c	cloudMqttServer::Start(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x2528c	0x25388	cloudMqttServer::CreateMqtt()
+func	0x25388	0x2538c	cloudMqttServer::preHook()
+func	0x2538c	0x25464	cloudMqttServer::ConnectMqtt()
+func	0x25464	0x2552c	cloudMqttServer::ExitMqtt()
+func	0x2552c	0x25698	cloudMqttServer::SubscribeTopics(void*&)
+func	0x25698	0x25714	cloudMqttServer::taskRun()
+func	0x25714	0x258ec	cloudMqttServer::logProperties(MQTTProperties*)
+func	0x258ec	0x25b00	cloudMqttServer::msg_rcv_process(void*, char*, int, MQTTAsync_message*)
+func	0x25b00	0x25be4	cloudMqttServer::UserMqttSend(char const*, int, char*, int)
+func	0x25be4	0x25c44	cloudMqttServer::SendAttributes(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x25c44	0x25ec8	cloudMqttServer::SendTelemetry(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+func	0x25ec8	0x25fd4	cloudMqttServer::ResponseRpc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int)
+func	0x25fd4	0x26040	cloudMqttServer::~cloudMqttServer()
+func	0x26040	0x26060	cloudMqttServer::~cloudMqttServer() [deleting]
+func	0x26060	0x26164	cloudMqttServer::cloudMqttServer()
+func	0x26164	0x261a4	cloudMqttServer::onDisconnect(void*, MQTTAsync_successData*)
+func	0x261a4	0x261f4	cloudMqttServer::onDisconnectFailure(void*, MQTTAsync_failureData*)
+func	0x261f4	0x26250	cloudMqttServer::onSubscribe_1(void*, MQTTAsync_successData*)
+func	0x26250	0x2629c	cloudMqttServer::conn_lost(void*, char*)
+func	0x2629c	0x262f0	cloudMqttServer::onConnect(void*, MQTTAsync_successData*)
+func	0x262f0	0x26388	cloudMqttServer::Stop()
+func	0x26388	0x263e4	cloudMqttServer::onSubscribe(void*, MQTTAsync_successData*)
+func	0x263e4	0x26474	cloudMqttServer::RegisterRecvJsonCb(std::function<int (int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>)
+func	0x26474	0x26504	cloudMqttServer::RegisterConStateCb(std::function<int (int)>)
+func	0x26504	0x26508	std::_Sp_counted_ptr<cloudMqttServer*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr()
+func	0x26508	0x26520	std::_Sp_counted_ptr<cloudMqttServer*, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x26520	0x26528	std::_Sp_counted_ptr<cloudMqttServer*, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x26528	0x26540	std::_Sp_counted_ptr<cloudMqttServer*, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr() [deleting]
+func	0x26540	0x26544	std::_Sp_counted_ptr<cloudMqttServer*, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x26544	0x26610	std::shared_ptr<cloudMqttServer>::~shared_ptr()
+bss	0x47114
+extern	0x47000	__dso_handle

@@ -1,0 +1,8 @@
+# programs/cloud/src/cloudTools/Base64.cpp against stock libcrealitycloud.so 1.1.8.0, 0x2ec3c-0x2eed0.
+# Run: python3 -I tests/master_server/static_parity.py tests/cloud/parity/Base64.tsv
+stock	usr/lib/libcrealitycloud.so	3dc220918dfbb8d76ab8939df905b14df62ecfaab0342d6f2687df00f7dc4a52
+source	programs/cloud/src/cloudTools/Base64.cpp
+func	0x2ec3c	0x2ed40	Base64_decode
+func	0x2ed40	0x2ee40	Base64_encode
+func	0x2ee40	0x2eea8	Base64_decodeLength
+func	0x2eea8	0x2eec0	Base64_encodeLength
