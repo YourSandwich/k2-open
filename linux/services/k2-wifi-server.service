@@ -1,0 +1,14 @@
+[Unit]
+Description=The screen's Wi-Fi page
+After=k2-master-server.service k2-wifi.service
+RequiresMountsFor=/mnt/UDISK
+
+[Service]
+ExecStart=/usr/lib/k2/wifi-server
+# it ends itself when it wants to start afresh, always with status 1
+Restart=always
+SuccessExitStatus=1
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

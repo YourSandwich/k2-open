@@ -1,0 +1,14 @@
+[Unit]
+Description=Wi-Fi, with the networks in /mnt/UDISK/wifi.conf
+RequiresMountsFor=/mnt/UDISK
+BindsTo=sys-subsystem-net-devices-wlan0.device
+After=sys-subsystem-net-devices-wlan0.device
+
+[Service]
+ExecStartPre=/usr/lib/k2/wifi-config
+ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -D nl80211 -c /mnt/UDISK/wifi.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=sys-subsystem-net-devices-wlan0.device

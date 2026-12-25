@@ -1,0 +1,4 @@
+#!/bin/sh
+# Creality's server behind the screen's Wi-Fi page (programs/services/wifi-server). It gives its orders to wpa_supplicant's control
+# socket, so wpa_supplicant has to run for wlan0.
+exec env HOME=/root "PATH=/usr/lib/k2/busybox:$PATH" wifi-server "$@"

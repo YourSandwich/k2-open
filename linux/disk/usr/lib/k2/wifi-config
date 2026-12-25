@@ -1,0 +1,9 @@
+#!/bin/sh
+# Makes /mnt/UDISK/wifi.conf a file for Debian's wpa_supplicant, which keeps new networks in it. A copy of the vendor's own file will
+# do: the lines that only his wpa_supplicant knows, and his place for its socket, are taken out.
+conf=/mnt/UDISK/wifi.conf
+umask 077
+{
+  printf '%s\n' 'ctrl_interface=DIR=/run/wpa_supplicant GROUP=netdev' p2p_disabled=1 update_config=1
+  [ ! -e $conf ] || sed -E '/^[[:space:]]*(ctrl_interface|p2p_disabled|update_config|disable_scan_offload|wowlan_triggers|wpad_indep_bitmap|dik|dik_cipher)[[:space:]]*=/d' $conf
+} > $conf.new && mv $conf.new $conf
