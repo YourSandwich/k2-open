@@ -1,0 +1,84 @@
+== Serialhdl_485
+    -> Serialhdl_485.__init__(reactor=<reactor>)
+    reactor.mutex() -> <reactor.mutex()>
+    <- Serialhdl_485.__init__
+  -- attributes
+    reactor: Stub = <reactor>
+    warn_prefix: str = ''
+    serial_dev: NoneType = None
+    msgparser: MessageParser = <msgproto.MessageParser object>
+        warn_prefix: str = ''
+        unknown: UnknownFormat = <msgproto.UnknownFormat object>
+        enumerations: dict = {}
+        messages: list = [(0, 'response', 'identify_response offset=%u data=%.*s'), (1, 'response', 'identify offset=%u count=%c'), (0, 'response', '#addr')]
+        messages_by_id: dict = {0: <msgproto.MessageFormat object>, 1: <msgproto.MessageFormat object>}
+        messages_by_name: dict = {'identify_response': <msgproto.MessageFormat object>, 'identify': <msgproto.MessageFormat object>, '#addr': <msgproto.MessageFormat object>}
+        config: dict = {}
+        version: str = ''
+        build_versions: str = ''
+        raw_identify_data: str = ''
+    ffi_main: FFI = <cffi.api.FFI object>
+    ffi_lib: FFILibrary_/usr/share/klipper/klippy/chelper/c_helper.so = <cffi.api._make_ffi_library.<locals>.FFILibrary object>
+    serialqueue: NoneType = None
+    stats_buf: __CDataOwn = <cdata 'char[4096]' owning 4096 bytes>
+    lock: lock = <unlocked _thread.lock object>
+    background_thread: NoneType = None
+    handlers: dict = {}
+    pending_notifications: dict = {}
+    send_notifications: dict = {}
+    mutex: Stub = <reactor.mutex()>
+== Serial_485_Wrapper
+    -> Serial_485_Wrapper.__init__(config=<config>)
+    config.get_printer() -> <printer>
+    config.get_name() -> 'serial_485 serial485'
+    logging.INFO: serial_485: self.name: serial485
+    printer.add_object('serial_485 serial485', <extras.serial_485_wrapper.Serial_485_Wrapper object>) -> <printer.add_object()>
+    printer.get_reactor() -> <reactor>
+    config.getint('baud', 460800, minval=2400) -> 460800
+    config.get('serial') -> '/dev/ttyS5'
+    -> Serialhdl_485.__init__(<reactor>, 'Serial_485: ')
+    reactor.mutex() -> <reactor.mutex()>
+    <- Serialhdl_485.__init__
+    printer.register_event_handler('klippy:connect', <bound method Serial_485_Wrapper._connect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:disconnect', <bound method Serial_485_Wrapper._disconnect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:shutdown', <bound method Serial_485_Wrapper._shutdown of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:firmware_restart', <bound method Serial_485_Wrapper._firmware_restart of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('SERIAL_SEND_STR', <bound method Serial_485_Wrapper.cmd_485_send_data of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <gcode.register_command()>
+    reactor.register_timer(<bound method Serial_485_Wrapper.send_queue_process of <extras.serial_485_wrapper.Serial_485_Wrapper object>>, reactor.NOW) -> <reactor.register_timer()>
+    <- Serial_485_Wrapper.__init__
+  -- attributes
+    printer: Stub = <printer>
+    name: str = 'serial485'
+    reactor: Stub = <reactor>
+    baud: int = 460800
+    serial_port: str = '/dev/ttyS5'
+    warn_prefix: str = 'Serial_485: '
+    _serial: Serialhdl_485 = <extras.serial_485_wrapper.Serialhdl_485 object>
+        reactor: Stub = <reactor>
+        warn_prefix: str = 'Serial_485: '
+        serial_dev: NoneType = None
+        msgparser: MessageParser = <msgproto.MessageParser object>
+            warn_prefix: str = 'Serial_485: '
+            unknown: UnknownFormat = <msgproto.UnknownFormat object>
+            enumerations: dict = {}
+            messages: list = [(0, 'response', 'identify_response offset=%u data=%.*s'), (1, 'response', 'identify offset=%u count=%c'), (0, 'response', '#addr')]
+            messages_by_id: dict = {0: <msgproto.MessageFormat object>, 1: <msgproto.MessageFormat object>}
+            messages_by_name: dict = {'identify_response': <msgproto.MessageFormat object>, 'identify': <msgproto.MessageFormat object>, '#addr': <msgproto.MessageFormat object>}
+            config: dict = {}
+            version: str = ''
+            build_versions: str = ''
+            raw_identify_data: str = ''
+        ffi_main: FFI = <cffi.api.FFI object>
+        ffi_lib: FFILibrary_/usr/share/klipper/klippy/chelper/c_helper.so = <cffi.api._make_ffi_library.<locals>.FFILibrary object>
+        serialqueue: NoneType = None
+        stats_buf: __CDataOwn = <cdata 'char[4096]' owning 4096 bytes>
+        lock: lock = <unlocked _thread.lock object>
+        background_thread: NoneType = None
+        handlers: dict = {}
+        pending_notifications: dict = {}
+        send_notifications: dict = {}
+        mutex: Stub = <reactor.mutex()>
+    gcode: Stub = <gcode>
+    last_params: NoneType = None
+    send_list: list = []

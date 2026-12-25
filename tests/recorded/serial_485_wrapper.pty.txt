@@ -1,0 +1,86 @@
+== answered
+  wire f7 01 03 00 0a 8b
+  request 0 -> f7 01 04 00 0a 55 76
+== unanswered
+  wire f7 01 03 00 0a 8b
+  wire f7 01 03 00 0a 8b
+  wire f7 01 03 00 0a 8b
+  wire f7 01 03 00 0a 8b
+  wire f7 01 03 00 0a 8b
+  request 0 -> None
+== second_try
+  wire f7 02 03 00 0b 8c
+  wire f7 02 03 00 0b 8c
+  request 0 -> f7 02 04 00 0b 55 63
+== no_retries
+  wire f7 03 03 00 0c 99
+  request 0 -> None
+== timeout_max
+  wire f7 04 03 00 0d 9e
+  request 0 -> None
+== two_queued
+  wire f7 05 03 00 0a 8b
+  wire f7 06 04 00 0b 01 c8
+  request 0 -> f7 05 04 00 0a 55 76
+  request 1 -> f7 06 04 00 0b 55 63
+== broadcast
+  wire f7 fe 03 00 a0 d4
+  request 0 -> f7 01 04 00 a0 55 ec
+== other_addr_a0
+  wire f7 07 03 00 a0 d4
+  wire f7 07 03 00 a0 d4
+  wire f7 07 03 00 a0 d4
+  wire f7 07 03 00 a0 d4
+  wire f7 07 03 00 a0 d4
+  request 0 -> None
+== wrong_reply_key
+  wire f7 08 03 00 0a 8b
+  wire f7 08 03 00 0a 8b
+  wire f7 08 03 00 0a 8b
+  wire f7 08 03 00 0a 8b
+  wire f7 08 03 00 0a 8b
+  request 0 -> None
+== burst
+  wire f7 10 03 00 0a 8b
+  wire f7 11 03 00 0a 8b
+  wire f7 12 03 00 0a 8b
+  wire f7 13 03 00 0a 8b
+  wire f7 14 03 00 0a 8b
+  wire f7 15 03 00 0a 8b
+  wire f7 16 03 00 0a 8b
+  wire f7 17 03 00 0a 8b
+  wire f7 18 03 00 0a 8b
+  wire f7 19 03 00 0a 8b
+  wire f7 1a 03 00 0a 8b
+  wire f7 1b 03 00 0a 8b
+  wire f7 1c 03 00 0a 8b
+  wire f7 1d 03 00 0a 8b
+  wire f7 1e 03 00 0a 8b
+  wire f7 1f 03 00 0a 8b
+  wire f7 20 03 00 0a 8b
+  wire f7 21 03 00 0a 8b
+  wire f7 22 03 00 0a 8b
+  wire f7 23 03 00 0a 8b
+  request 0 -> f7 10 04 00 0a 55 76
+  request 1 -> f7 11 04 00 0a 55 76
+  request 2 -> f7 12 04 00 0a 55 76
+  request 3 -> f7 13 04 00 0a 55 76
+  request 4 -> f7 14 04 00 0a 55 76
+  request 5 -> f7 15 04 00 0a 55 76
+  request 6 -> f7 16 04 00 0a 55 76
+  request 7 -> f7 17 04 00 0a 55 76
+  request 8 -> f7 18 04 00 0a 55 76
+  request 9 -> f7 19 04 00 0a 55 76
+  request 10 -> f7 1a 04 00 0a 55 76
+  request 11 -> f7 1b 04 00 0a 55 76
+  request 12 -> f7 1c 04 00 0a 55 76
+  request 13 -> f7 1d 04 00 0a 55 76
+  request 14 -> f7 1e 04 00 0a 55 76
+  request 15 -> f7 1f 04 00 0a 55 76
+  request 16 -> f7 20 04 00 0a 55 76
+  request 17 -> f7 21 04 00 0a 55 76
+  request 18 -> f7 22 04 00 0a 55 76
+  request 19 -> f7 23 04 00 0a 55 76
+== shutdown_in_flight
+  wire f7 09 03 00 0a 8b
+  request 0 -> still waiting

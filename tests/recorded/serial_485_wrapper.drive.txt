@@ -1,0 +1,1374 @@
+== Serialhdl_485.__init__/stubbed_globals
+  -> Serialhdl_485.__init__(<reactor2>, 'P: ')
+    msgproto.MessageParser(warn_prefix='P: ') -> <msgproto.MessageParser()>
+    chelper.get_ffi() -> (<ffi_main>, <ffi_lib2>)
+    ffi_main.new('char[4096]') -> <ffi_main.new()>
+    threading.Lock() -> <threading.Lock()>
+    msgproto.MessageParser()._init_messages({'#addr': 0}) -> <msgproto.MessageParser()._init_messages()>
+    reactor2.mutex() -> <reactor2.mutex()>
+  <- Serialhdl_485.__init__ => None
+  => None
+  -- attributes
+  ~ reactor: <reactor> -> <reactor2>
+  ~ warn_prefix: '' -> 'P: '
+  ~ msgparser: <msgproto.MessageParser object> -> <msgproto.MessageParser()>
+  ~ ffi_main: <cffi.api.FFI object> -> <ffi_main>
+  ~ ffi_lib: <ffi_lib> -> <ffi_lib2>
+  ~ serialqueue: <serialqueue> -> None
+  ~ stats_buf: <cdata 'char[4096]' owning 4096 bytes> -> <ffi_main.new()>
+  ~ lock: <unlocked _thread.lock object> -> <threading.Lock()>
+  ~ mutex: <reactor.mutex()> -> <reactor2.mutex()>
+== Serialhdl_485.__init__/default_prefix
+  -> Serialhdl_485.__init__(<reactor2>)
+    msgproto.MessageParser(warn_prefix='') -> <msgproto.MessageParser()>
+    chelper.get_ffi() -> [<ffi_main>, <ffi_lib2>]
+    ffi_main.new('char[4096]') -> <ffi_main.new()>
+    threading.Lock() -> <threading.Lock()>
+    msgproto.MessageParser()._init_messages({'#addr': 0}) -> <msgproto.MessageParser()._init_messages()>
+    reactor2.mutex() -> <reactor2.mutex()>
+  <- Serialhdl_485.__init__ => None
+  => None
+  -- attributes
+  ~ reactor: <reactor> -> <reactor2>
+  ~ msgparser: <msgproto.MessageParser object> -> <msgproto.MessageParser()>
+  ~ ffi_main: <cffi.api.FFI object> -> <ffi_main>
+  ~ ffi_lib: <ffi_lib> -> <ffi_lib2>
+  ~ serialqueue: <serialqueue> -> None
+  ~ stats_buf: <cdata 'char[4096]' owning 4096 bytes> -> <ffi_main.new()>
+  ~ lock: <unlocked _thread.lock object> -> <threading.Lock()>
+  ~ mutex: <reactor.mutex()> -> <reactor2.mutex()>
+== Serialhdl_485.__init__/get_ffi_short
+  -> Serialhdl_485.__init__(<reactor2>, 'P: ')
+    msgproto.MessageParser(warn_prefix='P: ') -> <msgproto.MessageParser()>
+    chelper.get_ffi() -> (<ffi_main>,)
+  <- Serialhdl_485.__init__ !! ValueError: need more than 1 value to unpack
+  !! ValueError: need more than 1 value to unpack
+  -- attributes
+  ~ reactor: <reactor> -> <reactor2>
+  ~ warn_prefix: '' -> 'P: '
+  ~ msgparser: <msgproto.MessageParser object> -> <msgproto.MessageParser()>
+== Serialhdl_485.register_response/set
+  -> Serialhdl_485.register_response(<cb>, '#addr_1', '#cmd_10')
+    lock.__enter__() -> <lock.__enter__()>
+    lock.__exit__(None, None, None) -> None
+  <- Serialhdl_485.register_response => None
+  => None
+  -- attributes
+  ~ handlers: {} -> {('#addr_1', '#cmd_10'): <cb>}
+== Serialhdl_485.register_response/delete
+  -> Serialhdl_485.register_response(None, '#addr_1', '#cmd_10')
+    lock.__enter__() -> <lock.__enter__()>
+    lock.__exit__(None, None, None) -> None
+  <- Serialhdl_485.register_response => None
+  => None
+  -- attributes
+  ~ handlers: {('#addr_1', '#cmd_10'): <cb>} -> {}
+== Serialhdl_485.register_response/delete_missing
+  -> Serialhdl_485.register_response(None, '#addr_1', '#cmd_10')
+    lock.__enter__() -> <lock.__enter__()>
+    lock.__exit__(<class 'KeyError'>, KeyError(('#addr_1', '#cmd_10')), <traceback object>) -> None
+  <- Serialhdl_485.register_response !! KeyError: ('#addr_1', '#cmd_10')
+  !! KeyError: ('#addr_1', '#cmd_10')
+  -- attributes
+== Serialhdl_485.register_response/real_lock
+  -> Serialhdl_485.register_response(<cb>, 1, 2)
+  <- Serialhdl_485.register_response => None
+  => None
+  -- attributes
+  ~ handlers: {} -> {(1, 2): <cb>}
+== Serialhdl_485.handle_default/params
+  -> Serialhdl_485.handle_default({'#msg': b'\x01'})
+    logging.WARNING: '%sgot %s' % ('', {'#msg': b'\x01'})
+  <- Serialhdl_485.handle_default => None
+  => None
+  -- attributes
+== Serialhdl_485.raw_send/bytes
+  -> Serialhdl_485.raw_send(b'\x01\x02\x03')
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x02\x03', 3) -> None
+  <- Serialhdl_485.raw_send => None
+  => None
+  -- attributes
+== Serialhdl_485.raw_send/empty
+  -> Serialhdl_485.raw_send(b'')
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'', 0) -> None
+  <- Serialhdl_485.raw_send => None
+  => None
+  -- attributes
+== Serialhdl_485.raw_send/list
+  -> Serialhdl_485.raw_send([1, 2])
+    ffi_lib.serial_485_queue_send(<serialqueue>, [1, 2], 2) -> None
+  <- Serialhdl_485.raw_send => None
+  => None
+  -- attributes
+== Serialhdl_485.raw_send_wait_ack/completed
+  -> Serialhdl_485.raw_send_wait_ack(b'\x01\x02', 'k', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x02', 2) -> None
+    reactor.monotonic() -> 100.0
+    reactor.completion().wait(101.5) -> {'#msg': b'\x01'}
+  <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'\x01'}
+  => {'#msg': b'\x01'}
+  -- attributes
+  ~ send_notifications: {} -> {'k': <reactor.completion()>}
+== Serialhdl_485.raw_send_wait_ack/timeout
+  -> Serialhdl_485.raw_send_wait_ack(b'\x01\x02', 'k', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x02', 2) -> None
+    reactor.monotonic() -> 100.0
+    reactor.completion().wait(101.5) -> None
+  <- Serialhdl_485.raw_send_wait_ack => None
+  => None
+  -- attributes
+== Serialhdl_485.raw_send_wait_ack/wait_raises
+  -> Serialhdl_485.raw_send_wait_ack(b'\x01\x02', 'k', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x02', 2) -> None
+    reactor.monotonic() -> 100.0
+    reactor.completion().wait(101.5) !! RuntimeError: greenlet gone
+  <- Serialhdl_485.raw_send_wait_ack !! RuntimeError: greenlet gone
+  !! RuntimeError: greenlet gone
+  -- attributes
+  ~ send_notifications: {} -> {'k': <reactor.completion()>}
+== Serialhdl_485.raw_send_wait_ack/timeout_key_gone
+  -> Serialhdl_485.raw_send_wait_ack(b'\x01\x02', 'k', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x02', 2) -> None
+    reactor.monotonic() -> 100.0
+    reactor.completion().wait(101.5) -> None
+    logging.WARNING: KeyError: 'k'
+  <- Serialhdl_485.raw_send_wait_ack => None
+  => None
+  -- attributes
+== Serialhdl_485.stats/no_queue
+  -> Serialhdl_485.stats(100.0)
+  <- Serialhdl_485.stats => ''
+  => ''
+  -- attributes
+== Serialhdl_485.stats/queue
+  -> Serialhdl_485.stats(100.0)
+    ffi_lib.serial_485_queue_get_stats(<serialqueue>, <cdata 'char[4096]' owning 4096 bytes>, 4096) -> None
+    ffi_main.string(<cdata 'char[4096]' owning 4096 bytes>) -> b''
+  <- Serialhdl_485.stats => ''
+  => ''
+  -- attributes
+== Serialhdl_485.stats/text
+  -> Serialhdl_485.stats(100.0)
+    ffi_lib.serial_485_queue_get_stats(<serialqueue>, <cdata 'char[4096]' owning 4096 bytes>, 4096) -> None
+    ffi_main.string(<cdata 'char[4096]' owning 4096 bytes>) -> b'sq stats'
+  <- Serialhdl_485.stats => 'sq stats'
+  => 'sq stats'
+  -- attributes
+== Serialhdl_485.disconnect/all_set
+  -> Serialhdl_485.disconnect()
+    ffi_lib.serial_485_queue_exit(<serialqueue>) -> None
+    thread.join() -> <thread.join()>
+    serial_dev.close() -> <serial_dev.close()>
+    c1.complete(None) -> <c1.complete()>
+    c2.complete(None) -> <c2.complete()>
+  <- Serialhdl_485.disconnect => None
+  => None
+  -- attributes
+  ~ serial_dev: <serial_dev> -> None
+  ~ serialqueue: <serialqueue> -> None
+  ~ background_thread: <thread> -> None
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>]} -> {}
+  ~ send_notifications: {'a': <c1>, 'b': <c2>} -> {}
+== Serialhdl_485.disconnect/nothing_set
+  -> Serialhdl_485.disconnect()
+  <- Serialhdl_485.disconnect => None
+  => None
+  -- attributes
+== Serialhdl_485.disconnect/no_thread
+  -> Serialhdl_485.disconnect()
+    ffi_lib.serial_485_queue_exit(<serialqueue>) -> None
+  <- Serialhdl_485.disconnect => None
+  => None
+  -- attributes
+  ~ serialqueue: <serialqueue> -> None
+== Serialhdl_485._start_session/default_fd_type
+  -> Serialhdl_485._start_session(<serial_dev>)
+    serial_dev.fileno() -> 7
+    ffi_lib.serial_485_queue_alloc(7, b'u') -> <ffi_lib.serial_485_queue_alloc()>
+    ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+    threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+    threading.Thread().start() -> <threading.Thread().start()>
+  <- Serialhdl_485._start_session => True
+  => True
+  -- attributes
+  ~ serial_dev: None -> <serial_dev>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485._start_session/fd_type_4
+  -> Serialhdl_485._start_session(<serial_dev>, b'4')
+    serial_dev.fileno() -> 7
+    ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+    ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+    threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+    threading.Thread().start() -> <threading.Thread().start()>
+  <- Serialhdl_485._start_session => True
+  => True
+  -- attributes
+  ~ serial_dev: None -> <serial_dev>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485._start_session/fileno_raises
+  -> Serialhdl_485._start_session(<serial_dev>)
+    serial_dev.fileno() !! OSError: [Errno 9] Bad fd
+  <- Serialhdl_485._start_session !! OSError: [Errno 9] Bad fd
+  !! OSError: [Errno 9] Bad fd
+  -- attributes
+  ~ serial_dev: None -> <serial_dev>
+== Serialhdl_485.connect_uart/prefixed
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO: Serial_485:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() !! OSError: [Errno 16] Device busy
+    logging.WARNING: '%sUnable to open serial port: %s' % ('Serial_485: ', OSError(16, 'Device busy'))
+    reactor.monotonic() -> 12.0
+    reactor.pause(17.0) -> <reactor.pause()>
+    reactor.monotonic() -> 13.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> None
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/first_try
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> <serial.Serial().open()>
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/rts_false
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400, False)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = False
+    serial.Serial().open() -> <serial.Serial().open()>
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/open_fails_then_ok
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() !! FileNotFoundError: [Errno 2] No such file
+    logging.WARNING: '%sUnable to open serial port: %s' % ('', FileNotFoundError(2, 'No such file'))
+    reactor.monotonic() -> 12.0
+    reactor.pause(17.0) -> <reactor.pause()>
+    reactor.monotonic() -> 13.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> None
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/serial_exception
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() !! ValueError: busy
+    logging.WARNING: '%sUnable to open serial port: %s' % ('', ValueError('busy'))
+    reactor.monotonic() -> 12.0
+    reactor.pause(17.0) -> <reactor.pause()>
+    reactor.monotonic() -> 13.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> None
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/other_exception
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() !! KeyError: 'x'
+  <- Serialhdl_485.connect_uart !! KeyError: 'x'
+  !! KeyError: 'x'
+  -- attributes
+== Serialhdl_485.connect_uart/deadline_exceeded
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() !! FileNotFoundError: [Errno 2] No such file
+    logging.WARNING: '%sUnable to open serial port: %s' % ('', FileNotFoundError(2, 'No such file'))
+    reactor.monotonic() -> 12.0
+    reactor.pause(17.0) -> <reactor.pause()>
+    reactor.monotonic() -> 60.5
+  <- Serialhdl_485.connect_uart !! error: Unable to connect serial_485
+  !! error: Unable to connect serial_485
+  -- attributes
+== Serialhdl_485.connect_uart/deadline_boundary
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 60.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> <serial.Serial().open()>
+    -> Serialhdl_485._start_session(<serial.Serial()>, b'4')
+      serial.Serial().fileno() -> 7
+      ffi_lib.serial_485_queue_alloc(7, b'4') -> <ffi_lib.serial_485_queue_alloc()>
+      ffi_main.gc(<ffi_lib.serial_485_queue_alloc()>, <ffi_lib.serial_485_queue_free>) -> <sq>
+      threading.Thread(target=<bound method Serialhdl_485._bg_thread of <extras.serial_485_wrapper.Serialhdl_485 object>>) -> <threading.Thread()>
+      threading.Thread().start() -> <threading.Thread().start()>
+    <- Serialhdl_485._start_session => True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+  ~ serial_dev: None -> <serial.Serial()>
+  ~ serialqueue: None -> <sq>
+  ~ background_thread: None -> <threading.Thread()>
+== Serialhdl_485.connect_uart/session_false_then_true
+  -> Serialhdl_485.connect_uart('/dev/ttyS5', 230400)
+    logging.INFO:  Starting serial connect
+    reactor.monotonic() -> 10.0
+    reactor.monotonic() -> 11.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> <serial.Serial().open()>
+    _start_session(<serial.Serial()>, b'4') -> False
+    reactor.monotonic() -> 12.0
+    serial.Serial(baudrate=230400, timeout=0, exclusive=True) -> <serial.Serial()>
+    serial.Serial().port = '/dev/ttyS5'
+    serial.Serial().rts = True
+    serial.Serial().open() -> <serial.Serial().open()>
+    _start_session(<serial.Serial()>, b'4') -> True
+  <- Serialhdl_485.connect_uart => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/awaited_frame
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msg': b'x'})
+      logging.WARNING: '%sgot %s' % ('', {'#msg': b'x'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msg': b'x'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/handler_registered
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> -20
+    logging.INFO: '%scurrent nice = %d' % ('', -20)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    hdl({'#msg': b'x'}) -> <hdl()>
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msg': b'x'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/handler_raises
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    hdl({'#msg': b'x'}) !! RuntimeError: boom
+    lock.__exit__(<class 'RuntimeError'>, RuntimeError('boom'), <traceback object>) -> None
+    logging.ERROR: '%sException in serial callback' % ('',) [RuntimeError: boom]
+    reactor.async_complete(<c1>, {'#msg': b'x'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/not_awaited
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/broadcast_a0
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msg': b'x'})
+      logging.WARNING: '%sgot %s' % ('', {'#msg': b'x'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msg': b'x'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#cmd_160': <c1>} -> {}
+== Serialhdl_485._bg_thread/empty_then_stop
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/nice_fails
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) !! PermissionError: [Errno 1] denied
+    logging.INFO: '%snice process failed' % ('',)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/prefixed
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) !! PermissionError: [Errno 1] denied
+    logging.INFO: '%snice process failed' % ('Serial_485: ',)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    hdl({'#msg': b'x'}) !! RuntimeError: boom
+    lock.__exit__(<class 'RuntimeError'>, RuntimeError('boom'), <traceback object>) -> None
+    logging.ERROR: '%sException in serial callback' % ('Serial_485: ',) [RuntimeError: boom]
+    reactor.async_complete(<c1>, {'#msg': b'x'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/two_frames
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 6>) -> {'#msg': b'a'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msg': b'a'})
+      logging.WARNING: '%sgot %s' % ('', {'#msg': b'a'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c2>, {'#msg': b'a'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 6>) -> {'#msg': b'b'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msg': b'b'})
+      logging.WARNING: '%sgot %s' % ('', {'#msg': b'b'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msg': b'b'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>, '#addr_2#cmd_11': <c2>} -> {}
+== Serialhdl_485._bg_thread/key_build_error
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    logging.WARNING: IndexError: index too large for cdata 'uint8_t[512]' (expected 600 < 512)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/short_frame
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+== Serialhdl_485._bg_thread/parse_raises
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) !! ValueError: bad frame
+  <- Serialhdl_485._bg_thread !! ValueError: bad frame
+  !! ValueError: bad frame
+  -- attributes
+== Serialhdl_485._bg_thread/handler_pops_notification
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msg': b'x'}
+    lock.__enter__() -> <lock.__enter__()>
+    hdl({'#msg': b'x'}) -> None
+    lock.__exit__(None, None, None) -> None
+    logging.WARNING: KeyError: '#addr_1#cmd_10'
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/real_msgparser
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 7>) -> {'#msgid': 3, '#msg': b'\xf7\x01\x03\x00\nU\x99', '#name': '#unknown'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msgid': 3, '#msg': b'\xf7\x01\x03\x00\nU\x99', '#name': '#unknown'})
+      logging.WARNING: '%sgot %s' % ('', {'#msgid': 3, '#msg': b'\xf7\x01\x03\x00\nU\x99', '#name': '#unknown'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msgid': 3, '#msg': b'\xf7\x01\x03\x00\nU\x99', '#name': '#unknown'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/real_msgparser_len0
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 6>) -> {'#name': '#addr'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#name': '#addr'})
+      logging.WARNING: '%sgot %s' % ('', {'#name': '#addr'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#name': '#addr'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/real_msgparser_len1
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 6>) !! error: {"code":"key117", "msg": "Extra data at end of message", "values": []}
+  <- Serialhdl_485._bg_thread !! error: {"code":"key117", "msg": "Extra data at end of message", "values": []}
+  !! error: {"code":"key117", "msg": "Extra data at end of message", "values": []}
+  -- attributes
+== Serialhdl_485._bg_thread/real_msgparser_len80
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 131>) -> {'#msgid': 128, '#msg': b'\xf7\x01\x80\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msgid': 128, '#msg': b'\xf7\x01\x80\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'})
+      logging.WARNING: '%sgot %s' % ('', {'#msgid': 128, '#msg': b'\xf7\x01\x80\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msgid': 128, '#msg': b'\xf7\x01\x80\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485._bg_thread/real_msgparser_lenff
+  -> Serialhdl_485._bg_thread()
+    ffi_main.new('struct pull_message *') -> <cdata 'struct pull_message *' owning 516 bytes>
+    os.nice(-20) -> 0
+    logging.INFO: '%scurrent nice = %d' % ('', 0)
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+    msgparser.parse(<cdata 'uint8_t[]' sliced length 258>) -> {'#msgid': 255, '#msg': b'\xf7\x01\xff\x01\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'}
+    lock.__enter__() -> <lock.__enter__()>
+    -> Serialhdl_485.handle_default({'#msgid': 255, '#msg': b'\xf7\x01\xff\x01\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'})
+      logging.WARNING: '%sgot %s' % ('', {'#msgid': 255, '#msg': b'\xf7\x01\xff\x01\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'})
+    <- Serialhdl_485.handle_default => None
+    lock.__exit__(None, None, None) -> None
+    reactor.async_complete(<c1>, {'#msgid': 255, '#msg': b'\xf7\x01\xff\x01\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99', '#name': '#unknown'}) -> <reactor.async_complete()>
+    ffi_lib.serial_485_queue_pull(<serialqueue>, <cdata 'struct pull_message *' owning 516 bytes>) -> None
+  <- Serialhdl_485._bg_thread => None
+  => None
+  -- attributes
+  ~ send_notifications: {'#addr_1#cmd_10': <c1>} -> {}
+== Serialhdl_485.get_response/first_try
+  -> Serialhdl_485.get_response(b'\x01\x03\x00\n', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3 0x0 0xa
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03\x00\n', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03\x00\n', 4) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3 0x0 0xa] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, {'#msg': b'r'}) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => {'#msg': b'r'}
+  => {'#msg': b'r'}
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/retries_exhausted
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    logging.WARNING: do not get response, retries = 4, cmd = b'\x01\x03'
+    logging.INFO: retries = 3, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    logging.WARNING: do not get response, retries = 3, cmd = b'\x01\x03'
+    logging.INFO: retries = 2, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    logging.WARNING: do not get response, retries = 2, cmd = b'\x01\x03'
+    logging.INFO: retries = 1, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    logging.WARNING: do not get response, retries = 1, cmd = b'\x01\x03'
+    logging.INFO: retries = 0, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, None) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => None
+  => None
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+== Serialhdl_485.get_response/second_try
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    logging.WARNING: do not get response, retries = 4, cmd = b'\x01\x03'
+    logging.INFO: retries = 3, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, {'#msg': b'r'}) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => {'#msg': b'r'}
+  => {'#msg': b'r'}
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/no_retries
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10', False)
+    logging.INFO: retries = 0, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, None) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => None
+  => None
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+== Serialhdl_485.get_response/timeout_max
+  -> Serialhdl_485.get_response(b'\x01\x03', 3600, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 0, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.0) -> None
+    <- Serialhdl_485.raw_send_wait_ack => None
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, None) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => None
+  => None
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+== Serialhdl_485.get_response/timeout_over_max
+  -> Serialhdl_485.get_response(b'\x01\x03', 4000, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 0, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.0) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, {'#msg': b'r'}) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => {'#msg': b'r'}
+  => {'#msg': b'r'}
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/empty_cmd
+  -> Serialhdl_485.get_response(b'', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 
+    -> Serialhdl_485.raw_send_wait_ack(b'', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'', 0) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, {'#msg': b'r'}) -> <reactor.async_complete()>
+  <- Serialhdl_485.get_response => {'#msg': b'r'}
+  => {'#msg': b'r'}
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/no_pending
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(<class 'KeyError'>, KeyError('#addr_1#cmd_10'), <traceback object>) -> None
+  <- Serialhdl_485.get_response !! KeyError: '#addr_1#cmd_10'
+  !! KeyError: '#addr_1#cmd_10'
+  -- attributes
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/pending_empty_list
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(<class 'IndexError'>, IndexError('pop from empty list'), <traceback object>) -> None
+  <- Serialhdl_485.get_response !! IndexError: pop from empty list
+  !! IndexError: pop from empty list
+  -- attributes
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serialhdl_485.get_response/async_complete_raises
+  -> Serialhdl_485.get_response(b'\x01\x03', 1.5, '#addr_1', '#cmd_10')
+    logging.INFO: retries = 4, cmd = 0x1 0x3
+    -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03', '#addr_1#cmd_10', 1.5)
+      reactor.completion() -> <reactor.completion()>
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03', 2) -> None
+      reactor.monotonic() -> 100.0
+      reactor.completion().wait(101.5) -> {'#msg': b'r'}
+    <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'r'}
+    logging.INFO: cmd[0x1 0x3] get response or timeout
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    reactor.async_complete(<pn1>, {'#msg': b'r'}) !! RuntimeError: dead
+    logging.WARNING: RuntimeError: dead
+  <- Serialhdl_485.get_response => {'#msg': b'r'}
+  => {'#msg': b'r'}
+  -- attributes
+  ~ pending_notifications: {'#addr_1#cmd_10': [<pn1>, <pn2>]} -> {'#addr_1#cmd_10': [<pn2>]}
+  ~ send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serial_485_Wrapper.__init__/default
+  -> Serial_485_Wrapper.__init__(<config>)
+    config.get_printer() -> <printer>
+    config.get_name() -> 'serial_485 serial485'
+    logging.INFO: serial_485: self.name: serial485
+    printer.add_object('serial_485 serial485', <extras.serial_485_wrapper.Serial_485_Wrapper object>) -> <printer.add_object()>
+    printer.get_reactor() -> <reactor>
+    config.getint('baud', 460800, minval=2400) -> 460800
+    config.get('serial') -> '/dev/ttyS5'
+    Serialhdl_485(<reactor>, 'Serial_485: ') -> <Serialhdl_485()>
+    printer.register_event_handler('klippy:connect', <bound method Serial_485_Wrapper._connect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:disconnect', <bound method Serial_485_Wrapper._disconnect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:shutdown', <bound method Serial_485_Wrapper._shutdown of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:firmware_restart', <bound method Serial_485_Wrapper._firmware_restart of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('SERIAL_SEND_STR', <bound method Serial_485_Wrapper.cmd_485_send_data of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <gcode.register_command()>
+    reactor.register_timer(<bound method Serial_485_Wrapper.send_queue_process of <extras.serial_485_wrapper.Serial_485_Wrapper object>>, NOW) -> <reactor.register_timer()>
+  <- Serial_485_Wrapper.__init__ => None
+  => None
+  -- attributes
+  ~ _serial: <extras.serial_485_wrapper.Serialhdl_485 object> -> <Serialhdl_485()>
+  - _serial.reactor
+  - _serial.warn_prefix
+  - _serial.serial_dev
+  - _serial.msgparser
+  - _serial.ffi_main
+  - _serial.ffi_lib
+  - _serial.serialqueue
+  - _serial.stats_buf
+  - _serial.lock
+  - _serial.background_thread
+  - _serial.handlers
+  - _serial.pending_notifications
+  - _serial.send_notifications
+  - _serial.mutex
+== Serial_485_Wrapper.__init__/baud_and_name
+  -> Serial_485_Wrapper.__init__(<config>)
+    config.get_printer() -> <printer>
+    config.get_name() -> 'serial_485 bus2'
+    logging.INFO: serial_485: self.name: bus2
+    printer.add_object('serial_485 bus2', <extras.serial_485_wrapper.Serial_485_Wrapper object>) -> <printer.add_object()>
+    printer.get_reactor() -> <reactor>
+    config.getint('baud', 460800, minval=2400) -> 230400
+    config.get('serial') -> '/dev/ttyS6'
+    Serialhdl_485(<reactor>, 'Serial_485: ') -> <Serialhdl_485()>
+    printer.register_event_handler('klippy:connect', <bound method Serial_485_Wrapper._connect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:disconnect', <bound method Serial_485_Wrapper._disconnect of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:shutdown', <bound method Serial_485_Wrapper._shutdown of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.register_event_handler('klippy:firmware_restart', <bound method Serial_485_Wrapper._firmware_restart of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <printer.register_event_handler()>
+    printer.lookup_object('gcode') -> <gcode>
+    gcode.register_command('SERIAL_SEND_STR', <bound method Serial_485_Wrapper.cmd_485_send_data of <extras.serial_485_wrapper.Serial_485_Wrapper object>>) -> <gcode.register_command()>
+    reactor.register_timer(<bound method Serial_485_Wrapper.send_queue_process of <extras.serial_485_wrapper.Serial_485_Wrapper object>>, NOW) -> <reactor.register_timer()>
+  <- Serial_485_Wrapper.__init__ => None
+  => None
+  -- attributes
+  ~ name: 'serial485' -> 'bus2'
+  ~ baud: 460800 -> 230400
+  ~ serial_port: '/dev/ttyS5' -> '/dev/ttyS6'
+  ~ _serial: <extras.serial_485_wrapper.Serialhdl_485 object> -> <Serialhdl_485()>
+  - _serial.reactor
+  - _serial.warn_prefix
+  - _serial.serial_dev
+  - _serial.msgparser
+  - _serial.ffi_main
+  - _serial.ffi_lib
+  - _serial.serialqueue
+  - _serial.stats_buf
+  - _serial.lock
+  - _serial.background_thread
+  - _serial.handlers
+  - _serial.pending_notifications
+  - _serial.send_notifications
+  - _serial.mutex
+== Serial_485_Wrapper.__init__/missing_serial
+  -> Serial_485_Wrapper.__init__(<config>)
+    config.get_printer() -> <printer>
+    config.get_name() -> 'serial_485 serial485'
+    logging.INFO: serial_485: self.name: serial485
+    printer.add_object('serial_485 serial485', <extras.serial_485_wrapper.Serial_485_Wrapper object>) -> <printer.add_object()>
+    printer.get_reactor() -> <reactor>
+    config.getint('baud', 460800, minval=2400) -> 460800
+    config.get('serial') !! Error: {"code":"key335", "msg":"Option 'serial' in section 'serial_485 serial485' must be specified", "values":["serial", "serial_485 serial485"]}
+  <- Serial_485_Wrapper.__init__ !! Error: {"code":"key335", "msg":"Option 'serial' in section 'serial_485 serial485' must be specified", "values":["serial", "serial_485 serial485"]}
+  !! Error: {"code":"key335", "msg":"Option 'serial' in section 'serial_485 serial485' must be specified", "values":["serial", "serial_485 serial485"]}
+  -- attributes
+== Serial_485_Wrapper.__init__/baud_below_min
+  -> Serial_485_Wrapper.__init__(<config>)
+    config.get_printer() -> <printer>
+    config.get_name() -> 'serial_485 serial485'
+    logging.INFO: serial_485: self.name: serial485
+    printer.add_object('serial_485 serial485', <extras.serial_485_wrapper.Serial_485_Wrapper object>) -> <printer.add_object()>
+    printer.get_reactor() -> <reactor>
+    config.getint('baud', 460800, minval=2400) !! Error: {"code":"key252", "msg":"Error on 'baud': serial_485 serial485 must have minimum of 2400", "values":["baud","serial_485 serial485","2400"]}
+  <- Serial_485_Wrapper.__init__ !! Error: {"code":"key252", "msg":"Error on 'baud': serial_485 serial485 must have minimum of 2400", "values":["baud","serial_485 serial485","2400"]}
+  !! Error: {"code":"key252", "msg":"Error on 'baud': serial_485 serial485 must have minimum of 2400", "values":["baud","serial_485 serial485","2400"]}
+  -- attributes
+== Serial_485_Wrapper.handle_callback/params
+  -> Serial_485_Wrapper.handle_callback({'#msg': b'\x01'})
+  <- Serial_485_Wrapper.handle_callback => None
+  => None
+  -- attributes
+  ~ last_params: None -> {'#msg': b'\x01'}
+== Serial_485_Wrapper._connect/stubbed_serial
+  -> Serial_485_Wrapper._connect()
+    _serial.connect_uart('/dev/ttyS5', 460800) -> <_serial.connect_uart()>
+  <- Serial_485_Wrapper._connect => None
+  => None
+  -- attributes
+== Serial_485_Wrapper._disconnect/stubbed_serial
+  -> Serial_485_Wrapper._disconnect()
+    _serial.disconnect() -> <_serial.disconnect()>
+  <- Serial_485_Wrapper._disconnect => None
+  => None
+  -- attributes
+== Serial_485_Wrapper._firmware_restart/stubbed_serial
+  -> Serial_485_Wrapper._firmware_restart()
+    -> Serial_485_Wrapper._shutdown()
+      _serial.disconnect() -> <_serial.disconnect()>
+    <- Serial_485_Wrapper._shutdown => None
+  <- Serial_485_Wrapper._firmware_restart => None
+  => None
+  -- attributes
+  ~ send_list: [(b'\x01', 1, 'a', 'c')] -> []
+== Serial_485_Wrapper._shutdown/empty
+  -> Serial_485_Wrapper._shutdown()
+    _serial.disconnect() -> <_serial.disconnect()>
+  <- Serial_485_Wrapper._shutdown => None
+  => None
+  -- attributes
+== Serial_485_Wrapper._shutdown/three_items
+  -> Serial_485_Wrapper._shutdown()
+    _serial.disconnect() -> <_serial.disconnect()>
+  <- Serial_485_Wrapper._shutdown => None
+  => None
+  -- attributes
+  ~ send_list: [('a',), ('b',), ('c',)] -> [('b',)]
+== Serial_485_Wrapper._shutdown/four_items
+  -> Serial_485_Wrapper._shutdown()
+    _serial.disconnect() -> <_serial.disconnect()>
+  <- Serial_485_Wrapper._shutdown => None
+  => None
+  -- attributes
+  ~ send_list: [('a',), ('b',), ('c',), ('d',)] -> [('b',), ('d',)]
+== Serial_485_Wrapper.register_response/forward
+  -> Serial_485_Wrapper.register_response(<cb>, '#addr_1', '#cmd_10')
+    _serial.register_response(<cb>, '#addr_1', '#cmd_10') -> <_serial.register_response()>
+  <- Serial_485_Wrapper.register_response => None
+  => None
+  -- attributes
+== Serial_485_Wrapper.register_response/real
+  -> Serial_485_Wrapper.register_response(<cb>, '#addr_1', '#cmd_10')
+    -> Serialhdl_485.register_response(<cb>, '#addr_1', '#cmd_10')
+    <- Serialhdl_485.register_response => None
+  <- Serial_485_Wrapper.register_response => None
+  => None
+  -- attributes
+  ~ _serial.handlers: {} -> {('#addr_1', '#cmd_10'): <cb>}
+== Serial_485_Wrapper.cmd_485_send_data/str
+  -> Serial_485_Wrapper.cmd_485_send_data(<gcmd>)
+    logging.INFO: gcmd = <gcmd>
+    gcmd.get_command_parameters() -> {'STR': 'AB01'}
+    -> Serialhdl_485.raw_send(b'AB01')
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'AB01', 4) -> None
+    <- Serialhdl_485.raw_send => None
+  <- Serial_485_Wrapper.cmd_485_send_data => None
+  => None
+  -- attributes
+== Serial_485_Wrapper.cmd_485_send_data/missing_str
+  -> Serial_485_Wrapper.cmd_485_send_data(<gcmd>)
+    logging.INFO: gcmd = <gcmd>
+    gcmd.get_command_parameters() -> {'X': '1'}
+  <- Serial_485_Wrapper.cmd_485_send_data !! AttributeError: 'NoneType' object has no attribute 'encode'
+  !! AttributeError: 'NoneType' object has no attribute 'encode'
+  -- attributes
+== Serial_485_Wrapper.cmd_485_send_data/unicode
+  -> Serial_485_Wrapper.cmd_485_send_data(<gcmd>)
+    logging.INFO: gcmd = <gcmd>
+    gcmd.get_command_parameters() -> {'STR': 'é'}
+    -> Serialhdl_485.raw_send(b'\xc3\xa9')
+      ffi_lib.serial_485_queue_send(<serialqueue>, b'\xc3\xa9', 2) -> None
+    <- Serialhdl_485.raw_send => None
+  <- Serial_485_Wrapper.cmd_485_send_data => None
+  => None
+  -- attributes
+== Serial_485_Wrapper.cmd_send_data_with_response/response
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\nU', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'\xf7\x01\x03\x00\nU\x99'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0xf7 0x1 0x3 0x0 0xa 0x55 0x99',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'\xf7\x01\x03\x00\nU\x99'
+  => b'\xf7\x01\x03\x00\nU\x99'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/full_round_trip
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\nU', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'\xf7\x01\x03\x00\nU\x99'}
+      -> Serial_485_Wrapper.send_queue_process(100.0)
+        -> Serialhdl_485.get_response(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)
+          logging.INFO: retries = 4, cmd = 0x1 0x3 0x0 0xa 0x55
+          -> Serialhdl_485.raw_send_wait_ack(b'\x01\x03\x00\nU', '#addr_1#cmd_10', 1.5)
+            reactor.completion() -> <reactor.completion()>
+            ffi_lib.serial_485_queue_send(<serialqueue>, b'\x01\x03\x00\nU', 5) -> None
+            reactor.monotonic() -> 100.0
+            reactor.completion().wait(101.5) -> {'#msg': b'\xf7\x01\x03\x00\nU\x99'}
+          <- Serialhdl_485.raw_send_wait_ack => {'#msg': b'\xf7\x01\x03\x00\nU\x99'}
+          logging.INFO: cmd[0x1 0x3 0x0 0xa 0x55] get response or timeout
+          reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+          reactor.mutex().__exit__(None, None, None) -> None
+          reactor.async_complete(<reactor.completion()>, {'#msg': b'\xf7\x01\x03\x00\nU\x99'}) -> <reactor.async_complete()>
+        <- Serialhdl_485.get_response => {'#msg': b'\xf7\x01\x03\x00\nU\x99'}
+        -> Serial_485_Wrapper.remove_send_data((b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True))
+        <- Serial_485_Wrapper.remove_send_data => None
+        reactor.monotonic() -> 100.0
+      <- Serial_485_Wrapper.send_queue_process => 100.01
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0xf7 0x1 0x3 0x0 0xa 0x55 0x99',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'\xf7\x01\x03\x00\nU\x99'
+  => b'\xf7\x01\x03\x00\nU\x99'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': []}
+  ~ _serial.send_notifications: {} -> {'#addr_1#cmd_10': <reactor.completion()>}
+== Serial_485_Wrapper.cmd_send_data_with_response/no_retries
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\nU', 1.5, False)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', False)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', False)]
+== Serial_485_Wrapper.cmd_send_data_with_response/timeout
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\nU', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> None
+    logging.INFO: cmd_485_send_data_with_response timeout
+  <- Serial_485_Wrapper.cmd_send_data_with_response => None
+  => None
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/pending_exists
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\nU', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {'#addr_1#cmd_10': [<pn0>]} -> {'#addr_1#cmd_10': [<pn0>, <reactor.completion()>]}
+  ~ send_list: [] -> [(b'\x01\x03\x00\nU', 1.5, '#addr_1', '#cmd_10', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/broadcast_fe_a0
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\xfe\x03\x00\xa0U', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\xfe\x03\x00\xa0U', 1.5, '', '#cmd_160', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#cmd_160': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\xfe\x03\x00\xa0U', 1.5, '', '#cmd_160', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/addr_fc_a0
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\xfc\x03\x00\xa0', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\xfc\x03\x00\xa0', 1.5, '', '#cmd_160', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#cmd_160': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\xfc\x03\x00\xa0', 1.5, '', '#cmd_160', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/addr_fb_a0
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\xfb\x03\x00\xa0', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\xfb\x03\x00\xa0', 1.5, '#addr_251', '#cmd_160', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_251#cmd_160': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\xfb\x03\x00\xa0', 1.5, '#addr_251', '#cmd_160', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/addr_ff_a0
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\xff\x03\x00\xa0', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\xff\x03\x00\xa0', 1.5, '#addr_255', '#cmd_160', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_255#cmd_160': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\xff\x03\x00\xa0', 1.5, '#addr_255', '#cmd_160', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/addr_fe_other_cmd
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\xfe\x03\x00\n', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\xfe\x03\x00\n', 1.5, '#addr_254', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_254#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\xfe\x03\x00\n', 1.5, '#addr_254', '#cmd_10', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/list_data
+  -> Serial_485_Wrapper.cmd_send_data_with_response([1, 3, 0, 10], 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data([1, 3, 0, 10], 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#msg': b'r'}
+    logging.INFO: 'cmd_485_send_data_with_response params: %s' % ('0x72',)
+  <- Serial_485_Wrapper.cmd_send_data_with_response => b'r'
+  => b'r'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [([1, 3, 0, 10], 1.5, '#addr_1', '#cmd_10', True)]
+== Serial_485_Wrapper.cmd_send_data_with_response/short_data
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03', 1.5)
+  <- Serial_485_Wrapper.cmd_send_data_with_response !! IndexError: index out of range
+  !! IndexError: index out of range
+  -- attributes
+== Serial_485_Wrapper.cmd_send_data_with_response/no_msg_key
+  -> Serial_485_Wrapper.cmd_send_data_with_response(b'\x01\x03\x00\n', 1.5)
+    reactor.completion() -> <reactor.completion()>
+    reactor.mutex().__enter__() -> <reactor.mutex().__enter__()>
+    reactor.mutex().__exit__(None, None, None) -> None
+    -> Serial_485_Wrapper.add_send_data(b'\x01\x03\x00\n', 1.5, '#addr_1', '#cmd_10', True)
+    <- Serial_485_Wrapper.add_send_data => None
+    reactor.completion().wait() -> {'#name': '#unknown'}
+  <- Serial_485_Wrapper.cmd_send_data_with_response !! KeyError: '#msg'
+  !! KeyError: '#msg'
+  -- attributes
+  ~ _serial.pending_notifications: {} -> {'#addr_1#cmd_10': [<reactor.completion()>]}
+  ~ send_list: [] -> [(b'\x01\x03\x00\n', 1.5, '#addr_1', '#cmd_10', True)]
+== Serial_485_Wrapper.add_send_data/four
+  -> Serial_485_Wrapper.add_send_data(b'\x01', 1.5, '#addr_1', '#cmd_10')
+  <- Serial_485_Wrapper.add_send_data => None
+  => None
+  -- attributes
+  ~ send_list: [] -> [(b'\x01', 1.5, '#addr_1', '#cmd_10')]
+== Serial_485_Wrapper.add_send_data/none
+  -> Serial_485_Wrapper.add_send_data()
+  <- Serial_485_Wrapper.add_send_data => None
+  => None
+  -- attributes
+  ~ send_list: [] -> [()]
+== Serial_485_Wrapper.send_queue_process/empty
+  -> Serial_485_Wrapper.send_queue_process(100.0)
+    reactor.monotonic() -> 100.5
+  <- Serial_485_Wrapper.send_queue_process => 100.51
+  => 100.51
+  -- attributes
+== Serial_485_Wrapper.send_queue_process/one
+  -> Serial_485_Wrapper.send_queue_process(100.0)
+    _serial.get_response(b'\x01', 1.5, '#addr_1', '#cmd_10', True) -> <_serial.get_response()>
+    -> Serial_485_Wrapper.remove_send_data((b'\x01', 1.5, '#addr_1', '#cmd_10', True))
+    <- Serial_485_Wrapper.remove_send_data => None
+    reactor.monotonic() -> 100.5
+  <- Serial_485_Wrapper.send_queue_process => 100.51
+  => 100.51
+  -- attributes
+  ~ send_list: [(b'\x01', 1.5, '#addr_1', '#cmd_10', True)] -> []
+== Serial_485_Wrapper.send_queue_process/two
+  -> Serial_485_Wrapper.send_queue_process(100.0)
+    _serial.get_response(b'\x01', 1.5, 'a', 'c', True) -> <_serial.get_response()>
+    -> Serial_485_Wrapper.remove_send_data((b'\x01', 1.5, 'a', 'c', True))
+    <- Serial_485_Wrapper.remove_send_data => None
+    _serial.get_response(b'\x02', 1.5, 'a', 'c', False) -> <_serial.get_response()>
+    -> Serial_485_Wrapper.remove_send_data((b'\x02', 1.5, 'a', 'c', False))
+    <- Serial_485_Wrapper.remove_send_data => None
+    reactor.monotonic() -> 100.5
+  <- Serial_485_Wrapper.send_queue_process => 100.51
+  => 100.51
+  -- attributes
+  ~ send_list: [(b'\x01', 1.5, 'a', 'c', True), (b'\x02', 1.5, 'a', 'c', False)] -> []
+== Serial_485_Wrapper.send_queue_process/list_args
+  -> Serial_485_Wrapper.send_queue_process(100.0)
+    _serial.get_response(b'\x01', 1.5, 'a', 'c', True) -> <_serial.get_response()>
+    -> Serial_485_Wrapper.remove_send_data([b'\x01', 1.5, 'a', 'c', True])
+    <- Serial_485_Wrapper.remove_send_data => None
+    reactor.monotonic() -> 100.5
+  <- Serial_485_Wrapper.send_queue_process => 100.51
+  => 100.51
+  -- attributes
+  ~ send_list: [[b'\x01', 1.5, 'a', 'c', True]] -> []
+== Serial_485_Wrapper.send_queue_process/get_response_raises
+  -> Serial_485_Wrapper.send_queue_process(100.0)
+    _serial.get_response(b'\x01', 1.5, 'a', 'c', True) !! KeyError: '#addr_1#cmd_10'
+  <- Serial_485_Wrapper.send_queue_process !! KeyError: '#addr_1#cmd_10'
+  !! KeyError: '#addr_1#cmd_10'
+  -- attributes
+== Serial_485_Wrapper.remove_send_data/present
+  -> Serial_485_Wrapper.remove_send_data(('a',))
+  <- Serial_485_Wrapper.remove_send_data => None
+  => None
+  -- attributes
+  ~ send_list: [('a',), ('b',), ('a',)] -> [('b',), ('a',)]
+== Serial_485_Wrapper.remove_send_data/absent
+  -> Serial_485_Wrapper.remove_send_data(('z',))
+  <- Serial_485_Wrapper.remove_send_data => None
+  => None
+  -- attributes
+== Serial_485_Wrapper.is_exist_in_send_list/present
+  -> Serial_485_Wrapper.is_exist_in_send_list(b'\x01\x03\x00\n', 1.5)
+  <- Serial_485_Wrapper.is_exist_in_send_list => True
+  => True
+  -- attributes
+== Serial_485_Wrapper.is_exist_in_send_list/five_tuple_only
+  -> Serial_485_Wrapper.is_exist_in_send_list(b'\x01\x03\x00\n', 1.5)
+  <- Serial_485_Wrapper.is_exist_in_send_list => False
+  => False
+  -- attributes
+== Serial_485_Wrapper.is_exist_in_send_list/absent
+  -> Serial_485_Wrapper.is_exist_in_send_list(b'\x01\x03\x00\n', 1.5)
+  <- Serial_485_Wrapper.is_exist_in_send_list => False
+  => False
+  -- attributes
+== Serial_485_Wrapper.is_exist_in_send_list/broadcast
+  -> Serial_485_Wrapper.is_exist_in_send_list(b'\xfe\x03\x00\xa0', 1.5)
+  <- Serial_485_Wrapper.is_exist_in_send_list => False
+  => False
+  -- attributes

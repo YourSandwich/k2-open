@@ -1,0 +1,42 @@
+import builtins as __builtins__
+import logging as logging
+import threading as threading
+import os as os
+import serial as serial
+import msgproto as msgproto
+import chelper as chelper
+class error(Exception)
+DefaultMessages_485 = {'#addr': 0}
+TIMEOUT_MAX = 3600
+HEAD_POS = 0
+ADDR_POS = 1
+LEN_POS = 2
+STATE_POS = 3
+CMD_POS = 4
+DATA_POS = 5
+class Serialhdl_485(object)
+    def __init__(self, reactor, warn_prefix='')
+    def _bg_thread(self)
+    def _start_session(self, serial_dev, serial_fd_type=b'u')
+    def connect_uart(self, serialport, baud, rts=True)
+    def disconnect(self)
+    def stats(self, eventtime)
+    def raw_send(self, cmd)
+    def raw_send_wait_ack(self, cmd, notifications, timeout)
+    def get_response(self, cmd, timeout, notifications_addr, notifications_cmd, retries_en=True)
+    def register_response(self, callback, notifications_addr, notifications_cmd)
+    def handle_default(self, params)
+class Serial_485_Wrapper(object)
+    def __init__(self, config)
+    def handle_callback(self, params)
+    def _connect(self)
+    def _disconnect(self)
+    def _shutdown(self)
+    def _firmware_restart(self)
+    def register_response(self, cb, notifications_addr, notifications_cmd)
+    def cmd_485_send_data(self, gcmd)
+    def cmd_send_data_with_response(self, data, timeout, retries_en=True)
+    def add_send_data(self, *args)
+    def send_queue_process(self, eventtime)
+    def remove_send_data(self, args)
+    def is_exist_in_send_list(self, data, timeout)
