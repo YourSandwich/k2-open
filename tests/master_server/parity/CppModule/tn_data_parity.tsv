@@ -1,0 +1,63 @@
+# Static parity table of the slot data parser against stock master-server 1.1.8.0. Run: python3 -I
+# tests/master_server/static_parity.py tests/master_server/parity/CppModule/tn_data_parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/tn_data_parser.cpp
+func	0x149dac	0x149e48	TnDataParser::TnDataParser(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x149e48	0x149e94	TnDataParser::~TnDataParser()
+func	0x149e94	0x14a668	TnDataParser::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14a668	0x14ab68	TnDataParser::getSlotData(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14ab68	0x14ae10	TnDataParser::getMappedKey(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+func	0x14ae10	0x14afc0	TnDataParser::keyToTCommand(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14afc0	0x14b170	TnDataParser::dump() const
+func	0x14b170	0x14b1d4	__static_initialization_and_destruction_0(int, int)
+source	programs/master_server/Control/CppModule/materialDatabase.cpp
+func	0x14f868	0x14f8b8	MaterialDatabaseParser::MaterialDatabaseParser(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14f8b8	0x14f8e4	MaterialDatabaseParser::~MaterialDatabaseParser()
+func	0x14f8e4	0x14fca4	MaterialDatabaseParser::load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14fca4	0x14fd7c	MaterialDatabaseParser::getMaterialType(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14fd7c	0x14fe54	MaterialDatabaseParser::getMaterialName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14fe54	0x14fee8	MaterialDatabaseParser::getPressureAdvance(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14fee8	0x14ffac	MaterialDatabaseParser::getPressureAdvanceByType(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x14ffac	0x15008c	MaterialDatabaseParser::dump() const
+func	0x15008c	0x1500f0	__static_initialization_and_destruction_0(int, int)
+source	programs/master_server/Control/CppModule/tnDataBridge.cpp
+func	0x17e60c	0x17e658	destroyMaterial(MaterialDatabaseHandle*)
+func	0x17e658	0x17e728	materialType(MaterialDatabaseHandle*, char const*)
+func	0x17e728	0x17e7f8	materialName(MaterialDatabaseHandle*, char const*)
+func	0x17e7f8	0x17e8a0	pressureAdvance(MaterialDatabaseHandle*, char const*)
+func	0x17e8a0	0x17e948	pressureAdvanceByType(MaterialDatabaseHandle*, char const*)
+func	0x17e948	0x17e978	dumpMaterial(MaterialDatabaseHandle*)
+func	0x17e978	0x17ea9c	new_material
+func	0x17ea9c	0x17eae8	destroyTnData(TnDataHandle*)
+func	0x17eae8	0x17ec7c	slotData(TnDataHandle*, char const*)
+func	0x17ec7c	0x17ed4c	mappedKey(TnDataHandle*, char const*)
+func	0x17ed4c	0x17ee1c	tCommandOfKey(TnDataHandle*, char const*)
+func	0x17ee1c	0x17ee4c	dumpTnData(TnDataHandle*)
+func	0x17ee4c	0x17efc0	new_pa_file
+func	0x17efc0	0x17f00c	destroyGcodeParser(GcodeParserHandle*)
+func	0x17f00c	0x17f0b4	parseGcode(GcodeParserHandle*, char const*, int)
+func	0x17f0b4	0x17f0f4	readMulticolorMethod(GcodeParserHandle*, int*)
+func	0x17f0f4	0x17f128	multicolorMethod(GcodeParserHandle*)
+func	0x17f128	0x17f1c8	GcodeParserCreate
+func	0x17f1c8	0x17f214	destroyPrinterConfig(PrinterConfigHandle*)
+func	0x17f214	0x17f2f4	loadPrinterConfig(PrinterConfigHandle*, char const*)
+func	0x17f2f4	0x17f484	extruderConfig(PrinterConfigHandle*)
+func	0x17f484	0x17f4c4	dumpPrinterConfig(PrinterConfigHandle*)
+func	0x17f4c4	0x17f550	PrinterConfigCreate
+func	0x17f550	0x17f5b4	__static_initialization_and_destruction_0(int, int)
+# Library objects stock reaches by address: each file's <iostream> init object, __dso_handle, std::cerr.
+extern	0x458628	std::__ioinit
+extern	0x45862c	std::__ioinit
+extern	0x458654	std::__ioinit
+extern	0x458658	extruderConfig(PrinterConfigHandle*)::result
+extern	0x13fe14	PrinterConfigLoader::LoadFromFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+extern	0x141130	PrinterConfigLoader::PrintConfig() const
+extern	0x151f0c	GCodeParser::GCodeParser()
+extern	0x151f30	GCodeParser::~GCodeParser()
+extern	0x152714	GCodeParser::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+extern	0x152974	GCodeParser::getMulticolorMethod() const
+extern	0x23f004	__dso_handle
+extern	0x23f9d8	std::cerr
+extern	0x12ab1c	JsonCppUtility::JsonCppUtility()
+extern	0x12ab40	JsonCppUtility::~JsonCppUtility()
+extern	0x12a4f4	JsonCppUtility::readJsonFromFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Json::Value&)

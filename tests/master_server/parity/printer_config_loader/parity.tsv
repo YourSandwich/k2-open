@@ -1,0 +1,12 @@
+# Static parity table of programs/master_server/Control/CppModule/printer_config_loader.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/printer_config_loader/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/printer_config_loader.cpp
+func	0x13fe14	0x141130	PrinterConfigLoader::LoadFromFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x141130	0x141434	PrinterConfigLoader::PrintConfig() const
+func	0x141434	0x141498	__static_initialization_and_destruction_0(int, int)
+extern	0x1fcf00	vtable for std::_Sp_counted_ptr_inplace<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::allocator<std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, (__gnu_cxx::_Lock_policy)2>
+extern	0x1fcf1c	vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+extern	0x23f004	__dso_handle
+extern	0x23f9d8	std::cerr
+extern	0x458624	std::__ioinit
