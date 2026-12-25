@@ -1,0 +1,274 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+system_clock_120m_hxtal	0x080226ec	0xaa	ours	auto mutants on the HXTALSTB wait's bmi and bne survive, equivalent under the RAM model: RCU_CTL is one fixed word with HXTALSTB set (clear hangs both runs in the while(1) after the timeout) and no fill changes a word between reads	-	-	rand@0x40021000+0x30 word@0x40021000=0x02020000 word@0x40021004=0xc rand@0x40007000+0x8 word@0x40007004=0x30000	-
+SystemInit	0x08022796	0x4e	interface:CMSIS	auto mutant on the delay loop's bhi survives, equivalent under the RAM model: the loop counts a stack local up to 20000 and only costs time	-	-	rand@0x40021000+0x30 rand@0xe000ed88+0x4	system_clock_120m_hxtal:-:-
+SystemCoreClockUpdate	0x080227e4	0x86	interface:CMSIS	-	-	-	rand@0x40021000+0x30	-
+adc_deinit	0x080228a4	0x36	ours	const 0x40013c00: the compiler's switch lowering, stock compares differences from its pool word 0xbffedc00 where clang loads each case base; const 0x40012800: the compiler's switch lowering, stock compares differences from its pool word 0xbffedc00 where clang loads each case base	i(0x40012400,0x40012800,0x40013c00,0-15)	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+adc_enable	0x080228da	0x10	ours	-	p	-	-	-
+adc_disable	0x080228ea	0xa	ours	-	p	-	-	-
+adc_calibration_enable	0x080228f4	0x1e	ours	not run: it sets RSTCLB and CLB and waits for the hardware to clear them, so both runs hang under the RAM model; checked by reading 0x080228f4	p	-	-	-
+adc_dma_mode_enable	0x08022912	0xa	ours	-	p	-	-	-
+adc_dma_mode_disable	0x0802291c	0xa	ours	-	p	-	-	-
+adc_tempsensor_vrefint_enable	0x08022926	0xc	ours	-	-	-	rand@0x40012400+0x100	-
+adc_tempsensor_vrefint_disable	0x08022932	0xc	ours	-	-	-	rand@0x40012400+0x100	-
+adc_resolution_config	0x0802293e	0x12	ours	-	pi	-	-	-
+adc_discontinuous_mode_config	0x08022950	0x38	ours	-	pi(0-3)i	-	-	-
+adc_mode_config	0x08022988	0x14	ours	-	i	-	rand@0x40012400+0x100	-
+adc_special_function_config	0x0802299c	0x52	ours	-	pii	-	-	-
+adc_data_alignment_config	0x080229ee	0x14	ours	-	pi	-	-	-
+adc_channel_length_config	0x08022a02	0x36	ours	-	pi(0-3)i	-	-	-
+adc_regular_channel_config	0x08022a38	0x7e	ours	-	pi(0-17)i(0-19)i	-	-	-
+adc_inserted_channel_config	0x08022ab6	0x50	ours	-	pi(0-17)i(0-19)i	-	-	-
+adc_inserted_channel_offset_config	0x08022b06	0x1c	ours	-	pi(0-4)i	-	-	-
+adc_external_trigger_config	0x08022b22	0x36	ours	-	pi(0-3)i	-	-	-
+adc_external_trigger_source_config	0x08022b58	0x20	ours	-	pi(0-3)i	-	-	-
+adc_software_trigger_enable	0x08022b78	0x1a	ours	-	pi(0-3)	-	-	-
+adc_regular_data_read	0x08022b92	0x6	ours	-	p	i	-	-
+adc_inserted_data_read	0x08022b98	0x24	ours	-	pi(0-4)	i	-	-
+adc_sync_mode_convert_value_read	0x08022bbc	0x8	ours	-	-	i	rand@0x40012400+0x100	-
+adc_flag_get	0x08022bc4	0xe	ours	-	pi	i	-	-
+adc_flag_clear	0x08022bd2	0x8	ours	-	pi	-	-	-
+adc_interrupt_flag_get	0x08022bda	0x3e	ours	-	pi	i	-	-
+adc_interrupt_flag_clear	0x08022c18	0x8	ours	-	pi	-	-	-
+adc_interrupt_enable	0x08022c20	0x26	ours	-	pi	-	-	-
+adc_interrupt_disable	0x08022c46	0x26	ours	-	pi	-	-	-
+adc_watchdog_single_channel_enable	0x08022c6c	0x18	ours	-	pi(0-19)	-	-	-
+adc_watchdog_group_channel_enable	0x08022c94	0x2e	ours	-	pi(0-3)	-	-	-
+adc_watchdog_disable	0x08022cc2	0xc	ours	-	p	-	-	-
+adc_watchdog_threshold_config	0x08022cce	0xe	ours	-	pii	-	-	-
+adc_oversample_mode_config	0x08022cdc	0x2e	ours	-	piii	-	-	-
+adc_oversample_mode_enable	0x08022d0a	0xc	ours	-	p	-	-	-
+adc_oversample_mode_disable	0x08022d16	0xc	ours	-	p	-	-	-
+rcu_flag_get	0x08022d28	0x1c	ours	-	i(0-0x30ff)	i	rand@0x40021000+0xc4	-
+rcu_osci_stab_wait	0x08022d44	0xce	ours	-	i(0,16,24,0x800,0x900,0x3010,0-15)	i	rand@0x40021000+0xc4	rcu_flag_get:i:i=0,0,1,1
+rcu_deinit	0x08022e12	0x3a	ours	-	-	-	rand@0x40021000+0xc4	rcu_osci_stab_wait:i:i
+rcu_periph_clock_enable	0x08022e4c	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_periph_clock_disable	0x08022e62	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_periph_clock_sleep_enable	0x08022e78	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_periph_clock_sleep_disable	0x08022e8e	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_periph_reset_enable	0x08022ea4	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_periph_reset_disable	0x08022eba	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_bkp_reset_enable	0x08022ed0	0xc	ours	-	-	-	rand@0x40021000+0xc4	-
+rcu_bkp_reset_disable	0x08022edc	0xc	ours	-	-	-	rand@0x40021000+0xc4	-
+rcu_system_clock_source_config	0x08022ee8	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_system_clock_source_get	0x08022ef6	0xa	ours	-	-	i	rand@0x40021000+0xc4	-
+rcu_ahb_clock_config	0x08022f00	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_apb1_clock_config	0x08022f0e	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_apb2_clock_config	0x08022f1c	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_ckout0_config	0x08022f2a	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_pll_config	0x08022f38	0x12	ours	-	ii	-	rand@0x40021000+0xc4	-
+rcu_pllpresel_config	0x08022f4a	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_predv0_config	0x08022f58	0x14	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_adc_clock_config	0x08022f6c	0x4a	ours	const 0x6ffec000: clang folds (adc_psc & ~BIT(2)) << 14 into one and with this shifted mask, stock clears bit 2 first with bic.w r0, r0, #4 at 0x08022f96; const 0x7ffcc000: clang folds (adc_psc & ~(BIT(2) | BIT(3))) << 14 into one and with this shifted mask, stock clears bits 2-3 first with bic.w r0, r0, #12 at 0x08022fa4	i	-	rand@0x40021000+0xc4	-
+rcu_usb_clock_config	0x08022fb6	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_rtc_clock_config	0x08022fc4	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_ck48m_clock_config	0x08022fd2	0x10	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_all_reset_flag_clear	0x08022fe2	0xc	ours	-	-	-	rand@0x40021000+0xc4	-
+rcu_interrupt_flag_get	0x08022fee	0x1c	ours	-	i(0-0x30ff)	i	rand@0x40021000+0xc4	-
+rcu_interrupt_flag_clear	0x0802300a	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_interrupt_enable	0x08023020	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_interrupt_disable	0x08023036	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_lxtal_drive_capability_config	0x0802304c	0xe	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_osci_on	0x0802305a	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_osci_off	0x08023070	0x16	ours	-	i(0-0x30ff)	-	rand@0x40021000+0xc4	-
+rcu_osci_bypass_mode_enable	0x08023086	0x36	ours	-	i(0,16,24,0x800,0x900,0x3010)	-	rand@0x40021000+0xc4	-
+rcu_osci_bypass_mode_disable	0x080230bc	0x36	ours	-	i(0,16,24,0x800,0x900,0x3010)	-	rand@0x40021000+0xc4	-
+rcu_hxtal_clock_monitor_enable	0x080230f2	0xc	ours	-	-	-	rand@0x40021000+0xc4	-
+rcu_hxtal_clock_monitor_disable	0x080230fe	0xc	ours	-	-	-	rand@0x40021000+0xc4	-
+rcu_irc8m_adjust_value_set	0x08023124	0x14	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_deepsleep_voltage_set	0x08023138	0xa	ours	-	i	-	rand@0x40021000+0xc4	-
+rcu_clock_freq_get	0x08023142	0xde	ours	-	i	i	rand@0x40021000+0xc4	-
+usart_deinit	0x08023240	0x50	ours	const 0x40013800: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base; const 0x40004800: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base; const 0x40005000: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base	i(0x40013800,0x40004400,0x40004800,0x40004c00,0x40005000,0-15)	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+usart_baudrate_set	0x08023290	0x4e	ours	const 0x40004800: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base; const 0x40013800: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base; const 0x40005000: the compiler's switch lowering, stock compares differences from its pool words 0x40004c00 and 0xbfffbc00 where clang loads each case base	i(0x40013800,0x40004400,0x40004800,0x40004c00,0x40005000,0x40004000)i	-	-	rcu_clock_freq_get:i:i
+usart_parity_config	0x080232de	0x10	ours	-	pi	-	-	-
+usart_word_length_set	0x080232ee	0x10	ours	-	pi	-	-	-
+usart_stop_bit_set	0x080232fe	0x10	ours	-	pi	-	-	-
+usart_enable	0x0802330e	0xa	ours	-	p	-	-	-
+usart_disable	0x08023318	0xa	ours	-	p	-	-	-
+usart_transmit_config	0x08023322	0xc	ours	-	pi	-	-	-
+usart_receive_config	0x0802332e	0xc	ours	-	pi	-	-	-
+usart_data_first_config	0x0802333a	0x12	ours	-	pi	-	-	-
+usart_invert_config	0x0802334c	0x4c	ours	-	pi	-	-	-
+usart_receiver_timeout_enable	0x08023398	0xc	ours	-	p	-	-	-
+usart_receiver_timeout_disable	0x080233a4	0xc	ours	-	p	-	-	-
+usart_receiver_timeout_threshold_config	0x080233b0	0x12	ours	-	pi	-	-	-
+usart_data_transmit	0x080233c2	0x8	ours	-	pi	-	-	-
+usart_data_receive	0x080233ca	0x8	ours	-	p	i	-	-
+usart_address_config	0x080233d2	0x14	ours	-	pi	-	-	-
+usart_mute_mode_enable	0x080233e6	0xa	ours	-	p	-	-	-
+usart_mute_mode_disable	0x080233f0	0xa	ours	-	p	-	-	-
+usart_mute_mode_wakeup_config	0x080233fa	0x10	ours	-	pi	-	-	-
+usart_lin_mode_enable	0x0802340a	0xa	ours	-	p	-	-	-
+usart_lin_mode_disable	0x08023414	0xa	ours	-	p	-	-	-
+usart_lin_break_detection_length_config	0x0802341e	0x14	ours	-	pi	-	-	-
+usart_send_break	0x08023432	0xa	ours	-	p	-	-	-
+usart_halfduplex_enable	0x0802343c	0xa	ours	-	p	-	-	-
+usart_halfduplex_disable	0x08023446	0xa	ours	-	p	-	-	-
+usart_synchronous_clock_enable	0x08023450	0xa	ours	-	p	-	-	-
+usart_synchronous_clock_disable	0x0802345a	0xa	ours	-	p	-	-	-
+usart_synchronous_clock_config	0x08023464	0x1e	ours	-	piii	-	-	-
+usart_guard_time_config	0x08023482	0x18	ours	-	pi	-	-	-
+usart_smartcard_mode_enable	0x0802349a	0xa	ours	-	p	-	-	-
+usart_smartcard_mode_disable	0x080234a4	0xa	ours	-	p	-	-	-
+usart_smartcard_mode_nack_enable	0x080234ae	0xa	ours	-	p	-	-	-
+usart_smartcard_mode_nack_disable	0x080234b8	0xa	ours	-	p	-	-	-
+usart_smartcard_autoretry_config	0x080234c2	0x18	ours	-	pi	-	-	-
+usart_block_length_config	0x080234da	0x14	ours	-	pi	-	-	-
+usart_irda_mode_enable	0x080234ee	0xa	ours	-	p	-	-	-
+usart_irda_mode_disable	0x080234f8	0xa	ours	-	p	-	-	-
+usart_prescaler_config	0x08023502	0x10	ours	-	pi	-	-	-
+usart_irda_lowpower_config	0x08023512	0x14	ours	-	pi	-	-	-
+usart_hardware_flow_rts_config	0x08023526	0xc	ours	-	pi	-	-	-
+usart_hardware_flow_cts_config	0x08023532	0xc	ours	-	pi	-	-	-
+usart_dma_receive_config	0x0802353e	0xc	ours	-	pi	-	-	-
+usart_dma_transmit_config	0x0802354a	0xc	ours	-	pi	-	-	-
+usart_flag_get	0x08023556	0x16	ours	-	pi(0-0x3f1f)	i	-	-
+usart_flag_clear	0x0802356c	0x14	ours	-	pi(0-0x3f1f)	-	-	-
+usart_interrupt_enable	0x08023580	0x14	ours	-	pi(0-0x3f1f)	-	-	-
+usart_interrupt_disable	0x08023594	0x14	ours	-	pi(0-0x3f1f)	-	-	-
+usart_interrupt_flag_get	0x080235a8	0x2e	ours	-	pi(0-0x3f3fffff)	i	-	-
+usart_interrupt_flag_clear	0x080235d6	0x14	ours	-	pi(0-0x3f3fffff)	-	-	-
+exti_deinit	0x080235f4	0x18	ours	-	-	-	rand@0x40010400+0x18	-
+exti_init	0x0802360c	0x62	ours	-	iii	-	rand@0x40010400+0x18	-
+exti_interrupt_enable	0x0802366e	0xa	ours	-	i	-	rand@0x40010400+0x18	-
+exti_event_enable	0x08023678	0xc	ours	-	i	-	rand@0x40010400+0x18	-
+exti_interrupt_disable	0x08023684	0xa	ours	-	i	-	rand@0x40010400+0x18	-
+exti_event_disable	0x0802368e	0xc	ours	-	i	-	rand@0x40010400+0x18	-
+exti_flag_get	0x0802369a	0x12	ours	-	i	i	rand@0x40010400+0x18	-
+exti_flag_clear	0x080236ac	0x8	ours	-	i	-	rand@0x40010400+0x18	-
+exti_interrupt_flag_get	0x080236b4	0x1c	ours	-	i	i	rand@0x40010400+0x18	-
+exti_interrupt_flag_clear	0x080236d0	0x8	ours	-	i	-	rand@0x40010400+0x18	-
+exti_software_interrupt_enable	0x080236d8	0xc	ours	-	i	-	rand@0x40010400+0x18	-
+exti_software_interrupt_disable	0x080236e4	0xc	ours	-	i	-	rand@0x40010400+0x18	-
+gpio_deinit	0x080236f4	0x66	ours	const 0xffefffbe: not an address, clang maps the switch to the base rotated by 10 plus 0xffefffbe and the RCU value from 0xfff002c0 where stock does a binary search; const 0xfff002c0: not an address, clang maps the switch to the base rotated by 10 plus 0xffefffbe and the RCU value from 0xfff002c0 where stock does a binary search	i(0x40010800,0x40010c00,0x40011000,0x40011400,0x40011800,0x40011c00,0x40012000,0-15)	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+gpio_afio_deinit	0x0802375a	0x16	ours	-	-	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+gpio_init	0x08023770	0xa6	ours	-	piii	-	-	-
+gpio_bit_set	0x08023816	0x4	ours	-	pi	-	-	-
+gpio_bit_reset	0x0802381a	0x4	ours	-	pi	-	-	-
+gpio_bit_write	0x0802381e	0xa	ours	-	pii	-	-	-
+gpio_port_write	0x08023828	0x4	ours	-	pi	-	-	-
+gpio_input_bit_get	0x0802382c	0xa	ours	-	pi	i	-	-
+gpio_input_port_get	0x08023836	0x6	ours	-	p	i	-	-
+gpio_output_bit_get	0x0802383c	0xa	ours	-	pi	i	-	-
+gpio_output_port_get	0x08023846	0x6	ours	-	p	i	-	-
+gpio_pin_remap_config	0x0802384c	0x52	ours	-	ii	-	rand@0x40010000+0x24	-
+gpio_exti_source_select	0x0802389e	0x52	ours	-	ii	-	rand@0x40010000+0x24	-
+gpio_event_output_config	0x080238f0	0x12	ours	-	ii	-	rand@0x40010000+0x24	-
+gpio_event_output_enable	0x08023902	0xc	ours	-	-	-	rand@0x40010000+0x24	-
+gpio_event_output_disable	0x0802390e	0xc	ours	-	-	-	rand@0x40010000+0x24	-
+gpio_pin_lock	0x0802391a	0x10	ours	-	pi	-	-	-
+gpio_compensation_config	0x0802392a	0xe	ours	-	i	-	rand@0x40010000+0x24	-
+gpio_compensation_flag_get	0x08023938	0x10	ours	-	-	i	rand@0x40010000+0x24	-
+nvic_priority_group_set	0x08023954	0xa	ours	-	i	-	rand@0xe000e000+0x1000	-
+nvic_irq_enable	0x0802395e	0x90	ours	-	i(0-95)i(0-15)i(0-15)	-	rand@0xe000e000+0x1000	nvic_priority_group_set:i:-
+nvic_irq_disable	0x080239ee	0x16	ours	-	i(0-95)	-	rand@0xe000e000+0x1000	-
+nvic_vector_table_set	0x08023a04	0xe	ours	-	ii	-	rand@0xe000e000+0x1000	-
+system_lowpower_set	0x08023a12	0xc	ours	-	i	-	rand@0xe000e000+0x1000	-
+system_lowpower_reset	0x08023a1e	0xc	ours	-	i	-	rand@0xe000e000+0x1000	-
+systick_clksource_set	0x08023a2a	0x18	ours	-	i(0-4)	-	rand@0xe000e000+0x1000	-
+timer_deinit	0x08023a50	0x6e	ours	const 0x40013400: the compiler's switch lowering, stock compares differences from its pool words 0x40001000 and 0xbffffc00 where clang loads each case base; const 0x40000800: the compiler's switch lowering, stock compares differences from its pool words 0x40001000 and 0xbffffc00 where clang loads each case base; const 0x40000c00: the compiler's switch lowering, stock compares differences from its pool words 0x40001000 and 0xbffffc00 where clang loads each case base; const 0x40001400: the compiler's switch lowering, stock compares differences from its pool words 0x40001000 and 0xbffffc00 where clang loads each case base; const 0x40012c00: the compiler's switch lowering, stock compares differences from its pool words 0x40001000 and 0xbffffc00 where clang loads each case base	i(0x40012c00,0x40000000,0x40000400,0x40000800,0x40000c00,0x40001000,0x40001400,0x40013400)	-	-	rcu_periph_reset_enable:i:- rcu_periph_reset_disable:i:-
+timer_struct_para_init	0x08023abe	0x14	ours	-	p	-	-	-
+timer_init	0x08023ad2	0x7a	ours	-	i(0x40012c00,0x40000000,0x40000400,0x40001000,0x40001400,0x40013400,0x40002000)p	-	rand@0x40012c00+0x18 rand@0x40000000+0x18 rand@0x40000400+0x18 rand@0x40001000+0x18 rand@0x40001400+0x18 rand@0x40013400+0x18 rand@0x40002000+0x18	-
+timer_enable	0x08023b4c	0xa	ours	-	p	-	-	-
+timer_disable	0x08023b56	0xa	ours	-	p	-	-	-
+timer_auto_reload_shadow_enable	0x08023b60	0xa	ours	-	p	-	-	-
+timer_auto_reload_shadow_disable	0x08023b6a	0xa	ours	-	p	-	-	-
+timer_update_event_enable	0x08023b74	0xa	ours	-	p	-	-	-
+timer_update_event_disable	0x08023b7e	0xa	ours	-	p	-	-	-
+timer_counter_alignment	0x08023b88	0x10	ours	-	pi	-	-	-
+timer_counter_up_direction	0x08023b98	0xa	ours	-	p	-	-	-
+timer_counter_down_direction	0x08023ba2	0xa	ours	-	p	-	-	-
+timer_prescaler_config	0x08023bac	0x10	ours	-	pii	-	-	-
+timer_repetition_value_config	0x08023bbc	0x4	ours	-	pi	-	-	-
+timer_autoreload_value_config	0x08023bc0	0x4	ours	-	pi	-	-	-
+timer_counter_value_config	0x08023bc4	0x4	ours	-	pi	-	-	-
+timer_counter_read	0x08023bc8	0x4	ours	-	p	i	-	-
+timer_prescaler_read	0x08023bcc	0x6	ours	-	p	i	-	-
+timer_single_pulse_mode_config	0x08023bd2	0x18	ours	-	pi	-	-	-
+timer_update_source_config	0x08023bea	0x18	ours	-	pi	-	-	-
+timer_interrupt_enable	0x08023c02	0x8	ours	-	pi	-	-	-
+timer_interrupt_disable	0x08023c0a	0x8	ours	-	pi	-	-	-
+timer_interrupt_flag_get	0x08023c12	0x14	ours	-	pi	i	-	-
+timer_interrupt_flag_clear	0x08023c26	0x6	ours	-	pi	-	-	-
+timer_flag_get	0x08023c2c	0xa	ours	-	pi	i	-	-
+timer_flag_clear	0x08023c36	0x6	ours	-	pi	-	-	-
+timer_dma_enable	0x08023c3c	0x8	ours	-	pi	-	-	-
+timer_dma_disable	0x08023c44	0x8	ours	-	pi	-	-	-
+timer_channel_dma_request_source_select	0x08023c4c	0x18	ours	-	pi	-	-	-
+timer_dma_transfer_config	0x08023c64	0x16	ours	-	pii	-	-	-
+timer_event_software_generate	0x08023c7a	0x8	ours	-	pi	-	-	-
+timer_break_struct_para_init	0x08023c82	0x12	ours	-	p	-	-	-
+timer_break_config	0x08023c94	0x20	ours	-	pp	-	-	-
+timer_break_enable	0x08023cb4	0xa	ours	-	p	-	-	-
+timer_break_disable	0x08023cbe	0xa	ours	-	p	-	-	-
+timer_automatic_output_enable	0x08023cc8	0xa	ours	-	p	-	-	-
+timer_automatic_output_disable	0x08023cd2	0xa	ours	-	p	-	-	-
+timer_primary_output_config	0x08023cdc	0x14	ours	-	pi	-	-	-
+timer_channel_control_shadow_config	0x08023cf0	0x14	ours	-	pi	-	-	-
+timer_channel_control_shadow_update_config	0x08023d04	0x18	ours	-	pi	-	-	-
+timer_channel_output_struct_para_init	0x08023d1c	0x10	ours	-	p	-	-	-
+timer_channel_output_config	0x08023d2c	0x1e8	ours	-	i(0x40012c00,0x40013400,0x40000400)i(0-4)p	-	rand@0x40012c00+0x24 rand@0x40013400+0x24 rand@0x40000400+0x24	-
+timer_channel_output_mode_config	0x08023f14	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_pulse_value_config	0x08023f62	0x1e	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_shadow_config	0x08023f80	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_fast_config	0x08023fce	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_clear_config	0x0802401c	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_polarity_config	0x0802406a	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_complementary_output_polarity_config	0x080240b8	0x3a	ours	-	pi(0-4)i	-	-	-
+timer_channel_output_state_config	0x080240f2	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_channel_complementary_output_state_config	0x08024140	0x3a	ours	-	pi(0-4)i	-	-	-
+timer_channel_input_struct_para_init	0x0802417a	0xe	ours	-	p	-	-	-
+timer_channel_input_capture_prescaler_config	0x08024188	0x4e	ours	-	pi(0-4)i	-	-	-
+timer_input_capture_config	0x080241d6	0x12a	ours	-	pi(0-4)p	-	-	timer_channel_input_capture_prescaler_config:iii:-
+timer_channel_capture_value_register_read	0x08024300	0x22	ours	-	pi(0-4)	i	-	-
+timer_input_pwm_capture_config	0x08024322	0x14c	ours	-	pi(0-4)p	-	-	timer_channel_input_capture_prescaler_config:iii:-
+timer_hall_mode_config	0x0802446e	0x18	ours	-	pi	-	-	-
+timer_input_trigger_source_select	0x08024486	0x10	ours	-	pi	-	-	-
+timer_master_output_trigger_source_select	0x08024496	0x10	ours	-	pi	-	-	-
+timer_slave_mode_select	0x080244a6	0x10	ours	-	pi	-	-	-
+timer_master_slave_mode_config	0x080244b6	0x18	ours	-	pi	-	-	-
+timer_external_trigger_config	0x080244ce	0x1c	ours	-	piii	-	-	-
+timer_quadrature_decoder_mode_config	0x080244ea	0x40	ours	-	piii	-	-	-
+timer_internal_clock_config	0x0802452a	0xa	ours	-	p	-	-	-
+timer_internal_trigger_as_external_clock_config	0x08024534	0x1a	ours	-	pi	-	-	timer_input_trigger_source_select:ii:-
+timer_external_trigger_as_external_clock_config	0x0802454e	0x9c	ours	-	piii	-	-	timer_input_trigger_source_select:ii:-
+timer_external_clock_mode0_config	0x080245ea	0x1a	ours	-	piii	-	-	timer_external_trigger_config:iiii:-
+timer_external_clock_mode1_config	0x08024604	0x12	ours	-	piii	-	-	timer_external_trigger_config:iiii:-
+timer_external_clock_mode1_disable	0x08024616	0xa	ours	-	p	-	-	-
+timer_write_chxval_register_config	0x08024620	0x1e	ours	-	pi	-	-	-
+timer_output_value_selection_config	0x0802463e	0x1e	ours	-	pi	-	-	-
+fmc_wscnt_set	0x0802465c	0xe	ours	-	i	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_unlock	0x0802466a	0x26	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank0_unlock	0x08024690	0x12	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank1_unlock	0x080246a2	0x12	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_lock	0x080246b4	0x1e	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank0_lock	0x080246d2	0xc	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank1_lock	0x080246de	0xc	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank0_state_get	0x080246ea	0x22	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank0_ready_wait	0x0802470c	0x16	ours	-	i	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_state_get:-:i=1,1,0
+fmc_bank1_state_get	0x08024722	0x22	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_bank1_ready_wait	0x08024744	0x16	ours	-	i	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank1_state_get:-:i=1,1,0
+fmc_page_erase	0x0802475a	0x78	ours	-	i(0x08000000-0x080fffff)	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 fmc_bank1_ready_wait:i:i=0,0,0,0,4
+fmc_mass_erase	0x080247d2	0x8c	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 fmc_bank1_ready_wait:i:i=0,0,0,0,4
+fmc_bank0_erase	0x0802485e	0x30	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4
+fmc_bank1_erase	0x0802488e	0x30	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank1_ready_wait:i:i=0,0,0,0,4
+fmc_word_program	0x080248be	0x62	ours	-	pi	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 fmc_bank1_ready_wait:i:i=0,0,0,0,4
+fmc_halfword_program	0x08024920	0x62	ours	-	pi	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 fmc_bank1_ready_wait:i:i=0,0,0,0,4
+fmc_word_reprogram	0x08024982	0x7a	ours	-	pi	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 fmc_bank1_ready_wait:i:i=0,0,0,0,4
+ob_unlock	0x080249fc	0x12	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+ob_lock	0x08024a0e	0xc	ours	-	-	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+ob_spc_get	0x08024a1a	0xe	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+ob_erase	0x08024a28	0x7c	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4 ob_spc_get:-:i
+ob_write_protection_enable	0x08024aa4	0x7e	ours	-	i	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4
+ob_security_protection_config	0x08024b22	0x5e	ours	-	i	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4
+ob_user_write	0x08024b80	0x4c	ours	-	iiii	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4
+ob_data_program	0x08024bcc	0x32	ours	-	pi	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	fmc_bank0_ready_wait:i:i=0,0,0,0,4
+ob_user_get	0x08024bfe	0xa	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+ob_data_get	0x08024c08	0xa	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+ob_write_protection_get	0x08024c12	0x6	ours	-	-	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_interrupt_enable	0x08024c18	0x16	ours	-	i(0x400-0x41f,0x1400-0x141f)	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_interrupt_disable	0x08024c2e	0x16	ours	-	i(0x400-0x41f,0x1400-0x141f)	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_flag_get	0x08024c44	0x1c	ours	-	i(0x300-0x31f,0x1300-0x131f)	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_flag_clear	0x08024c60	0x16	ours	-	i(0x300-0x31f,0x1300-0x131f)	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_interrupt_flag_get	0x08024c76	0x3e	ours	-	i(0xc000-0xcfff,0x4c000-0x4cfff)	i	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+fmc_interrupt_flag_clear	0x08024cb4	0x16	ours	-	i(0xc000-0xcfff,0x4c000-0x4cfff)	-	rand@0x40022000+0x100 rand@0x1ffff7e0+0x4	-
+SystemCoreClock	0x20000b88	0x4	interface:CMSIS	-	data	-	-	-
