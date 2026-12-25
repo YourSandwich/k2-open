@@ -1,0 +1,61 @@
+# programs/master_server/SystemCmd/SystemCmd.c against stock audio-server 1.1.8.0, 0x16100-0x18660.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/audio-server/SystemCmd/parity.tsv
+stock	usr/bin/audio-server	7757e55c0794042eab17a98f4dba1405e7e2d06192fc41a8b6c973cec4c1d0c4
+source	programs/master_server/SystemCmd/SystemCmd.c
+func	0x16100	0x161d4	SystemCmdAesEncrypt
+func	0x161d4	0x162a8	SystemCmdAesDecrypt
+func	0x162a8	0x162e0	CompareFileTime
+func	0x162e0	0x162f4	SystemCmdJpegErrorExit
+func	0x162f4	0x16500	LoadJPG
+func	0x16500	0x1680c	PutPNG
+func	0x1680c	0x16b64	CountProtobufMessageFieldsRecursive
+func	0x16b64	0x16d04	SystemCmdGetOutputTimeout.part.1
+func	0x16d04	0x16d30	SystemCmdGetClock
+func	0x16d30	0x16dcc	SystemCmdEncryptEncode
+func	0x16dcc	0x16e58	SystemCmdDecodeDecrypt
+func	0x16e58	0x16ea0	SystemCmdWriteEncryptedFile
+func	0x16ea0	0x16f38	SystemCmdReadEncryptedFile
+func	0x16f38	0x1705c	SystemCmdRegexMatch
+func	0x1705c	0x170d8	SystemCmdCopyMatch
+func	0x170d8	0x1713c	SystemCmdEndsWith
+func	0x1713c	0x17208	SystemCmdLogMatches
+func	0x17208	0x17370	SystemCmdGetLastFileNumber
+func	0x17370	0x173a4	SystemCmdReverseText
+func	0x173a4	0x173f4	SystemCmdGetOutputTimeout
+func	0x173f4	0x173fc	SystemCmdGetOutput
+func	0x173fc	0x174a0	SystemCmdGetFileMd5
+func	0x174a0	0x17750	SystemCmdGetNetInfo
+func	0x17750	0x17780	SystemCmdJsonGet
+func	0x17780	0x17894	SystemCmdJsonRead
+func	0x17894	0x178cc	SystemCmdFormatTime
+func	0x178cc	0x17a6c	SystemCmdShmOpen
+func	0x17a6c	0x17b0c	SystemCmdShmClose
+func	0x17b0c	0x17b9c	SystemCmdShmWrite
+func	0x17b9c	0x17c10	SystemCmdShmRead
+func	0x17c10	0x17c68	SystemCmdShmRelease
+func	0x17c68	0x17f84	SystemCmdWriteDeviceInfo
+func	0x17f84	0x18020	SystemCmdRemoveLogArchives
+func	0x18020	0x180f0	SystemCmdJpgToPng
+func	0x180f0	0x1822c	SystemCmdVersionToNumber
+func	0x1822c	0x18260	SystemCmdVersionNewer
+func	0x18260	0x182d8	SystemCmdFileContains
+func	0x182d8	0x18400	SystemCmdKeepNewestJpg
+func	0x18400	0x18514	ActiveRestartAppServer
+func	0x18514	0x1858c	ActiveRestartDisplayServer
+func	0x1858c	0x18604	ActiveRestartMasterServer
+func	0x18604	0x1863c	SystemCmdCountText
+func	0x1863c	0x18660	CountProtobufMessageFields
+extern	0x1c660	Base64_decode
+extern	0x1c75c	Base64_encode
+extern	0x14ed8	FileManagerWriteFile
+extern	0x14fa8	FileManagerReadFile
+extern	0x15098	FileManagerGetFileSize
+extern	0x15154	FileManagerGetSystemConfigPath
+extern	0x15160	FileManagerGetSystemVersionPath
+extern	0x15184	FileManagerGetTbInfoPath
+extern	0x1519c	FileManagerGetUserInfoPath
+extern	0x15220	FileManagerGetLogPath
+extern	0x15394	FileManagerGetTmpMonitorExecuteRunPath
+extern	0x155e0	FileManagerGetMachineProductionInfoPath
+extern	0x1c934	stat
+extern	0x1c944	fstat

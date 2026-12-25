@@ -1,0 +1,31 @@
+# programs/services/audio-server/Message/ServerMessage.c against stock audio-server 1.1.8.0, 0x128c0-0x13178.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/audio-server/ServerMessage/parity.tsv
+stock	usr/bin/audio-server	7757e55c0794042eab17a98f4dba1405e7e2d06192fc41a8b6c973cec4c1d0c4
+source	programs/services/audio-server/Message/ServerMessage.c
+func	0x128c0	0x129c4	PlayNext
+func	0x129c4	0x129f4	PlayThread
+func	0x129f4	0x12a50	EmptyQueue
+func	0x12a50	0x12aec	ServerMessageInit
+func	0x12aec	0x12b70	ServerMessageSend
+func	0x12b70	0x12bf4	SendToManager
+func	0x12bf4	0x1309c	HandleMessage
+func	0x1309c	0x13170	MessageThread
+func	0x13170	0x13178	ServerMessageRelease
+extern	0x12870	manager_test__unpack
+extern	0x12888	manager_test__free_unpacked
+extern	0x15820	FileManagerGetAplayCmd
+extern	0x15b74	qlist_setsize
+extern	0x15b9c	qlist_release
+extern	0x15ba8	qlist
+extern	0x15e58	qlist_addlast
+extern	0x160f4	qlist_popfirst
+extern	0x18e54	server_test__pack
+extern	0x18ecc	server_test__unpack
+extern	0x18ee4	server_test__free_unpacked
+extern	0x191c8	voice_commands__unpack
+extern	0x191e0	voice_commands__free_unpacked
+extern	0x203f0	server_test__descriptor
+extern	0x3c008	queueIn
+extern	0x3c00c	queueOut
+extern	0x3c014	voices
+extern	0x3c018	messageThread

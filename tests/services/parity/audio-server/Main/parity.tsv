@@ -1,0 +1,11 @@
+# programs/services/audio-server/UserMain/Main.c against stock audio-server 1.1.8.0, 0x12570-0x126c0 and 0x13178-0x1321c.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/audio-server/Main/parity.tsv
+stock	usr/bin/audio-server	7757e55c0794042eab17a98f4dba1405e7e2d06192fc41a8b6c973cec4c1d0c4
+source	programs/services/audio-server/UserMain/Main.c
+func	0x12570	0x126c0	main
+func	0x13178	0x1321c	blackbox_handler
+extern	0x12a50	ServerMessageInit
+extern	0x13170	ServerMessageRelease
+extern	0x1321c	FileManagerInit
+extern	0x14d10	FileManagerMakeWorkDirs
+extern	0x15220	FileManagerGetLogPath

@@ -1,0 +1,8 @@
+# programs/master_server/utils/base64.c against stock audio-server 1.1.8.0, 0x1c660-0x1c8d4.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/audio-server/base64/parity.tsv
+stock	usr/bin/audio-server	7757e55c0794042eab17a98f4dba1405e7e2d06192fc41a8b6c973cec4c1d0c4
+source	programs/master_server/utils/base64.c
+func	0x1c660	0x1c75c	Base64_decode
+func	0x1c75c	0x1c854	Base64_encode
+func	0x1c854	0x1c8bc	Base64_decodeLength
+func	0x1c8bc	0x1c8d4	Base64_encodeLength
