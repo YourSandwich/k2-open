@@ -1,0 +1,28 @@
+# Static parity table of programs/master_server/Control/EmptyPrintDetect.c against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/EmptyPrintDetect/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/EmptyPrintDetect.c
+func	0xaace4	0xaadac	AiModeName
+func	0xaadac	0xaaf10	AiModeFromName
+func	0xaaf10	0xaaf8c	EmptyPrintDetectSet
+func	0xaaf8c	0xaafd4	EmptyPrintDetectReset
+func	0xaafd4	0xab098	EmptyPrintDetectPrintState
+func	0xab098	0xab0c8	EmptyPrintDetectWake
+func	0xab0c8	0xab138	EmptyPrintDetectWait
+func	0xab138	0xab544	EmptyPrintDetectThread
+func	0xab544	0xab640	EmptyPrintDetectStart
+func	0xab640	0xab6c8	EmptyPrintDetectStop
+func	0xab6c8	0xab7c4	EmptyPrintDetectSetPos
+func	0xab7c4	0xab8a8	EmptyPrintDetectSetMileage
+func	0xab8a8	0xab93c	EmptyPrintDetectSetBoxId
+func	0xab93c	0xab9b8	EmptyPrintDetectSetUseUp
+func	0xab9b8	0xab9dc	EmptyPrintDetectGetBoxId
+func	0xab9dc	0xaba00	EmptyPrintDetectIsReported
+extern	0x2acec	gcode_cmd__pack
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0x9eb80	MaterialDetectGetBoxEnable
+extern	0xf2400	AppPrintGetDevState
+extern	0xfa148	AppPrintSetFault
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x4646a8	epd
+extern	0x46472c	mainControllerHandle

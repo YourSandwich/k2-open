@@ -1,0 +1,46 @@
+# programs/master_server/Control/AiDetectModule.c against stock master-server 1.1.8.0, 0x47a18-0x4dae8.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/AiDetectModule/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/AiDetectModule.c
+func	0x47a18	0x47ae0	AiModeName
+func	0x47ae0	0x47c44	AiModeFromName
+func	0x47c44	0x47d20	ExtractToolNumber
+func	0x47d20	0x47ddc	SplitNext
+func	0x47ddc	0x48110	ExtractMaterialArray
+func	0x48110	0x482f8	SplitKeyValue
+func	0x482f8	0x492b4	ProcessFlowPaParams
+func	0x492b4	0x498dc	ProcessFlowEmParams
+func	0x498dc	0x49b1c	ReadAndProcessFileChunked
+func	0x49b1c	0x4b05c	FlowPa_ExtractAndSetGcodeParams
+func	0x4b05c	0x4c3f0	FlowEm_ExtractAndSetGcodeParams
+func	0x4c3f0	0x4c4d4	AiDetectKlipperRuns
+func	0x4c4d4	0x4c9a0	AiDetectParseLoadAi
+func	0x4c9a0	0x4cc34	AiDetectLogLoadAi
+func	0x4cc34	0x4cfd0	AiDetectParseResults
+func	0x4cfd0	0x4d7ac	AiDetectWaste
+func	0x4d7ac	0x4da48	AiDetectFlowImage
+func	0x4da48	0x4dae8	AiDetectFlowImageJob
+extern	0x2acec	gcode_cmd__pack
+extern	0x37648	SaveFileGetAiControlPrefer
+extern	0x3eb34	ShareStateGetUpdataPara
+extern	0x403b8	ShareStateGetPrintInfo
+extern	0xb5ff8	AppFuncModuleNowMs
+extern	0xf2400	AppPrintGetDevState
+extern	0xfa148	AppPrintSetFault
+extern	0x17e978	new_material
+extern	0x17ee4c	new_pa_file
+extern	0x1a5098	FileManagerGetMaterialDatabasePath
+extern	0x1a50a4	FileManagerGetTnDataPath
+extern	0x1a5284	FileManagerGetDefaultAutoPressureAdvanceTestpadvancePath
+extern	0x1a5290	FileManagerGetDefaultAutoPressureAdvanceMultiPath
+extern	0x1a52a8	FileManagerGetDefaultAutoEmPath
+extern	0x1a7af0	SystemCmdRegexMatch
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x1ae074	StlStringCreate
+extern	0x1ae158	StlStringAssign
+extern	0x1ae768	StlStringCompare
+extern	0x1b5f9c	gcode_cmd__descriptor
+extern	0x204888	ai_control_prefer__descriptor
+extern	0x24d8f0	splitNext
+extern	0x24d8f4	wasteHits
+extern	0x46472c	mainControllerHandle

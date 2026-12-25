@@ -1,0 +1,14 @@
+# programs/master_server/Control/PastaDetectV2Adapter.c against stock master-server 1.1.8.0, 0x41938-0x42178.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PastaDetectV2Adapter/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/PastaDetectV2Adapter.c
+func	0x41938	0x41a00	AiModeName
+func	0x41a00	0x41b64	AiModeFromName
+func	0x41b64	0x41c28	PastaDetectV2AdapterThresholds
+func	0x41c28	0x41df0	PastaDetectV2AdapterConditions
+func	0x41df0	0x41f7c	PastaDetectV2AdapterCanAlarm
+func	0x41f7c	0x42178	PastaDetectV2AdapterResult
+extern	0x3ec2c	ShareStateGetDeviceState
+extern	0xf237c	AppPrintGetDevMode
+extern	0xf2400	AppPrintGetDevState
+extern	0xfbf70	AppPrintCopyCameraImages

@@ -1,0 +1,119 @@
+# PastaDetectV2 replay corpus: three prints from the log of a printer with stock 1.1.7.0 (52 detections, 51 results, 3
+# resets), times rebuilt from elapsed_ms. Rows:
+# thresholds/conditions values; tick NOW TEXT LINE; result "valid hit hitCount rawCount threshold maxProb" NOW TEXT LINE.
+thresholds	0 0.6 0.7 0.7
+conditions	1 1 1 1 1 1 1
+tick	1001000	pasta detect v2 | 打印开始 | 进入Step1	L19027
+tick	1021007	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20007	L19125
+result	1 0 0 0 0.60 0.000	1021007	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19205
+tick	1041009	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L19289
+result	1 0 0 0 0.60 0.000	1041009	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19340
+tick	1061009	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20000	L19412
+result	1 0 0 0 0.60 0.000	1061009	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19455
+tick	1081012	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L19512
+result	1 0 0 0 0.60 0.000	1081012	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19582
+tick	1101013	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20001	L19637
+result	1 0 0 0 0.60 0.000	1101013	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19709
+tick	1121021	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L19789
+result	1 0 0 0 0.60 0.000	1121021	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19834
+tick	1141023	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L19909
+result	1 0 0 0 0.60 0.000	1141023	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L19964
+tick	1161025	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L20027
+result	1 0 0 0 0.60 0.000	1161025	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20088
+tick	1181033	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L20156
+result	1 0 0 0 0.60 0.000	1181033	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20207
+tick	1201035	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L20276
+result	1 0 0 0 0.60 0.000	1201035	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20323
+tick	1221045	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20010	L20391
+result	1 0 0 0 0.60 0.000	1221045	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20446
+tick	1241050	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20005	L20497
+result	1 0 0 0 0.60 0.000	1241050	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20552
+tick	1261058	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L20643
+result	1 0 0 0 0.60 0.000	1261058	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20685
+tick	1281066	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L20756
+result	1 0 0 0 0.60 0.000	1281066	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20805
+tick	1301069	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L20860
+result	1 0 0 0 0.60 0.000	1301069	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L20911
+tick	1321077	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L20989
+result	1 0 0 0 0.60 0.000	1321077	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21047
+tick	1341085	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L21154
+result	1 0 0 0 0.60 0.000	1341085	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21214
+tick	1361091	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20006	L21292
+result	1 0 0 0 0.60 0.000	1361091	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21352
+tick	1381092	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20001	L21431
+result	1 0 0 0 0.60 0.000	1381092	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21494
+tick	1401096	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L21556
+result	1 0 0 0 0.60 0.000	1401096	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21622
+tick	1421099	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L21701
+result	1 0 0 0 0.60 0.000	1421099	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21745
+tick	1441103	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L21823
+result	1 0 0 0 0.60 0.000	1441103	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L21876
+tick	1461105	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L21936
+result	1 0 0 0 0.60 0.000	1461105	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22007
+tick	1481108	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L22055
+result	1 0 0 0 0.60 0.000	1481108	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22116
+tick	1501113	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20005	L22176
+result	1 0 0 0 0.60 0.000	1501113	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22220
+tick	1521116	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L22296
+result	1 0 0 0 0.60 0.000	1521116	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22369
+tick	1541124	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L22426
+result	1 0 0 0 0.60 0.000	1541124	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22477
+tick	1561133	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20009	L22547
+result	1 0 0 0 0.60 0.000	1561133	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22591
+tick	1581137	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L22664
+result	1 0 0 0 0.60 0.000	1581137	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22717
+tick	1601138	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20001	L22780
+result	1 0 0 0 0.60 0.000	1601138	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22860
+tick	1621142	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L22916
+result	1 0 0 0 0.60 0.000	1621142	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L22975
+tick	1641146	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L23068
+result	1 0 0 0 0.60 0.000	1641146	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23135
+tick	1661149	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L23214
+result	1 0 0 0 0.60 0.000	1661149	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23256
+tick	1681151	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L23326
+result	1 0 0 0 0.60 0.000	1681151	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23381
+tick	1701153	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L23456
+result	1 0 0 0 0.60 0.000	1701153	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23513
+tick	1721162	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20009	L23613
+result	1 0 0 0 0.60 0.000	1721162	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23672
+tick	1741166	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L23739
+result	1 0 0 0 0.60 0.000	1741166	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23786
+tick	1761169	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20003	L23874
+result	1 0 0 0 0.60 0.000	1761169	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L23943
+tick	1781176	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20007	L23987
+result	1 0 0 0 0.60 0.000	1781176	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24036
+tick	1801176	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20000	L24115
+result	1 0 0 0 0.60 0.000	1801176	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24162
+tick	1821182	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20006	L24227
+result	1 0 0 0 0.60 0.000	1821182	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24275
+tick	1841184	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20002	L24347
+result	1 0 0 0 0.60 0.000	1841184	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24407
+tick	1861184	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20000	L24440
+result	1 0 0 0 0.60 0.000	1861184	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24475
+tick	1881188	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20004	L24540
+result	1 0 0 0 0.60 0.000	1881188	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24595
+tick	1901196	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L24631
+result	1 0 0 0 0.60 0.000	1901196	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L24678
+conditions	0 1 0 0 0 0 1
+tick	1902196	pasta detect v2 | 会话失效 | 状态复位 | state=RegularMonitoring	L24918
+conditions	1 1 1 1 1 1 1
+tick	1903196	pasta detect v2 | 打印开始 | 进入Step1	L86389
+tick	1923204	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20008	L86735
+result	1 0 0 0 0.60 0.000	1923204	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L86850
+tick	1943204	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20000	L86946
+result	1 0 0 0 0.60 0.000	1943204	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L86984
+tick	1963214	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20010	L87015
+result	1 0 0 0 0.60 0.000	1963214	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L87058
+tick	1983215	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20001	L87228
+result	1 0 0 0 0.60 0.000	1983215	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L87270
+conditions	1 0 1 1 1 1 1
+tick	1984215	pasta detect v2 | 非工作态 | 状态复位 | state=RegularMonitoring	L87282
+conditions	1 1 1 1 1 1 1
+tick	1985215	pasta detect v2 | 打印开始 | 进入Step1	L87896
+tick	2005224	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20009	L88091
+result	1 0 0 0 0.60 0.000	2005224	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L88146
+tick	2025233	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20009	L88190
+result	1 0 0 0 0.60 0.000	2025233	pasta detect v2 | Step1常规监控 | 未命中 | 继续Step1 | thresholdUsed=0.60 hitCount=0 maxRawProb=0.000 rawResultCount=0	L88219
+tick	2045240	pasta detect v2 | Step1常规监控 | 发起检测 | threshold=0.60 elapsed_ms=20007	L88234
+conditions	0 1 0 0 0 0 1
+tick	2046240	pasta detect v2 | 会话失效 | 状态复位 | state=RegularMonitoring	L88483

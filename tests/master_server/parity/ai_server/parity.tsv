@@ -1,0 +1,46 @@
+# programs/master_server/Control/CppModule/ai_server.cpp against stock master-server 1.1.8.0.
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/ai_server/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/CppModule/ai_server.cpp
+func	0x1352e0	0x135310	AiServer::AiServer()
+func	0x135310	0x135350	AiServer::~AiServer()
+func	0x135350	0x1355a8	AiServer::savePointCloud(Json::Value const&)
+func	0x1355a8	0x135798	AiServer::connectServer()
+func	0x135798	0x1358ac	AiServer::sendRequest(Json::Value const&)
+func	0x1358ac	0x135a44	AiServer::recvReply(char*, int, int)
+func	0x135a44	0x135f08	AiServer::openFlow()
+func	0x135f08	0x1363cc	AiServer::closeFlow()
+func	0x1363cc	0x136abc	AiServer::getPointCloud(char*, int)
+func	0x136abc	0x1371dc	AiServer::getFlowDetection(float*, float*, float*)
+func	0x1371dc	0x137888	AiServer::getFirstFloorDetect(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Json::Value const&)
+func	0x137888	0x137f6c	AiServer::getFirstFloorDetectNew(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int*)
+func	0x137f6c	0x1387a4	AiServer::getSelectLine(unsigned int, float const*, float const*, float const*, char*)
+func	0x1387a4	0x138edc	AiServer::getFlowDetectionNew(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double*)
+func	0x138edc	0x139554	AiServer::getLaserAutoTestResult(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int*)
+func	0x139554	0x139a50	AiServer::setLaserExposure(int)
+func	0x139a50	0x139fa4	AiServer::getLaserExposure(int*)
+func	0x139fa4	0x13a4a0	AiServer::setLaserGain(int)
+func	0x13a4a0	0x13a9ec	AiServer::getLaserGain(int*)
+func	0x13a9ec	0x13afc4	AiServer::getLaserVersion(char*)
+func	0x13afc4	0x13b4c0	AiServer::setLaserCoor(int)
+func	0x13b4c0	0x13b9bc	AiServer::setTakeOverModel(int)
+func	0x13b9bc	0x13beb0	AiServer::switchLaser(bool)
+func	0x13beb0	0x13c3a4	AiServer::switchFillLight(bool)
+func	0x13c3a4	0x13c9c8	AiServer::createIrImage(int, int, int*)
+func	0x13c9c8	0x13cf5c	AiServer::getIrImage(char const*, int)
+func	0x13cf5c	0x13d494	AiServer::setLaserCaliStep(int)
+func	0x13d494	0x13d9cc	AiServer::setPointCloudLevel(int)
+func	0x13d9cc	0x13e0cc	AiServer::getLaserOffset(Json::Value const&, char const*, ConfigAnlLaserOffset*)
+func	0x13e0cc	0x13e7b8	AiServer::getLaserOffsetTwoPoint(Json::Value const&, Json::Value const&, ConfigAnlLaserOffset*)
+func	0x13e7b8	0x13f010	AiServer::getLaserOffsetFine(Json::Value const&, Json::Value const&, double, double, LaserConfidence*)
+func	0x13f010	0x13f76c	AiServer::getLaserOffsetByFile(char const*, char const*, double*, double*)
+func	0x13f76c	0x13fd98	AiServer::getLevelValue(Json::Value const&, double*)
+func	0x13fd98	0x13fdfc	__static_initialization_and_destruction_0(int, int)
+extern	0x12a0f0	JsonCppUtility::writeJsonToString(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+extern	0x12a378	JsonCppUtility::readJsonFromString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Json::Value&)
+extern	0x12a6c0	JsonCppUtility::writeJsonToFile(Json::Value const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+extern	0x1a5614	FileManagerGetTmpAiClentUdsPath
+extern	0x1a5620	FileManagerGetTmpAiServerUdsPath
+extern	0x1a7fac	SystemCmdGetOutput
+extern	0x23f004	__dso_handle
+extern	0x458620	std::__ioinit

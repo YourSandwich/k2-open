@@ -1,0 +1,33 @@
+# Static parity table of programs/master_server/Control/PastaDetectV2.c against stock master-server 1.1.8.0 (0x4fff8-0x51e4c, the two header copies first).
+# Run: python3 -I tests/master_server/static_parity.py tests/master_server/parity/PastaDetectV2/parity.tsv
+stock	usr/bin/master-server	b54803954b106ccf8aa0ced0b6fbee8b995bd7d0da07b64f4a145d9569f3c36e
+source	programs/master_server/Control/PastaDetectV2.c
+func	0x4fff8	0x500c0	AiModeName
+func	0x500c0	0x50224	AiModeFromName
+func	0x50224	0x50288	PastaDetectV2ActionMake
+func	0x50288	0x50308	PastaDetectV2ClearState
+func	0x50308	0x5038c	PastaDetectV2SessionValid
+func	0x5038c	0x503e0	PastaDetectV2Working
+func	0x503e0	0x50428	PastaDetectV2ReviewThreshold
+func	0x50428	0x5047c	PastaDetectV2EnterStep1
+func	0x5047c	0x504dc	PastaDetectV2EnterQuiet
+func	0x504dc	0x506a0	PastaDetectV2StartDetection
+func	0x506a0	0x50868	PastaDetectV2OnStep1Result
+func	0x50868	0x50b10	PastaDetectV2OnStep2Result
+func	0x50b10	0x50cc4	PastaDetectV2OnQuietResult
+func	0x50cc4	0x50d68	PastaDetectV2Init
+func	0x50d68	0x50dd0	PastaDetectV2Reset
+func	0x50dd0	0x50e54	PastaDetectV2Deinit
+func	0x50e54	0x50ee8	PastaDetectV2SetConditions
+func	0x50ee8	0x50f70	PastaDetectV2SetThresholds
+func	0x50f70	0x50fdc	PastaDetectV2SetPaused
+func	0x50fdc	0x51054	PastaDetectV2GetPaused
+func	0x51054	0x517ac	PastaDetectV2Tick
+func	0x517ac	0x51a9c	PastaDetectV2OnResult
+func	0x51a9c	0x51c40	PastaDetectV2OnResume
+func	0x51c40	0x51d14	PastaDetectV2PrintEnd
+func	0x51d14	0x51d3c	PastaDetectV2Stop
+func	0x51d3c	0x51db4	PastaDetectV2GetState
+func	0x51db4	0x51e4c	PastaDetectV2StateName
+extern	0x24d900	pasta
+extern	0x41df0	PastaDetectV2AdapterCanAlarm
