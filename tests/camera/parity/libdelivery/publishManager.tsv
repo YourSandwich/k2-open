@@ -1,0 +1,31 @@
+# programs/camera/libdelivery/deliveryOperation/publishManager.cpp against stock libdelivery.so 1.1.8.0, 0xe210-0xf134.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/publishManager.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/deliveryOperation/publishManager.cpp
+func	0xe210	0xe2b0	publishManager::register_status_callback(std::function<void (unsigned short, stationStatus)>)
+func	0xe2b0	0xe3c8	publishManager::reply(unsigned short, unsigned int, char const*, int)
+func	0xe3c8	0xe504	publishManager::publish(unsigned int, char const*, int)
+func	0xe504	0xe594	publishManager::delete_publish_topic(unsigned int, unsigned int)
+func	0xe594	0xe674	publishManager::add_publish_topic(unsigned int, unsigned int)
+func	0xe674	0xe6a0	publishManager::add_publish_topics(unsigned int, std::vector<unsigned int, std::allocator<unsigned int> > const&)
+func	0xe6a0	0xe73c	publishManager::check_connection()
+func	0xe73c	0xe7c4	publishManager::delete_publish_worker(unsigned int)
+func	0xe7c4	0xe9ec	publishManager::add_publish_worker(unsigned int, std::shared_ptr<dataChannel>)
+func	0xe9ec	0xe9f0	std::_Sp_counted_ptr_inplace<publishWorker, std::allocator<publishWorker>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0xe9f0	0xea4c	std::_Sp_counted_ptr_inplace<publishWorker, std::allocator<publishWorker>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0xea4c	0xea64	std::_Sp_counted_ptr_inplace<publishWorker, std::allocator<publishWorker>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0xea64	0xea68	std::_Sp_counted_ptr_inplace<publishWorker, std::allocator<publishWorker>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0xea68	0xea9c	std::function<void (unsigned short, stationStatus)>::operator()(unsigned short, stationStatus) const
+func	0xea9c	0xeab8	std::_Rb_tree_iterator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >::operator++()
+func	0xeab8	0xeb48	std::__shared_ptr<dataChannel, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<dataChannel, (__gnu_cxx::_Lock_policy)2> const&)
+func	0xeb48	0xeb7c	std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_erase(std::_Rb_tree_node<unsigned int>*)
+func	0xeb7c	0xec1c	publishWorker::~publishWorker()
+func	0xec1c	0xec24	std::_Sp_counted_ptr_inplace<publishWorker, std::allocator<publishWorker>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0xec24	0xec94	std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::find(unsigned int const&)
+func	0xec94	0xed04	publishWorker::delete_topic(unsigned int)
+func	0xed04	0xedf8	std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&)
+func	0xedf8	0xee68	std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<publishWorker> >, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::find(unsigned int const&)
+func	0xee68	0xeeb8	std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<publishWorker> >, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::erase[abi:cxx11](std::_Rb_tree_iterator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >)
+func	0xeeb8	0xef4c	std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<publishWorker> >, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::_M_get_insert_unique_pos(unsigned int const&)
+func	0xef4c	0xefa4	std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<publishWorker> >, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >*)
+func	0xefa4	0xf134	std::map<unsigned int, std::shared_ptr<publishWorker>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::operator[](unsigned int const&)

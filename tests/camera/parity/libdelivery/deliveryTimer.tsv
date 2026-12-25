@@ -1,0 +1,10 @@
+# programs/camera/libdelivery/timer/deliveryTimer.cpp against stock libdelivery.so 1.1.8.0, 0x151b8-0x15340.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/deliveryTimer.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/timer/deliveryTimer.cpp
+func	0x151b8	0x15204	deliveryTimer::deliveryTimer()
+func	0x15204	0x15248	deliveryTimer::~deliveryTimer()
+func	0x15248	0x152b0	deliveryTimer::startTimer(itimerspec&)
+func	0x152b0	0x15310	deliveryTimer::stopTimer()
+func	0x15310	0x15338	deliveryTimer::resetTimer(itimerspec&)
+func	0x15338	0x15340	deliveryTimer::is_running()

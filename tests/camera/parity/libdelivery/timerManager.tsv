@@ -1,0 +1,20 @@
+# programs/camera/libdelivery/timer/timerManager.cpp against stock libdelivery.so 1.1.8.0, 0x14800-0x151b8.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/timerManager.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/timer/timerManager.cpp
+func	0x14800	0x14850	timerManager::timerManager(std::shared_ptr<localEpoll>&)
+func	0x14850	0x14930	timerManager::~timerManager()
+func	0x14930	0x14a74	timerChannel::timerChannel(std::shared_ptr<deliveryTimer>&, std::function<void (void*)>, void*)
+func	0x14a74	0x14ba4	timerManager::deleteTimer(std::shared_ptr<deliveryTimer>&)
+func	0x14ba4	0x14d44	timerManager::createTimer(std::function<void (void*)>, void*)
+func	0x14d44	0x14d48	std::_Sp_counted_ptr_inplace<deliveryTimer, std::allocator<deliveryTimer>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x14d48	0x14d50	std::_Sp_counted_ptr_inplace<deliveryTimer, std::allocator<deliveryTimer>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x14d50	0x14dac	std::_Sp_counted_ptr_inplace<deliveryTimer, std::allocator<deliveryTimer>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x14dac	0x14dc4	std::_Sp_counted_ptr_inplace<deliveryTimer, std::allocator<deliveryTimer>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x14dc4	0x14dc8	std::_Sp_counted_ptr_inplace<deliveryTimer, std::allocator<deliveryTimer>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x14dc8	0x14e14	std::function<void (void*)>::function(std::function<void (void*)> const&)
+func	0x14e14	0x14e3c	timerChannel::~timerChannel()
+func	0x14e3c	0x14e70	std::_Rb_tree<void*, std::pair<void* const, timerChannel*>, std::_Select1st<std::pair<void* const, timerChannel*> >, std::less<void*>, std::allocator<std::pair<void* const, timerChannel*> > >::_M_erase(std::_Rb_tree_node<std::pair<void* const, timerChannel*> >*)
+func	0x14e70	0x14f7c	std::_Rb_tree<void*, std::pair<void* const, timerChannel*>, std::_Select1st<std::pair<void* const, timerChannel*> >, std::less<void*>, std::allocator<std::pair<void* const, timerChannel*> > >::erase(void* const&)
+func	0x14f7c	0x15010	std::_Rb_tree<void*, std::pair<void* const, timerChannel*>, std::_Select1st<std::pair<void* const, timerChannel*> >, std::less<void*>, std::allocator<std::pair<void* const, timerChannel*> > >::_M_get_insert_unique_pos(void* const&)
+func	0x15010	0x151b8	std::map<void*, timerChannel*, std::less<void*>, std::allocator<std::pair<void* const, timerChannel*> > >::operator[](void*&&)

@@ -1,0 +1,30 @@
+# programs/camera/libdelivery/deliveryStation/deliveryStation.cpp against stock libdelivery.so 1.1.8.0, 0x1100c-0x11a38.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/deliveryStation.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/deliveryStation/deliveryStation.cpp
+func	0x1100c	0x11030	deliveryStation::set_max_packet_size(int)
+func	0x11030	0x11038	deliveryStation::set_cache_size(int)
+func	0x11038	0x11078	deliveryStation::destroy()
+func	0x11078	0x110f8	deliveryStation::ask(unsigned short, unsigned short, unsigned short, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x110f8	0x11174	deliveryStation::ask(unsigned short, unsigned short, unsigned short, char const*, int)
+func	0x11174	0x11218	deliveryStation::register_status_callback(std::function<void (unsigned short, stationStatus)>)
+func	0x11218	0x11274	deliveryStation::subscribe(unsigned short, unsigned short, unsigned short)
+func	0x11274	0x112d0	deliveryStation::unsubscribe(unsigned short, unsigned short)
+func	0x112d0	0x1134c	deliveryStation::askAsync(unsigned short, unsigned short, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+func	0x1134c	0x113c8	deliveryStation::askAsync(unsigned short, unsigned short, char const*, int, bool)
+func	0x113c8	0x11428	deliveryStation::publish(unsigned short, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x11428	0x11490	deliveryStation::publish(unsigned short, char const*, int)
+func	0x11490	0x11504	deliveryStation::reply(unsigned short, unsigned short, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+func	0x11504	0x11578	deliveryStation::reply(unsigned short, unsigned short, char const*, int)
+func	0x11578	0x11630	deliveryStation::createTimer(std::function<void (void*)>, void*)
+func	0x11630	0x11684	deliveryStation::deleteTimer(std::shared_ptr<deliveryTimer>&)
+func	0x11684	0x11748	deliveryStation::~deliveryStation()
+func	0x11748	0x1189c	deliveryStation::deliveryStation(unsigned short, std::function<void (unsigned short, char const*, int, std::shared_ptr<replyChannel> const&)>, unsigned int)
+func	0x1189c	0x118a0	std::_Sp_counted_ptr_inplace<deliveryManager, std::allocator<deliveryManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x118a0	0x118fc	std::_Sp_counted_ptr_inplace<deliveryManager, std::allocator<deliveryManager>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x118fc	0x11904	std::_Sp_counted_ptr_inplace<deliveryManager, std::allocator<deliveryManager>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x11904	0x1191c	std::_Sp_counted_ptr_inplace<deliveryManager, std::allocator<deliveryManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x1191c	0x11920	std::_Sp_counted_ptr_inplace<deliveryManager, std::allocator<deliveryManager>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x11920	0x11984	std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&)
+func	0x11984	0x119d0	std::function<void (unsigned short, char const*, int, std::shared_ptr<replyChannel> const&)>::function(std::function<void (unsigned short, char const*, int, std::shared_ptr<replyChannel> const&)> const&)
+func	0x119d0	0x11a38	std::function<void (unsigned short, char const*, int, std::shared_ptr<replyChannel> const&)>::operator=(std::function<void (unsigned short, char const*, int, std::shared_ptr<replyChannel> const&)> const&)

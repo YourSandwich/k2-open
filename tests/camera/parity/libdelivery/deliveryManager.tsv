@@ -1,0 +1,57 @@
+# programs/camera/libdelivery/deliveryOperation/deliveryManager.cpp against stock libdelivery.so 1.1.8.0, 0xf290-0x1100c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/deliveryManager.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/deliveryOperation/deliveryManager.cpp
+func	0xf290	0xf39c	deliveryManager::run()
+func	0xf39c	0xf3e8	deliveryManager::startCheckTimer()
+func	0xf3f0	0xf4ec	deliveryManager::subscribe_process(unsigned short, char*, int, unsigned int)
+func	0xf4ec	0xf600	deliveryManager::start()
+func	0xf600	0xf680	deliveryManager::stop()
+func	0xf680	0xf6bc	printf_thread_id(std::thread::id&)
+func	0xf6bc	0xf6c4	deliveryManager::set_max_client(int)
+func	0xf724	0xf908	deliveryManager::server_message_process(std::shared_ptr<localSocket>&, std::shared_ptr<localData>&)
+func	0xf910	0xfaf8	deliveryManager::~deliveryManager()
+func	0xfaf8	0x10060	deliveryManager::deliveryManager(unsigned short)
+func	0x10060	0x101e8	deliveryManager::reply_message_process(std::shared_ptr<localSocket>&, std::shared_ptr<localData>&)
+func	0x101e8	0x102b4	deliveryManager::client_message_process(std::shared_ptr<localSocket>&, std::shared_ptr<localData>&)
+func	0x102bc	0x10534	deliveryManager::ask(unsigned short, unsigned short, unsigned short, char const*, int)
+func	0x10534	0x10538	std::_Sp_counted_ptr_inplace<waitReply, std::allocator<waitReply>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x10538	0x1053c	std::_Sp_counted_ptr_inplace<publishManager, std::allocator<publishManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x1053c	0x10540	std::_Sp_counted_ptr_inplace<subscribeManager, std::allocator<subscribeManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x10540	0x10544	std::_Sp_counted_ptr_inplace<localServer, std::allocator<localServer>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x10544	0x10548	std::_Sp_counted_ptr_inplace<localEpoll, std::allocator<localEpoll>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x10548	0x1054c	std::_Sp_counted_ptr_inplace<publishManager, std::allocator<publishManager>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1054c	0x10550	std::_Sp_counted_ptr_inplace<waitReply, std::allocator<waitReply>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x10550	0x105ac	std::_Sp_counted_ptr_inplace<localEpoll, std::allocator<localEpoll>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x105ac	0x10608	std::_Sp_counted_ptr_inplace<localServer, std::allocator<localServer>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x10608	0x10664	std::_Sp_counted_ptr_inplace<subscribeManager, std::allocator<subscribeManager>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x10664	0x106c0	std::_Sp_counted_ptr_inplace<publishManager, std::allocator<publishManager>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x106c0	0x1071c	std::_Sp_counted_ptr_inplace<waitReply, std::allocator<waitReply>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x1071c	0x10750	std::_Sp_counted_ptr_inplace<localEpoll, std::allocator<localEpoll>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x10750	0x10768	std::_Sp_counted_ptr_inplace<localEpoll, std::allocator<localEpoll>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x10768	0x10780	std::_Sp_counted_ptr_inplace<localServer, std::allocator<localServer>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x10780	0x10798	std::_Sp_counted_ptr_inplace<subscribeManager, std::allocator<subscribeManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x10798	0x107b0	std::_Sp_counted_ptr_inplace<publishManager, std::allocator<publishManager>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x107b0	0x107c8	std::_Sp_counted_ptr_inplace<waitReply, std::allocator<waitReply>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x107c8	0x107d0	std::_Sp_counted_ptr_inplace<subscribeManager, std::allocator<subscribeManager>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x107d0	0x10804	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (deliveryManager::*)(), deliveryManager*> > >::~_State_impl()
+func	0x10804	0x10824	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (deliveryManager::*)(), deliveryManager*> > >::~_State_impl() [deleting]
+func	0x10824	0x10834	std::_Sp_counted_ptr_inplace<localServer, std::allocator<localServer>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x10834	0x10858	std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (deliveryManager::*)(), deliveryManager*> > >::_M_run()
+func	0x10858	0x1085c	std::_Sp_counted_ptr_inplace<subscribeManager, std::allocator<subscribeManager>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x1085c	0x10860	std::_Sp_counted_ptr_inplace<localServer, std::allocator<localServer>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x10860	0x10864	std::_Sp_counted_ptr_inplace<localEpoll, std::allocator<localEpoll>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+func	0x10864	0x108b0	std::unique_lock<std::mutex>::~unique_lock()
+func	0x108b0	0x108cc	std::_Sp_counted_ptr_inplace<waitReply, std::allocator<waitReply>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x108cc	0x10908	std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<publishWorker> >, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<publishWorker> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<publishWorker> > >*)
+func	0x10908	0x1094c	std::_Sp_counted_ptr_inplace<publishManager, std::allocator<publishManager>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x1094c	0x109b4	waitReply::notify(std::shared_ptr<localData> const&)
+func	0x109b8	0x10a9c	waitReply::wait()
+func	0x10a9c	0x10ad0	std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::shared_ptr<waitReply> >, std::_Select1st<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::shared_ptr<waitReply> > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned short const, std::shared_ptr<waitReply> > >*)
+func	0x10ad0	0x10bdc	std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::shared_ptr<waitReply> >, std::_Select1st<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::shared_ptr<waitReply> > > >::erase(unsigned short const&)
+func	0x10bdc	0x10c34	std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::shared_ptr<waitReply> >, std::_Select1st<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::shared_ptr<waitReply> > > >::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<unsigned short const, std::shared_ptr<waitReply> > >*)
+func	0x10c34	0x10cbc	void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)
+func	0x10cbc	0x10d48	localCommon::get_process_name[abi:cxx11]()
+func	0x10d48	0x10e74	std::shared_ptr<localEpoll> std::make_shared<localEpoll>()
+func	0x10e74	0x10f08	std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::shared_ptr<waitReply> >, std::_Select1st<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::shared_ptr<waitReply> > > >::_M_get_insert_unique_pos(unsigned short const&)
+func	0x10f08	0x1100c	std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::shared_ptr<waitReply> >, std::_Select1st<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::shared_ptr<waitReply> > > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned short const, std::shared_ptr<waitReply> > >, unsigned short const&)

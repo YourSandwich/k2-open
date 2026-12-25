@@ -1,0 +1,5 @@
+# programs/camera/libdelivery/localSocket/socketTest.cpp against stock libdelivery.so 1.1.8.0, 0x143bc-0x14684.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/socketTest.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/localSocket/socketTest.cpp
+func	0x143bc	0x14684	testnow()

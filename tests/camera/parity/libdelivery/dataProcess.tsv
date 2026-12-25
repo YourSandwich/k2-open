@@ -1,0 +1,15 @@
+# programs/camera/libdelivery/localData/dataProcess.cpp against stock libdelivery.so 1.1.8.0, 0x11a38-0x11f68.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/dataProcess.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/localData/dataProcess.cpp
+func	0x11a38	0x11a70	unpackData::reset()
+func	0x11a70	0x11aa4	unpackData::error_process()
+func	0x11aa4	0x11bb0	packData::pack(char const*, int, unsigned int)
+func	0x11bb0	0x11c68	unpackData::generate_packet()
+func	0x11c68	0x11e38	unpackData::unpack()
+func	0x11e38	0x11edc	unpackData::process_data(char*, int)
+func	0x11edc	0x11ee0	std::_Sp_counted_ptr_inplace<localData, std::allocator<localData>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
+func	0x11ee0	0x11f3c	std::_Sp_counted_ptr_inplace<localData, std::allocator<localData>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+func	0x11f3c	0x11f4c	std::_Sp_counted_ptr_inplace<localData, std::allocator<localData>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+func	0x11f4c	0x11f64	std::_Sp_counted_ptr_inplace<localData, std::allocator<localData>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace() [deleting]
+func	0x11f64	0x11f68	std::_Sp_counted_ptr_inplace<localData, std::allocator<localData>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()

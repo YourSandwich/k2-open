@@ -1,0 +1,18 @@
+# programs/camera/libdelivery/localSocket/localServer.cpp against stock libdelivery.so 1.1.8.0, 0x135ec-0x1438c.
+# Run: python3 -I tests/master_server/static_parity.py tests/camera/parity/libdelivery/localServer.tsv
+stock	usr/lib/libdelivery.so	a1e27f203715a73d363985da142228f00c2817f153f124720c2597ce93f78fd4
+source	programs/camera/libdelivery/localSocket/localServer.cpp
+func	0x135ec	0x135f4	localServer::set_max_client(int)
+func	0x135f4	0x13684	localServer::stop()
+func	0x13684	0x136f0	localServer::~localServer()
+func	0x136f0	0x13710	localServer::~localServer() [deleting]
+func	0x13754	0x138e0	localServer::remove_client(int)
+func	0x1393c	0x13bec	localServer::start()
+func	0x13bec	0x13d34	localServer::localServer(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::shared_ptr<localEpoll>&, std::function<void (std::shared_ptr<localSocket>&, std::shared_ptr<localData>&)> const&)
+func	0x13d34	0x13dc4	localServer::registor_client_remove(std::function<void (unsigned int)>)
+func	0x13dc4	0x13e60	localServer::get_client(int)
+func	0x13e60	0x14094	localServer::epoll_callback(epoll_event*)
+func	0x14094	0x140d0	std::_Rb_tree<int, std::pair<int const, std::shared_ptr<dataChannel> >, std::_Select1st<std::pair<int const, std::shared_ptr<dataChannel> > >, std::less<int>, std::allocator<std::pair<int const, std::shared_ptr<dataChannel> > > >::_M_erase(std::_Rb_tree_node<std::pair<int const, std::shared_ptr<dataChannel> > >*)
+func	0x140d0	0x14140	std::_Rb_tree<int, std::pair<int const, std::shared_ptr<dataChannel> >, std::_Select1st<std::pair<int const, std::shared_ptr<dataChannel> > >, std::less<int>, std::allocator<std::pair<int const, std::shared_ptr<dataChannel> > > >::find(int const&)
+func	0x14140	0x141d4	std::_Rb_tree<int, std::pair<int const, std::shared_ptr<dataChannel> >, std::_Select1st<std::pair<int const, std::shared_ptr<dataChannel> > >, std::less<int>, std::allocator<std::pair<int const, std::shared_ptr<dataChannel> > > >::_M_get_insert_unique_pos(int const&)
+func	0x141d4	0x1438c	std::map<int, std::shared_ptr<dataChannel>, std::less<int>, std::allocator<std::pair<int const, std::shared_ptr<dataChannel> > > >::operator[](int const&)
