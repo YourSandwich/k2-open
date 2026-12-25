@@ -1,0 +1,109 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+g_secure_chip	0x20000000	0x1	ours	secure-chip flag: main takes the FM15L013 path when it is set (cfs0_153.md section 4, pool 0x08003454)	data	-	-	-
+g_detooth	0x20000004	0x3	ours	+0 arms the reverse-detooth reaction (cfs_feed.decode.md, 0x20000004 = 1 in the RFID phase)	data	-	-	-
+g_control	0x20000024	0x10	ours	Q, the control block (cfs_feed.decode.md, preload engine RAM)	data	-	-	-
+g_box	0x200037d0	0x9	ours	R, the box: +2 box state, +8 tighten-up (cfs_feed.decode.md)	data	-	-	-
+g_cmd_flags	0x20003904	0x9	ours	+0 set by the dispatcher per frame, +2 one-shot reply suppressor (cfs0_153.md section 6), +4 motor-block bits (cfs_feed.decode.md)	data	-	-	-
+g_engine	0x2000391c	0x11c	ours	P, the preload engine (cfs_feed.decode.md, preload engine RAM)	data	-	-	-
+secure_chip_get	0x080032e2	0x6	ours	-	-	i	-	-
+cmd_flags_init	0x080035c8	0x18	ours	clears the nine bytes, +6 last, as stock does	-	-	-	-
+detooth_at_01_clear	0x080035e0	0xa	ours	not in the Ghidra export (found by the listing); stock reaches 0x20000005 as 0x2000001c - 24	-	-	-	-
+cycle4_next	0x08003e66	0xe	ours	0, 1, 2, 3, then 0	i(0-255)	i	-	-
+reverse_detooth_disarm	0x08003fe4	0x8	ours	the preload state machine clears it after the RFID phase (cfs_feed.decode.md, state 4)	-	-	-	-
+detooth_at_02_is_1	0x08003fec	0xc	ours	-	-	i	-	-
+engine_busy	0x0800532c	0x10	ours	the engine is idle in state 1 (cfs_feed.decode.md)	-	i	-	-
+preload_mode_run	0x0800536e	0x8	ours	Q mode 1 is RUN (cfs_feed.decode.md)	-	-	-	-
+engine_halt	0x0800538c	0x8	ours	states 5 and up do nothing (cfs_feed.decode.md)	-	-	-	-
+engine_reset	0x08005394	0xc	ours	-	-	-	-	-
+engine_in_pretension	0x080053a0	0x10	ours	state 3 is pretension (cfs_feed.decode.md)	-	i	-	-
+box_idle_untightened	0x080053b0	0x16	ours	box state IDLE or PRELOAD, tighten-up off	-	i	-	-
+engine_material	0x080053c6	0x8	ours	P +2+s, the debounced material	i(0-255)	i	-	-
+engine_percent_set	0x080053e4	0xe	ours	P +0x58+s; a percent of 0 is stored as 1	i(0-255)i(0-255)	-	-	-
+engine_tag_high_set	0x08005488	0x14	ours	P +0xfc+s*8, 8 bytes; nothing for NULL	i(0-255)i(0,0x20007000,0x20007100,0x20007204)	-	-	-
+g_auto_addr	0x200000c4	0xd0	ours	the RS485 auto-addressing table, 4 x 0x34, id at +4 (beside the [D/RS485_AUTO_ADDR] strings at 0x0800ac98); read by auto_addr_has, auto_addr_reply_take and auto_addr_poll: +0x08 handler(entry, arg), +0x0c data, +0x10 size (signed), +0x14 sent (by use), +0x1c delayed (by use), +0x20/+0x24 the delay's min and max, +0x28 state (by use), +0x2c start tick, +0x30 delay; +0x00 name: stock's start bytes point it at the strings get_uniid, set_addr, online_check and get_addr_table; +0x18 repeat: auto_addr_uid_announce, _assign and _reply read it as struct addr_cmd's repeat (app_l3up.h), the times the reply frame is sent	data	-	-	-
+g_payload_20004364	0x20004364	0x20	ours	g_auto_addr entry 0's payload buffer (named by struct addr_cmd's payload, app_l3up.h): stock's start bytes put 0x20004364 at the entry's +0x0c and 0x20 at its +0x10; no pool word reaches it	data	-	-	-
+g_payload_20004384	0x20004384	0x20	ours	g_auto_addr entry 1's payload buffer, as entry 0's: 0x20004384 at its +0x0c, 0x20 at +0x10, no pool word; the object at 0x200043a4 follows	data	-	-	-
+lcd_glyphs	0x08029c0c	0x48	ours	flash: 16-bit glyph codes, digits 0-9 then letters A-Z (pool word 0x0800a738)	data	-	-	-
+insert_queue_remove	0x080063d4	0x40	ours	P +0x4c, the insert queue, 0xff-terminated: takes the slot out, the rest moves down	i(0-4,0xff)	-	-	-
+slot_actions_take	0x080065f4	0x76	ours	Q +8+s, actions 0-3, into out[] and the slot bits; the UPDATE_STATE report (cfs_feed.decode.md)	pp	i	-	-
+pid_init	0x08006c9c	0x3a	ours	the feeder current PID: limits 0-255, kp 1.8, ki 0.15, kd 0.2 (cfs_feed.decode.md section 3)	p	-	-	-
+pid_reset	0x08006cd6	0x16	ours	-	p	-	-	-
+pid_limits_set	0x08006cec	0xa	ours	-	pff	-	-	-
+pid_gains_set	0x08006cf6	0x8	ours	-	pfff	-	-	-
+pid_gains_get	0x08006cfe	0x22	ours	not in the Ghidra export (found by the listing)	pi(0,0x20007400)i(0,0x20007500)i(0,0x20007600)	-	-	-
+pid_step	0x08006d20	0x80	ours	out += kp(e - e1) + ki e + kd(e - 2 e1 + e2), then max, then min; stock's vmov.f32 #0 is the encoding of 2.0	pff	f	float@0x20007000+36	-
+debounce_init	0x08006db4	0xa	ours	-	pi(0-255)i(0-255)	-	-	-
+debounce_step	0x08006dbe	0x24	ours	the earlier prototype's DEBOUNCE leaf	pi(0-255)	i	-	-
+low6_shift2	0x0800a36a	0x6	ours	not in the Ghidra export, no caller found	i	i	-	-
+lcd_digit_glyph	0x0800a390	0x16	ours	lcd_glyphs[d % 10]	i(0-255)	i	-	-
+lcd_const_16	0x0800a3fa	0x4	ours	-	-	i	-	-
+lcd_letter_glyph	0x0800a500	0x1e	ours	lcd_glyphs[10 + c - A], c clamped to A-Z	i(0-255)	i	-	-
+auto_addr_has	0x0800a8fc	0x24	ours	-	i(0-3)	i	-	-
+g_wheel	0x20000198	0x18	ours	the measuring wheel's state: a float at +0x14 (0x200001ac); its address loads as 0x2000019b - 3	data	-	-	-
+g_rfid_rec	0x20004410	0x40	ours	16-byte records per reader and antenna (0x20004410 + reader * 32 + antenna * 16)	data	-	-	-
+g_table_200001ec	0x200001ec	0x4	ours	four bytes main sets to 0xff at start-up	data	-	-	-
+auto_addr_const_6	0x0800a920	0x4	ours	not in the Ghidra export, no caller found	-	i	-	-
+auto_addr_byte2_plus_3	0x0800a96a	0x6	ours	not in the Ghidra export, no caller found	p	i	-	-
+device_uid_get	0x0800aa28	0x1c	ours	*I:* the GD32F30x 96-bit unique ID at 0x1ffff7e8 (datasheet, not looked up); the auto-addressing functions call it	i(0,0x20007000)	-	rand@0x1ffff7e8+12	-
+eeprom_size	0x0800b13e	0x6	ours	*I:* a BL24C16 holds 2048 bytes; beside the EEPROM probe 0x0800b0d6; not in the Ghidra export	-	i	-	-
+wheel_mm	0x0800b606	0x12	ours	*I:* millimetres: the float at 0x200001ac times 0x3a4ebcd3 (about 0.000788)	-	f	-	-
+rfid_record_unready	0x0800c8c4	0x22	ours	0 when byte 0 is 4, byte 1 is 0 and byte 14 is 8	i(0-1)i(0-1)	i	word@g_rfid_rec=4 word@0x2000441c=0x80000	-
+buf_reset	0x0800cad4	0x8	ours	not in the Ghidra export	p	-	-	-
+buf_space	0x0800cadc	0x8	ours	not in the Ghidra export	p	i	-	-
+buf_used	0x0800cae4	0x8	ours	not in the Ghidra export	p	i	-	-
+buf_read_ptr	0x0800caf0	0x8	ours	not in the Ghidra export	p	i	-	-
+encoder_angle	0x0800ccce	0x16	ours	the MT6826 angle, mirrored when the direction at +12 is negative	p	i	-	-
+encoder_unwrap	0x0800cdda	0x38	ours	turns +1 below -half a turn, -1 above; total = turns * full + angle, the angle alone when +16 is set	p	i	-	-
+table_200001ec_init	0x0800d1e4	0x14	ours	main calls it at start-up (cfs0_153.md section 4)	-	i	-	-
+g_conv16	0x200001f6	0x2	ours	a halfword and its bytes; reached as 0x20000214 - 30	data	-	-	-
+g_conv32	0x20000214	0x4	ours	a float and its bytes	data	-	-	-
+g_rfid_readers	0x20004460	0x130	ours	4 x 0x4c: +0 address 40 or 41, +2 index 0-3 (*I:* the FM176xx readers' I2C addresses 0x28/0x29)	data	-	-	-
+g_fila	0x20004590	0x190	ours	4 x 0x64 per slot, read by rfid_mgr_fila_print and rfid_mgr_fila_task	data	-	-	-
+g_slot_sel	0x20000240	0x4	ours	+0 the slot index of a command, +2 its other copy (cfs_feed.decode.md, slot masks)	data	-	-	-
+g_feeder	0x20000270	0x2b0	ours	4 x 0xac, feeders YA..YD (cfs_feed.decode.md section 1); stock's start bytes set +0x04 (two bytes), +0x20 (a pointer to the string adc1, the same in all four) and +0x24 (one byte) of each, the rest zero	data	-	-	-
+float_from_bytes	0x0800d358	0x1a	ours	not in the Ghidra export; through g_conv32	pi(0x20007400)	-	-	-
+u16_to_bytes	0x0800d372	0x14	ours	not in the Ghidra export; through g_conv16	pi(0-0xffff)	-	-	-
+u16_from_bytes	0x0800d386	0x18	ours	through g_conv16	pi(0x20007400)	-	-	-
+rfid_readers_init	0x0800d5da	0x2e	ours	not in the Ghidra export	-	i	-	-
+fila_value	0x0800db70	0x30	ours	not in the Ghidra export; 5 for a slot past 3	i(0-5)	i	-	-
+fila_unread	0x0800dba0	0xd0	ours	not in the Ghidra export; code 0x0800dba0-0x0800dbcb and 0x0800dc6c-0x0800dc6f, strings between	i(0-5)	i	word@0x200045a4=0x01000000 word@0x200045f0=0x07000000 word@0x200045b8=0	-
+fila_clear	0x0800dc70	0x24	ours	-	i(0-5)	i	-	-
+fila_first_ready	0x0800e034	0x2c	ours	the first slot present in state 7 or 4, else 0xff	-	i	-	-
+crc8	0x0800e9ec	0x2e	ours	polynomial 7, MSB first, from 0; the RS485 frame check	pi(0-255)	i	-	-
+slot_mask_index	0x0800eb88	0x3a	ours	1/2/4/8 give 0-3, 0 gives 4 unless refused (cfs_feed.decode.md); its tbb table 05 0a 0c 06 0e 06 06 06 10	i(0-10,16,0xff)i(0x20000240,0x20000242,0x20007400)i(0-1)	i	-	-
+prints_to_uart	0x0800f814	0x6	ours	-	-	i	-	-
+feeder_trim_cb_set	0x080102c2	0x10	ours	+0x6c, the PID-output callback (cfs_feed.decode.md); not in the Ghidra export	i(0-3)i	-	-	-
+feeder_steady	0x080102d2	0x12	ours	+0xa4, the steady-current flag the motor-block timer reads (cfs_feed.decode.md)	i(0-3)	i	-	-
+feeder_dir	0x080102e4	0x12	ours	+0xaa, the direction; the slot read signed (smulbb at 0x080102e6), as its callers' sxtb passes it	i(0-3,0-255,0xffffff80-0xffffffff)	i	-	-
+feeder_speed	0x080102f6	0x12	ours	+0xa8, the speed; the slot read signed (smulbb at 0x080102f8), as its callers' sxtb passes it; not in the Ghidra export	i(0-3,0-255,0xffffff80-0xffffffff)	i	-	-
+g_motor_info	0x20003778	0x2c	ours	what the motors did last (cfs_feed.decode.md, the debug record), by the names motor_info_print gives	data	-	-	-
+g_led	0x20000520	0x4	ours	the slot LEDs' request: +2 mode, +3 argument; the led thread's pool base is 0x20000528	data	-	-	-
+g_hub	0x20004960	0xc0	ours	the hub BLDC's state (cfs_feed.decode.md): +0x2c rps, +0x30 FG count, +0x3c stall count	data	-	-	-
+g_list	0x2000055c	0x8	ours	a list head: +0 next, +4 prev, each its own address at start; 8 bytes (struct list_head, not list_node's 12): stock's code at 0x08011d4a forms 0x20000564, another object's start, as 0x20000568 - 4	data	-	-	-
+feeder_voltage_now	0x08010414	0x8	ours	not in the Ghidra export, no caller found	-	f	-	-
+feeder_voltage_max	0x0801041c	0x8	ours	-	-	f	-	-
+feeder_voltages_clear	0x08010424	0x10	ours	both to 0.0 (pool 0x08010098)	-	-	-	-
+led_set	0x08010684	0x18	ours	box +4 and the argument only for a non-zero mode	i(0-8,0xff)i(0-255)	-	-	-
+hub_fg_isr	0x08010fdc	0xa	ours	the PE11 FG edge ISR (rt_pin_attach_irq(0x4b, 1, 0x08010fdd), cfs_feed.decode.md); not in the Ghidra export	i	-	-	-
+hub_stalled	0x080111aa	0x10	ours	the motor-block timer's bit 4 (cfs_feed.decode.md): 1 when the stall count is 0	-	i	-	-
+hub_load_watch	0x080111ba	0x8	ours	-	i(0-255)	-	-	-
+hub_overloaded	0x080111c2	0x8	ours	-	-	i	-	-
+hub_dir	0x080111dc	0x8	ours	-	-	i	-	-
+hub_speed	0x080111e4	0x8	ours	-	-	i	-	-
+hub_speed_before	0x080111ec	0x8	ours	-	-	i	-	-
+hub_rps_abs	0x080111f4	0x14	ours	|rps| truncated to an int	-	i	-	-
+word_store	0x08011a9e	0x4	ours	not in the Ghidra export, no caller found	i(0x20007400,0x20007404)i	-	-	-
+list_append	0x08011c4c	0x10	ours	appends before the head at 0x2000055c	pi	-	ptr@0x20000560	-
+g_aging	0x2000057e	0x7	ours	the aging tests' place, struct aging: step failed, step, error (4 or 5 by the float checks), slot, the next one, round, hundreds	data	-	-	-
+list_del	0x08011c5c	0x16	ours	not in the Ghidra export; poisons the node with 0x00100100 and 0x00200200; const 0x00200200: LIST_POISON2, stock makes it from its pool word 0x00100100 with lsls #1	i(0x20007800)	-	ptr@0x20007800 ptr@0x20007804	-
+node_erase_all	0x08011ca4	0x12	ours	tail call of +0xc(arg, 0, +4)	i(0x20007800)	-	ptr@0x20007808 code@0x2000700c:iii:-	-
+node_read	0x08011cb6	0x16	ours	tail call of +0x10(arg, offset, out, len): the store's read, its caller 0x08011d6c passes the last three	i(0x20007800)i(0-64)i(0x20006000,0x20006040)i(0-40)	-	ptr@0x20007808 code@0x20007010:iiii:-	-
+database_crc_check	0x08011ce8	0x58	ours	CRC-16, polynomial 0x1021, from 0, over data + 8 for len - 8 bytes, against **expect	i(0x20007800)i(0,0x20007a00)	i	ptr@0x20007800 ptr@0x20007000 ptr@0x20007808 word@0x2000780c=40	-
+db_key_split	0x08011e48	0x24	ours	5-199 give (v - 4, 0), 200-399 (v - 199, 1), else -1	i(0-450)i(0x20007a00)	i	-	-
+aging_init	0x08011f64	0x14	ours	-	-	-	-	-
+bit_pair	0x0801209c	0x24	ours	bit n and bit 4 of bits as 0-3	i(0-31)i	i	-	-
+aging_over_4	0x080120c0	0x34	ours	not in the Ghidra export; the float's bits against 0x3f800000 (modes 0, 3) or 0x3f733333 (1, 2) as signed integers	i(0-5)f	i	-	-
+aging_over_5	0x080120f4	0x30	ours	not in the Ghidra export; against 0x3f933333 (modes 0, 3) or 0x3f8ccccd (1, 2)	i(0-5)f	i	-	-
+encoder_init	0x0800ce86	0x28	ours	stores its own entry (+64) and its caller's (+68); 15 at +4, 32768 at +8, 1 at +12, -1.0 at +20 (vmov.f32 imm8 0xf0)	p	-	-	-
+node_erase	0x08011c96	0xe	ours	not in the Ghidra export, no caller found; the node's data is the store; tail call of its erase (+0xc) with the part, the offset and size passed through	i(0x20007800)i(0-0x1000)i(0-0x1000)	-	ptr@0x20007808 code@0x2000700c:iii:-	-
+buf_init	0x0800cac4	0x12	ours	a byte buffer's name, storage and size; both indexes and the flags 0; reached by rs485_rx_init's tail branch alone	i(0x20006000)i(0x20006100)i(0x20006200)i(0-0xffff)	-	-	-

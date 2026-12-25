@@ -1,0 +1,44 @@
+function	address	stock_size	name_source	known	args	ret	fills	stubs
+uart1_putc	0x08003434	0x1e	ours	sends one byte on USART1 and waits until the transmit register is empty; returns it	i	i	-	usart_data_transmit:ii:- usart_flag_get:ii:i=(0,1)
+box_id_pins_mode	0x08003568	0x1a	ours	rt_pin_mode(pin, input) for the two pins of g_words_2000001c	-	-	-	rt_pin_mode:ii:-
+box_id_read	0x08003582	0x2e	ours	the two pins as a number, plus 1; prints "485 uid = %d"	-	i	-	rt_pin_read:i:i=(0,1,0-255) rt_kprintf:v:i
+cmd_parse_out	0x08004df2	0x8e	string:0x08004fb4	feeds a slot out: to the hub in mode 0, on to the buffer in mode 1; 5 and 6 when a wait runs out. Its name stands in its text	i(0-3,0-255)i(0-2)	i	word@0x20000014=0x20006800	rt_kprintf:v:i slot_output_set:iii:i hub_input_wait:iiii:i=(0,0,1) hub_stop:-:- feeders_stop:-:i feed_hub_outside:ii:i=(0,0,9) hub_forward:i:- buffer_wait:ii:i=(0,1)
+pretension_wait	0x080054e8	0x3a	ours	waits up to 606 times 100 ms while the engine is in state 3; 1 or 2 when the box is in another state; 0 also when the time runs out	-	i	-	rt_thread_mdelay:i:i
+pretension_wait#busy	0x080054e8	0x3a	ours	case set: the box in state 1	-	i	word@0x200037d0=0x00010000	rt_thread_mdelay:i:i
+pretension_wait#idle	0x080054e8	0x3a	ours	case set: the box idle, the engine not in state 3	-	i	word@0x200037d0=0 word@0x2000391c=2	rt_thread_mdelay:i:i
+pretension_wait#ends	0x080054e8	0x3a	ours	case set: the engine leaves state 3 after one wait	-	i	word@0x200037d0=0 word@0x2000391c=3	rt_thread_mdelay:i:i+0x2000391c
+pretension_wait#timeout	0x080054e8	0x3a	ours	case set: the engine stays in state 3	-	i	word@0x200037d0=0 word@0x2000391c=3	rt_thread_mdelay:i:i
+lcd_ram_write_word	0x0800a234	0x34	ours	one halfword to a display address	i(0-255)i(0-65535)	-	-	lcd_bits_msb:ii:- lcd_bits_lsb:ii:- rt_pin_write:ii:-
+crc8_of_5	0x0800a8a0	0x2a	ours	crc8 over a copy of 5 bytes	p	i	-	-
+frame_sub	0x0800a924	0x4	ours	frame byte 4	p	i	-	-
+frame_addr	0x0800a928	0x4	ours	frame byte 1	p	i	-	-
+frame_head_ok	0x0800a92c	0x3e	ours	1 when the head is 0xf7, the address is the given one, 0xfe or 0xff, and the length is 3 to 100	i(0x20006700,0x20006710,0x20006720,0x20006730,0x20006740,0x20006750,0x20006760)i(10,11,0-255)	i	word@0x20006700=0x00200af7 word@0x20006710=0x0020fff7 word@0x20006720=0x0020fef7 word@0x20006730=0x00020af7 word@0x20006740=0x00030af7 word@0x20006750=0x00640af7 word@0x20006760=0x00650af7	rt_kprintf:v:i
+frame_head_ok#head	0x0800a92c	0x3e	ours	case set: random bytes, so the head is mostly wrong	pi(0-255)	i	-	rt_kprintf:v:i
+frame_crc_print	0x0800a970	0x30	ours	1 when the frame's crc byte equals frame_crc(frame); prints both	i(0x20006700)	i	word@0x20006700=0x01200af7 word@0x20006720=0x115a2233	frame_crc:p:i=(0x5a,0x5b) rt_kprintf:v:i
+addr_frame_unpack	0x0800a9a0	0x2c	ours	a frame into struct frame_parts; copies as many bytes as the length byte says, 3 more than the data	i(0x20006700,0x20006000,0x20006180,0x20006300)i(0x20006880)	-	word@0x20006700=0x01200af7 word@0x20006000=0x01030af7 word@0x20006180=0x01640af7 word@0x20006300=0x01000af7	-
+rfid_ext_reg_bits	0x0800c0b8	0x2c	ours	sets or clears the bits of mask in an extended register	i(0-3)i(0-255)i(0-255)i(0,1,0-255)	i	-	rfid_ext_reg_get:iix:i>2:1=(0-255) rfid_ext_reg_set:iii:i
+buf_flags	0x0800caec	0x4	ours	the buffer's flags	p	i	-	-
+buf_write	0x0800caf8	0x44	ours	appends up to len bytes, as many as there is room for; -1 while the buffer is written to or moved	i(0x20006000,0x20006020,0x20006040,0x20006060,0x20006080,0x200060a0)pi(0-64)	i	word@0x20006004=0x20006200 word@0x20006008=0x30040 word@0x2000600c=0xa word@0x20006024=0x20006280 word@0x20006028=0x140040 word@0x2000602c=0x20028 word@0x20006044=0x20006300 word@0x20006048=0x40 word@0x2000604c=0x10005 word@0x20006064=0x20006380 word@0x20006068=0x50040 word@0x2000606c=0x4001e word@0x20006084=0x20006400 word@0x20006088=0x8 word@0x2000608c=0x100008 word@0x200060a4=0x20006480 word@0x200060a8=0x3c0064 word@0x200060ac=0x5a	-
+buf_write#signed	0x0800caf8	0x44	ours	case set: a room over 32767 bytes, which the count takes as negative	i(0x20006000)pi(0-0xffff)	i	word@0x20006004=0x20006200 word@0x20006008=0x0000fff0 word@0x2000600c=0x00000010	__aeabi_memcpy:iii:-
+buf_read	0x0800cb3c	0x4c	ours	takes up to len bytes out; -1 while the buffer is read from or moved	i(0x20006000,0x20006020,0x20006040,0x20006060,0x20006080,0x200060a0)pi(0-64)	i	word@0x20006004=0x20006200 word@0x20006008=0x30040 word@0x2000600c=0xa word@0x20006024=0x20006280 word@0x20006028=0x140040 word@0x2000602c=0x20028 word@0x20006044=0x20006300 word@0x20006048=0x40 word@0x2000604c=0x10005 word@0x20006064=0x20006380 word@0x20006068=0x50040 word@0x2000606c=0x4001e word@0x20006084=0x20006400 word@0x20006088=0x8 word@0x2000608c=0x100008 word@0x200060a4=0x20006480 word@0x200060a8=0x3c0064 word@0x200060ac=0x5a	-
+buf_read#signed	0x0800cb3c	0x4c	ours	case set: more than 32767 bytes to read, which the count takes as negative	i(0x20006000)pi(0-0xffff)	i	word@0x20006004=0x20006200 word@0x20006008=0x0010fff0 word@0x2000600c=0x0000ff00	__aeabi_memcpy:iii:-
+buf_drop	0x0800cb88	0x78	ours	drops the first n bytes and moves the rest down; -1 while the buffer is in use	i(0x20006000,0x20006020,0x20006040,0x20006060,0x20006080,0x200060a0)i(0,1,3,5,10,20,40,0-100)	i	word@0x20006004=0x20006200 word@0x20006008=0x30040 word@0x2000600c=0xa word@0x20006024=0x20006280 word@0x20006028=0x140040 word@0x2000602c=0x20028 word@0x20006044=0x20006300 word@0x20006048=0x40 word@0x2000604c=0x10005 word@0x20006064=0x20006380 word@0x20006068=0x50040 word@0x2000606c=0x4001e word@0x20006084=0x20006400 word@0x20006088=0x8 word@0x2000608c=0x100008 word@0x200060a4=0x20006480 word@0x200060a8=0x3c0064 word@0x200060ac=0x5a	-
+feeder_forward	0x0800d29a	0x10	ours	1 when feeder_dir(slot) is 1	i(0-3,0-255)	i	-	feeder_dir:i:i=(0,1,2,0xffffffff)
+float_to_bytes	0x0800d344	0x14	ours	a float's four bytes through g_conv32; float_from_bytes' twin	pf	-	-	-
+rfid_tag_read_once	0x0800d658	0x18	ours	fm15_tag_read for one antenna of one reader	i(0,1,0-255)i(0,1,0-255)	i	-	fm15_tag_read:i:i
+rfid_slot_tag_read	0x0800d878	0x34	ours	fm15_tag_read up to tries times (once for 0); 5 for a slot past 3, 3 when none succeeds	i(0-5)i(0-5)	i	-	fm15_tag_read:i:i=(0,1,1,1)
+tag_text_print_both	0x0800e268	0xcc	ours	the tag's text field by field, to the debug console and to the serial port; const .rodata.tag_text_print_both.fields: our table of the ten fields, which stock builds on its stack; const g_tag_text: stock forms it as g_box + 0x1d	i(0,1)i(0,1)	-	-	rt_kprintf:v:i printf:v:i
+tag_length_get	0x0800e404	0x32	ours	a slot's 4-byte length left on the tag, or the text "unknown"; returns how many bytes; const 0x20003890: stock counts the table from g_box (+ 0xc0)	pi(0-3,0-255)	i	-	-
+tag_length_get#none	0x0800e404	0x32	ours	case set: no length known; const 0x20003890: stock counts the table from g_box (+ 0xc0)	pi(0-3)	i	zero@0x20003890+0x20	-
+input_pins_write	0x0800e764	0x1c	ours	the level to all ten input pins	i(0,1,0-255)	-	-	rt_pin_write:ii:-
+hub_slot_find	0x0800e7dc	0x3e	ours	a slot below 4 is only checked; else the one slot whose hub input is low, 21 for more than one, 22 for none	i(0-5,0xff)p	i	-	hub_input_read:i:i=(0,1,1,1)
+hub_inputs_but	0x0800e916	0x2c	ours	a bit for each slot but one whose hub input is low	i(0-5)	i	-	hub_input_read:i:i=(0,1)
+frame_unpack	0x0800f83c	0x44	ours	a frame into struct frame_parts, built on the stack and copied whole; the data is the length byte less 3	pi(0x20006700,0x20006000,0x20006180)	-	word@0x20006700=0x01200af7 word@0x20006000=0x01030af7 word@0x20006180=0x01670af7	-
+feed_all_test	0x0800fb2a	0x38	ours	feeds each slot to the hub, runs the hub for a second and pulls back	-	i	-	engine_halt:-:- feed_top_to_hub:i:i hub_forward:i:- rt_thread_mdelay:i:i hub_stop:-:- slots_pull_back:iix:i
+led_restore	0x08010d28	0x1c	ours	the box's LED mode again; the first call shows the idle state	-	-	-	led_idle_show:-:-
+led_restore#first	0x08010d28	0x1c	ours	case set: the first call	-	-	word@0x20000520=0	led_idle_show:-:-
+pins_56_57_input	0x0801166c	0x16	ours	pins 57 and 56 as inputs	-	-	-	rt_pin_mode:ii:-
+chip_uid_read	0x08026044	0x1a	ours	three words from 0x1ffff7ac, where other chips of the family keep their id, into g_chip_uid	-	-	rand@0x1ffff7ac+12	-
+chip_uid_print	0x0802605e	0x20	ours	prints the three words of g_chip_uid	-	-	-	rt_kprintf:v:i
+serial_number_fill	0x0800ad0c	0x3e	ours	puts a fixed 19-byte serial number into a buffer; not written here, so that the number stays out	?	?	?	?
+g_chip_uid	0x200063ec	0xc	ours	three words chip_uid_read fills	data	-	-	-
