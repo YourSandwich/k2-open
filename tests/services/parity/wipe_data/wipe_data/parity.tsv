@@ -1,0 +1,8 @@
+# programs/services/wipe_data/wipe_data.c against stock wipe_data 1.1.8.0, 0x106a0-0x1089c and 0x1098c-0x10aa8.
+# Run: python3 -I tests/master_server/static_parity.py tests/services/parity/wipe_data/wipe_data/parity.tsv
+stock	usr/bin/wipe_data	a72b043af8e856175f539c03da212e6faafa48b180f90fbd79032cb9b0643518
+source	programs/services/wipe_data/wipe_data.c
+func	0x106a0	0x1089c	main
+func	0x1098c	0x109ac	restart
+func	0x109ac	0x10a00	wipe_part
+func	0x10a00	0x10aa8	wipe_all

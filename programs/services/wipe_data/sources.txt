@@ -1,0 +1,5 @@
+# What stock linked wipe_data from, in its order; programs/services/build.sh reads this list. A name with .so is a library of the stock image.
+programs/services/wipe_data/wipe_data.c
+lib/librt.so.1
+lib/libpthread.so.0
+lib/libc.so.6
